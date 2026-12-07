@@ -1,0 +1,32 @@
+# Keeps the dependencies and the pinned GitHub Actions fresh: once a
+# month, one grouped pull request per ecosystem. Security updates for
+# known advisories come on top of this, as soon as an advisory appears.
+#
+# NOT here, deliberately: Docker base images. The SDK in the Dockerfile
+# must agree with the one the project pins (.fvmrc and the like), and a
+# bot cannot bump both together.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci
+
+  - package-ecosystem: pub
+    directories:
+      - "/"
+      - "/tool/cli"
+      - "/tool/public_api"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      pub:
+        patterns: ["*"]
+    commit-message:
+      prefix: chore(deps)
