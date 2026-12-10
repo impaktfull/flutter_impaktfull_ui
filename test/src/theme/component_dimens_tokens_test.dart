@@ -969,8 +969,9 @@ void main() {
       expect(tooltip.textStyle?.fontSize, 12);
     });
 
-    testWidgets('a tooltip without them leaves both to Flutter',
-        (tester) async {
+    testWidgets(
+        'a tooltip without them leaves the padding to Flutter and reads its '
+        'text on the primary background', (tester) async {
       await _pumpLoose(
         tester,
         const ImpaktfullUiTooltip(
@@ -979,8 +980,14 @@ void main() {
         ),
       );
       final tooltip = tester.widget<Tooltip>(find.byType(Tooltip));
+      final theme = ImpaktfullUiTheme.of(
+        tester.element(find.byType(Tooltip)),
+      );
       expect(tooltip.padding, isNull);
-      expect(tooltip.textStyle, isNull);
+      expect(
+        tooltip.textStyle?.color,
+        theme.textStyles.onPrimary.text.small.color,
+      );
     });
   });
 }

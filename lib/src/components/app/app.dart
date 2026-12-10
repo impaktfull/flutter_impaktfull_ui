@@ -40,7 +40,18 @@ class ImpaktfullUiApp extends StatelessWidget {
   /// `MaterialApp`, so [materialLightTheme] and [materialDarkTheme] follow the
   /// same mode.
   final ImpaktfullUiThemeMode themeMode;
+
+  /// The `ThemeData` of the `MaterialApp` in light.
+  ///
+  /// Without one, the `MaterialApp` gets the ambient `ThemeData`, or, when
+  /// that does not match the brightness of the impaktfull theme it renders,
+  /// a `ThemeData` of that brightness with its accent and its text colour for
+  /// icons. So what falls back to Material (an icon without a colour, the
+  /// hover of the touch feedback, text selection) follows a dark theme too.
   final ThemeData? materialLightTheme;
+
+  /// The `ThemeData` of the `MaterialApp` in dark, [materialLightTheme] when
+  /// there is none. See [materialLightTheme] for the default.
   final ThemeData? materialDarkTheme;
   final Locale? locale;
   final Iterable<Locale> supportedLocales;
@@ -155,15 +166,23 @@ class ImpaktfullUiApp extends StatelessWidget {
                     debugShowCheckedModeBanner: showDebugFlag,
                     locale: locale,
                     theme: _removeUnwantedBehavior(
-                      materialLightTheme ?? Theme.of(context),
+                      materialLightTheme ??
+                          _materialThemeOf(Theme.of(context), theme),
                       targetPlatform: targetPlatform,
                     ),
                     darkTheme: _removeUnwantedBehavior(
                       materialDarkTheme ??
                           materialLightTheme ??
-                          Theme.of(context),
+                          _materialThemeOf(Theme.of(context), theme),
                       targetPlatform: targetPlatform,
                     ),
+                    // The impaktfull theme switches at once: the
+                    // `ThemeData` derived from it switches with it, instead
+                    // of fading icons and overlays for 200ms on a canvas
+                    // that already changed.
+                    themeAnimationDuration: materialLightTheme == null
+                        ? Duration.zero
+                        : kThemeAnimationDuration,
                     themeMode: switch (themeMode) {
                       ImpaktfullUiThemeMode.system => ThemeMode.system,
                       ImpaktfullUiThemeMode.light => ThemeMode.light,
@@ -200,11 +219,17 @@ class ImpaktfullUiApp extends StatelessWidget {
                     // `Theme` and `MaterialLocalizations` are other types than
                     // the ones of `package:material_ui`. The bridge hands them
                     // the theme and the localizations of this app, until every
-                    // package has moved to `package:material_ui`.
+                    // package has moved to `package:material_ui`. The bridge
+                    // maps the colours and the text of the theme, not its
+                    // `iconTheme`: it is handed down again below the bridge,
+                    // so an icon without a colour follows the theme.
                     builder: (context, child) =>
                         // ignore: deprecated_member_use
                         MaterialUiCompatibilityBridge(
-                      child: child ?? const SizedBox.shrink(),
+                      child: IconTheme(
+                        data: Theme.of(context).iconTheme,
+                        child: child ?? const SizedBox.shrink(),
+                      ),
                     ),
                   ),
                 );
@@ -228,6 +253,41 @@ ImpaktfullUiTheme? _cachedDefaultTheme;
 
 ImpaktfullUiTheme get _defaultTheme =>
     _cachedDefaultTheme ??= ImpaktfullUiTheme.getDefault();
+
+/// Every `ThemeData` built by [_materialThemeOf], per impaktfull theme and
+/// ambient `ThemeData`: a new `ThemeData` on every build would rebuild every
+/// widget that reads it.
+final _materialThemes = Expando<(ThemeData, ThemeData)>('materialTheme');
+
+/// The `ThemeData` of the `MaterialApp` of an app without one.
+///
+/// The components fall back to Material for what they do not draw
+/// themselves: the colour of an icon without one (`IconTheme`), the hover and
+/// focus overlay of the touch feedback, the cursor and the text selection.
+/// The ambient `ThemeData` ([base]) is light unless the app puts another one
+/// above the `ImpaktfullUiApp`, so a dark impaktfull theme got black icons
+/// and light overlays on its dark canvas.
+///
+/// [base] is kept when its brightness matches the impaktfull theme, as
+/// before. Otherwise a `ThemeData` of the brightness of the impaktfull theme
+/// is built, with its accent, its text colour for icons and the font of
+/// [base].
+ThemeData _materialThemeOf(ThemeData base, ImpaktfullUiTheme theme) {
+  if (base.brightness == theme.brightness) return base;
+  final cached = _materialThemes[theme];
+  if (cached != null && identical(cached.$1, base)) return cached.$2;
+  final materialTheme = ThemeData(
+    brightness: theme.brightness,
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: theme.colors.accent,
+      brightness: theme.brightness,
+    ),
+    iconTheme: IconThemeData(color: theme.colors.text),
+    fontFamily: base.textTheme.bodyMedium?.fontFamily,
+  );
+  _materialThemes[theme] = (base, materialTheme);
+  return materialTheme;
+}
 
 ThemeData _removeUnwantedBehavior(
   ThemeData theme, {

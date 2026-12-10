@@ -46,7 +46,9 @@ class ImpaktfullUiTooltipTheme extends ImpaktfullUiComponentTheme {
         colors: ImpaktfullUiTooltipColorTheme(
           background: colors.primary,
         ),
-        textStyles: const ImpaktfullUiTooltipTextStyleTheme(),
+        textStyles: ImpaktfullUiTooltipTextStyleTheme(
+          text: textStyles.onPrimary.text.small,
+        ),
         dimens: ImpaktfullUiTooltipDimensTheme(
           borderRadius: dimens.borderRadiusSmall,
         ),
@@ -97,8 +99,9 @@ class ImpaktfullUiTooltipColorTheme {
 class ImpaktfullUiTooltipTextStyleTheme {
   /// The text in the tooltip.
   ///
-  /// `null` (the default) leaves it to Flutter, which is what the tooltip
-  /// rendered before this token existed. shadcn/ui uses `text-xs` in
+  /// The default theme uses `textStyles.onPrimary.text.small`, readable on
+  /// its `colors.primary` background in light and in dark. `null` leaves it
+  /// to Flutter, whose tooltip text is white in the font of Material. shadcn/ui uses `text-xs` in
   /// `text-primary-foreground`, Ant Design 14 in white.
   final TextStyle? text;
 
