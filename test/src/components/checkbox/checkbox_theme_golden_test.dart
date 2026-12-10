@@ -3,7 +3,7 @@ import 'package:impaktfull_ui/impaktfull_ui.dart';
 
 import '../../../util/golden_test_util.dart';
 import '../../../util/golden_test_variant.dart';
-import '../_inputs_test_helpers.dart';
+import '../../_core_test_helpers.dart';
 
 /// Freezes what the size tokens of `ImpaktfullUiCheckboxDimensTheme` do: a
 /// 16x16 box, which is what both shadcn/ui and Ant Design use, next to the 24
@@ -11,7 +11,7 @@ import '../_inputs_test_helpers.dart';
 void main() {
   setUp(() => setupComponentTest());
 
-  final theme = defaultComponentsTheme.checkbox;
+  final theme = tokenDefaultsTheme.components.checkbox;
 
   ImpaktfullUiCheckboxTheme small() => theme.copyWith(
         dimens: theme.dimens.copyWith(

@@ -67,6 +67,6 @@ void main() {
       ),
     );
     expect(_thumbSize(tester), const Size.square(16));
-    expect(_trackSize(tester), const Size(40, 24));
+    expect(_trackSize(tester), const Size(34, 20));
   });
 }

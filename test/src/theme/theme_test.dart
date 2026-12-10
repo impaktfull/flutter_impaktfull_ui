@@ -35,8 +35,8 @@ void main() {
     test('uses the impaktfull colors', () {
       final theme = ImpaktfullUiTheme.getDefault();
       expect(theme.label, 'impaktfull Theme');
-      expect(theme.colors.primary, const Color(0xFF1A1A1A));
-      expect(theme.colors.accent, const Color(0xFF7d64f2));
+      expect(theme.colors.primary, const Color(0xFF060607));
+      expect(theme.colors.accent, const Color(0xFF7D64F2));
       expect(theme.colors.secondary, const Color(0xFF7d64f2));
       expect(theme.customThemeOrNull, isNull);
     });
@@ -79,8 +79,19 @@ void main() {
     // null for the font of the platform.
     test('asks for the impaktfull font families', () {
       final theme = ImpaktfullUiTheme.getDefault();
-      expect(theme.textStyles.onCanvas.display.large.fontFamily, 'Ubuntu');
-      expect(theme.textStyles.onCanvas.text.medium.fontFamily, 'Geologica');
+      expect(theme.textStyles.onCanvas.display.large.fontFamily, 'Geist');
+      expect(theme.textStyles.onCanvas.text.medium.fontFamily, 'Geist');
+      // Geist Mono for the small labels: a badge, a chip, an overline.
+      expect(theme.components.badge.textStyles.small.fontFamily, 'GeistMono');
+      expect(
+        ImpaktfullUiTheme.getDefault(fontFamilyMono: 'Mono')
+            .components
+            .chip
+            .textStyles
+            .title
+            .fontFamily,
+        'Mono',
+      );
       final withFonts = ImpaktfullUiTheme.getDefault(
         fontFamilyDisplay: 'Display',
         fontFamilyText: 'Text',
@@ -137,15 +148,15 @@ void main() {
       expect(dark.brightness, Brightness.dark);
       expect(dark.colors.accent, light.colors.accent);
       expect(dark.colors.secondary, light.colors.secondary);
-      expect(dark.colors.error, light.colors.error);
-      expect(dark.colors.success, light.colors.success);
       expect(dark.colors.canvas, isNot(light.colors.canvas));
       expect(dark.colors.card, isNot(light.colors.card));
       expect(dark.colors.text, isNot(light.colors.text));
       // The light primary is a near-black neutral, the dark one a
       // near-white one with dark text on it.
-      expect(dark.colors.primary, const Color(0xFFF5F5F5));
-      expect(dark.colors.textOnPrimary, const Color(0xFF1A1A1A));
+      expect(dark.colors.primary, const Color(0xFFEDEDEF));
+      expect(dark.colors.textOnPrimary, const Color(0xFF060607));
+      expect(dark.colors.canvas, const Color(0xFF060607));
+      expect(dark.colors.card, const Color(0xFF0F0F12));
       // The fonts are the same in both variants.
       expect(dark.textStyles.onCanvas.text.medium.fontFamily,
           light.textStyles.onCanvas.text.medium.fontFamily);

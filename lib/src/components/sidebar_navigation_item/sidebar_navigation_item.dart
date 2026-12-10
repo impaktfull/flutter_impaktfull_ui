@@ -141,13 +141,12 @@ class _ImpaktfullUiSidebarNavigationItemState
                         ImpaktfullUiAssetWidget(
                           asset: widget.leading,
                           color: componentTheme.colors.icons,
+                          size: componentTheme.dimens.iconSize,
                         ),
                       ],
                       Expanded(
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            vertical: 12,
-                          ),
+                          padding: componentTheme.dimens.titlePadding,
                           child: Text(
                             widget.title,
                             style: componentTheme.textStyles.title,

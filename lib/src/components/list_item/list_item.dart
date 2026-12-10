@@ -73,12 +73,14 @@ class _ImpaktfullUiListItemState extends State<ImpaktfullUiListItem> {
                     return ImpaktfullUiAssetWidget(
                       asset: widget.trailing,
                       color: _getIconColor(componentTheme),
+                      size: componentTheme.dimens.trailingSize,
                     );
                   }
                   return ImpaktfullUiAssetWidget(
                     asset: componentTheme.assets.chevronRight
                         .copyWith(matchTextDirection: true),
                     color: componentTheme.colors.icons,
+                    size: componentTheme.dimens.trailingSize,
                   );
                 }
               : widget.trailing == null
@@ -86,6 +88,7 @@ class _ImpaktfullUiListItemState extends State<ImpaktfullUiListItem> {
                   : (context) => ImpaktfullUiAssetWidget(
                         asset: widget.trailing,
                         color: _getIconColor(componentTheme),
+                        size: componentTheme.dimens.trailingSize,
                       ),
         );
       },

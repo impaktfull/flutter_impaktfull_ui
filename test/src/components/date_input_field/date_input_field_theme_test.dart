@@ -63,7 +63,8 @@ void main() {
       tester,
       ImpaktfullUiDateInputField(value: null, onChanged: (_) {}),
     );
-    expect(_fieldHeight(tester), 40);
+    // As high as an input field and a medium button.
+    expect(_fieldHeight(tester), 44);
   });
 
   testWidgets('minHeight is the minimum height of the field', (tester) async {

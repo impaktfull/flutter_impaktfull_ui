@@ -510,12 +510,13 @@ void main() {
       // Documented on purpose: the component themes keep the old tokens, so a
       // customisation that was layered on them survives a copyWith.
       expect(copy.components, same(base.components));
-      expect(copy.components.button.colors.primary, base.colors.accent);
+      expect(copy.components.button.colors.primary, base.colors.primary);
     });
 
     test('copyWithBaseTokens builds the component themes again', () {
       final base = ImpaktfullUiTheme.getDefault();
-      final colors = base.colors.copyWith(accent: const Color(0xFF00FF00));
+      // The primary button of the default theme is `primary`.
+      final colors = base.colors.copyWith(primary: const Color(0xFF00FF00));
       final copy = base.copyWithBaseTokens(
         colors: colors,
         dimens: base.dimens.copyWith(borderRadius: BorderRadius.circular(21)),
@@ -569,13 +570,40 @@ void main() {
           base.components.card.dimens.padding);
     });
 
+    test('copyWithBaseTokens keeps the components of the default theme', () {
+      final base = ImpaktfullUiTheme.getDefault();
+      final colors = base.colors.copyWith(card: const Color(0xFF00FF00));
+      final copy = base.copyWithBaseTokens(colors: colors);
+      // The component tokens of the branding are laid over the rebuilt
+      // component themes again, built from the new base tokens.
+      expect(copy.components.button.dimens.sizes.medium.height, 44);
+      expect(copy.components.card.colors.background, const Color(0xFF00FF00));
+      expect(
+        copy.components.badge.textStyles.small.fontFamily,
+        base.components.badge.textStyles.small.fontFamily,
+      );
+    });
+
+    test('copyWithBaseTokens of withMinimalChanges keeps its defaults', () {
+      final base = ImpaktfullUiDefaultTheme.withMinimalChanges(
+        primary: const Color(0xFF1A1A1A),
+        accent: const Color(0xFF7d64f2),
+        secondary: const Color(0xFF7d64f2),
+      );
+      final copy = base.copyWithBaseTokens(durations: fastDurations);
+      expect(copy.components.button.dimens.sizes.medium.height, isNull);
+      expect(copy.components.button.colors.primary, base.colors.accent);
+    });
+
     testWidgets('a rebuilt token reaches a rendered widget', (tester) async {
       final base = ImpaktfullUiTheme.getDefault();
       await pumpImpaktfullUiApp(
         tester,
         const ImpaktfullUiCard(child: Text('card')),
+        // A card has the large radius of the default theme.
         theme: base.copyWithBaseTokens(
-          dimens: base.dimens.copyWith(borderRadius: BorderRadius.circular(21)),
+          dimens: base.dimens
+              .copyWith(borderRadiusLarge: BorderRadius.circular(21)),
         ),
       );
       final container = tester.widget<ImpaktfullUiContainer>(

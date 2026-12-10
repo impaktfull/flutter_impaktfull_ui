@@ -118,25 +118,37 @@ class ImpaktfullUiListItemColorTheme {
 
 class ImpaktfullUiListItemDimensTheme {
   final double? leadingSize;
+
+  /// The size of the trailing asset (the chevron of a list item that can be
+  /// tapped, or the given `trailing`).
+  ///
+  /// `null` (the default) leaves it to the asset, which is the size of the
+  /// `IconTheme` (24) for an icon, like before this token existed.
+  final double? trailingSize;
+
   const ImpaktfullUiListItemDimensTheme({
     this.leadingSize,
+    this.trailingSize,
   });
 
   ImpaktfullUiListItemDimensTheme copyWith({
     double? leadingSize,
+    double? trailingSize,
   }) =>
       ImpaktfullUiListItemDimensTheme(
         leadingSize: leadingSize ?? this.leadingSize,
+        trailingSize: trailingSize ?? this.trailingSize,
       );
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is ImpaktfullUiListItemDimensTheme &&
-          leadingSize == other.leadingSize;
+          leadingSize == other.leadingSize &&
+          trailingSize == other.trailingSize;
 
   @override
-  int get hashCode => leadingSize.hashCode;
+  int get hashCode => Object.hash(leadingSize, trailingSize);
 }
 
 class ImpaktfullUiListItemTextStyleTheme {

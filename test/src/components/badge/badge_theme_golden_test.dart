@@ -4,13 +4,13 @@ import 'package:impaktfull_ui/impaktfull_ui.dart';
 
 import '../../../util/golden_test_util.dart';
 import '../_layout_test_helpers.dart';
+import '../../_core_test_helpers.dart';
 
 /// Freezes what the per size tokens of the badge make possible: Ant Design's
 /// tag (4 px padding, a 4 px radius, 12 px text) next to the default badge.
 /// Before them the padding lived on the `ImpaktfullUiBadgeSize` enum.
 
-ImpaktfullUiBadgeTheme get _base =>
-    ImpaktfullUiTheme.getDefault().components.badge;
+ImpaktfullUiBadgeTheme get _base => tokenDefaultsTheme.components.badge;
 
 ImpaktfullUiBadgeTheme _antTagTheme() {
   final base = _base;

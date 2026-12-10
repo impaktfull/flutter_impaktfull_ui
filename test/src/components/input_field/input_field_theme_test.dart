@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:impaktfull_ui/impaktfull_ui.dart';
 
 import '../../../util/test_util.dart';
+import '../../_core_test_helpers.dart';
 import '../_inputs_test_helpers.dart';
 
 /// Proves that every size and state token of `ImpaktfullUiInputFieldTheme`
@@ -55,13 +56,18 @@ ImpaktfullUiInputFieldTheme _withColors({
     );
 
 /// Pumps a field of a fixed width, so its height is the only thing that moves.
-Future<void> _pumpField(WidgetTester tester, Widget field) =>
+Future<void> _pumpField(
+  WidgetTester tester,
+  Widget field, {
+  ImpaktfullUiTheme? theme,
+}) =>
     pumpAndSettleComponent(
       tester,
       Align(
         alignment: Alignment.topLeft,
         child: SizedBox(width: 300, child: field),
       ),
+      theme: theme,
     );
 
 Size _fieldSize(WidgetTester tester) =>
@@ -97,12 +103,23 @@ void main() {
       await _pumpField(
         tester,
         ImpaktfullUiInputField(value: '', onChanged: (_) {}),
+        theme: tokenDefaultsTheme,
       );
       // `contentPadding` above and below a line of the text style of the
       // field, which is more than `minHeight`: the height of the field is
       // derived, not declared (48 with the font of the tests).
       expect(_fieldSize(tester).height, 48);
-      expect(_fieldSize(tester).height, greaterThan(_theme.dimens.minHeight));
+      expect(
+        _fieldSize(tester).height,
+        greaterThan(tokenDefaultsTheme.components.inputField.dimens.minHeight),
+      );
+
+      // The default theme: as high as a medium button.
+      await _pumpField(
+        tester,
+        ImpaktfullUiInputField(value: '', onChanged: (_) {}),
+      );
+      expect(_fieldSize(tester).height, 44);
     });
 
     testWidgets('minHeight is the minimum height of the field', (tester) async {

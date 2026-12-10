@@ -62,8 +62,9 @@ void main() {
       ImpaktfullUiSwitch(value: false, onChanged: (_) {}),
     );
     expect(_thumbSize(tester), const Size.square(16));
-    // `thumbSize` plus the padding of the track: 4 twice high, 4 + 20 wide.
-    expect(_trackSize(tester), const Size(40, 24));
+    // `thumbSize` plus the padding of the track of the default theme: 2 twice
+    // high, 2 + 16 wide.
+    expect(_trackSize(tester), const Size(34, 20));
   });
 
   testWidgets('thumbSize is the size of the knob and grows the track',

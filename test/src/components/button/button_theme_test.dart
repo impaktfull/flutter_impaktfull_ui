@@ -10,8 +10,9 @@ import '../../_core_test_helpers.dart';
 
 const _testAsset = ImpaktfullUiAsset.icon(Icons.home);
 
-ImpaktfullUiButtonTheme get _base =>
-    ImpaktfullUiTheme.getDefault().components.button;
+/// The tokens are tested on their own defaults: the default theme sets a
+/// height, a spacing and state colours for every size.
+ImpaktfullUiButtonTheme get _base => tokenDefaultsTheme.components.button;
 
 /// The theme with [medium] as the geometry of a medium button.
 ImpaktfullUiButtonTheme _sizeTheme(ImpaktfullUiButtonSizeDimensTheme medium) {
@@ -51,6 +52,7 @@ Future<void> _pumpLoose(WidgetTester tester, Widget child) =>
           child: child,
         ),
       ),
+      theme: tokenDefaultsTheme,
     );
 
 Size _buttonSize(WidgetTester tester) =>
@@ -300,6 +302,7 @@ void main() {
             ),
           ),
         ),
+        theme: tokenDefaultsTheme,
         // The loading indicator animates forever.
         settle: false,
       );
@@ -318,6 +321,7 @@ void main() {
             ),
           ),
         ),
+        theme: tokenDefaultsTheme,
         settle: false,
       );
       expect(loadingHeight(tester), 12);

@@ -4,9 +4,10 @@ import 'package:impaktfull_ui/impaktfull_ui.dart';
 
 import '../../../util/golden_test_util.dart';
 import '../_layout_test_helpers.dart';
+import '../../_core_test_helpers.dart';
 
-// The theme ImpaktfullUiApp uses when it gets none.
-final _theme = ImpaktfullUiTheme.getDefault();
+// The fixture colours: the defaults of the tokens (see tokenDefaultsTheme).
+final _theme = tokenDefaultsTheme;
 
 void main() {
   setUp(() => setupComponentTest());

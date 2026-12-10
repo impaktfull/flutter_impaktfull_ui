@@ -69,6 +69,10 @@ void main() {
         onChanged: (_) {},
       ),
     );
-    expect(_checkboxSize(tester), const Size.square(24));
+    expect(
+      _checkboxSize(tester),
+      Size.square(
+          ImpaktfullUiTheme.getDefault().components.checkbox.dimens.size),
+    );
   });
 }

@@ -1,4 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:impaktfull_ui/src/components/badge/badge.dart';
+import 'package:impaktfull_ui/src/components/button/button.dart';
+import 'package:impaktfull_ui/src/components/card/card.dart';
+import 'package:impaktfull_ui/src/components/chip/chip.dart';
+import 'package:impaktfull_ui/src/components/cms_header/cms_header.dart';
+import 'package:impaktfull_ui/src/components/nav_bar/nav_bar.dart';
+import 'package:impaktfull_ui/src/components/simple_list_item/simple_list_item.dart';
 import 'package:impaktfull_ui/src/components/theme/theme_configurator.dart';
 import 'package:impaktfull_ui/src/theme/asset_theme.dart';
 import 'package:impaktfull_ui/src/theme/color_theme.dart';
@@ -24,6 +31,8 @@ export 'theme_configurator.dart';
 export 'theme_default.dart';
 export 'theme_mode.dart';
 
+part 'theme_impaktfull.dart';
+
 class ImpaktfullUiTheme<T extends Object> {
   static const _packageName = 'impaktfull_ui';
 
@@ -44,6 +53,11 @@ class ImpaktfullUiTheme<T extends Object> {
   final ImpaktfullUiShadowsTheme shadows;
   final ImpaktfullUiComponentsTheme components;
   final T? _customTheme;
+
+  /// The component tokens of a branded theme ([getDefault],
+  /// [getDefaultDark]) that [copyWithBaseTokens] lays over the rebuilt
+  /// component themes, or `null` for a theme without them.
+  final _ImpaktfullComponents? _brandComponents;
 
   T get customTheme {
     final theme = customThemeOrNull;
@@ -66,7 +80,23 @@ class ImpaktfullUiTheme<T extends Object> {
     required this.shadows,
     required this.components,
     T? customTheme,
-  }) : _customTheme = customTheme;
+  })  : _customTheme = customTheme,
+        _brandComponents = null;
+
+  const ImpaktfullUiTheme._({
+    required this.label,
+    required this.assets,
+    required this.brightness,
+    required this.colors,
+    required this.textStyles,
+    required this.dimens,
+    required this.durations,
+    required this.shadows,
+    required this.components,
+    required T? customTheme,
+    required _ImpaktfullComponents? brandComponents,
+  })  : _customTheme = customTheme,
+        _brandComponents = brandComponents;
 
   /// [ImpaktfullUiDefaultTheme.withMinimalChanges] with the assets of this
   /// package, which documents every parameter.
@@ -159,39 +189,49 @@ class ImpaktfullUiTheme<T extends Object> {
         customTheme: customTheme,
       );
 
-  /// The impaktfull branding on a light background.
+  /// The impaktfull branding of impaktfull.com on a light background.
   ///
-  /// [fontFamilyDisplay] and [fontFamilyText] default to the Ubuntu and
-  /// Geologica of the impaktfull branding. The package does not ship those
-  /// fonts: an app that wants them declares them in its own `pubspec.yaml`
-  /// (see the example app). Pass your own families, or `null` for the font of
-  /// the platform.
+  /// One family for display and text: [fontFamilyDisplay] and
+  /// [fontFamilyText] default to Geist, the font of impaktfull.com, and
+  /// [fontFamilyMono] to Geist Mono (declared as `GeistMono`), which small
+  /// labels use: a badge, a chip, an overline, code. The package does not
+  /// ship them: an app that wants them declares them in its own
+  /// `pubspec.yaml` (see the example app; both are licensed under the SIL
+  /// Open Font License). Pass your own families, or `null` for the font of
+  /// the platform (and the text family for [fontFamilyMono]).
+  ///
+  /// The theme is [ImpaktfullUiDefaultTheme.withMinimalChanges] with the
+  /// base tokens of the brand (ink and paper with `0xFF7D64F2` as an accent
+  /// that is used sparingly, hairline borders, very soft shadows, headings at
+  /// weight 500 with tight tracking, body text at 14, a radius of 10 for
+  /// controls and 16 for cards and dialogs) and compact controls on top (a
+  /// button and an input field of 40 high). `withMinimalChanges` keeps its
+  /// own defaults: build a theme with it to start from those instead.
   static ImpaktfullUiTheme<T> getDefault<T extends Object>({
     String? package = _packageName,
     String? assetSuffix,
-    String? fontFamilyDisplay = 'Ubuntu',
-    String? fontFamilyText = 'Geologica',
+    String? fontFamilyDisplay = 'Geist',
+    String? fontFamilyText = 'Geist',
+    String? fontFamilyMono = 'GeistMono',
     T? customTheme,
   }) =>
-      ImpaktfullUiDefaultTheme.withMinimalChanges<T>(
-        label: 'impaktfull Theme',
-        primary: const Color(0xFF1A1A1A),
-        accent: const Color(0xFF7d64f2),
-        secondary: const Color(0xFF7d64f2),
+      _ImpaktfullTheme.build<T>(
+        brightness: Brightness.light,
         package: package,
         assetSuffix: assetSuffix,
         fontFamilyDisplay: fontFamilyDisplay,
         fontFamilyText: fontFamilyText,
+        fontFamilyMono: fontFamilyMono,
         customTheme: customTheme,
       );
 
-  /// The impaktfull branding on a dark background: [getDefault] with the dark
-  /// defaults of [ImpaktfullUiDefaultTheme.withMinimalChanges].
+  /// The impaktfull branding on a dark background, the way impaktfull.com
+  /// looks: [getDefault] on the dark palette of the brand.
   ///
-  /// The accent stays the same, the neutral tokens (canvas, card, border,
-  /// text) move to the other end of the grey scale. `primary` of the light
-  /// theme is a near-black neutral instead of a brand color, so the dark
-  /// theme flips it to a near-white one (with near-black text on it).
+  /// The canvas is near-black (`0xFF060607`) and a card one step lighter
+  /// (`0xFF0F0F12`), so a card stands out by its surface instead of a shadow.
+  /// Borders are white at 8 %, text is `0xFFEDEDEF` and secondary text
+  /// `0xFF8A8A93`. The primary button is ink: near-white with near-black text.
   ///
   /// Pass it to `ImpaktfullUiApp(impaktfullUiDarkTheme:)` to follow the
   /// brightness of the platform:
@@ -207,21 +247,18 @@ class ImpaktfullUiTheme<T extends Object> {
   static ImpaktfullUiTheme<T> getDefaultDark<T extends Object>({
     String? package = _packageName,
     String? assetSuffix,
-    String? fontFamilyDisplay = 'Ubuntu',
-    String? fontFamilyText = 'Geologica',
+    String? fontFamilyDisplay = 'Geist',
+    String? fontFamilyText = 'Geist',
+    String? fontFamilyMono = 'GeistMono',
     T? customTheme,
   }) =>
-      ImpaktfullUiDefaultTheme.withMinimalChanges<T>(
-        label: 'impaktfull Dark Theme',
+      _ImpaktfullTheme.build<T>(
         brightness: Brightness.dark,
-        primary: const Color(0xFFF5F5F5),
-        textOnPrimary: const Color(0xFF1A1A1A),
-        accent: const Color(0xFF7d64f2),
-        secondary: const Color(0xFF7d64f2),
         package: package,
         assetSuffix: assetSuffix,
         fontFamilyDisplay: fontFamilyDisplay,
         fontFamilyText: fontFamilyText,
+        fontFamilyMono: fontFamilyMono,
         customTheme: customTheme,
       );
 
@@ -264,7 +301,7 @@ class ImpaktfullUiTheme<T extends Object> {
     ImpaktfullUiComponentsTheme? components,
     T? customTheme,
   }) =>
-      ImpaktfullUiTheme<T>(
+      ImpaktfullUiTheme<T>._(
         label: label ?? this.label,
         assets: assets ?? this.assets,
         brightness: brightness ?? this.brightness,
@@ -275,6 +312,7 @@ class ImpaktfullUiTheme<T extends Object> {
         shadows: shadows ?? this.shadows,
         components: components ?? this.components,
         customTheme: customTheme ?? customThemeOrNull,
+        brandComponents: _brandComponents,
       );
 
   /// This theme with the given base token groups replaced **and** every
@@ -298,6 +336,10 @@ class ImpaktfullUiTheme<T extends Object> {
   ///   ),
   /// );
   /// ```
+  ///
+  /// A default theme ([getDefault], [getDefaultDark]) keeps its branding: the
+  /// component tokens of the brand are built again from the new base tokens
+  /// and laid over the rebuilt component themes.
   ///
   /// Because the component themes are built from scratch, this **discards
   /// every change that was made to a component theme** of this theme. Apply
@@ -332,7 +374,7 @@ class ImpaktfullUiTheme<T extends Object> {
     final newDimens = dimens ?? this.dimens;
     final newDurations = durations ?? this.durations;
     final newShadows = shadows ?? this.shadows;
-    return ImpaktfullUiTheme<T>(
+    final rebuilt = ImpaktfullUiTheme<T>._(
       label: label ?? this.label,
       brightness: brightness ?? this.brightness,
       assets: newAssets,
@@ -350,7 +392,13 @@ class ImpaktfullUiTheme<T extends Object> {
         shadows: newShadows,
       ),
       customTheme: customTheme ?? customThemeOrNull,
+      brandComponents: _brandComponents,
     );
+    // A branded theme lays the component tokens of its branding over the
+    // rebuilt component themes again, built from the new base tokens.
+    final brandComponents = _brandComponents;
+    if (brandComponents == null) return rebuilt;
+    return rebuilt.copyWith(components: brandComponents.apply(rebuilt));
   }
 
   @override
@@ -367,9 +415,10 @@ class ImpaktfullUiTheme<T extends Object> {
           durations == other.durations &&
           shadows == other.shadows &&
           components == other.components &&
-          _customTheme == other._customTheme;
+          _customTheme == other._customTheme &&
+          _brandComponents == other._brandComponents;
 
   @override
   int get hashCode => Object.hash(label, brightness, assets, colors, textStyles,
-      dimens, durations, shadows, components, _customTheme);
+      dimens, durations, shadows, components, _customTheme, _brandComponents);
 }

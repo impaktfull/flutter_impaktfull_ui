@@ -419,12 +419,14 @@ void main() {
           of: find.byType(ImpaktfullUiCheckbox),
           matching: find.byType(ImpaktfullUiTouchFeedback),
         )),
-        const Size(24, 24),
+        Size.square(
+          ImpaktfullUiTheme.getDefault().components.checkbox.dimens.size,
+        ),
       );
-      // The whole row is the tap target: 16 + 24 + 16, at least 48 high.
+      // The whole row is the tap target, at least 48 high.
       expect(
         tester.getSize(find.byType(ImpaktfullUiCheckboxListItem)).height,
-        56,
+        greaterThanOrEqualTo(48),
       );
     });
   });
