@@ -26,6 +26,32 @@ Widget goldenSized(Widget child, {double width = 320, double? height}) =>
       ),
     );
 
+/// [goldenSized] with an `Overlay` of its own, for a component that opens in
+/// an overlay (a popover, a menu).
+///
+/// A golden is laid out without a size limit, and so is the overlay of its
+/// app. Flutter 3.47 asserts when an `OverlayPortal` lays out its child in an
+/// overlay without a size (later versions do not); an app always has one.
+Widget goldenOverlay(
+  Widget child, {
+  double width = 320,
+  required double height,
+}) =>
+    SizedBox(
+      width: width,
+      height: height,
+      child: Overlay(
+        initialEntries: [
+          OverlayEntry(
+            builder: (context) => Padding(
+              padding: const EdgeInsets.all(8),
+              child: child,
+            ),
+          ),
+        ],
+      ),
+    );
+
 /// Returns true when the [ImpaktfullUiAssetWidget]s in the tree show [asset].
 bool Function(Widget) isAssetWidget(ImpaktfullUiAsset asset) =>
     (widget) => widget is ImpaktfullUiAssetWidget && widget.asset == asset;

@@ -49,7 +49,7 @@ void main() {
     },
     goldenTests: () => [
       GoldenTest(
-        child: goldenSized(
+        child: goldenOverlay(
           Align(
             alignment: AlignmentDirectional.topEnd,
             child: Builder(
@@ -62,7 +62,7 @@ void main() {
         ),
       ),
       GoldenTest(
-        child: goldenSized(
+        child: goldenOverlay(
           Align(
             alignment: AlignmentDirectional.topStart,
             child: Builder(

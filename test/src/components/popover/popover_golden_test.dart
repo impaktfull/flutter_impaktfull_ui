@@ -16,7 +16,7 @@ void main() {
     ImpaktfullUiPopoverAlignment alignment = ImpaktfullUiPopoverAlignment.start,
     TextDirection textDirection = TextDirection.ltr,
   }) =>
-      goldenSized(
+      goldenOverlay(
         Directionality(
           textDirection: textDirection,
           child: Align(

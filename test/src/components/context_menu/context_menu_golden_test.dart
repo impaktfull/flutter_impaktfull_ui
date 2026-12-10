@@ -12,7 +12,7 @@ void main() {
   setUp(() => setupComponentTest());
 
   Widget contextMenu({TextDirection textDirection = TextDirection.ltr}) =>
-      goldenSized(
+      goldenOverlay(
         Directionality(
           textDirection: textDirection,
           child: Builder(
