@@ -681,7 +681,7 @@ void main() {
         ImpaktfullUiTheme.getDefault(),
         ImpaktfullUiTheme.getDefaultDark(),
       ]) {
-        final button = theme.components.button.colors.primary!;
+        final button = theme.components.button.colors.primary;
         expect(
           HSLColor.fromColor(button).hue,
           closeTo(HSLColor.fromColor(theme.colors.accent).hue, 2),
@@ -698,7 +698,7 @@ void main() {
       final copy = base.copyWithBaseTokens(
         colors: base.colors.copyWith(accent: const Color(0xFF7DD3FC)),
       );
-      final button = copy.components.button.colors.primary!;
+      final button = copy.components.button.colors.primary;
       expect(button, isNot(const Color(0xFF7DD3FC)));
       expect(contrast(button, copy.colors.textOnAccent),
           greaterThanOrEqualTo(4.5));
