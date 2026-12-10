@@ -1,0 +1,89 @@
+---
+title: Date Input Field
+description: ImpaktfullUiDateInputField, a field that shows a date and opens a date picker in a modal when it is tapped.
+---
+
+`ImpaktfullUiDateInputField` is the form field for a date. It shows the date in the format of the locale and opens [`ImpaktfullUiDatePicker.showModal`](/components/date-picker#showmodal-and-showrangemodal) when the user taps it.
+
+![ImpaktfullUiDateInputField with a placeholder, a label, a hint, an error, disabled and read only](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/date_input_field/goldens/macos/impaktfull_ui_date_input_field.png)
+
+## Usage
+
+```dart
+ImpaktfullUiDateInputField(
+  label: 'Date of birth',
+  placeholder: 'Select a date',
+  value: _dateOfBirth,
+  firstDate: DateTime(1900),
+  lastDate: DateTime.now(),
+  onChanged: (value) => setState(() => _dateOfBirth = value),
+)
+```
+
+`onChanged` is only called when the user picks a date and taps apply. Cancelling the modal keeps the current value.
+
+With an `intl` pattern instead of the short date format of the locale:
+
+```dart
+ImpaktfullUiDateInputField(
+  label: 'Start date',
+  value: _startDate,
+  dateFormat: 'EEEE d MMMM y',
+  leadingIcon: theme.assets.icons.info,
+  onChanged: _onStartDateChanged,
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `value` | `DateTime?` | The date shown in the field. `null` shows the `placeholder` |
+| `onChanged` | `ValueChanged<DateTime?>` | **Required.** Called with the date the user picked in the modal |
+| `dateFormat` | `String?` | An `intl` pattern, e.g. `dd/MM/yyyy`. Without one the field uses the short date format of the locale |
+| `firstDayOfWeek` | `int?` | The first day of the week of the date picker (`DateTime.monday` ... `DateTime.sunday`). Defaults to the locale |
+| `datePickerLocalizations` | `ImpaktfullUiDatePickerLocalizations?` | The texts of the date picker. Defaults to the localizations of the app |
+| `firstDate` | `DateTime?` | The earliest date the user can pick, `null` (the default) for no limit |
+| `lastDate` | `DateTime?` | The latest date the user can pick, `null` (the default) for no limit |
+| `leadingIcon` | `ImpaktfullUiAsset?` | An icon before the date |
+| `leadingBuilder` | `WidgetBuilder?` | A widget before the date |
+| `label` | `String?` | The label above the field |
+| `labelActions` | `List<Widget>?` | Widgets at the end of the label |
+| `placeholder` | `String?` | Shown when `value` is `null` |
+| `hint` | `String?` | A text below the field |
+| `error` | `String?` | An error below the field, instead of the `hint`. A non-empty error gives the field the error border |
+| `isDisabled` | `bool` | Dims the field and does not open the picker (default: `false`) |
+| `readOnly` | `bool` | Does not open the picker, without dimming the field (default: `false`) |
+| `theme` | `ImpaktfullUiDateInputFieldTheme?` | Overrides the theme of the app for this field |
+
+`firstDate`, `lastDate`, `firstDayOfWeek` and the short date format of the locale are explained in [Dates, times and numbers](/guides/dates-times-and-numbers).
+
+## Theming
+
+`ImpaktfullUiDateInputFieldTheme` is `theme.components.dateInputField`. Read it with `ImpaktfullUiDateInputFieldTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `background`, `border`, `borderError` |
+| `dimens` | `borderRadius`, `padding`, `contentPadding`, `minHeight`, `spacing`, `iconSize`, `borderWidth` |
+| `textStyles` | `label`, `text`, `placeholder`, `hint`, `error` |
+
+`borderWidth` is `null` by default: the field then keeps the `borderWidth` of the [card](/components/card) it draws its border with. Set `contentPadding` to `EdgeInsets.zero` together with `minHeight` for a field with a fixed height.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+The field has no texts of its own. The texts of the modal come from `ImpaktfullUiDatePickerLocalizations`, see [Date Picker](/components/date-picker#localization) and [Localization](/guides/localization).
+
+## Accessibility
+
+- The field is focusable with tab and opens the date picker with enter and space, unless it is disabled or read only.
+- The date, the placeholder, the label, the hint and the error are read as text.
+
+## Related
+
+- [Date Picker](/components/date-picker) for the calendar the field opens.
+- [Date Time Picker](/components/date-time-picker) to pick a date and a time.
+- [Input Field](/components/input-field) for a text field.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

@@ -1,0 +1,78 @@
+---
+title: Not Found
+description: ImpaktfullUiBBNotFound, a ready-made page for a route that does not exist, with optional actions.
+---
+
+`ImpaktfullUiBBNotFound` tells the user that a page does not exist: a title, a subtitle and optional actions, such as a button back to the home screen. Show it for an unknown route.
+
+![ImpaktfullUiBBNotFound with two actions, on a phone and on a desktop](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/building_block/not_found/goldens/macos/impaktfull_ui_bb_not_found_with_actions.png)
+
+## Usage
+
+```dart
+ImpaktfullUiScreen(
+  child: ImpaktfullUiBBNotFound(
+    actions: [
+      ImpaktfullUiButton(
+        type: ImpaktfullUiButtonType.secondary,
+        title: 'Go back',
+        onTap: _goBack,
+      ),
+      ImpaktfullUiButton(
+        type: ImpaktfullUiButtonType.primary,
+        title: 'Home',
+        onTap: _goHome,
+      ),
+    ],
+  ),
+)
+```
+
+The actions are shown next to each other below the texts. Without actions, only the texts are shown.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `actions` | `List<Widget>` | Widgets below the texts, next to each other, e.g. buttons (default: none) |
+| `startBuilder` | `WidgetBuilder?` | A widget before the content, see [the layout of a form](/building-blocks#the-layout-of-a-form) |
+| `endBuilder` | `WidgetBuilder?` | A widget after the content |
+| `topBuilder` | `WidgetBuilder?` | A widget above the content, filling the space above it |
+| `bottomBuilder` | `WidgetBuilder?` | A widget below the content, filling the space below it |
+| `alignment` | `Alignment` | Where the content is placed vertically (default: `Alignment.center`) |
+| `localizations` | `ImpaktfullUiBBNotFoundLocalizations?` | Overrides the texts of the app for this widget |
+
+Unlike the other building blocks, `startBuilder` and `endBuilder` are a `WidgetBuilder` here: they can not return `null`.
+
+## Theming
+
+The building block has no theme of its own:
+
+| Part | Theme |
+| ---- | ----- |
+| Title | `theme.textStyles.onCanvas.display.large` |
+| Subtitle | `theme.textStyles.onCardTertiary.text.small` |
+| Layout | `theme.components.unifiedScreenLayout`, see [Unified Screen Layout](/components/unified-screen-layout) |
+
+The `actions` keep their own theme. See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+`ImpaktfullUiBBNotFoundLocalizations` is `bbNotFound` in `ImpaktfullUiLocalizations`:
+
+| Text | Default |
+| ---- | ------- |
+| `title` | Page not found |
+| `subtitle` | We were not able to find this page |
+
+The texts of the `actions` are yours to translate. See [Localization](/guides/localization).
+
+## Accessibility
+
+- The title and the subtitle are read as text. The building block adds no semantics of its own.
+- The `actions` keep the semantics and keyboard behaviour of the widgets you pass, e.g. a [Button](/components/button) is focusable with tab and activated with enter and space.
+
+## Related
+
+- [Button](/components/button) for the actions.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

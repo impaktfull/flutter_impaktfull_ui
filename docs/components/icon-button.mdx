@@ -1,0 +1,73 @@
+---
+title: Icon Button
+description: ImpaktfullUiIconButton, a round button with only an icon, an optional border, background and notification badge.
+---
+
+`ImpaktfullUiIconButton` is a button that shows only an icon, for actions in toolbars, headers and list items. Always pass a `tooltip`: it is the label screen readers announce.
+
+![ImpaktfullUiIconButton](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/icon_button/goldens/macos/impaktfull_ui_icon_button.png)
+
+## Usage
+
+```dart
+ImpaktfullUiIconButton(
+  asset: theme.assets.icons.add,
+  tooltip: 'Add',
+  onTap: _onAddTapped,
+)
+```
+
+An outlined icon button with a notification badge:
+
+```dart
+ImpaktfullUiIconButton(
+  asset: theme.assets.icons.info,
+  tooltip: 'Notifications',
+  borderColor: theme.colors.border,
+  notificationBadgeText: '3',
+  onTap: _onNotificationsTapped,
+)
+```
+
+Pass `null` to `onTap` to disable the icon button.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `onTap` | `VoidCallback?` | **Required.** Called when the icon button is tapped. `null` disables it: it can not be tapped or focused and is shown with `dimens.disabledOpacity` |
+| `asset` | `ImpaktfullUiAsset` | **Required.** The icon, see [Asset Widget](/components/asset-widget) |
+| `tooltip` | `String?` | A tooltip, announced by screen readers too |
+| `color` | `Color?` | The colour of the icon (default: `colors.icon` of the theme) |
+| `size` | `double?` | The size of the icon (default: `dimens.iconSize` of the theme) |
+| `backgroundColor` | `Color?` | The background (default: `colors.background` of the theme) |
+| `borderColor` | `Color?` | The colour of the border (default: `colors.border` of the theme, without one there is no border). The border is drawn inside, so it does not change the size |
+| `canRequestFocus` | `bool` | Whether the icon button can take the keyboard focus (default: `true`) |
+| `showNotificationBadge` | `bool` | Shows a notification badge dot on the icon (default: `false`) |
+| `notificationBadgeText` | `String?` | A text in the notification badge. A badge with a text is shown, also when `showNotificationBadge` is `false` |
+| `notificationBadgeColor` | `Color?` | The colour of the notification badge (default: `colors.notificationBadge` of the theme) |
+| `theme` | `ImpaktfullUiIconButtonTheme?` | Overrides the theme of the app for this icon button |
+
+## Theming
+
+`ImpaktfullUiIconButtonTheme` is `theme.components.iconButton`. Read it with `ImpaktfullUiIconButtonTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `icon`, `background`, `border`, `notificationBadge` |
+| `dimens` | `padding` (12), `iconSize` (16), `borderRadius` (round), `borderWidth` (1), `notificationBadgeSize` (8), `disabledOpacity` (0.5) |
+
+Every colour is `null` by default: the icon keeps the colour of the asset, there is no background and no border, and the notification badge uses the [Notification Badge](/components/notification-badge) theme. Set `colors.border` to outline every icon button of the app.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- Announced as a button, with its enabled state and its `tooltip` as label. A disabled icon button keeps its tooltip for screen readers.
+- Focusable with tab and activated with enter and space. Pass `canRequestFocus: false` to leave it out of the focus order. A disabled icon button is not focusable.
+
+## Related
+
+- [Button](/components/button) for a button with a title.
+- [Floating Action Button](/components/floating-action-button) for the main action of a screen.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

@@ -1,4 +1,7 @@
-# Design system themes
+---
+title: Design system themes
+description: ImpaktfullUiShadcnTheme and ImpaktfullUiAntDesignTheme, themes in the style of shadcn/ui and Ant Design, what they cover and what a theme cannot reach.
+---
 
 The package ships two themes in the style of a well known design system:
 
@@ -8,9 +11,11 @@ The package ships two themes in the style of a well known design system:
 | `ImpaktfullUiAntDesignTheme` | [Ant Design 5](https://5x.ant.design) | `.light()` and `.dark()` |
 
 ```dart
-ImpaktfullUiThemeBuilder(
-  theme: ImpaktfullUiShadcnTheme.light(fontFamily: 'Geist'),
-  builder: (context) => const MyApp(),
+ImpaktfullUiApp(
+  title: 'My App',
+  impaktfullUiTheme: ImpaktfullUiShadcnTheme.light(fontFamily: 'Geist'),
+  impaktfullUiDarkTheme: ImpaktfullUiShadcnTheme.dark(fontFamily: 'Geist'),
+  home: const MyHomeScreen(),
 );
 ```
 
@@ -19,6 +24,10 @@ own theme, and both are in the theme picker of the example app. They are
 **not** ports of those design systems and not affiliated with them: the
 components of this package are built differently, so the parts below cannot be
 reached from a theme.
+
+<Info>
+The design system themes are not affiliated with shadcn/ui or Ant Design.
+</Info>
 
 A golden test per preset (`test/src/theme/presets/`) renders a showcase of the
 components each design system is recognized by, and a test per preset measures
@@ -160,7 +169,7 @@ CSS declares the colours as `oklch`: convert them to sRGB for a `Color` (any
 colour converter that takes `oklch` does it). The sizes of the components
 (control heights, paddings, the focus ring width) are shadcn/ui's and do not
 change with the tokens; change a single component afterwards with `copyWith`,
-as described in the README.
+see [Component tokens](/theming/component-tokens).
 
 ## Building your own
 

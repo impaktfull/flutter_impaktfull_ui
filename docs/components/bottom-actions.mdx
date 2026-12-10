@@ -1,0 +1,61 @@
+---
+title: Bottom Actions
+description: ImpaktfullUiBottomActions, a bar at the bottom of a screen with the main actions, stacked under each other.
+---
+
+`ImpaktfullUiBottomActions` holds the main actions of a screen at the bottom, above the home indicator: a "Continue" button, or a primary and a secondary button under each other. Pass it as the `bottomChild` of an [`ImpaktfullUiScreen`](/components/screen).
+
+![ImpaktfullUiBottomActions with one and with two actions](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/bottom_actions/goldens/macos/impaktfull_ui_bottom_actions.png)
+
+## Usage
+
+```dart
+ImpaktfullUiScreen(
+  title: 'Checkout',
+  bottomChild: ImpaktfullUiBottomActions(
+    children: [
+      ImpaktfullUiButton(
+        type: ImpaktfullUiButtonType.primary,
+        title: 'Continue',
+        fullWidth: true,
+        onTap: _onContinueTapped,
+      ),
+      ImpaktfullUiButton(
+        type: ImpaktfullUiButtonType.secondaryGrey,
+        title: 'Cancel',
+        fullWidth: true,
+        onTap: _onCancelTapped,
+      ),
+    ],
+  ),
+  child: const CheckoutContent(),
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `children` | `List<Widget>` | **Required.** The actions, under each other |
+| `removeBottomSafeArea` | `bool` | Ignores the safe area at the bottom, e.g. when a bar below it already keeps the room (default: `false`) |
+| `theme` | `ImpaktfullUiBottomActionsTheme?` | Overrides the theme of the app for this bar |
+
+The safe area of the device is added to the padding of the bar.
+
+## Theming
+
+`ImpaktfullUiBottomActionsTheme` is `theme.components.bottomActions`. Read it with `ImpaktfullUiBottomActionsTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `background` |
+| `dimens` | `padding`, `spacing` (between two actions) |
+| `shadows` | `shadow` |
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Related
+
+- [Button](/components/button) for the actions.
+- [Screen](/components/screen) to place the bar at the bottom.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

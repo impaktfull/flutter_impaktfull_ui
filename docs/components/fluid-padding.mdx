@@ -1,0 +1,82 @@
+---
+title: Fluid Padding
+description: ImpaktfullUiFluidPadding, a horizontal padding that grows with the screen width, per breakpoint.
+---
+
+`ImpaktfullUiFluidPadding` adds a start and end padding to its child that depends on the width of the screen: small on a phone, larger on a desktop. Between two widths of a breakpoint the padding grows smoothly. Use it to keep the content of a screen readable on wide screens.
+
+![ImpaktfullUiFluidPadding at four screen widths](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/fluid_padding/goldens/macos/impaktfull_ui_fluid_padding.png)
+
+## Usage
+
+```dart
+ImpaktfullUiFluidPadding(
+  topPadding: 16,
+  bottomPadding: 16,
+  child: _Content(),
+)
+```
+
+With your own breakpoints:
+
+```dart
+ImpaktfullUiFluidPadding(
+  breakPoints: const [
+    ImpaktfullUiFluidPaddingBreakPoint(maxWidth: 600, padding: 16),
+    ImpaktfullUiFluidPaddingBreakPoint(minWidth: 600, maxWidth: 1200, paddingMin: 16, paddingMax: 96),
+    ImpaktfullUiFluidPaddingBreakPoint(minWidth: 1200, padding: 96),
+  ],
+  child: _Content(),
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `child` | `Widget` | **Required.** The content |
+| `breakPoints` | `List<ImpaktfullUiFluidPaddingBreakPoint>?` | The breakpoints (default: `dimens.breakPoints` of the theme) |
+| `topPadding` | `double` | The padding above the child (default: `0`) |
+| `bottomPadding` | `double` | The padding below the child (default: `0`) |
+| `theme` | `ImpaktfullUiFluidPaddingTheme?` | Overrides the theme of the app for this padding |
+
+The width is the width of the screen (`MediaQuery.sizeOf`), not of the parent. The first breakpoint that matches the width is used. When none matches, or the breakpoint has no padding, the child is shown without any padding (also without `topPadding` and `bottomPadding`).
+
+### ImpaktfullUiFluidPaddingBreakPoint
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `label` | `String?` | A name, for your own reference |
+| `minWidth` | `double?` | The breakpoint matches from this width (inclusive) |
+| `maxWidth` | `double?` | The breakpoint matches up to this width (exclusive) |
+| `padding` | `double?` | A fixed padding. When set, `paddingMin` and `paddingMax` are ignored |
+| `paddingMin` | `double?` | The padding at `minWidth` |
+| `paddingMax` | `double?` | The padding at `maxWidth`. Between both widths the padding is interpolated |
+
+A breakpoint without `minWidth` or `maxWidth` uses `paddingMin` (or `paddingMax` when only that one is set). A breakpoint without both widths never matches.
+
+## Theming
+
+`ImpaktfullUiFluidPaddingTheme` is `theme.components.fluidPadding`. Read it with `ImpaktfullUiFluidPaddingTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `dimens` | `breakPoints` |
+
+The default breakpoints:
+
+| Label | Width | Padding |
+| ----- | ----- | ------- |
+| Mobile | below 600 | 16 |
+| Tablet | 600 to 1024 | 16 to 64 |
+| Desktop | 1024 to 1400 | 64 to 128 |
+| Large Desktop | 1400 to 2000 | 128 to 256 |
+| Ultra Wide Desktop | 2000 and up | 256 |
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Related
+
+- [Clamped Fractionally Sized Box](/components/clamped-fractionally-sized-box) for a width that is a fraction of the parent.
+- [Responsive Layout](/components/responsive-layout) to show another widget per screen size.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

@@ -1,0 +1,80 @@
+---
+title: Loading Error Data
+description: ImpaktfullUiLoadingErrorData, switches between a loading indicator, an error, an empty state and the content of a screen.
+---
+
+`ImpaktfullUiLoadingErrorData` shows the right state of a screen that loads data: a loading indicator while it loads, a placeholder with the error when it failed, a placeholder when there is nothing to show, and the content otherwise.
+
+![ImpaktfullUiLoadingErrorData in the loading, error, no data and data state](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/loading_error_data/goldens/macos/impaktfull_ui_loading_error_data.png)
+
+## Usage
+
+```dart
+ImpaktfullUiLoadingErrorData<Project>(
+  isLoading: _isLoading,
+  items: _projects,
+  errorTitle: _error == null ? null : 'Something went wrong',
+  errorMessage: _error,
+  errorActions: [
+    ImpaktfullUiButton(
+      type: ImpaktfullUiButtonType.secondary,
+      title: 'Retry',
+      onTap: _onRetryTapped,
+    ),
+  ],
+  noDataTitle: 'No projects yet',
+  noDataMessage: 'Create a project to get started',
+  builder: (context) => ProjectList(projects: _projects),
+)
+```
+
+The states are checked in this order:
+
+1. `isLoading` is `true`: a centred [loading indicator](/components/loading-indicator).
+2. One of `errorAsset`, `errorAssetBuilder`, `errorTitle` or `errorMessage` is set: the error, as a [placeholder](/components/placeholder) with `errorActions`. Pass `null` to all four when there is no error.
+3. `items` is an empty list and one of `noDataAsset`, `noDataAssetBuilder`, `noDataTitle` or `noDataMessage` is set: the empty state, as a placeholder with `noDataActions`.
+4. Otherwise: the widget of `builder`.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `isLoading` | `bool` | **Required.** Shows the loading indicator |
+| `builder` | `WidgetBuilder` | **Required.** Builds the content when it is not loading, has no error and has data |
+| `items` | `List<T>?` | The data. An empty list shows the empty state. `null` never shows it |
+| `errorTitle` | `String?` | The title of the error |
+| `errorMessage` | `String?` | The text below the title of the error |
+| `errorAsset` | `ImpaktfullUiAsset?` | An illustration above the error |
+| `errorAssetBuilder` | `WidgetBuilder?` | Builds a widget instead of the illustration of the error |
+| `errorActions` | `List<Widget>` | Widgets below the error, for example a retry button (default: `[]`) |
+| `noDataTitle` | `String?` | The title of the empty state |
+| `noDataMessage` | `String?` | The text below the title of the empty state |
+| `noDataAsset` | `ImpaktfullUiAsset?` | An illustration above the empty state |
+| `noDataAssetBuilder` | `WidgetBuilder?` | Builds a widget instead of the illustration of the empty state |
+| `noDataActions` | `List<Widget>` | Widgets below the empty state (default: `[]`) |
+| `theme` | `ImpaktfullUiLoadingErrorDataTheme?` | Overrides the theme of the app for this widget |
+
+Without an asset, the error and the empty state show the illustration of the [placeholder](/components/placeholder) theme, if it has one.
+
+## Theming
+
+`ImpaktfullUiLoadingErrorDataTheme` is `theme.components.loadingErrorData`. Read it with `ImpaktfullUiLoadingErrorDataTheme.of(context)`. The error and the empty state use the [placeholder](/components/placeholder) theme for everything else.
+
+| Group | Tokens |
+| ----- | ------ |
+| `textStyles` | `errorTitle`, `errorMessage`, `noDataTitle`, `noDataMessage` |
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- The loading state is announced as "Loading".
+- The error is a live region: screen readers announce it when it appears. Its title and message are read as one element, the actions as separate buttons.
+- The title and message of the empty state are read as one element.
+
+## Related
+
+- [Placeholder](/components/placeholder) for an empty state on its own.
+- [List View](/components/list-view) for a list with these states built in.
+- [Skeleton](/components/skeleton) to show the shape of the content while it loads.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

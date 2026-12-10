@@ -1,0 +1,146 @@
+---
+title: Component tokens
+description: Change a token of one component for the whole app with copyWith, or for a single widget with its theme parameter.
+---
+
+Every component has a component theme, `theme.components.<name>`, with token groups like `colors`, `dimens`, `textStyles`, `durations` and `shadows`. The page of every component lists its tokens.
+
+Every theme class (the theme, the components theme, every component theme and every token group) has a `copyWith`. Pass only what changes.
+
+## For the whole app
+
+```dart
+final theme = ImpaktfullUiTheme.getDefault();
+final customTheme = theme.copyWith(
+  components: theme.components.copyWith(
+    card: theme.components.card.copyWith(
+      dimens: theme.components.card.dimens.copyWith(
+        borderRadius: BorderRadius.circular(24),
+      ),
+    ),
+  ),
+);
+```
+
+Several components at once:
+
+```dart
+final theme = ImpaktfullUiTheme.getDefault();
+final components = theme.components;
+final customTheme = theme.copyWith(
+  components: components.copyWith(
+    button: components.button.copyWith(
+      config: components.button.config.copyWith(vibrateOnTap: true),
+    ),
+    checkbox: components.checkbox.copyWith(
+      dimens: components.checkbox.dimens.copyWith(
+        minTapTargetSize: const Size.square(48),
+      ),
+    ),
+  ),
+);
+```
+
+<Info>
+`copyWith` keeps the base tokens of the theme. To change a base token (a colour, the radius) for every component, use [copyWithBaseTokens](/theming/base-tokens) first, and the per-component `copyWith` after it.
+</Info>
+
+## A single widget
+
+Every component takes a `theme` parameter that wins over the theme of the app:
+
+```dart
+final cardTheme = ImpaktfullUiCardTheme.of(context);
+ImpaktfullUiCard(
+  theme: cardTheme.copyWith(
+    colors: cardTheme.colors.copyWith(background: const Color(0xFFFFF8E1)),
+  ),
+  child: ...,
+);
+```
+
+## For part of the tree
+
+Wrap a subtree in `ImpaktfullUiThemeConfigurator` with a theme of its own:
+
+```dart
+final theme = ImpaktfullUiTheme.of(context);
+ImpaktfullUiThemeConfigurator(
+  theme: theme.copyWith(
+    components: theme.components.copyWith(
+      button: theme.components.button.copyWith(...),
+    ),
+  ),
+  child: const MySection(),
+);
+```
+
+## Examples
+
+### The focus ring
+
+Every component that can take the focus draws the same ring, from `ImpaktfullUiTouchFeedbackTheme.focusRing`: its `color` (the accent at 66% without one), `width` and `offset` (the space between the component and the ring). `ImpaktfullUiFocusRingTheme.inset` draws it against the inside edge instead, for a component inside a scroller that would clip it.
+
+An app that shows the focus in its own way turns the ring off everywhere at once:
+
+```dart
+final base = ImpaktfullUiTheme.getDefault();
+final theme = base.copyWith(
+  components: base.components.copyWith(
+    touchFeedback: base.components.touchFeedback.copyWith(
+      focusRing: base.components.touchFeedback.focusRing.copyWith(enabled: false),
+    ),
+  ),
+);
+```
+
+<Warning>
+Keyboard and switch users depend on seeing where they are, so turn the focus ring off only when something else shows it.
+</Warning>
+
+### A notification in the colours of its type
+
+By default every type of `ImpaktfullUiNotification` has the same background and text, and the type only colours the icon (and the border with `matchBorderWithType`). For a tinted alert, set a background and a text colour per type:
+
+```dart
+final notification = base.components.notification;
+final theme = base.copyWith(
+  components: base.components.copyWith(
+    notification: notification.copyWith(
+      colors: notification.colors.copyWith(
+        matchBorderWithType: true,
+        successBackground: const Color(0xFFF6FFED),
+        successText: const Color(0xFF135200),
+        errorBackground: const Color(0xFFFFF2F0),
+        errorText: const Color(0xFF820014),
+      ),
+    ),
+  ),
+);
+```
+
+See [Notification](/components/notification).
+
+### A theme that renders its own snack
+
+`ImpaktfullUiSnackyConfigurator` renders a snack as an `ImpaktfullUiNotification` with the tokens of the theme. A theme that needs another layout altogether passes a `SnackyBuilder` of its own:
+
+```dart
+// A top level or a static function: a closure written inline is a new object
+// on every build, which makes the theme unequal to itself.
+SnackyBuilder buildSnacky(ImpaktfullUiSnackyConfiguratorTheme theme) =>
+    MySnackyBuilder(theme: theme);
+
+final theme = base.copyWith(
+  components: base.components.copyWith(
+    snackyConfigurator:
+        base.components.snackyConfigurator.copyWith(snackyBuilder: buildSnacky),
+  ),
+);
+```
+
+A `snackyBuilder` on the `ImpaktfullUiSnackyConfigurator` itself still wins over the one of the theme. See [Snacky Configurator](/components/snacky-configurator).
+
+### Bigger tap targets
+
+The standalone checkbox, radio button, switch and chip keep their compact size by default. Opt in to a bigger tap area: the control looks the same, but takes (and reacts to taps in) at least this much space. See [Accessibility](/guides/accessibility#tap-targets).

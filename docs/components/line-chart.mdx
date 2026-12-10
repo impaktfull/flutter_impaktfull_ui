@@ -1,0 +1,100 @@
+---
+title: Line Chart
+description: ImpaktfullUiLineChart, a chart of one or more lines, straight or curved, with an optional gradient below them.
+---
+
+`ImpaktfullUiLineChart` draws one or more lines from your own data: a trend in a [metric](/components/metric), revenue over the last months. It has no axes or labels: put them around it when you need them.
+
+![ImpaktfullUiLineChart with straight, curved, gradient and multiple lines](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/line_chart/goldens/macos/impaktfull_ui_line_chart.png)
+
+## Usage
+
+```dart
+ImpaktfullUiLineChart<DateTime, double>(
+  height: 120,
+  semanticLabel: 'Revenue of the last 6 months, rising from 10k to 25k',
+  data: [
+    ImpaktfullUiLineChartItemData(
+      points: [
+        for (final entry in _revenue)
+          ImpaktfullUiLineChartItemDataItem(x: entry.month, y: entry.amount),
+      ],
+      offsetBuilder: (month, amount) => Offset(
+        month.millisecondsSinceEpoch.toDouble(),
+        amount,
+      ),
+      style: ImpaktfullUiLineChartItemStyle(
+        isCurved: true,
+        gradientEnabled: true,
+      ),
+    ),
+  ],
+)
+```
+
+`T` is the type of the x values and `E` the type of the y values of your data. `offsetBuilder` turns a point into an `Offset` in your own units; the chart scales every line between the smallest and the largest value.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `data` | `List<ImpaktfullUiLineChartItemData<T, E>>` | **Required.** One entry per line |
+| `width` | `double?` | The width of the chart |
+| `height` | `double?` | The height of the chart |
+| `semanticLabel` | `String?` | What screen readers announce. Describe what the chart shows. Defaults to a summary with the amount of lines and points |
+| `theme` | `ImpaktfullUiLineChartTheme?` | Overrides the theme of the app for this chart |
+
+### ImpaktfullUiLineChartItemData
+
+One line of the chart.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `points` | `List<ImpaktfullUiLineChartItemDataItem<T, E>>` | **Required.** The points of the line |
+| `offsetBuilder` | `Offset Function(T, E)` | **Required.** Turns the x and the y of a point into an `Offset` |
+| `style` | `ImpaktfullUiLineChartItemStyle?` | The look of the line |
+| `minX`, `maxX`, `minY`, `maxY` | `double?` | The range of the chart. Without them the range is computed from the points, and always includes `0` |
+
+### ImpaktfullUiLineChartItemDataItem
+
+A point of a line.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `x` | `T` | **Required.** The x value |
+| `y` | `E` | **Required.** The y value |
+
+### ImpaktfullUiLineChartItemStyle
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `lineColor` | `Color?` | The colour of the line. `null` uses `colors.lineColor` of the theme |
+| `strokeWidth` | `double?` | The width of the line. `null` uses `dimens.strokeWidth` of the theme |
+| `isCurved` | `bool` | Draws a smooth curve instead of straight segments (default: `false`) |
+| `gradientEnabled` | `bool` | Fills the area below the line with a gradient (default: `false`) |
+| `gradientColors` | `List<Color>?` | The colours of the gradient, from top to bottom. `null` fades the line colour from 33% to 0% |
+| `gradientStops` | `List<double>?` | The stops of the gradient. `null` spreads the colours evenly |
+
+## Theming
+
+`ImpaktfullUiLineChartTheme` is `theme.components.lineChart`. Read it with `ImpaktfullUiLineChartTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `lineColor`, `backgroundColor` |
+| `dimens` | `strokeWidth` |
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+Without a `semanticLabel`, the chart is announced with `lineChartSummary` of `ImpaktfullUiAccessibilityLocalizations`, by default "Line chart with 2 lines and 12 data points". See [Localization](/guides/localization).
+
+## Accessibility
+
+- The chart is announced as an image with its `semanticLabel`, or with the summary above. A chart is only an image for screen readers: pass a `semanticLabel` that describes what it shows.
+
+## Related
+
+- [Metric](/components/metric) for a value with a chart next to or below it.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

@@ -1,0 +1,100 @@
+---
+title: Date Time Picker
+description: ImpaktfullUiDateTimePicker, a date picker with a time picker below it, inline or in a modal.
+---
+
+`ImpaktfullUiDateTimePicker` combines a [date picker](/components/date-picker) and a [time picker](/components/time-picker) to pick one `DateTime`, e.g. the start of an appointment.
+
+![ImpaktfullUiDateTimePicker with a selected date and time](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/date_time_picker/goldens/macos/impaktfull_ui_date_time_picker.png)
+
+## Usage
+
+```dart
+ImpaktfullUiDateTimePicker(
+  value: _startsAt,
+  onChanged: (value) => setState(() => _startsAt = value),
+)
+```
+
+In a modal:
+
+```dart
+final startsAt = await ImpaktfullUiDateTimePicker.showModal(
+  context: context,
+  value: _startsAt,
+  firstDate: DateTime.now(),
+);
+if (startsAt == null) return;
+```
+
+Without a `value` the time picker shows the current time. When the user picks only a time, `onChanged` reports it on today, moved inside `firstDate` / `lastDate`.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `value` | `DateTime?` | **Required.** The selected date and time, `null` for none |
+| `onChanged` | `void Function(DateTime)` | **Required.** Called when the user picks a date or changes the time |
+| `margin` | `EdgeInsetsGeometry` | The space around the picker (default: `EdgeInsets.zero`) |
+| `datePickerLocalizations` | `ImpaktfullUiDatePickerLocalizations?` | The texts of the date picker. Defaults to the localizations of the app |
+| `firstDayOfWeek` | `int?` | The first day of the week (`DateTime.monday` ... `DateTime.sunday`). Defaults to the locale, or Monday |
+| `use24HourFormat` | `bool?` | Whether the time uses 24 hours. Defaults to the device setting and the locale |
+| `firstDate` | `DateTime?` | The earliest date the user can pick, `null` (the default) for no limit |
+| `lastDate` | `DateTime?` | The latest date the user can pick, `null` (the default) for no limit |
+| `theme` | `ImpaktfullUiDateTimePickerTheme?` | Overrides the theme of the app for this picker |
+
+Only the calendar day of `firstDate` and `lastDate` counts: the time picker is never limited. See [Dates, times and numbers](/guides/dates-times-and-numbers) for `firstDate`, `lastDate`, the first day of the week and the 24-hour format.
+
+### showModal
+
+`ImpaktfullUiDateTimePicker.showModal` shows the picker in a [modal](/components/modal) with a cancel and an apply button. It returns the picked date and time, or `null` when the user cancels.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `context` | `BuildContext` | **Required.** |
+| `value` | `DateTime?` | The date and time selected when the modal opens |
+| `showDividers` | `bool` | Shows a divider between the picker and the buttons (default: `false`) |
+| `hasBlurredBackground` | `bool` | Blurs the screen behind the modal (default: `false`) |
+| `isDismissible` | `bool` | Closes the modal on a tap on the barrier outside it (default: `false`) |
+| `rootNavigator` | `bool` | Pushes the modal on the root navigator (default: `false`) |
+| `localizations` | `ImpaktfullUiDateTimePickerLocalizations?` | The texts of the buttons |
+| `datePickerLocalizations` | `ImpaktfullUiDatePickerLocalizations?` | The texts of the date picker |
+| `firstDayOfWeek` | `int?` | The first day of the week |
+| `use24HourFormat` | `bool?` | Whether the time uses 24 hours |
+| `firstDate` | `DateTime?` | The earliest date the user can pick |
+| `lastDate` | `DateTime?` | The latest date the user can pick |
+
+The width of the modal is `dimens.width` of the theme.
+
+## Theming
+
+`ImpaktfullUiDateTimePickerTheme` is `theme.components.dateTimePicker`. Read it with `ImpaktfullUiDateTimePickerTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `dimens` | `width` (of the modal), `contentWidth`, `spacing` (between the date picker and the time picker) |
+
+`assets`, `colors` and `textStyles` have no tokens. The date and the time picker inside use the themes of [Date Picker](/components/date-picker#theming) and [Time Picker](/components/time-picker#theming).
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+`ImpaktfullUiDateTimePickerLocalizations` holds the buttons of the modal:
+
+| Text | Default |
+| ---- | ------- |
+| `cancelBtn` | `Cancel` |
+| `applyBtn` | `Apply` |
+
+The date picker uses `ImpaktfullUiDatePickerLocalizations`, see [Date Picker](/components/date-picker#localization) and [Localization](/guides/localization).
+
+## Accessibility
+
+The date picker and the time picker inside keep their own behaviour, see [Date Picker](/components/date-picker#accessibility) and [Time Picker](/components/time-picker#accessibility).
+
+## Related
+
+- [Date Picker](/components/date-picker) to pick only a date or a range.
+- [Time Picker](/components/time-picker) to pick only a time.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

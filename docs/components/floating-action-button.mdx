@@ -1,0 +1,54 @@
+---
+title: Floating Action Button
+description: ImpaktfullUiFloatingActionButton, the main action of a screen that floats above the content, with an icon and an optional title that expands.
+---
+
+`ImpaktfullUiFloatingActionButton` is the button for the main action of a screen, placed above the content (e.g. in `floatingActionButton` of [Screen](/components/screen)). It shows an icon, and with `expanded` also its title, animating between both.
+
+![ImpaktfullUiFloatingActionButton collapsed and expanded](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/floating_action_button/goldens/macos/impaktfull_ui_floating_action_button.png)
+
+## Usage
+
+```dart
+ImpaktfullUiFloatingActionButton(
+  asset: theme.assets.icons.add,
+  title: 'New message',
+  expanded: !_isScrolled,
+  onTap: _onNewMessageTapped,
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `asset` | `ImpaktfullUiAsset` | **Required.** The icon |
+| `title` | `String?` | The text next to the icon when expanded, also the tooltip |
+| `expanded` | `bool` | Shows the title next to the icon. Always `false` without a `title` (default: `false`) |
+| `onTap` | `VoidCallback?` | Called when the button is tapped. `null` disables it and shows `colors.backgroundDisabled` |
+| `theme` | `ImpaktfullUiFloatingActionButtonTheme?` | Overrides the theme of the app for this button |
+
+## Theming
+
+`ImpaktfullUiFloatingActionButtonTheme` is `theme.components.floatingActionButton`. Read it with `ImpaktfullUiFloatingActionButtonTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `background`, `backgroundDisabled`, `icon` |
+| `dimens` | `borderRadius`, `padding`, `iconSize` |
+| `durations` | `expand` |
+| `textStyles` | `label` (the style of the title) |
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- The `title` is the tooltip, which screen readers announce, also when the button is collapsed.
+- Focusable with tab and activated with enter and space.
+- Expands and collapses without animation when "reduce motion" is on.
+
+## Related
+
+- [Button](/components/button) for an action inside the content.
+- [Icon Button](/components/icon-button) for a small button with only an icon.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

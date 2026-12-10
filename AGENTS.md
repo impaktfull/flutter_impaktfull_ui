@@ -18,6 +18,16 @@ Learn how to work with this codebase:
 - [Theme System](.claude/skills/theme_system/SKILL.md) - How the theming architecture works
 - [Architecture Overview](.claude/skills/architecture/SKILL.md) - Project structure, patterns, and conventions
 
+## Documentation
+
+The documentation is published with [docs.page](https://docs.page) at **https://docs.page/impaktfull/flutter_impaktfull_ui**, straight from the `main` branch: `docs.json` holds the sidebar and `docs/` the pages (`.mdx`). A branch can be previewed at `https://docs.page/impaktfull/flutter_impaktfull_ui~<branch>`.
+
+- Every component of the README has a page in `docs/components/`, every building block one in `docs/building-blocks/`, both in the sidebar of `docs.json`. `docs/components/button.mdx` is the template of a component page.
+- A pull request that changes the public API of a component (a parameter, a default, a theme token, a text of its localizations, its semantics) updates its page in the same pull request. A theming, accessibility or localization change updates its page in `docs/theming/` or `docs/guides/`.
+- MDX reads `<` and `{` outside code as markup: put generic types in backticks (`List<T>`). Link to another page with its absolute path (`/components/button`), and show a golden with its `https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/...` URL.
+- `test/src/docs/docs_source_test.dart` fails on a component or building block without a page, a page outside the sidebar, a link to a page or a golden that does not exist, and invalid MDX.
+- The 1.0.0 migration guide stays in `doc/migrations/1.0.0.md` (the docs link to it): code comments, `dart fix` and this file refer to that path.
+
 ## Releases & Changelog
 
 Releases are automated with [release-please](https://github.com/googleapis/release-please). **Do not edit `CHANGELOG.md`, the `version` in `pubspec.yaml` or `.release-please-manifest.json` by hand.**

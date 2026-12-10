@@ -1,0 +1,94 @@
+---
+title: Introduction
+description: ImpaktfullUiIntroduction, an onboarding flow with a page per step, a page indicator, a skip, a next and a done button.
+---
+
+`ImpaktfullUiIntroduction` is the onboarding flow of an app: a page per step with an illustration, a title and a text. The user swipes between the pages or uses the buttons: skip, next, and done on the last page.
+
+![ImpaktfullUiIntroduction on the first page with skip and next, without skip, and on the last page with done](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/introduction/goldens/macos/impaktfull_ui_introduction.png)
+
+## Usage
+
+```dart
+ImpaktfullUiScreen(
+  child: ImpaktfullUiIntroduction(
+    pages: [
+      ImpaktfullUiIntroductionPage(
+        asset: theme.assets.icons.home,
+        title: 'Welcome',
+        subtitle: 'Everything you need to build your app, in one library.',
+      ),
+      const ImpaktfullUiIntroductionPage(
+        title: 'Ready?',
+        subtitle: 'Let us get started.',
+      ),
+    ],
+    onSkip: _onIntroductionFinished,
+    onDone: _onIntroductionFinished,
+  ),
+)
+```
+
+Without pages, nothing is shown.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `pages` | `List<ImpaktfullUiIntroductionPage>` | The pages, see below (default: none) |
+| `initialIndex` | `int` | The page that is shown first, clamped to the pages (default: `0`) |
+| `onDone` | `VoidCallback?` | Called when the done button on the last page is tapped. The done button is only shown when it is set |
+| `onSkip` | `VoidCallback?` | Called when the skip button is tapped. The skip button is shown on every page but the last, and only when it is set |
+| `onPageChanged` | `ValueChanged<int>?` | Called with the index of the new page, after a swipe or a tap on next |
+| `localizations` | `ImpaktfullUiIntroductionLocalizations?` | Overrides the texts of the app for this introduction |
+| `theme` | `ImpaktfullUiIntroductionTheme?` | Overrides the theme of the app for this introduction |
+
+### ImpaktfullUiIntroductionPage
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String` | **Required.** The title, below the asset |
+| `subtitle` | `String?` | The text below the title |
+| `asset` | `ImpaktfullUiAsset?` | The illustration or icon above the title |
+| `child` | `Widget?` | Extra content below the subtitle |
+
+A page that is higher than the screen scrolls.
+
+## Theming
+
+`ImpaktfullUiIntroductionTheme` is `theme.components.introduction`. Read it with `ImpaktfullUiIntroductionTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `asset` |
+| `dimens` | `pagePadding`, `actionsPadding`, `assetSize`, `spacing` |
+| `textStyles` | `title`, `subtitle` |
+
+`colors.asset` is the accent colour by default. Set it to `null` to keep the own colours of an illustration. The text styles fall back to the default text style when they are `null`.
+
+The page indicator is the one of [`ImpaktfullUiCarousel`](/components/carousel) and the buttons are [`ImpaktfullUiButton`](/components/button)s, each with its own theme.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+`ImpaktfullUiIntroductionLocalizations`:
+
+| Text | Default |
+| ---- | ------- |
+| `nextBtn` | `Next` |
+| `skipBtn` | `Skip` |
+| `doneBtn` | `Done` |
+
+See [Localization](/guides/localization).
+
+## Accessibility
+
+- The buttons are announced as buttons with their text, and work with tab, enter and space.
+- The page indicator is announced as the current page, e.g. "Slide 2 of 3", and announced again when the page changes.
+- With "reduce motion" the carousel jumps to the next page instead of animating.
+
+## Related
+
+- [Carousel](/components/carousel) for pages that swipe without buttons.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

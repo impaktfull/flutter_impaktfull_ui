@@ -1,0 +1,45 @@
+---
+title: Morse Code Touch Feedback
+description: ImpaktfullUiMorseCodeTouchFeedback, calls onTap only after its child is tapped as the morse code of a text.
+---
+
+`ImpaktfullUiMorseCodeTouchFeedback` calls `onTap` only after its child is tapped as the morse code of `text`: a short press is a dot, a long press is a dash. Use it for a hidden action, e.g. a debug screen behind a secret code.
+
+![ImpaktfullUiMorseCodeTouchFeedback around a text and a button](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/morse_code_touch_feedback/goldens/macos/impaktfull_ui_morse_code_touch_feedback.png)
+
+## Usage
+
+```dart
+ImpaktfullUiMorseCodeTouchFeedback(
+  text: 'sos',
+  onTap: _onOpenDebugScreen,
+  child: const Text('impaktfull'),
+)
+```
+
+`sos` is `...---...`: three short presses, three long presses and three short presses.
+
+- A press shorter than `shortDuration` is a dot, a longer press is a dash.
+- `text` supports the letters `a` to `z` (in any case) and the digits `0` to `9`. Other characters, such as spaces, are left out. There is no pause between letters: the code of the whole text is one sequence.
+- The taps are forgotten one second after the last press, and when as many presses as the code has do not match. Then the code starts over.
+- The widget shows no visual feedback.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `text` | `String` | **Required.** The text whose morse code has to be tapped |
+| `onTap` | `VoidCallback` | **Required.** Called when the code is tapped correctly |
+| `child` | `Widget` | **Required.** The content that is tapped |
+| `ignoreChildPointerEvents` | `bool` | Keeps the taps away from the child, so a button inside does not react to every press (default: `true`) |
+| `shortDuration` | `Duration` | The longest press that counts as a dot (default: 150 milliseconds) |
+
+## Accessibility
+
+- The widget adds no semantics of its own and can not be focused: the hidden action is not reachable with a screen reader or a keyboard. Do not use it for an action that every user needs.
+
+## Related
+
+- [Touch Feedback Sequence](/components/touch-feedback-sequence) for a hidden action behind a number of taps.
+- [Touch Feedback](/components/touch-feedback) for a normal tappable widget.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

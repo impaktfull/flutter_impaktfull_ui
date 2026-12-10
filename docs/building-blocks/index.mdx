@@ -1,0 +1,88 @@
+---
+title: Building blocks
+description: Building blocks are ready-made screens of impaktfull_ui, composed of its components, prefixed with ImpaktfullUiBB.
+---
+
+A building block is a ready-made screen, or the content of one, composed of impaktfull_ui components: a login form, a register form, a licenses screen. Its name starts with `ImpaktfullUiBB`, e.g. `ImpaktfullUiBBLogin`.
+
+- **No logic.** A building block shows the screen and reports what the user does through callbacks (`onEmailChanged`, `onLoginTapped`). Your app keeps the state and does the work.
+- **Themed by its components.** A building block uses the components of the theme: its inputs follow `theme.components.inputField`, its buttons `theme.components.button`. A building block with tokens of its own has a theme in `theme.components.bb<Name>`, e.g. `theme.components.bbLicenses`.
+- **Translated with its own localizations.** Every text comes from an `ImpaktfullUiBB<Name>Localizations` class with English defaults, part of `ImpaktfullUiLocalizations` as `bb<Name>` (e.g. `bbLogin`). See [Localization](/guides/localization).
+
+## Building blocks
+
+| Building block | Page |
+| -------------- | ---- |
+| `ImpaktfullUiBBForgetPassword` | [Forget Password](/building-blocks/forget-password): ask for an email address to reset a password |
+| `ImpaktfullUiBBLicenses` | [Licenses](/building-blocks/licenses): the licenses of every package of the app, searchable |
+| `ImpaktfullUiBBLogin` | [Login](/building-blocks/login): log in with an email address and a password |
+| `ImpaktfullUiBBNotFound` | [Not Found](/building-blocks/not-found): a page that does not exist |
+| `ImpaktfullUiBBRegister` | [Register](/building-blocks/register): create an account with an email address and a password |
+| `ImpaktfullUiBBVerifyRegisterCode` | [Verify Register Code](/building-blocks/verify-register-code): enter the code that was sent by email |
+
+The [live demo](https://example.impaktfull-ui.opensource.impaktfull.com) shows every building block.
+
+## Usage
+
+A building block needs an `ImpaktfullUiApp` above it, for the theme and the localizations. The login, register, forget password, verify register code and not found building blocks are the content of a screen: put them in an `ImpaktfullUiScreen`. `ImpaktfullUiBBLicenses` is a complete screen with a navigation bar.
+
+```dart
+ImpaktfullUiApp(
+  title: 'My App',
+  home: ImpaktfullUiScreen(
+    child: ImpaktfullUiBBLogin(
+      email: _email,
+      password: _password,
+      onEmailChanged: (value) => setState(() => _email = value),
+      onPasswordChanged: (value) => setState(() => _password = value),
+      onLoginTapped: _login,
+    ),
+  ),
+)
+```
+
+Translate the building blocks for the whole app with `ImpaktfullUiLocalizations`, or for one widget with its `localizations` parameter:
+
+```dart
+ImpaktfullUiApp(
+  title: 'My App',
+  localizations: ImpaktfullUiLocalizations(
+    bbLogin: const ImpaktfullUiBBLoginLocalizations(
+      title: 'Welkom terug!',
+      loginBtn: 'Inloggen',
+    ),
+  ),
+  home: const MyHomeScreen(),
+)
+```
+
+### The layout of a form
+
+The login, register, forget password, verify register code and not found building blocks are laid out with [Unified Screen Layout](/components/unified-screen-layout): the form in the center, with a width between a minimum and a maximum from `theme.components.unifiedScreenLayout`. They share these parameters:
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `startBuilder` | `Widget? Function(BuildContext)?` | A widget before the form, e.g. an illustration on a large screen. Return `null` to show nothing |
+| `endBuilder` | `Widget? Function(BuildContext)?` | A widget after the form. Return `null` to show nothing |
+| `topBuilder` | `WidgetBuilder?` | A widget above the form, e.g. a logo. It fills the space above the form |
+| `bottomBuilder` | `WidgetBuilder?` | A widget below the form. It fills the space below the form |
+| `alignment` | `Alignment` | Where the form is placed vertically: only the vertical part is used (default: `Alignment.center`) |
+
+```dart
+ImpaktfullUiBBLogin(
+  email: _email,
+  password: _password,
+  onEmailChanged: _onEmailChanged,
+  onPasswordChanged: _onPasswordChanged,
+  onLoginTapped: _login,
+  endBuilder: (context) {
+    if (ImpaktfullUiResponsiveLayout.isMediumOrSmaller(context)) return null;
+    return const Expanded(child: MyIllustration());
+  },
+)
+```
+
+## Related
+
+- [Overriding components](/theming/overriding-components) to change how the components inside a building block look.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

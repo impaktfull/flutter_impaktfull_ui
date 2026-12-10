@@ -1,0 +1,31 @@
+---
+title: Right-to-left
+description: Every component mirrors in a right-to-left layout, such as Arabic or Hebrew.
+---
+
+Every component supports right-to-left layouts (e.g. Arabic or Hebrew). They follow the `Directionality` of the widget tree, which `ImpaktfullUiApp` sets from its `locale`:
+
+- Paddings, alignments and positions use start and end instead of left and right, so they mirror in a right-to-left layout.
+- Directional icons (back, previous/next arrows and chevrons) point in the reading direction. Mark your own directional assets with `ImpaktfullUiAsset.icon(icon, matchTextDirection: true)` (or `asset.copyWith(matchTextDirection: true)`) to mirror them in a right-to-left layout.
+- Location enums with left and right in their name (`ImpaktfullUiNotificationBadgeLocation`, `ImpaktfullUiDropdownAlignment`) follow the reading direction: in a right-to-left layout `topRight` is the top left corner.
+
+## Try it
+
+```dart
+ImpaktfullUiApp(
+  title: 'My App',
+  locale: const Locale('ar'),
+  supportedLocales: const [Locale('en'), Locale('ar')],
+  localizationsDelegates: GlobalMaterialLocalizations.delegates,
+  home: const MyHomeScreen(),
+);
+```
+
+Or for a part of the tree:
+
+```dart
+Directionality(
+  textDirection: TextDirection.rtl,
+  child: const MyWidget(),
+);
+```

@@ -1,0 +1,114 @@
+---
+title: Licenses
+description: ImpaktfullUiBBLicenses, a ready-made screen with the license of every package of the app and the custom licenses of the app itself, searchable.
+---
+
+`ImpaktfullUiBBLicenses` is a complete screen with the license of every package of your app, read from Flutter's `LicenseRegistry`, and the custom licenses of the app itself, e.g. the credit for a photo. Every license is an accordion that expands to its texts, and a search field filters them on their name.
+
+![ImpaktfullUiBBLicenses with a custom license with an image, on a phone and on a desktop](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/building_block/licenses/goldens/macos/impaktfull_ui_bb_licenses_custom_image.png)
+
+## Usage
+
+```dart
+ImpaktfullUiBBLicenses(
+  onBackTapped: () => Navigator.of(context).pop(),
+)
+```
+
+The screen has its own navigation bar with the title and a back button, so do not put it in an `ImpaktfullUiScreen`. The back button only shows when `onBackTapped` is set.
+
+While the licenses load, the list shows a loading state. When nothing matches the search, it shows "No licenses found". On a large screen the search field is always visible below the navigation bar; on a small screen a search action in the navigation bar shows and hides it. Changing the search collapses every license.
+
+### Custom licenses
+
+Pass `customLicenses` to add the licenses of the app itself, for example to credit the author of a photo. A custom license can show that photo with `image`:
+
+```dart
+ImpaktfullUiBBLicenses(
+  customLicenses: const [
+    ImpaktfullUiLicense(
+      name: 'Photo by stein egil liland',
+      licenses: [
+        'Free to use under the [Pexels license](https://www.pexels.com/license/).',
+      ],
+      image: ImpaktfullUiAsset.network('https://example.com/northern-lights.jpg'),
+      imageSemanticLabel: 'Time lapse photo of northern lights',
+    ),
+  ],
+)
+```
+
+- The custom licenses are shown first, in the order you pass them, above the licenses of the packages (which are sorted by package name). So their position never changes when you add a package.
+- They are searched like the packages, on their `name`.
+- The license texts are markdown, the same as for a package.
+- `image` takes any `ImpaktfullUiAsset`: `ImpaktfullUiAsset.pixel`, `ImpaktfullUiAsset.svg` or `ImpaktfullUiAsset.network`. It is shown above the texts when the license is expanded, at `theme.components.bbLicenses.dimens.imageHeight` (160 by default), with its own aspect ratio. A network image that can not be loaded falls back to the placeholder of `ImpaktfullUiNetworkImage`.
+- `imageSemanticLabel` is the alt text that screen readers announce. It defaults to `name`.
+
+`LicenseRegistry.addLicense` is the alternative for a license that belongs to code: Flutter's own `LicensePage` shows those too, and `ImpaktfullUiBBLicenses` reads them like the licenses of any other package. Use `customLicenses` for a license that only belongs to this screen, or that shows an image.
+
+```dart
+LicenseRegistry.addLicense(() async* {
+  yield const LicenseEntryWithLineBreaks(
+    ['my_font'],
+    'Copyright 2024 The My Font Authors. Licensed under the SIL Open Font License.',
+  );
+});
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `onBackTapped` | `VoidCallback?` | Called when the back button of the navigation bar is tapped. `null` hides the button |
+| `customLicenses` | `List<ImpaktfullUiLicense>` | The licenses of the app itself, shown first in this order (default: none) |
+| `localizations` | `ImpaktfullUiBBLicensesLocalizations?` | Overrides the texts of the app for this widget |
+
+### ImpaktfullUiLicense
+
+One entry of the list: a package, or whatever a custom license is about.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `name` | `String` | **Required.** The title of the entry, e.g. `Photo by Jane Doe`. The search matches on it |
+| `licenses` | `List<String>` | **Required.** The license texts, rendered as markdown below each other, separated by a line |
+| `image` | `ImpaktfullUiAsset?` | An image shown above the texts when the entry is expanded |
+| `imageSemanticLabel` | `String?` | The alt text of `image` for screen readers. Defaults to `name` |
+
+## Theming
+
+`ImpaktfullUiBBLicensesTheme` is `theme.components.bbLicenses`. Read it with `ImpaktfullUiBBLicensesTheme.of(context)`. It only styles the image of a custom license: licenses without an image are not affected by it.
+
+| Group | Tokens |
+| ----- | ------ |
+| `dimens` | `imageHeight` (default: 160; the width follows the aspect ratio of the image), `imageBorderRadius` (default: the `borderRadius` of the base dimens), `imageSpacing` (the space between the image and the texts, default: 16) |
+
+The rest of the screen is themed by the components it is made of: [Adaptive Screen](/components/adaptive-screen) for the navigation bar, [Input Field](/components/input-field) for the search field, [Card](/components/card) and [Accordion](/components/accordion) for every license and [Markdown](/components/markdown) for the texts.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+`ImpaktfullUiBBLicensesLocalizations` is `bbLicenses` in `ImpaktfullUiLocalizations`:
+
+| Text | Default |
+| ---- | ------- |
+| `title` | Licenses |
+| `searchTooltip` | Search |
+| `searchPlaceholder` | Search for any license |
+| `noLicensesFound` | No licenses found |
+
+`searchTooltip` is the tooltip and label of the search action on a small screen. The license texts themselves are not translated. See [Localization](/guides/localization).
+
+## Accessibility
+
+- Every license is an [Accordion](/components/accordion): announced with its name and whether it is expanded, focusable with tab and toggled with enter and space.
+- The image of a custom license is announced with `imageSemanticLabel`, or with `name` when it is not set, so it is never unlabelled.
+- The search action on a small screen is announced with `searchTooltip`.
+- The search field has a placeholder but no label.
+- The accordions respect "reduce motion". A license with more than one text expands without an animation.
+
+## Related
+
+- [Accordion](/components/accordion), the expandable entry of every license.
+- [Markdown](/components/markdown), which renders the license texts.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

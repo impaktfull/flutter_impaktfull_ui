@@ -1,0 +1,101 @@
+---
+title: How theming works
+description: Base tokens, component themes and the theme parameter of every component, and how to read the theme in your own widgets.
+---
+
+Theming is component based. A theme holds a handful of **base tokens** (colours, text styles, radius, spacing, durations, shadows and assets) and one **component theme** per component, built from those base tokens. A component reads its own component theme, so you can change one detail of one component without touching the rest.
+
+```
+ImpaktfullUiTheme
+ ├── colors, textStyles, dimens, durations, shadows, assets   ◄── base tokens
+ ├── components                                               ◄── 88 component themes
+ │    ├── button        (ImpaktfullUiButtonTheme)
+ │    │    ├── colors, dimens, textStyles, durations, ...
+ │    ├── card          (ImpaktfullUiCardTheme)
+ │    └── ...
+ └── customTheme                                              ◄── your own tokens
+```
+
+## Three levels of change
+
+| You want to change | Use | Page |
+| ------------------ | --- | ---- |
+| Your brand: colours, radius, spacing, fonts | `ImpaktfullUiDefaultTheme.withMinimalChanges` | [Base tokens](/theming/base-tokens) |
+| One token of one component, everywhere | `theme.copyWith(components: ...)` | [Component tokens](/theming/component-tokens) |
+| One token of one widget | the `theme` parameter of the component | [Component tokens](/theming/component-tokens#a-single-widget) |
+| The look of a component altogether | `ImpaktfullUiOverridableComponent` | [Overriding components](/theming/overriding-components) |
+
+## Set the theme
+
+Pass the theme to `ImpaktfullUiApp`, with an optional dark theme:
+
+```dart
+ImpaktfullUiApp(
+  title: 'My App',
+  impaktfullUiTheme: ImpaktfullUiTheme.getDefault(),
+  impaktfullUiDarkTheme: ImpaktfullUiTheme.getDefaultDark(),
+  home: const MyHomeScreen(),
+);
+```
+
+| Theme | What it is |
+| ----- | ---------- |
+| `ImpaktfullUiTheme.getDefault()` / `getDefaultDark()` | The impaktfull branding |
+| `ImpaktfullUiDefaultTheme.withMinimalChanges(...)` | Your brand, from a few base tokens. See [Base tokens](/theming/base-tokens) |
+| `ImpaktfullUiShadcnTheme.light()` / `.dark()` | In the style of shadcn/ui. See [Design system themes](/theming/design-system-themes) |
+| `ImpaktfullUiAntDesignTheme.light()` / `.dark()` | In the style of Ant Design. See [Design system themes](/theming/design-system-themes) |
+
+## Read the theme
+
+```dart
+final theme = ImpaktfullUiTheme.of(context);
+
+Container(
+  color: theme.colors.card,
+  padding: EdgeInsets.all(theme.dimens.spacing.medium),
+  child: Text('Hello', style: theme.textStyles.onCard.text.medium),
+);
+```
+
+Every component theme has an `of` too: `ImpaktfullUiButtonTheme.of(context)` is `ImpaktfullUiTheme.of(context).components.button`.
+
+`ImpaktfullUiThemeBuilder` and `ImpaktfullUiComponentThemeBuilder` do the same in a builder. See [Theme](/components/theme).
+
+## A theme for part of the tree
+
+Wrap a subtree in `ImpaktfullUiThemeConfigurator` to give it a theme of its own, for example a preview pane:
+
+```dart
+ImpaktfullUiThemeConfigurator(
+  theme: previewTheme,
+  child: const MyPreview(),
+);
+```
+
+`ImpaktfullUiTheme.of(context)` returns the nearest one.
+
+## A theme is a value
+
+Two themes built from the same tokens are equal. When your app builds its theme again with the same tokens (in `build`, for example), nothing that reads it rebuilds: the configurator only notifies its dependents when the theme really changes.
+
+Two things are compared by reference: the `customTheme` of your app, and a function in a token (like the `snackyBuilder` of the snacky configurator). Keep those as constants, top level functions or static methods, or define `==` on your custom theme.
+
+## Your own tokens: customTheme
+
+Put the tokens of your own widgets in the theme with a type argument:
+
+```dart
+class MyAppTheme {
+  final Color highlight;
+  const MyAppTheme({required this.highlight});
+}
+
+final theme = ImpaktfullUiTheme.getDefault<MyAppTheme>(
+  customTheme: const MyAppTheme(highlight: Color(0xFFFFD60A)),
+);
+
+// in a widget
+final highlight = ImpaktfullUiTheme.of<MyAppTheme>(context).customTheme.highlight;
+```
+
+`customTheme` throws when the theme has none; `customThemeOrNull` returns `null`.

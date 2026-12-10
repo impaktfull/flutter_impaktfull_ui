@@ -1,0 +1,65 @@
+---
+title: Responsive Layout
+description: ImpaktfullUiResponsiveLayout, shows another widget for small, medium, large and extra large screens.
+---
+
+`ImpaktfullUiResponsiveLayout` builds a different widget depending on the width of the screen, for example a list on a phone and a master-detail layout on a desktop. Its static helpers tell you the size class in your own code.
+
+![ImpaktfullUiResponsiveLayout at different screen widths](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/responsive_layout/goldens/macos/impaktfull_ui_responsive_layout.png)
+
+## Usage
+
+```dart
+ImpaktfullUiResponsiveLayout(
+  small: (context) => const _PhoneLayout(),
+  large: (context) => const _DesktopLayout(),
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `small` | `WidgetBuilder` | **Required.** Builds the layout for a screen up to `breakpointMedium` wide, and for every width without its own builder |
+| `medium` | `WidgetBuilder?` | Builds the layout for a screen wider than `breakpointMedium` |
+| `large` | `WidgetBuilder?` | Builds the layout for a screen wider than `breakpointLarge` |
+| `extraLarge` | `WidgetBuilder?` | Builds the layout for a screen wider than `breakpointExtraLarge` |
+| `theme` | `ImpaktfullUiResponsiveLayoutTheme?` | Overrides the theme of the app for this layout |
+
+When a builder is missing, the next smaller one is used: no `large` falls back to `medium`, then to `small`. The width is the width of the screen (`MediaQuery.sizeOf`), not of the parent.
+
+### Static helpers
+
+Each takes the `BuildContext` and an optional `overrideTheme` (`ImpaktfullUiResponsiveLayoutTheme?`) and returns a `bool`.
+
+| Helper | True when the screen width is |
+| ------ | ----------------------------- |
+| `isSmallOrSmaller` | at most `breakpointSmall` |
+| `isMediumOrSmaller` | at most `breakpointMedium` |
+| `isLargeOrSmaller` | at most `breakpointLarge` |
+| `isSmallOrBigger` | any width (always `true`) |
+| `isMediumOrBigger` | more than `breakpointMedium` |
+| `isLargeOrBigger` | more than `breakpointLarge` |
+| `isExtraLargeOrBigger` | at least `breakpointLarge` |
+
+```dart
+if (ImpaktfullUiResponsiveLayout.isMediumOrBigger(context)) {
+  return const _SideBySide();
+}
+```
+
+## Theming
+
+`ImpaktfullUiResponsiveLayoutTheme` is `theme.components.responsiveLayout`. Read it with `ImpaktfullUiResponsiveLayoutTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `dimens` | `breakpointSmall` (600), `breakpointMedium` (1024), `breakpointLarge` (1440), `breakpointExtraLarge` (1920) |
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Related
+
+- [Responsive Row](/components/responsive-row) for a row with a number of columns per screen size.
+- [Master Detail](/components/master-detail) for a list and a detail side by side on large screens.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

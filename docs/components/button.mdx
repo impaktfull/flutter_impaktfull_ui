@@ -1,0 +1,107 @@
+---
+title: Button
+description: ImpaktfullUiButton, a button with a title, leading and trailing assets, eleven types, five sizes and a loading state.
+---
+
+`ImpaktfullUiButton` is the button for every action: a primary call to action, a secondary or a quiet tertiary action, a link and their destructive variants. It shows a loading indicator while an async action runs.
+
+![ImpaktfullUiButton in every type and size](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/button/goldens/macos/impaktfull_ui_button.png)
+
+## Usage
+
+```dart
+ImpaktfullUiButton(
+  type: ImpaktfullUiButtonType.primary,
+  title: 'Save',
+  onTap: _onSaveTapped,
+)
+```
+
+With an async action, the button shows a loading indicator until the `Future` completes and ignores taps in the meantime:
+
+```dart
+ImpaktfullUiButton(
+  type: ImpaktfullUiButtonType.primary,
+  title: 'Save',
+  leadingAsset: theme.assets.icons.check,
+  fullWidth: true,
+  onAsyncTap: () async => _repository.save(),
+)
+```
+
+Pass `null` to both `onTap` and `onAsyncTap` to disable the button.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `type` | `ImpaktfullUiButtonType` | **Required.** The look of the button, see [Types](#types) |
+| `title` | `String?` | The text of the button |
+| `size` | `ImpaktfullUiButtonSize` | The size of the button (default: `medium`), see [Sizes](#sizes) |
+| `leadingAsset` | `ImpaktfullUiAsset?` | An icon or image before the title, in the colour of the title |
+| `leadingChild` | `Widget?` | A widget before the title, for content an asset can not show |
+| `trailingAsset` | `ImpaktfullUiAsset?` | An icon or image after the title, in the colour of the title |
+| `trailingChild` | `Widget?` | A widget after the title |
+| `onTap` | `VoidCallback?` | Called when the button is tapped. `null` together with `onAsyncTap` disables the button |
+| `onAsyncTap` | `AsyncCallback?` | Called when the button is tapped. The button shows a loading indicator until the `Future` completes |
+| `isLoading` | `bool` | Shows the loading indicator instead of the content and ignores taps (default: `false`) |
+| `fullWidth` | `bool` | Takes the full width of its parent instead of the width of its content (default: `false`) |
+| `canRequestFocus` | `bool` | Whether the button can take the keyboard focus (default: `true`) |
+| `tooltip` | `String?` | A tooltip, announced by screen readers too |
+| `theme` | `ImpaktfullUiButtonTheme?` | Overrides the theme of the app for this button |
+
+### Types
+
+| Type | Use it for |
+| ---- | ---------- |
+| `primary` | The main action of a screen |
+| `secondary`, `secondaryGrey` | An action next to the primary one |
+| `tertiary`, `tertiaryGrey` | A quiet action without a background |
+| `link`, `linkGrey` | An action that reads as a link, without padding |
+| `destructivePrimary`, `destructiveSecondary`, `destructiveTertiary`, `destructiveLink` | An action that deletes or can not be undone |
+
+### Sizes
+
+`ImpaktfullUiButtonSize.extraSmall`, `small`, `medium` (the default), `large` and `extraLarge`. A medium button is 44 high, the tap target of the iOS guidelines; use `large` for the 48 of the Android guidelines. The padding, spacing, icon size and an optional fixed height of every size come from `dimens.sizes` of the theme.
+
+## Theming
+
+`ImpaktfullUiButtonTheme` is `theme.components.button`. Read it with `ImpaktfullUiButtonTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `primary`, `secondary`, `tertiary`, `destructive` and a `...Border` for each; `primaryHover`, `primaryPressed`, `primaryDisabled` and the same three states for `secondary`, `tertiary` and `destructive`; `raisedBackground` |
+| `dimens` | `borderRadius`, `borderWidth`, `linkPadding`, and per size in `sizes`: `height`, `padding`, `spacing`, `iconSize`, `loadingSize` |
+| `textStyles` | `primary`, `alternative`, `grey`, `destructivePrimary`, `destructiveAlternative` |
+| `durations` | `loading`, `raisedPress`, `raisedRelease` |
+| `shadows` | `primary`, `secondary`, `destructive` |
+| `config` | `isRaised`, `elevation`, `vibrateOnTap` |
+
+The hover, pressed and disabled colours are `null` by default: the button then shows the overlay of the touch feedback on hover and fades to 50% when disabled. Set them to change the background, border and text per state instead, as the [design system themes](/theming/design-system-themes) do.
+
+```dart
+final buttonTheme = ImpaktfullUiButtonTheme.of(context);
+ImpaktfullUiButton(
+  type: ImpaktfullUiButtonType.primary,
+  title: 'Save',
+  onTap: _onSaveTapped,
+  theme: buttonTheme.copyWith(
+    dimens: buttonTheme.dimens.copyWith(
+      borderRadius: BorderRadius.circular(24),
+    ),
+  ),
+)
+```
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- Announced as a button, with its enabled state and its `title` as label.
+- Focusable with tab and activated with enter and space. Pass `canRequestFocus: false` to leave it out of the focus order.
+
+## Related
+
+- [Icon Button](/components/icon-button) for a button with only an icon.
+- [Floating Action Button](/components/floating-action-button) for the main action of a screen that floats above its content.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

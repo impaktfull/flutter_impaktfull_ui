@@ -1,0 +1,88 @@
+---
+title: Bottom Navigation
+description: ImpaktfullUiBottomNavigation, the bar at the bottom of an app with an item per main section, each with an icon, a title and a badge.
+---
+
+`ImpaktfullUiBottomNavigation` is the navigation bar at the bottom of a phone app. Every item is an `ImpaktfullUiBottomNavigationItem` with an icon and a title, and takes an equal part of the width. Use it for three to five main sections; use [Sidebar Navigation](/components/sidebar-navigation) on bigger screens.
+
+![ImpaktfullUiBottomNavigation with the first or the last item selected, with badges and without titles](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/bottom_navigation/goldens/macos/impaktfull_ui_bottom_navigation.png)
+
+## Usage
+
+```dart
+ImpaktfullUiScreen(
+  bottomChild: ImpaktfullUiBottomNavigation(
+    items: [
+      ImpaktfullUiBottomNavigationItem(
+        asset: theme.assets.icons.home,
+        title: 'Home',
+        isSelected: _index == 0,
+        onTap: () => setState(() => _index = 0),
+      ),
+      ImpaktfullUiBottomNavigationItem(
+        asset: theme.assets.icons.user,
+        title: 'Profile',
+        isSelected: _index == 1,
+        badgeText: '3',
+        onTap: () => setState(() => _index = 1),
+      ),
+    ],
+  ),
+  child: _pages[_index],
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `items` | `List<Widget>` | **Required.** The items, usually `ImpaktfullUiBottomNavigationItem`s. Each one takes an equal part of the width |
+| `removeTop` | `bool` | Ignores the safe area at the top. Set it to `false` when the bar is at the top of the screen (default: `true`) |
+| `theme` | `ImpaktfullUiBottomNavigationTheme?` | Overrides the theme of the app for this bar |
+
+The bar keeps its items above the home indicator of the device.
+
+### ImpaktfullUiBottomNavigationItem
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `asset` | `ImpaktfullUiAsset` | **Required.** The icon |
+| `isSelected` | `bool` | **Required.** Whether this is the current section |
+| `title` | `String?` | The text under the icon |
+| `selectedAsset` | `ImpaktfullUiAsset?` | The icon when the item is selected, e.g. a filled variant. Defaults to `asset` |
+| `showTitle` | `bool` | Shows the `title` under the icon. Without it, the title is the tooltip of the item (default: `true`) |
+| `onTap` | `VoidCallback?` | Called when the item is tapped |
+| `badgeShow` | `bool` | Shows a dot on the icon (default: `false`) |
+| `badgeText` | `String?` | Shows a badge with this text on the icon, e.g. a count. It is shown even when `badgeShow` is false |
+| `badgeColor` | `Color?` | The colour of the badge. Defaults to `badgeActive` or `badgeInActive` of the theme |
+| `theme` | `ImpaktfullUiBottomNavigationItemTheme?` | Overrides the theme of the app for this item |
+
+## Theming
+
+`ImpaktfullUiBottomNavigationTheme` is `theme.components.bottomNavigation`. Read it with `ImpaktfullUiBottomNavigationTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `background` |
+| `shadows` | `background` |
+
+`ImpaktfullUiBottomNavigationItemTheme` is `theme.components.bottomNavigationItem`. Read it with `ImpaktfullUiBottomNavigationItemTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `active`, `inactive` (the icon), `badgeActive`, `badgeInActive` |
+| `dimens` | `padding`, `paddingWithoutTitle` |
+| `textStyles` | `activeLabel`, `inActiveLabel` |
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- Every item is announced as a button with its selected state. With `showTitle: false`, the `title` is the tooltip and is still announced.
+- Every item is focusable with tab and activated with enter and space.
+
+## Related
+
+- [Sidebar Navigation](/components/sidebar-navigation) for the navigation on tablets and desktops.
+- [Tab Bar](/components/tab-bar) for tabs inside a screen.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

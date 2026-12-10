@@ -1,0 +1,50 @@
+---
+title: Adaptive Page Route
+description: ImpaktfullUiAdaptivePageRoute, a page route without a transition on desktop and with the Material transition everywhere else.
+---
+
+`ImpaktfullUiAdaptivePageRoute.create` builds the route for a new screen: on macOS, Windows and Linux an [`ImpaktfullUiDesktopPageRoute`](/components/desktop-page-route) that shows the screen at once, like a desktop app, and a `MaterialPageRoute` with its platform transition on Android, iOS and the web.
+
+## Usage
+
+```dart
+Navigator.of(context).push(
+  ImpaktfullUiAdaptivePageRoute.create<void>(
+    builder: (context) => const SettingsScreen(),
+    settings: const RouteSettings(name: '/settings'),
+  ),
+);
+```
+
+In an `onGenerateRoute`:
+
+```dart
+Route<dynamic>? onGenerateRoute(RouteSettings settings) {
+  switch (settings.name) {
+    case '/settings':
+      return ImpaktfullUiAdaptivePageRoute.create(
+        builder: (context) => const SettingsScreen(),
+        settings: settings,
+      );
+  }
+  return null;
+}
+```
+
+## Parameters
+
+`ImpaktfullUiAdaptivePageRoute` has no public constructor. `create<T>` returns a `PageRoute<T>`:
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `builder` | `WidgetBuilder` | **Required.** Builds the screen |
+| `settings` | `RouteSettings?` | The name and arguments of the route |
+| `fullscreenDialog` | `bool` | Whether the screen is a full screen dialog (default: `false`) |
+
+On Android, iOS and the web the `MaterialPageRoute` uses the page transitions of the Material theme of the [`ImpaktfullUiApp`](/components/app): the zoom transition on Android and the Cupertino transition on iOS.
+
+## Related
+
+- [Desktop Page Route](/components/desktop-page-route) for a route without a transition on every platform.
+- [App](/components/app)
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

@@ -1,0 +1,35 @@
+---
+title: Clamped Fractionally Sized Box
+description: ImpaktfullUiClampedFractionallySizedBox, a box that takes a fraction of the available width, clamped between a minimum and a maximum.
+---
+
+`ImpaktfullUiClampedFractionallySizedBox` gives its child a fraction of the available width, kept between `minWidth` and `maxWidth`. Use it for content that grows with the screen but should not become too narrow or too wide, like a form on a tablet.
+
+![ImpaktfullUiClampedFractionallySizedBox at different widths](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/clamped_fractionally_sized_box/goldens/macos/impaktfull_ui_clamped_fractionally_sized_box.png)
+
+## Usage
+
+```dart
+ImpaktfullUiClampedFractionallySizedBox(
+  widthFactor: 0.5,
+  minWidth: 320,
+  maxWidth: 600,
+  child: _LoginForm(),
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `child` | `Widget` | **Required.** The content |
+| `widthFactor` | `double` | The fraction of the available width (default: `1`) |
+| `minWidth` | `double?` | The minimum width (default: `0`) |
+| `maxWidth` | `double?` | The maximum width (default: unlimited) |
+| `alignment` | `Alignment` | Where the child is placed in the available width (default: `Alignment.center`) |
+
+## Related
+
+- [Fluid Padding](/components/fluid-padding) for a horizontal padding that grows with the screen width.
+- [Responsive Layout](/components/responsive-layout) to show another widget per screen size.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

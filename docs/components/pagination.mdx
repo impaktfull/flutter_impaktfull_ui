@@ -1,0 +1,93 @@
+---
+title: Pagination
+description: ImpaktfullUiPagination, a previous and a next button with the current page between them.
+---
+
+`ImpaktfullUiPagination` moves through the pages of a long list or table: a previous button, the current page ("Page 3 of 5") and a next button. The buttons are disabled on the first and the last page.
+
+![ImpaktfullUiPagination on the first, a middle and the last page, and without items](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/pagination/goldens/macos/impaktfull_ui_pagination.png)
+
+## Usage
+
+```dart
+ImpaktfullUiPagination(
+  page: _page,
+  itemsPerPage: 20,
+  amountOfItems: 200,
+  onPageChanged: (page) => setState(() => _page = page),
+)
+```
+
+`page` starts at 0: the first page is `0` and is shown as "Page 1". The amount of pages is `amountOfItems` divided by `itemsPerPage`, rounded up. Without items it shows "Page 1 of 1".
+
+When you know the amount of pages instead of the amount of items:
+
+```dart
+ImpaktfullUiPagination.withAmountOfPages(
+  page: _page,
+  itemsPerPage: 20,
+  amountOfPages: 10,
+  onPageChanged: (page) => setState(() => _page = page),
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `page` | `int` | **Required.** The current page, starting at 0 |
+| `itemsPerPage` | `int` | **Required.** The amount of items on a page |
+| `amountOfItems` | `int` | **Required.** The amount of items in every page together |
+| `onPageChanged` | `ValueChanged<int>` | **Required.** Called with the new page when the previous or the next button is tapped |
+| `localizations` | `ImpaktfullUiPaginationLocalizations?` | Overrides the texts of the app for this pagination |
+| `theme` | `ImpaktfullUiPaginationTheme?` | Overrides the theme of the app for this pagination |
+
+### ImpaktfullUiPagination.withAmountOfPages
+
+Takes `amountOfPages` (`int`, required) instead of `amountOfItems`. The other parameters are the same.
+
+The getters `amountOfPages` and `isFinalPage` return the amount of pages and whether `page` is the last one.
+
+## Theming
+
+`ImpaktfullUiPaginationTheme` is `theme.components.pagination`. Read it with `ImpaktfullUiPaginationTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `dimens` | `spacing` |
+| `textStyles` | `text` |
+| `assets` | `arrowLeft`, `arrowRight` |
+
+The buttons are `secondaryGrey` [`ImpaktfullUiButton`](/components/button)s. The arrows are mirrored in a right-to-left layout.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+`ImpaktfullUiPaginationLocalizations`:
+
+| Text | Default |
+| ---- | ------- |
+| `pageLabel` | A function of the page (starting at 1) and the amount of pages: `Page 1 of 10` |
+| `previousPage` | `Previous page`, the tooltip of the previous button |
+| `nextPage` | `Next page`, the tooltip of the next button |
+
+```dart
+ImpaktfullUiPaginationLocalizations(
+  pageLabel: (page, amountOfPages) => 'Pagina $page van $amountOfPages',
+)
+```
+
+See [Localization](/guides/localization).
+
+## Accessibility
+
+- The buttons are announced with their tooltip, "Previous page" and "Next page", and as disabled on the first and the last page.
+- The current page is a live region: screen readers announce it when the page changes.
+- The buttons are focusable with tab and activated with enter and space.
+
+## Related
+
+- [Table](/components/table) for the rows the pagination moves through.
+- [List View](/components/list-view)
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

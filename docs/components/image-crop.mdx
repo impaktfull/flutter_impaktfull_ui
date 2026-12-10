@@ -1,0 +1,102 @@
+---
+title: Image Crop
+description: ImpaktfullUiImageCrop, lets the user move and zoom an image behind a square or circle crop area and returns the cropped image.
+---
+
+`ImpaktfullUiImageCrop` shows an image behind a crop area. The user moves and pinches the image (or uses the zoom buttons) and taps the crop button; the widget then shows the result and calls `onCropped` with the PNG bytes. Use it for a profile picture or a cover image. Crop images in your own code with `ImpaktfullUiImageCropController`.
+
+![ImpaktfullUiImageCrop with square and circle overlays](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/image_crop/goldens/macos/impaktfull_ui_image_crop.png)
+
+## Usage
+
+```dart
+ImpaktfullUiImageCrop(
+  size: 300,
+  imageUrl: user.avatarUrl,
+  cropOverlay: const ImpaktfullUiImageCropCircleOverlay(),
+  onCropped: (pngBytes) => _repository.uploadAvatar(pngBytes),
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `size` | `double` | **Required.** The width and height of the crop view. The crop area is centred, with a margin of an eighth of `size` |
+| `imageUrl` | `String?` | The url of the image to crop. Without it, nothing is shown and the crop button does nothing |
+| `onCropped` | `ValueChanged<Uint8List>?` | Called with the cropped image as PNG bytes after the crop button is tapped |
+| `cropOverlay` | `ImpaktfullUiImageCropOverlay` | The shape drawn over the image (default: `ImpaktfullUiImageCropSquareOverlay()`), see [Overlays](#overlays) |
+| `backgroundColor` | `Color` | The colour behind the image, also in the cropped result (default: transparent) |
+| `controller` | `ImpaktfullUiImageCropController?` | The controller that crops the image (default: one created by the widget) |
+| `theme` | `ImpaktfullUiImageCropTheme?` | Overrides the theme of the app for this widget |
+
+The zoom goes from 0.5 to 3 times. After cropping, the result is shown with a button to go back to editing and a button to reset the position and zoom.
+
+### Overlays
+
+`ImpaktfullUiImageCropSquareOverlay` and `ImpaktfullUiImageCropCircleOverlay` take the same parameters:
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `overlayColor` | `Color` | The colour over the image outside the crop area (default: `Colors.black45`) |
+| `borderColor` | `Color` | The colour of the border of the crop area (default: `Colors.white`) |
+| `isDashedBorder` | `bool` | Draws a dashed border instead of a solid one (default: `true`) |
+| `borderWidth` | `double` | The width of the border (default: `2.0`) |
+
+Extend `ImpaktfullUiImageCropOverlay` and implement `CustomPainter getCustomPainter(Rect cropRect)` for another shape.
+
+### ImpaktfullUiImageCropController
+
+Crops an image with an `ImpaktfullUiImageCropInfo`. Every method returns a `Future` of a `ui.Image`.
+
+| Method | Crops |
+| ------ | ----- |
+| `cropUrl(cropInfo:, imageUrl:)` | An image from a url |
+| `cropImageBytes(cropInfo:, bytes:)` | An encoded image (PNG, JPEG, ...) from a `Uint8List`. Works on every platform |
+| `cropXFile(cropInfo:, xFile:)` | The image of an `XFile` of [cross_file](https://pub.dev/packages/cross_file), as `image_picker` and `file_selector` return. Works on every platform |
+| `cropImage(cropInfo:, image:)` | A decoded `ui.Image` |
+
+```dart
+final controller = ImpaktfullUiImageCropController();
+final image = await controller.cropXFile(cropInfo: cropInfo, xFile: pickedFile);
+final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+```
+
+See [Files](/guides/files) for reading files on every platform.
+
+### ImpaktfullUiImageCropInfo
+
+Describes what to crop.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `cropRect` | `Rect` | **Required.** The crop area, inside the view of `width` by `height` |
+| `width` | `double` | **Required.** The width of the view |
+| `height` | `double` | **Required.** The height of the view |
+| `scale` | `double` | **Required.** The zoom of the image |
+| `position` | `Offset` | **Required.** How far the image is moved from the centre |
+| `backgroundColor` | `Color` | The colour behind the image (default: transparent) |
+
+## Theming
+
+`ImpaktfullUiImageCropTheme` is `theme.components.imageCrop`. Read it with `ImpaktfullUiImageCropTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `assets` | `delete` |
+| `colors` | `deleteIcon` |
+| `dimens` | `spacing`, `previewSpacing`, `actionPadding` |
+| `durations` | `cropDebounce` |
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- The back to editing and reset buttons of the result are [icon buttons](/components/icon-button) with a tooltip, which screen readers announce: `backToEditing` and `reset` of `ImpaktfullUiAccessibilityLocalizations`, see [Localization](/guides/localization).
+- Moving and zooming the image needs a pointer; the zoom buttons work with a keyboard.
+
+## Related
+
+- [Avatar](/components/avatar) to show the cropped picture.
+- [File Picker](/components/file-picker) to let the user pick an image.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

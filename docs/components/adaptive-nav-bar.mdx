@@ -1,0 +1,80 @@
+---
+title: Adaptive Nav Bar
+description: ImpaktfullUiAdaptiveNavBar, a header that is a nav bar with icon buttons on small screens and a header with buttons on bigger ones.
+---
+
+`ImpaktfullUiAdaptiveNavBar` is a header for apps that run on phones and desktops. On a small screen it is an [`ImpaktfullUiNavBar`](/components/nav-bar) with an icon button per action; on a bigger screen it is an [`ImpaktfullUiCmsHeader`](/components/cms-header) with a button per action. [`ImpaktfullUiAdaptiveScreen`](/components/adaptive-screen) uses it.
+
+![ImpaktfullUiAdaptiveNavBar with actions and with tabs on a small, a medium and a large screen](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/adaptive_nav_bar/goldens/macos/impaktfull_ui_adaptive_nav_bar.png)
+
+## Usage
+
+```dart
+ImpaktfullUiAdaptiveNavBar(
+  title: 'Projects',
+  subtitle: '12 projects',
+  badge: 'Beta',
+  onBackTapped: () => Navigator.of(context).pop(),
+  actions: [
+    ImpaktfullUiAdaptiveNavBarActionItem(
+      title: 'Add',
+      asset: theme.assets.icons.add,
+      onTap: _onAddTapped,
+    ),
+    ImpaktfullUiAdaptiveNavBarActionItem(
+      title: 'Delete',
+      asset: theme.assets.icons.delete,
+      type: ImpaktfullUiAdaptiveNavBarActionItemType.destructiveSecondary,
+      onAsyncTap: _onDeleteTapped,
+    ),
+  ],
+)
+```
+
+The nav bar is used up to 1024 wide, the header above (the medium breakpoint of [`ImpaktfullUiResponsiveLayout`](/components/responsive-layout)). Without a title, subtitle, badge, callbacks, bottom child and actions, nothing is shown.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String?` | The title |
+| `subtitle` | `String?` | The text under the title |
+| `badge` | `String?` | A badge next to the title |
+| `onBackTapped` | `VoidCallback?` | Shows a back button |
+| `onDrawerTapped` | `VoidCallback?` | Shows a menu button |
+| `isDrawerOpen` | `bool` | Whether the drawer is open: it decides the tooltip of the menu button (default: `false`) |
+| `actions` | `List<ImpaktfullUiAdaptiveNavBarActionItem>` | The actions, see below (default: none) |
+| `bottomChild` | `Widget?` | A widget under the title. On a small screen an [`ImpaktfullUiHorizontalTabs`](/components/horizontal-tab) or an [`ImpaktfullUiInputField`](/components/input-field) gets 8 of space below it |
+| `navBarLocalizations` | `ImpaktfullUiNavBarLocalizations?` | Overrides the texts of the nav bar on small screens |
+| `cmsHeaderLocalizations` | `ImpaktfullUiCmsHeaderLocalizations?` | Overrides the texts of the header on bigger screens |
+
+The nav bar and the header use their own themes: see [Nav Bar](/components/nav-bar) and [Cms Header](/components/cms-header).
+
+### ImpaktfullUiAdaptiveNavBarActionItem
+
+An action of the header: an icon button with the `title` as tooltip on a small screen, a small [`ImpaktfullUiButton`](/components/button) with the asset and the title on a bigger one. Pass exactly one of `onTap` and `onAsyncTap`.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String` | **Required.** The title of the button, and the tooltip of the icon button |
+| `asset` | `ImpaktfullUiAsset` | **Required.** The icon |
+| `onTap` | `VoidCallback?` | Called when the action is tapped |
+| `onAsyncTap` | `AsyncCallback?` | Called when the action is tapped. A loading indicator is shown until the `Future` completes |
+| `type` | `ImpaktfullUiAdaptiveNavBarActionItemType` | The button type on bigger screens (default: `primary`) |
+
+`ImpaktfullUiAdaptiveNavBarActionItemType` has the values of the [button types](/components/button#types): `primary`, `secondary`, `secondaryGrey`, `tertiary`, `tertiaryGrey`, `link`, `linkGrey`, `destructivePrimary`, `destructiveSecondary`, `destructiveTertiary` and `destructiveLink`.
+
+## Localization
+
+On small screens the texts of `ImpaktfullUiNavBarLocalizations` are used (see [Nav Bar](/components/nav-bar#localization)), on bigger screens the ones of `ImpaktfullUiCmsHeaderLocalizations` (see [Cms Header](/components/cms-header)). See [Localization](/guides/localization).
+
+## Accessibility
+
+- On a small screen an action is an icon button with its `title` as tooltip, which screen readers announce.
+- Every action is focusable with tab and activated with enter and space.
+
+## Related
+
+- [Adaptive Screen](/components/adaptive-screen), a screen with this header.
+- [Nav Bar](/components/nav-bar)
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

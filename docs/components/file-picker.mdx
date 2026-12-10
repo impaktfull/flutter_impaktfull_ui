@@ -1,0 +1,100 @@
+---
+title: File Picker
+description: ImpaktfullUiFilePicker, an upload area that shows a picked file with its size, upload progress, a retry and a delete action.
+---
+
+`ImpaktfullUiFilePicker` is the area a user taps to upload a file, and the card that shows the file afterwards with its upload progress. It does not pick or upload files itself: open a file picker of your choice in `onTap` and pass the file and its progress in `data`.
+
+![ImpaktfullUiFilePicker empty, uploading, uploaded and failed](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/file_picker/goldens/macos/impaktfull_ui_file_picker.png)
+
+## Usage
+
+```dart
+ImpaktfullUiFilePicker(
+  title: 'Click to upload',
+  subtitle: 'SVG, PNG, JPG or GIF (max. 800x400px)',
+  data: _file == null
+      ? null
+      : ImpaktfullUiFilePickerData(
+          title: _file!.name,
+          subtitle: 'Uploading',
+          size: _file!.size,
+          progress: _progress,
+        ),
+  onTap: _onPickFileTapped,
+  onDeleteTapped: _onDeleteFileTapped,
+  onRetryTapped: _uploadFailed ? _onRetryTapped : null,
+)
+```
+
+Without `data`, the picker shows the empty upload area and calls `onTap` when it is tapped. With `data`, it shows the file and ignores taps on the card. Passing `onRetryTapped` shows the failed state: a red border, the "upload failed" text and a retry button instead of the subtitle and progress.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String?` | The title of the empty upload area |
+| `subtitle` | `String?` | A second line in the empty upload area, e.g. the allowed files |
+| `data` | `ImpaktfullUiFilePickerData?` | The picked file. `null` shows the empty upload area |
+| `onTap` | `VoidCallback?` | Called when the empty upload area is tapped |
+| `onDeleteTapped` | `VoidCallback?` | Shows a delete button in the top end corner of the file, called when it is tapped |
+| `onRetryTapped` | `VoidCallback?` | Shows the failed state with a retry button, called when it is tapped |
+| `leadingBuilder` | `WidgetBuilder?` | Replaces the file icon in front of the file, e.g. with a thumbnail |
+| `progressType` | `ImpaktfullUiFilePickerProgressType` | How the upload progress is shown (default: `progressLineWithText`) |
+| `localizations` | `ImpaktfullUiFilePickerLocalizations?` | Overrides the texts of the app for this file picker, see [Localization](#localization) |
+| `theme` | `ImpaktfullUiFilePickerTheme?` | Overrides the theme of the app for this file picker |
+
+### ImpaktfullUiFilePickerData
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String` | **Required.** The name of the file |
+| `subtitle` | `String?` | A line with more information about the file |
+| `size` | `int?` | The size of the file in bytes, shown formatted (e.g. `1.46 MB`) |
+| `progress` | `double?` | The upload progress between 0 and 1, `null` for no progress |
+
+### Progress types
+
+| Type | Shows |
+| ---- | ----- |
+| `text` | The percentage after the subtitle and the size |
+| `progressLine` | A progress line |
+| `progressLineWithText` | A progress line with the percentage next to it (the default) |
+
+## Theming
+
+`ImpaktfullUiFilePickerTheme` is `theme.components.filePicker`. Read it with `ImpaktfullUiFilePickerTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `background`, `icons`, `progressIndicator`, `border`, `borderDrop`, `borderError` |
+| `dimens` | `borderRadius`, `padding`, `spacing`, `contentSpacing`, `actionSpacing`, `itemPadding` |
+| `textStyles` | `title`, `subtitle` |
+| `assets` | `delete`, `file`, `upload` |
+
+`borderDrop` is the border of the empty upload area while the mouse hovers it, `borderError` the border of the failed state.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+`ImpaktfullUiFilePickerLocalizations` has these texts:
+
+| Text | Default |
+| ---- | ------- |
+| `uploadFailed` | `Failed to upload, please try again later` |
+| `retryBtn` | `Retry` |
+| `deleteFile` | `Delete file`, the tooltip of the delete button |
+
+See [Localization](/guides/localization).
+
+## Accessibility
+
+- The empty upload area is focusable and activated with enter and space. Screen readers read its title and subtitle.
+- The delete button is an [Icon Button](/components/icon-button) with the `deleteFile` text as tooltip and label.
+- The progress line announces its value.
+
+## Related
+
+- [Progress Indicator](/components/progress-indicator) for the progress line on its own.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

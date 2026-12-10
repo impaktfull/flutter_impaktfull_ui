@@ -1,0 +1,90 @@
+---
+title: Nav Bar
+description: ImpaktfullUiNavBar, the bar at the top of a screen with a title, a subtitle, a badge, a back or menu button and actions.
+---
+
+`ImpaktfullUiNavBar` is the bar at the top of a screen. It shows the title of the screen, a back, close or menu button, and actions at the end. [`ImpaktfullUiScreen`](/components/screen) builds one from its `title`, `onBackTapped` and `actions`; use the nav bar directly for a layout of your own.
+
+![ImpaktfullUiNavBar with a title, a subtitle, a badge, back and actions, a centered title, a close button, a drawer button and a bottom child](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/nav_bar/goldens/macos/impaktfull_ui_nav_bar.png)
+
+## Usage
+
+```dart
+ImpaktfullUiNavBar(
+  title: 'Projects',
+  subtitle: '12 projects',
+  onBackTapped: () => Navigator.of(context).pop(),
+  actions: [
+    ImpaktfullUiIconButton(
+      asset: theme.assets.icons.add,
+      tooltip: 'Add project',
+      onTap: _onAddTapped,
+    ),
+  ],
+)
+```
+
+The leading button depends on the callbacks:
+
+- `onDrawerTapped` shows a menu button at the start. It wins over `onBackTapped`.
+- `onBackTapped` shows a back button at the start, or a close button at the end when `isFullScreen` is true.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String?` | The title |
+| `subtitle` | `String?` | The text under the title |
+| `badge` | `String?` | A primary [`ImpaktfullUiBadge`](/components/badge) next to the title, e.g. `Beta` |
+| `onBackTapped` | `VoidCallback?` | Shows a back button (or a close button when `isFullScreen` is true) |
+| `isFullScreen` | `bool` | Shows a close button at the end instead of a back button at the start, for a full screen dialog (default: `false`) |
+| `onDrawerTapped` | `VoidCallback?` | Shows a menu button at the start |
+| `isDrawerOpen` | `bool` | Whether the drawer is open: it decides the tooltip of the menu button (default: `false`) |
+| `centerTitle` | `bool` | Centers the title, with the same space at both sides (default: `false`) |
+| `actions` | `List<Widget>` | Widgets at the end, usually [`ImpaktfullUiIconButton`](/components/icon-button)s. Their icons take `colors.icons` of the theme (default: none) |
+| `bottomChild` | `Widget?` | A widget under the title, e.g. a search field or tabs |
+| `localizations` | `ImpaktfullUiNavBarLocalizations?` | Overrides the texts of the app for this nav bar |
+| `theme` | `ImpaktfullUiNavBarTheme?` | Overrides the theme of the app for this nav bar |
+
+The nav bar stays below the status bar and the notch of the device.
+
+## Theming
+
+`ImpaktfullUiNavBarTheme` is `theme.components.navBar`. Read it with `ImpaktfullUiNavBarTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `background`, `icons`, `border` |
+| `dimens` | `actionSize`, `minHeight`, `verticalPadding`, `sidePadding`, `sidePaddingWithActions`, `borderWidth`, `spacing` |
+| `textStyles` | `title`, `subtitle` |
+| `shadows` | `shadow` |
+| `assets` | `back`, `drawerMenu`, `close` |
+
+`colors.border` draws a line under the bar; set it to `null` for none. `actionSize` is the width reserved per action next to a centered title. The back icon is mirrored in a right-to-left layout.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+`ImpaktfullUiNavBarLocalizations`, the tooltips of the buttons:
+
+| Text | Default |
+| ---- | ------- |
+| `backTooltip` | `Back` |
+| `closeTooltip` | `Close` |
+| `drawerOpenTooltip` | `Open Drawer` |
+| `drawerCloseTooltip` | `Close Drawer` |
+
+See [Localization](/guides/localization).
+
+## Accessibility
+
+- The back, close and menu buttons are announced as buttons with their tooltip as label. The menu button says "Open Drawer" or "Close Drawer" depending on `isDrawerOpen`.
+- The buttons are focusable with tab and activated with enter and space.
+- The back arrow points the other way in a right-to-left layout.
+
+## Related
+
+- [Screen](/components/screen), which builds the nav bar for you.
+- [Adaptive Nav Bar](/components/adaptive-nav-bar) for a header that adapts to the screen size.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

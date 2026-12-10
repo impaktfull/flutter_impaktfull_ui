@@ -1,0 +1,69 @@
+---
+title: Loading Indicator
+description: ImpaktfullUiLoadingIndicator, a spinner for work of unknown length, circular or a Lottie animation of the theme.
+---
+
+`ImpaktfullUiLoadingIndicator` shows that something is loading when you do not know how long it takes. It is a circular spinner, or the Lottie animation of the theme or of `ImpaktfullUiLoadingIndicator.custom`. Use a [progress indicator](/components/progress-indicator) when you know the progress.
+
+![ImpaktfullUiLoadingIndicator in the default colour, a custom colour and a custom stroke width](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/loading_indicator/goldens/macos/impaktfull_ui_loading_indicator_circular.png)
+
+## Usage
+
+```dart
+const Center(
+  child: ImpaktfullUiLoadingIndicator(
+    semanticLabel: 'Loading messages',
+  ),
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `color` | `Color?` | The colour of the spinner. Overrides `colors.color` of the theme. A Lottie animation is tinted with it |
+| `semanticLabel` | `String?` | What screen readers announce, for example "Loading messages". Defaults to "Loading" |
+| `theme` | `ImpaktfullUiLoadingIndicatorTheme?` | Overrides the theme of the app for this loading indicator |
+
+### ImpaktfullUiLoadingIndicator.custom
+
+Shows an asset of your own, for example a Lottie animation, instead of the spinner. It takes the same parameters plus:
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `asset` | `ImpaktfullUiAsset?` | **Required.** The asset to show, `dimens.size` wide and high. `null` falls back to the theme |
+
+```dart
+ImpaktfullUiLoadingIndicator.custom(
+  asset: ImpaktfullUiAsset.lottie('loading.json'),
+)
+```
+
+## Theming
+
+`ImpaktfullUiLoadingIndicatorTheme` is `theme.components.loadingIndicator`. Read it with `ImpaktfullUiLoadingIndicatorTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `assets` | `lottie`, an animation that replaces the spinner in the whole app (`null` by default) |
+| `colors` | `color` |
+| `dimens` | `strokeWidth` (of the spinner), `size` (the width and height of the Lottie animation) |
+
+The spinner takes the size of its parent: wrap it in a `SizedBox` to make it smaller.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+Without a `semanticLabel`, the loading indicator is announced with `loading` of `ImpaktfullUiAccessibilityLocalizations`, "Loading" by default. See [Localization](/guides/localization).
+
+## Accessibility
+
+- Announced with its `semanticLabel`, or "Loading". The animation itself is hidden from screen readers.
+
+## Related
+
+- [Progress Indicator](/components/progress-indicator) when you know the progress.
+- [Skeleton](/components/skeleton) for the shape of content that is loading.
+- [Loading Error Data](/components/loading-error-data) for the loading, error and data states of a screen.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

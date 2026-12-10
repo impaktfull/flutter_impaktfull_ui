@@ -3,6 +3,7 @@ description: impaktfull ui components to simplify development and design
   processes while still allowing custom design
 version: 0.80.0
 repository: https://github.com/impaktfull/flutter_impaktfull_ui
+documentation: https://docs.page/impaktfull/flutter_impaktfull_ui
 environment:
   sdk: ">=3.4.1 <4.0.0"
   flutter: ">=3.47.0"

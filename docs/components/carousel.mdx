@@ -1,0 +1,62 @@
+---
+title: Carousel
+description: ImpaktfullUiCarousel, swipeable pages with indicator dots and optional autoplay.
+---
+
+`ImpaktfullUiCarousel` shows one item at a time that the user swipes through, with a dot per item below it. It can move to the next item by itself with `autoplay`. Give it a bounded height: the pages fill the available space above the dots.
+
+![ImpaktfullUiCarousel](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/carousel/goldens/macos/impaktfull_ui_carousel.png)
+
+## Usage
+
+```dart
+SizedBox(
+  height: 240,
+  child: ImpaktfullUiCarousel(
+    autoplay: true,
+    itemMargin: const EdgeInsets.symmetric(horizontal: 16),
+    onItemChanged: (index) => setState(() => _index = index),
+    items: [
+      for (final banner in banners) _BannerCard(banner: banner),
+    ],
+  ),
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `items` | `List<Widget>` | **Required.** The pages |
+| `index` | `int` | The page to show. Changing it animates to that page (default: `0`) |
+| `onItemChanged` | `ValueChanged<int>?` | Called with the index of the page when another page is shown |
+| `itemMargin` | `EdgeInsetsGeometry?` | The space around every page (default: none) |
+| `autoplay` | `bool` | Moves to the next page every `autoplayInterval` (default: `false`) |
+| `autoplayInterval` | `Duration` | The time between two pages with `autoplay` (default: 3 seconds) |
+| `loop` | `bool` | With `autoplay`, jumps back to the first page after the last one. `false` goes back and forth instead (default: `true`) |
+| `theme` | `ImpaktfullUiCarouselTheme?` | Overrides the theme of the app for this carousel |
+
+Autoplay pauses while the user drags the carousel and starts the interval again when the user lets go. You can pass the index of `onItemChanged` back to `index`: the carousel only animates when the page is not shown yet. The dots are only shown when there is more than one item.
+
+## Theming
+
+`ImpaktfullUiCarouselTheme` is `theme.components.carousel`. Read it with `ImpaktfullUiCarouselTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `activeIndicator`, `inactiveIndicator`, `indicatorBorder` |
+| `dimens` | `indicatorBorderRadius`, `indicatorPadding`, `indicatorSize`, `indicatorSpacing` |
+| `durations` | `pageTransition` |
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- The dots announce the current page, e.g. `Slide 2 of 5`, and announce it again when it changes. The text is `slideLabel` of `ImpaktfullUiAccessibilityLocalizations`, see [Localization](/guides/localization).
+- With "reduce motion" on, the carousel does not autoplay and jumps to a new `index` instead of animating.
+
+## Related
+
+- [Gallery](/components/gallery) for a grid of images with a full screen view.
+- [Introduction](/components/introduction) for onboarding pages.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

@@ -1,0 +1,107 @@
+---
+title: Auto Complete
+description: ImpaktfullUiAutoComplete, an input field that searches while the user types and shows the results in an overlay under the field.
+---
+
+`ImpaktfullUiAutoComplete` is an input field with suggestions: a search for a country, a user or a tag. It calls `onSearchChanged` while the user types and shows the results in an overlay below the field, or above it when there is not enough space below.
+
+![ImpaktfullUiAutoComplete with a placeholder, a leading icon and selected tags](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/auto_complete/goldens/macos/impaktfull_ui_auto_complete.png)
+
+## Usage
+
+```dart
+ImpaktfullUiAutoComplete<Country>(
+  placeholder: 'Search a country',
+  noDataLabel: 'No countries found',
+  onSearchChanged: (query) => _repository.searchCountries(query),
+  itemBuilder: (context, country, index, controller) => ImpaktfullUiListItem(
+    title: country.name,
+    onTap: () {
+      setState(() => _country = country);
+      controller.close(clear: true);
+    },
+  ),
+  onItemSelected: (country, controller) {
+    setState(() => _country = country);
+    controller.close(clear: true);
+  },
+)
+```
+
+`onSearchChanged` can return a `List<T>` or a `Future<List<T>>`. The overlay shows a loading indicator until the `Future` completes, and `noDataLabel` when the list is empty. It waits `debounceDuration` after the last key press before it searches. The overlay closes when the text is empty, on a tap outside the field, with escape and when the focus leaves the field.
+
+Show the selected values inside the field with `topBuilder` (above the text) or `leadingBuilder` (before the text):
+
+```dart
+ImpaktfullUiAutoComplete<String>(
+  placeholder: 'Add a tag',
+  noDataLabel: 'No tags found',
+  topBuilder: () => [
+    for (final tag in _tags)
+      ImpaktfullUiBadge(
+        title: tag,
+        type: ImpaktfullUiBadgeType.neutral,
+        onCloseTapped: () => setState(() => _tags.remove(tag)),
+      ),
+  ],
+  onSearchChanged: _searchTags,
+  itemBuilder: (context, tag, index, controller) => ImpaktfullUiListItem(
+    title: tag,
+    onTap: () {
+      setState(() => _tags.add(tag));
+      controller.close(clear: true);
+    },
+  ),
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `onSearchChanged` | `FutureOr<List<T>> Function(String searchQuery)` | **Required.** Returns the results for the text in the field |
+| `itemBuilder` | `Widget Function(BuildContext, T, int, ImpaktfullUiAutoCompleteController)` | **Required.** Builds a result in the overlay. Use the controller to close the overlay after a tap |
+| `noDataLabel` | `String` | **Required.** The text of the overlay when there are no results |
+| `placeholder` | `String?` | The text shown while the field is empty |
+| `onItemSelected` | `void Function(T, ImpaktfullUiAutoCompleteController)?` | Called when a result is selected with the keyboard: highlight it with the arrow keys and press enter |
+| `leadingBuilder` | `Widget? Function()?` | A widget at the start of the field. Return `null` to show nothing |
+| `topBuilder` | `List<Widget> Function()?` | Widgets inside the field above the text, laid out in a wrap |
+| `controller` | `ImpaktfullUiAutoCompleteController?` | Closes the overlay or clears the text from outside. The field creates one when `null` |
+| `debounceDuration` | `Duration` | How long to wait after the last change before `onSearchChanged` is called (default: 300 ms) |
+| `theme` | `ImpaktfullUiAutoCompleteTheme?` | Overrides the theme of the app for this field |
+
+### ImpaktfullUiAutoCompleteController
+
+The controller passed to `itemBuilder` and `onItemSelected`, or created by the app and passed as `controller`.
+
+| Method | Description |
+| ------ | ----------- |
+| `close(focusOnInput: true, clear: false)` | Closes the overlay. `focusOnInput` puts the focus back on the field, `clear` empties the text |
+| `clear()` | Empties the text of the field |
+| `dispose()` | Removes the listeners. Call it for a controller the app created |
+
+## Theming
+
+`ImpaktfullUiAutoCompleteTheme` is `theme.components.autoComplete`. Read it with `ImpaktfullUiAutoCompleteTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `highlightedItem` |
+| `dimens` | `spacing` |
+| `shadows` | `overlay` |
+
+`highlightedItem` is drawn over the result that is highlighted with the arrow keys (default: the accent colour at 10%). When it is `null`, the highlighted result is not marked. `spacing` is the space between the widgets of `topBuilder`. The field itself uses the theme of the [Input Field](/components/input-field).
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- The field is a text field for screen readers.
+- Arrow down and arrow up move the highlight through the results (the list scrolls to it), enter selects it with `onItemSelected` and escape closes the overlay and keeps the focus on the field.
+- The overlay closes when the focus leaves the field, for example with tab.
+
+## Related
+
+- [Input Field](/components/input-field) for a field without suggestions.
+- [Dropdown](/components/dropdown) to pick from a fixed list.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

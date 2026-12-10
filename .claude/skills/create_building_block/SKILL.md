@@ -22,7 +22,7 @@ Building blocks are pre-built screens/layouts prefixed with `ImpaktfullUiBB` (e.
 | Building block files | `lib/src/building_block/<name>/` |
 | Library showcase | `example/lib/src/building_block_library/items/<name>/` |
 | Exports | `lib/impaktfull_ui.dart` |
-| Documentation | `README.md` (Building Blocks section) |
+| Documentation | `README.md` (Building Blocks section), `docs/building-blocks/<kebab-name>.mdx` and `docs.json` |
 
 ## Step-by-Step Guide
 
@@ -177,6 +177,10 @@ Add the building block to the **Building Blocks** section in `README.md` (replac
 - ImpaktfullUiBBResetPassword
 ```
 
+### 7. Write the docs page
+
+Write `docs/building-blocks/<kebab-name>.mdx` (`ImpaktfullUiBBResetPassword` → `reset-password.mdx`), add it to the "Building blocks" group of the sidebar in `docs.json` and to the list in `docs/building-blocks/index.mdx`. Follow the existing pages: usage, every parameter, theming, every text of its localizations and accessibility. `test/src/docs/docs_source_test.dart` checks that every README building block has a page.
+
 ## Design Patterns
 
 ### Builder Parameters
@@ -217,4 +221,5 @@ endBuilder: (context) {
 - [ ] Create library item
 - [ ] Register in building block library
 - [ ] Add to README.md Building Blocks section
+- [ ] Write `docs/building-blocks/<kebab-name>.mdx` and add it to `docs.json`
 - [ ] Run `./tool/format.sh && ./tool/analyze.sh`

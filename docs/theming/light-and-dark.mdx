@@ -1,0 +1,65 @@
+---
+title: Light and dark
+description: A dark theme next to the light one, switched by the platform or by themeMode, and how to build the dark variant of your own brand.
+---
+
+Pass a second theme as `impaktfullUiDarkTheme`, and `ImpaktfullUiApp` uses it when `MediaQuery.platformBrightness` is dark, like `MaterialApp` with a `darkTheme`:
+
+```dart
+ImpaktfullUiApp(
+  title: 'My App',
+  impaktfullUiTheme: ImpaktfullUiTheme.getDefault(),
+  impaktfullUiDarkTheme: ImpaktfullUiTheme.getDefaultDark(),
+  home: const MyHomeScreen(),
+);
+```
+
+## Choose the mode yourself
+
+`themeMode` overrules the platform and is passed to the `MaterialApp` as well:
+
+| Value | Theme |
+| ----- | ----- |
+| `ImpaktfullUiThemeMode.system` (default) | follows `MediaQuery.platformBrightness` |
+| `ImpaktfullUiThemeMode.light` | always `impaktfullUiTheme` |
+| `ImpaktfullUiThemeMode.dark` | always `impaktfullUiDarkTheme` |
+
+Without an `impaktfullUiDarkTheme`, the app always uses `impaktfullUiTheme`, so nothing changes for an app with one theme.
+
+## The dark variant of your brand
+
+Build it with `brightness: Brightness.dark`:
+
+```dart
+final darkTheme = ImpaktfullUiDefaultTheme.withMinimalChanges(
+  brightness: Brightness.dark,
+  primary: const Color(0xFF007AFF),
+  accent: const Color(0xFF5856D6),
+  secondary: const Color(0xFFFF9500),
+);
+```
+
+The dark defaults are the light defaults with the neutral tokens moved to the other end of the same grey scale. The colours with a meaning of their own (`primary`, `accent`, `secondary` and `warning`, `error`, `info`, `success`, `destructive`) stay the same:
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `canvas` | `0xFFF9FAFB` | `0xFF0C0E12` |
+| `card` | `0xFFFFFFFF` | `0xFF16181D` |
+| `card2`, `border` | grey 20% | white 20% |
+| `shadow` | black 12% | black 45% |
+| `text` | `0xFF344054` | `0xFFECEFF3` |
+| `tertiary` | `0xFF475467` | `0xFFB4BCC8` |
+| `textTertiary` | `0xFF999b9e` | `0xFF9DA4AE` |
+
+Every one of them stays overridable: pass the token to `withMinimalChanges` to keep full control.
+
+## In your own widgets
+
+`ImpaktfullUiTheme.of(context).brightness` tells a widget which variant it renders on, for example to pick an asset:
+
+```dart
+final theme = ImpaktfullUiTheme.of(context);
+final logo = theme.brightness == Brightness.dark ? darkLogo : lightLogo;
+```
+
+The design system themes have both variants too: `ImpaktfullUiShadcnTheme.dark()` and `ImpaktfullUiAntDesignTheme.dark()`.

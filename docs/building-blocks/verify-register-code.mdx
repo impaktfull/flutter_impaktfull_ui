@@ -1,0 +1,78 @@
+---
+title: Verify Register Code
+description: ImpaktfullUiBBVerifyRegisterCode, a ready-made form to enter the verification code that was sent by email after registering.
+---
+
+`ImpaktfullUiBBVerifyRegisterCode` is a form to confirm an email address: a title, a field for the verification code, a verify button and an optional back button. It holds no state: your app keeps the code and verifies it.
+
+![ImpaktfullUiBBVerifyRegisterCode on a phone and on a desktop](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/building_block/verify_register_code/goldens/macos/impaktfull_ui_bb_verify_register_code.png)
+
+## Usage
+
+```dart
+ImpaktfullUiScreen(
+  child: ImpaktfullUiBBVerifyRegisterCode(
+    code: _code,
+    onCodeChanged: (value) => setState(() => _code = value),
+    onVerifyCodeTapped: () => _authRepository.verify(_code),
+    onBackTapped: _goBack,
+  ),
+)
+```
+
+The verify button shows a loading indicator until the `Future` of `onVerifyCodeTapped` completes. The "Go back" button only shows when `onBackTapped` is set.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `code` | `String` | **Required.** The value of the code field |
+| `onCodeChanged` | `ValueChanged<String>` | **Required.** Called when the code changes |
+| `onVerifyCodeTapped` | `AsyncCallback` | **Required.** Called when the verify button is tapped. The button shows a loading indicator until the `Future` completes |
+| `onBackTapped` | `VoidCallback?` | Called when the "Go back" button is tapped. `null` hides the button |
+| `startBuilder` | `Widget? Function(BuildContext)?` | A widget before the form, see [the layout of a form](/building-blocks#the-layout-of-a-form). Return `null` to show nothing |
+| `endBuilder` | `Widget? Function(BuildContext)?` | A widget after the form, e.g. an illustration on a large screen. Return `null` to show nothing |
+| `topBuilder` | `WidgetBuilder?` | A widget above the form, filling the space above it |
+| `bottomBuilder` | `WidgetBuilder?` | A widget below the form, filling the space below it |
+| `alignment` | `Alignment` | Where the form is placed vertically (default: `Alignment.center`) |
+| `localizations` | `ImpaktfullUiBBVerifyRegisterCodeLocalizations?` | Overrides the texts of the app for this widget |
+
+## Theming
+
+The building block has no theme of its own. It is themed by the components it is made of:
+
+| Part | Theme |
+| ---- | ----- |
+| Title | `theme.textStyles.onCanvas.display.large` |
+| Subtitle | `theme.textStyles.onCardTertiary.text.small` |
+| Input fields | `theme.components.inputField`, see [Input Field](/components/input-field) |
+| Buttons | `theme.components.button`, see [Button](/components/button) |
+| Layout | `theme.components.unifiedScreenLayout`, see [Unified Screen Layout](/components/unified-screen-layout) |
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+`ImpaktfullUiBBVerifyRegisterCodeLocalizations` is `bbVerifyRegisterCode` in `ImpaktfullUiLocalizations`:
+
+| Text | Default |
+| ---- | ------- |
+| `title` | You've got mail |
+| `subtitle` | Enter the verification code you received by email |
+| `codeInputLabel` | Verification code |
+| `codeInputPlaceholder` | Enter your verification code |
+| `verifyBtn` | Verify |
+| `backBtn` | Go back |
+
+See [Localization](/guides/localization).
+
+## Accessibility
+
+- The code field is an [Input Field](/components/input-field) with a label, announced by screen readers. The buttons are [Buttons](/components/button), focusable with tab and activated with enter and space.
+- The code field offers the `oneTimeCode` autofill hint, so the platform can fill in a code it received.
+
+## Related
+
+- [Register](/building-blocks/register), the step before.
+- [Pin Code](/components/pin-code) to enter a code digit by digit in a screen of your own.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

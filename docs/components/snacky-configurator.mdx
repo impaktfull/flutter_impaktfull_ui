@@ -1,0 +1,87 @@
+---
+title: Snacky Configurator
+description: ImpaktfullUiSnackyConfigurator, shows the snacks (toasts) of the snacky package as notifications in the style of the theme.
+---
+
+`ImpaktfullUiSnackyConfigurator` shows the snacks of the [snacky](https://pub.dev/packages/snacky) package: short messages at the top of the app, like "Saved". Every snack is rendered as an [`ImpaktfullUiNotification`](/components/notification). [`ImpaktfullUiApp`](/components/app) already adds it, so you only show snacks.
+
+![A success snack on a phone](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/snacky/goldens/macos/impaktfull_ui_snacky_mobile.png)
+
+## Usage
+
+impaktfull_ui exports snacky. Show a snack with the `SnackyController`:
+
+```dart
+SnackyController.instance.showMessage(
+  (context) => const Snacky(
+    title: 'Saved',
+    subtitle: 'Your changes are saved',
+    type: SnackyType.success,
+    canBeClosed: true,
+  ),
+);
+```
+
+`SnackyType.success`, `error`, `warning`, `info` and `branded` map to the [notification types](/components/notification) with the same name.
+
+The place of a snack follows the width of the window:
+
+| Window width | Snack |
+| ------------ | ----- |
+| Up to 600 | At the top, the full width |
+| 600 to 900 | In the top end corner, at most 300 wide |
+| From 900 | In the top end corner, a third of the width, at most 600 wide |
+
+Use `ImpaktfullUiSnackyConfigurator` yourself only for an app without `ImpaktfullUiApp`. Configure it through the `snackyController`, `snackyUseNavigationObserver` and `snackyBuilder` of `ImpaktfullUiApp` otherwise.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `app` | `Widget` | **Required.** The app, the snacks are shown above it |
+| `snackyController` | `SnackyController?` | The controller of the snacks. Defaults to `SnackyController.instance` |
+| `snackyBuilder` | `SnackyBuilder?` | Renders a snack. Wins over the `snackyBuilder` of the theme |
+| `locale` | `Locale?` | Sets the text direction of the snacks: right-to-left for a right-to-left language. Without it, the direction of the tree is used |
+| `theme` | `ImpaktfullUiSnackyConfiguratorTheme?` | Overrides the theme of the app for the snacks |
+
+`ImpaktfullUiSnackyConfigurator.maybeSnackyControllerOf(context)` returns the controller of the closest configurator (or `ImpaktfullUiApp`), or `null` when there is none.
+
+## Theming
+
+`ImpaktfullUiSnackyConfiguratorTheme` is `theme.components.snackyConfigurator`. Read it with `ImpaktfullUiSnackyConfiguratorTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `background`, `border`, `brand`, `error`, `info`, `warning`, `success` |
+| `dimens` | `borderRadius`, `margin` (the space between a snack and the edge of the window, default: 16 on every side) |
+| `assets` | `close`, `chevronRight`, `success`, `error`, `warning`, `info`, `branded` |
+| `snackyBuilder` | A function of the theme that returns the `SnackyBuilder` of a theme that draws a snack its own way. `null` (the default) renders an `ImpaktfullUiNotification` |
+
+The default snack is an `ImpaktfullUiNotification`, so its colours, text styles and icons come from the theme of [Notification](/components/notification).
+
+Pass a top level or a static function as `snackyBuilder`: a closure written inline is a new object on every build, which makes the theme unequal to itself and rebuilds everything that reads it.
+
+```dart
+SnackyBuilder buildSnacky(ImpaktfullUiSnackyConfiguratorTheme theme) =>
+    MySnackyBuilder(theme: theme);
+
+final theme = base.copyWith(
+  components: base.components.copyWith(
+    snackyConfigurator:
+        base.components.snackyConfigurator.copyWith(snackyBuilder: buildSnacky),
+  ),
+);
+```
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- A snack with `canBeClosed` has a close button that works with tab, enter and space.
+- The snacks follow the text direction of the `locale`: they sit in the top left corner in a right-to-left layout.
+
+## Related
+
+- [Notification](/components/notification), the widget every snack is rendered with.
+- [App](/components/app)
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

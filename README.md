@@ -6,6 +6,9 @@ A UI library of impaktfull.
 [![test](https://github.com/impaktfull/flutter_impaktfull_ui/actions/workflows/test.yaml/badge.svg)](https://github.com/impaktfull/flutter_impaktfull_ui/actions/workflows/test.yaml/badge.svg)
 [![publish to github pages](https://github.com/impaktfull/flutter_impaktfull_ui/actions/workflows/publish_to_githubpages.yaml/badge.svg)](https://github.com/impaktfull/flutter_impaktfull_ui/actions/workflows/publish_to_githubpages.yaml/badge.svg)
 [![live_demo](https://img.shields.io/badge/Live%20Demo-Available-7D64F2)](https://example.impaktfull-ui.opensource.impaktfull.com)
+[![docs](https://img.shields.io/badge/docs-docs.page-7D64F2)](https://docs.page/impaktfull/flutter_impaktfull_ui)
+
+**Full documentation lives at [docs.page/impaktfull/flutter_impaktfull_ui](https://docs.page/impaktfull/flutter_impaktfull_ui)**: a [Quick Start](https://docs.page/impaktfull/flutter_impaktfull_ui/getting-started), a page per component with its parameters and theme tokens, [theming](https://docs.page/impaktfull/flutter_impaktfull_ui/theming), [accessibility](https://docs.page/impaktfull/flutter_impaktfull_ui/guides/accessibility) and [localization](https://docs.page/impaktfull/flutter_impaktfull_ui/guides/localization).
 
 ## Disclaimer
 
@@ -456,7 +459,7 @@ ImpaktfullUiApp(
 );
 ```
 
-They are not ports and not affiliated with those design systems: what a theme can and cannot reach is in [doc/design-system-themes.md](doc/design-system-themes.md), together with the token tables.
+They are not ports and not affiliated with those design systems: what a theme can and cannot reach is in [Design system themes](https://docs.page/impaktfull/flutter_impaktfull_ui/theming/design-system-themes), together with the token tables.
 
 An app whose web app is built on shadcn/ui passes the tokens of its own shadcn/ui theme, the CSS variables of its `globals.css`, and gets the same palette, radius and fonts:
 
@@ -803,6 +806,7 @@ These icons can be overriden in the theme itself. By adding your own IconData.
 - arrowRight
 - arrowUp
 - arrowDown
+- backspace
 - check
 - checkCircle
 - chevronDown
@@ -811,14 +815,19 @@ These icons can be overriden in the theme itself. By adding your own IconData.
 - chevronUp
 - circle
 - close
+- closeCircle
+- cloudUpload
 - confetti
 - copy
 - delete
 - dot
+- cloudDownload
 - edit
 - error
+- file
 - home
 - info
+- leaf
 - lineVertical
 - list
 - logout
@@ -830,6 +839,7 @@ These icons can be overriden in the theme itself. By adding your own IconData.
 - refresh
 - search
 - settings
+- share
 - success
 - user
 - warning
