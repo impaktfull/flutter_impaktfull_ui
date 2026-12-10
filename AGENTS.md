@@ -117,7 +117,7 @@ A theme is a value: an app that builds its theme again with the same tokens gets
 
 ## Accessibility
 
-Every component must work with screen readers, keyboards and the "reduce motion" setting (see the README "Accessibility" section and the Accessibility step in the [Create a Component](.claude/skills/create_component/SKILL.md) skill):
+Every component must work with screen readers, keyboards and the "reduce motion" setting (see the [Accessibility](docs/guides/accessibility.mdx) guide of the docs and the Accessibility step in the [Create a Component](.claude/skills/create_component/SKILL.md) skill):
 
 - A new interactive component has semantics (role, state, label), is focusable and activatable with enter and space, and has a semantics test in `test/src/accessibility/` (or next to its other tests).
 - Every animation duration goes through `ImpaktfullUiAnimationUtil.duration(context, duration)`; endless decorative animations do not run when `ImpaktfullUiAnimationUtil.reduceMotion(context)` is true.

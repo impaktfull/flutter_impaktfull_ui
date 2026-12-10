@@ -110,8 +110,8 @@ defaults with the neutral tokens (`canvas`, `card`, `card2`, `border`,
 `shadow`, `text`, `tertiary`, `textTertiary`) moved to the other end of the
 same grey scale; the given `primary`, `accent` and `secondary` and the
 semantic colors stay the same. Every token stays overridable, and the table
-with both values is in the doc comment of `withMinimalChanges` and in the
-README.
+with both values is in the doc comment of `withMinimalChanges` and in
+`docs/theming/light-and-dark.mdx`.
 
 `ImpaktfullUiTheme.getDefault()` and `ImpaktfullUiTheme.getDefaultDark()` are
 the impaktfull branding of impaktfull.com for both. They are built in

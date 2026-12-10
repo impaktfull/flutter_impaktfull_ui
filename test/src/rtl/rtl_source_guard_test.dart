@@ -136,8 +136,8 @@ void main() {
     expect(
       violations,
       isEmpty,
-      reason: 'Components must work in right-to-left layouts (see README, '
-          '"Right-to-left"). Use the directional (start/end) API, or add a '
+      reason: 'Components must work in right-to-left layouts (see '
+          'docs/guides/right-to-left.mdx). Use the directional (start/end) API, or add a '
           '`// $_ignoreMarker: <reason>` comment when the physical side is '
           'intended.\n${violations.join('\n')}',
     );
