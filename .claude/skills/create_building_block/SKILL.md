@@ -223,5 +223,5 @@ endBuilder: (context) {
 - [ ] Create library item
 - [ ] Register in building block library
 - [ ] Add to README.md Building Blocks section
-- [ ] Write `docs/building-blocks/<kebab-name>.mdx` and add it to `docs.json`, with a screenshot in `test/src/docs/screenshots/`
+- [ ] Write `docs/building-blocks/<kebab-name>.mdx` and add it to `docs.json` and `docs/building-blocks/index.mdx`, with a screenshot in `test/src/docs/screenshots/`
 - [ ] Run `./tool/format.sh && ./tool/analyze.sh`

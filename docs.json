@@ -29,9 +29,37 @@
       "href": "https://github.com/impaktfull/flutter_impaktfull_ui"
     }
   ],
+  "tabs": [
+    {
+      "id": "docs",
+      "title": "Get started",
+      "href": "/"
+    },
+    {
+      "id": "components",
+      "title": "Components",
+      "href": "/components"
+    },
+    {
+      "id": "building-blocks",
+      "title": "Building blocks",
+      "href": "/building-blocks"
+    },
+    {
+      "id": "theming",
+      "title": "Theming",
+      "href": "/theming"
+    },
+    {
+      "id": "guides",
+      "title": "Guides",
+      "href": "/guides/accessibility"
+    }
+  ],
   "sidebar": [
     {
       "group": "Getting Started",
+      "tab": "docs",
       "pages": [
         {
           "title": "📖 Overview",
@@ -56,102 +84,28 @@
       ]
     },
     {
-      "group": "Theming",
+      "group": "Legal",
+      "tab": "docs",
       "pages": [
         {
-          "title": "🎨 How theming works",
-          "href": "/theming"
-        },
-        {
-          "title": "🧱 Base tokens",
-          "href": "/theming/base-tokens"
-        },
-        {
-          "title": "🎛️ Component tokens",
-          "href": "/theming/component-tokens"
-        },
-        {
-          "title": "🌗 Light and dark",
-          "href": "/theming/light-and-dark"
-        },
-        {
-          "title": "🧩 Design system themes",
-          "href": "/theming/design-system-themes"
-        },
-        {
-          "title": "🔤 Fonts, images and icons",
-          "href": "/theming/fonts-images-and-icons"
-        },
-        {
-          "title": "🔁 Overriding components",
-          "href": "/theming/overriding-components"
+          "title": "📝 License",
+          "href": "/license"
         }
       ]
     },
     {
-      "group": "Guides",
+      "group": "🧩 Components",
+      "tab": "components",
       "pages": [
         {
-          "title": "♿ Accessibility",
-          "href": "/guides/accessibility"
-        },
-        {
-          "title": "🌐 Localization",
-          "href": "/guides/localization"
-        },
-        {
-          "title": "📅 Dates, times and numbers",
-          "href": "/guides/dates-times-and-numbers"
-        },
-        {
-          "title": "↔️ Right-to-left",
-          "href": "/guides/right-to-left"
-        },
-        {
-          "title": "📂 Files on every platform",
-          "href": "/guides/files"
-        },
-        {
-          "title": "🤖 Coding agents",
-          "href": "/guides/coding-agents"
+          "title": "📖 Overview",
+          "href": "/components"
         }
       ]
     },
     {
-      "group": "🏗️ Building blocks",
-      "pages": [
-        {
-          "title": "Overview",
-          "href": "/building-blocks"
-        },
-        {
-          "title": "Forget Password",
-          "href": "/building-blocks/forget-password"
-        },
-        {
-          "title": "Licenses",
-          "href": "/building-blocks/licenses"
-        },
-        {
-          "title": "Login",
-          "href": "/building-blocks/login"
-        },
-        {
-          "title": "Not Found",
-          "href": "/building-blocks/not-found"
-        },
-        {
-          "title": "Register",
-          "href": "/building-blocks/register"
-        },
-        {
-          "title": "Verify Register Code",
-          "href": "/building-blocks/verify-register-code"
-        }
-      ]
-    },
-    {
-      "group": "📱 Components: App & screens",
+      "group": "📱 App & screens",
+      "tab": "components",
       "pages": [
         {
           "title": "App",
@@ -204,7 +158,8 @@
       ]
     },
     {
-      "group": "📐 Components: Layout",
+      "group": "📐 Layout",
+      "tab": "components",
       "pages": [
         {
           "title": "Auto Layout",
@@ -265,7 +220,8 @@
       ]
     },
     {
-      "group": "🧭 Components: Navigation",
+      "group": "🧭 Navigation",
+      "tab": "components",
       "pages": [
         {
           "title": "Nav Bar",
@@ -314,7 +270,8 @@
       ]
     },
     {
-      "group": "🔘 Components: Buttons",
+      "group": "🔘 Buttons",
+      "tab": "components",
       "pages": [
         {
           "title": "Button",
@@ -343,7 +300,8 @@
       ]
     },
     {
-      "group": "✍️ Components: Inputs & forms",
+      "group": "✍️ Inputs & forms",
+      "tab": "components",
       "pages": [
         {
           "title": "Input Field",
@@ -456,7 +414,8 @@
       ]
     },
     {
-      "group": "📊 Components: Data display",
+      "group": "📊 Data display",
+      "tab": "components",
       "pages": [
         {
           "title": "List Item",
@@ -525,7 +484,8 @@
       ]
     },
     {
-      "group": "🖼️ Components: Media",
+      "group": "🖼️ Media",
+      "tab": "components",
       "pages": [
         {
           "title": "Asset Widget",
@@ -554,7 +514,8 @@
       ]
     },
     {
-      "group": "💬 Components: Feedback & overlays",
+      "group": "💬 Feedback & overlays",
+      "tab": "components",
       "pages": [
         {
           "title": "Notification",
@@ -603,7 +564,8 @@
       ]
     },
     {
-      "group": "👆 Components: Interaction",
+      "group": "👆 Interaction",
+      "tab": "components",
       "pages": [
         {
           "title": "Touch Feedback",
@@ -628,11 +590,100 @@
       ]
     },
     {
-      "group": "Legal",
+      "group": "🏗️ Building blocks",
+      "tab": "building-blocks",
       "pages": [
         {
-          "title": "📝 License",
-          "href": "/license"
+          "title": "Overview",
+          "href": "/building-blocks"
+        },
+        {
+          "title": "Forget Password",
+          "href": "/building-blocks/forget-password"
+        },
+        {
+          "title": "Licenses",
+          "href": "/building-blocks/licenses"
+        },
+        {
+          "title": "Login",
+          "href": "/building-blocks/login"
+        },
+        {
+          "title": "Not Found",
+          "href": "/building-blocks/not-found"
+        },
+        {
+          "title": "Register",
+          "href": "/building-blocks/register"
+        },
+        {
+          "title": "Verify Register Code",
+          "href": "/building-blocks/verify-register-code"
+        }
+      ]
+    },
+    {
+      "group": "Theming",
+      "tab": "theming",
+      "pages": [
+        {
+          "title": "🎨 How theming works",
+          "href": "/theming"
+        },
+        {
+          "title": "🧱 Base tokens",
+          "href": "/theming/base-tokens"
+        },
+        {
+          "title": "🎛️ Component tokens",
+          "href": "/theming/component-tokens"
+        },
+        {
+          "title": "🌗 Light and dark",
+          "href": "/theming/light-and-dark"
+        },
+        {
+          "title": "🧩 Design system themes",
+          "href": "/theming/design-system-themes"
+        },
+        {
+          "title": "🔤 Fonts, images and icons",
+          "href": "/theming/fonts-images-and-icons"
+        },
+        {
+          "title": "🔁 Overriding components",
+          "href": "/theming/overriding-components"
+        }
+      ]
+    },
+    {
+      "group": "Guides",
+      "tab": "guides",
+      "pages": [
+        {
+          "title": "♿ Accessibility",
+          "href": "/guides/accessibility"
+        },
+        {
+          "title": "🌐 Localization",
+          "href": "/guides/localization"
+        },
+        {
+          "title": "📅 Dates, times and numbers",
+          "href": "/guides/dates-times-and-numbers"
+        },
+        {
+          "title": "↔️ Right-to-left",
+          "href": "/guides/right-to-left"
+        },
+        {
+          "title": "📂 Files on every platform",
+          "href": "/guides/files"
+        },
+        {
+          "title": "🤖 Coding agents",
+          "href": "/guides/coding-agents"
         }
       ]
     }

@@ -1,0 +1,165 @@
+---
+title: Components
+description: Every component of impaktfull_ui by category, prefixed with ImpaktfullUi, each themeable, accessible and on every platform.
+---
+
+A component is a widget of impaktfull_ui: a button, an input field, a table, a modal. Its name starts with `ImpaktfullUi`, e.g. `ImpaktfullUiButton`.
+
+- **Themed.** Every component reads its colours, sizes and durations from `theme.components.<name>` of the theme of the app (see [Component tokens](/theming/component-tokens)), and takes a `theme:` to change one widget only.
+- **Accessible.** Components have semantics for screen readers, work with the keyboard and follow the reduce motion setting of the platform (see [Accessibility](/guides/accessibility)).
+- **On every platform.** Android, iOS, macOS, Windows, Linux and the web, with right-to-left support (see [Platform support](/platform-support)).
+
+Every page shows the component in light and dark, how to use it, every parameter and its theme tokens. Try them all in the [catalog of the live demo](https://example.impaktfull-ui.opensource.impaktfull.com/#/catalog), with a playground per component.
+
+## 📱 App & screens
+
+| Component | What it is |
+| --------- | ---------- |
+| [App](/components/app) | The root widget of an app that sets the theme, the dark theme, the localizations, the snacks and the component overrides. |
+| [Screen](/components/screen) | A screen with a nav bar, a drawer, a floating action button and a bottom child. |
+| [Adaptive Screen](/components/adaptive-screen) | A screen with an adaptive nav bar and a builder per screen size. |
+| [Adaptive Safe Area](/components/adaptive-safe-area) | A SafeArea with start and end sides and room for the title bar of a macOS window. |
+| [Unified Screen Layout](/components/unified-screen-layout) | A layout with a centered column of limited width and optional parts above, below and next to it. |
+| [Master Detail](/components/master-detail) | A list with its detail next to it on big screens and on top of it on small screens. |
+| [Adaptive Page Route](/components/adaptive-page-route) | A page route without a transition on desktop and with the Material transition everywhere else. |
+| [Desktop Page Route](/components/desktop-page-route) | A page route that shows the new screen at once, without a transition. |
+| [Status Bar](/components/status-bar) | Sets the colour of the icons and the text of the system status bar for the screen below it. |
+| [Introduction](/components/introduction) | An onboarding flow with a page per step, a page indicator, a skip, a next and a done button. |
+| [Snacky Configurator](/components/snacky-configurator) | Shows the snacks (toasts) of the snacky package as notifications in the style of the theme. |
+| [Theme](/components/theme) | The theme of the app, and the widgets that provide it and read it (`ImpaktfullUiThemeConfigurator`, `ImpaktfullUiThemeBuilder`). |
+
+## 📐 Layout
+
+| Component | What it is |
+| --------- | ---------- |
+| [Auto Layout](/components/auto-layout) | A row or column with a fixed spacing between its children, that can wrap. |
+| [Container](/components/container) | A box with a colour, border, rounded corners, shadow, padding and margin that clips its child. |
+| [Card](/components/card) | A surface with the background, border, rounded corners and shadow of the theme, optionally tappable. |
+| [Divider](/components/divider) | A thin horizontal or vertical line in the border colour of the theme. |
+| [Separated Column](/components/separated-column) | A column of children with a divider between them, on a background with an optional title. |
+| [Wrap](/components/wrap) | A horizontal wrap with a spacing between children and between runs. |
+| [Grid View](/components/grid-view) | A scrollable grid with a loading state, an empty placeholder and pull to refresh. |
+| [List View](/components/list-view) | A scrollable list with spacing or separators, a loading state, an empty placeholder and pull to refresh. |
+| [Fluid Padding](/components/fluid-padding) | A horizontal padding that grows with the screen width, per breakpoint. |
+| [Clamped Fractionally Sized Box](/components/clamped-fractionally-sized-box) | A box that takes a fraction of the available width, clamped between a minimum and a maximum. |
+| [Responsive Layout](/components/responsive-layout) | Shows another widget for small, medium, large and extra large screens. |
+| [Responsive Row](/components/responsive-row) | Lays out its children in rows with a number of columns per screen size. |
+| [Section Title](/components/section-title) | The title of a section with an optional overline, subtitle and actions. |
+| [Cms Header](/components/cms-header) | The header of a CMS screen with a title, subtitle, badge, back or drawer button, actions and a bottom child. |
+
+## 🧭 Navigation
+
+| Component | What it is |
+| --------- | ---------- |
+| [Nav Bar](/components/nav-bar) | The bar at the top of a screen with a title, a subtitle, a badge, a back or menu button and actions. |
+| [Adaptive Nav Bar](/components/adaptive-nav-bar) | A header that is a nav bar with icon buttons on small screens and a header with buttons on bigger ones. |
+| [Bottom Navigation](/components/bottom-navigation) | The bar at the bottom of an app with an item per main section, each with an icon, a title and a badge. |
+| [Sidebar Navigation](/components/sidebar-navigation) | The navigation at the side of a tablet or desktop app, with a logo, items, sub items, a footer and a secondary column. |
+| [Tab Bar](/components/tab-bar) | A row of tabs driven by a TabController, with a marker under the selected tab. |
+| [Horizontal Tab](/components/horizontal-tab) | A scrolling row of tabs with an optional badge, that selects a value. |
+| [Pagination](/components/pagination) | A previous and a next button with the current page between them. |
+| [Breadcrumbs](/components/breadcrumbs) | The path to the current page, with a link to every page above it. |
+| [Stepper](/components/stepper) | Shows the progress through the steps of a flow, as bars or as icons, with an optional title per step. |
+| [Bottom Actions](/components/bottom-actions) | A bar at the bottom of a screen with the main actions, stacked under each other. |
+| [Command Menu](/components/command-menu) | A search window that opens with a keyboard shortcut or a button above the whole app. |
+
+## 🔘 Buttons
+
+| Component | What it is |
+| --------- | ---------- |
+| [Button](/components/button) | A button with a title, leading and trailing assets, eleven types, five sizes and a loading state. |
+| [Button Group](/components/button-group) | Buttons joined into one bar with a shared border and dividers. |
+| [Icon Button](/components/icon-button) | A round button with only an icon, an optional border, background and notification badge. |
+| [Floating Action Button](/components/floating-action-button) | The main action of a screen that floats above the content, with an icon and an optional title that expands. |
+| [Segmented Control](/components/segmented-control) | A row of equal-width segments to pick one value, with an animated indicator. |
+| [Chip](/components/chip) | A selectable pill for filters and for picking one or more options. |
+
+## ✍️ Inputs & forms
+
+| Component | What it is |
+| --------- | ---------- |
+| [Input Field](/components/input-field) | A text field with a label, a placeholder, a hint, an error, a validator and actions, that also works as a field that opens a picker. |
+| [Auto Complete](/components/auto-complete) | An input field that searches while the user types and shows the results in an overlay under the field. |
+| [Tag Input Field](/components/tag-input-field) | An input field where what the user types becomes tags, with suggestions. |
+| [Number Input](/components/number-input) | A number field with a minus and a plus button, an optional minimum, maximum and step. |
+| [Pin Code](/components/pin-code) | A number pad with a row of dots that shows how many digits of a pin code are entered. |
+| [Password Strength Indicator](/components/password-strength-indicator) | A row of bars that shows the strength of a password, with the requirements it meets and misses. |
+| [Checkbox](/components/checkbox) | A checkbox that is checked or unchecked, with an indeterminate variant for a third, mixed state. |
+| [Checkbox List Item](/components/checkbox-list-item) | A list item with a title, an optional subtitle and leading icon, and a checkbox at the end. |
+| [Radio Button](/components/radio-button) | A radio button that selects one value out of a group. |
+| [Radio Button List Item](/components/radio-button-list-item) | A list item with a title, an optional subtitle and leading icon, and a radio button at the end. |
+| [Switch](/components/switch) | A switch that turns a setting on or off. |
+| [Switch List Item](/components/switch-list-item) | A list item with a title, an optional subtitle and leading icon, and a switch at the end. |
+| [Selectable List Item](/components/selectable-list-item) | A list item that shows a check mark at the end when it is selected. |
+| [Slider](/components/slider) | A slider to pick a value between a minimum and a maximum, with an optional legend. |
+| [Range Slider](/components/range-slider) | A slider with two thumbs to pick a range between a minimum and a maximum. |
+| [Rating](/components/rating) | Stars to give or show a rating, with half stars. |
+| [Dropdown](/components/dropdown) | A button that opens a menu with your own content or a list of items below it. |
+| [Option Selector](/components/option-selector) | A list of options to pick one from, shown in a modal or a screen with ImpaktfullUiOptionSelector.show. |
+| [Color Input Field](/components/color-input-field) | A hex colour field with a swatch that can open a colour picker in a modal. |
+| [Color Picker](/components/color-picker) | Picks a colour from a row of swatches or from a vertical gradient. |
+| [Date Input Field](/components/date-input-field) | A field that shows a date and opens a date picker in a modal when it is tapped. |
+| [Date Picker](/components/date-picker) | A calendar to pick one date or a range of dates, inline or in a modal. |
+| [Date Time Picker](/components/date-time-picker) | A date picker with a time picker below it, inline or in a modal. |
+| [Time Picker](/components/time-picker) | Two fields to type the hours and minutes of a time, with an AM/PM toggle in the 12-hour format. |
+| [File Picker](/components/file-picker) | An upload area that shows a picked file with its size, upload progress, a retry and a delete action. |
+| [Virtual Keyboard](/components/virtual-keyboard) | An on-screen keyboard with its own input line, for kiosks and devices without a system keyboard. |
+| [Wysiwyg](/components/wysiwyg) | A Markdown editor with formatting actions and a preview. |
+
+## 📊 Data display
+
+| Component | What it is |
+| --------- | ---------- |
+| [List Item](/components/list-item) | A row with a title, a subtitle, a leading and a trailing asset, that shows a chevron when it can be tapped. |
+| [Table](/components/table) | A table with a header, rows of text, badge, checkbox or custom cells, a loading state and horizontal scrolling. |
+| [Avatar](/components/avatar) | A profile picture from a URL with a placeholder icon while it loads or when there is none. |
+| [Badge](/components/badge) | A small label with a type colour, three sizes, leading and trailing widgets and an optional close button. |
+| [Notification Badge](/components/notification-badge) | A dot or a count in a corner of an icon, an avatar or any other widget. |
+| [Metric](/components/metric) | A card with a title, a large value, an optional trend and actions, for a dashboard. |
+| [Line Chart](/components/line-chart) | A chart of one or more lines, straight or curved, with an optional gradient below them. |
+| [Bar Chart](/components/bar-chart) | Vertical bars for categories with one or more series, grouped or stacked, with a legend, a tooltip and an announcement per bar. |
+| [Pie Chart](/components/pie-chart) | The parts of a whole as segments of a pie or a donut, with a title in the middle, a legend, a tooltip and an announcement per segment. |
+| [Calendar](/components/calendar) | A calendar of events as a week view with hours or as a list of upcoming events per day. |
+| [Markdown](/components/markdown) | Renders a Markdown text with the headings, paragraphs, lists, links, code and images of the theme. |
+| [Kbd](/components/kbd) | A keyboard shortcut shown as small keycaps. |
+| [Tooltip](/components/tooltip) | A short message that appears on hover, long press or tap, in the colours of the theme. |
+| [Accordion](/components/accordion) | A header with a title and a chevron that expands and collapses the content below it. |
+| [Chat](/components/chat) | A list of chat messages with date labels, avatars in a group chat and a typing indicator. |
+| [Placeholder](/components/placeholder) | An empty state with an illustration, a title, a subtitle and actions. |
+
+## 🖼️ Media
+
+| Component | What it is |
+| --------- | ---------- |
+| [Asset Widget](/components/asset-widget) | Shows an ImpaktfullUiAsset, an icon, SVG, image, Lottie or Rive animation or network image, with one API. |
+| [Network Image](/components/network-image) | An image loaded from a url, with an alt text and a fallback when it can not be loaded. |
+| [Gallery](/components/gallery) | A grid of images that opens a full screen view to swipe and zoom through them. |
+| [Carousel](/components/carousel) | Swipeable pages with indicator dots and optional autoplay. |
+| [Image Crop](/components/image-crop) | Lets the user move and zoom an image behind a square or circle crop area and returns the cropped image. |
+| [Confetti](/components/confetti) | Falling confetti, snow or leaves drawn over the content to celebrate. |
+
+## 💬 Feedback & overlays
+
+| Component | What it is |
+| --------- | ---------- |
+| [Notification](/components/notification) | An alert with an icon, a title and a subtitle in five types, inline or as a snack with ImpaktfullUiNotification.show. |
+| [Modal](/components/modal) | A dialog with a header, content and actions, shown on top of the screen with ImpaktfullUiModal.show. |
+| [Bottom Sheet](/components/bottom-sheet) | A sheet with a title, content and actions that slides up from the bottom with ImpaktfullUiBottomSheet.show. |
+| [Popover](/components/popover) | A floating card with your own content next to the widget it belongs to. |
+| [Context Menu](/components/context-menu) | A menu of actions on a right click or a long press, where the pointer is. |
+| [Action Menu](/components/action-menu) | A button that opens a menu of actions, like a "more" button with Edit, Duplicate and Delete. |
+| [Loading Indicator](/components/loading-indicator) | A spinner for work of unknown length, circular or a Lottie animation of the theme. |
+| [Progress Indicator](/components/progress-indicator) | The progress of a task as a line, a circle or a half circle, with an optional percentage. |
+| [Skeleton](/components/skeleton) | A shimmering box or circle in the shape of content that is still loading. |
+| [Loading Error Data](/components/loading-error-data) | Switches between a loading indicator, an error, an empty state and the content of a screen. |
+| [Refresh Indicator](/components/refresh-indicator) | Pull to refresh for a scrollable list, in the colours of the theme. |
+
+## 👆 Interaction
+
+| Component | What it is |
+| --------- | ---------- |
+| [Touch Feedback](/components/touch-feedback) | The tap, hover, focus and pressed feedback that every interactive component of impaktfull_ui is built on. |
+| [Touch Feedback Sequence](/components/touch-feedback-sequence) | Calls onTap only after its child is tapped a number of times in a row. |
+| [Hover Feedback](/components/hover-feedback) | Builds its child with whether a mouse pointer hovers over it. |
+| [Focus Feedback](/components/focus-feedback) | Draws the focus ring of the theme around its child. |
+| [Morse Code Touch Feedback](/components/morse-code-touch-feedback) | Calls onTap only after its child is tapped as the morse code of a text. |

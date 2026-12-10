@@ -101,6 +101,55 @@ void main() {
         reason: 'add these pages to the sidebar in docs.json');
   });
 
+  // docs.page shows the tabs as a bar at the top and the sidebar of the
+  // selected tab only: a group without a tab would be shown on none.
+  test('every group of the sidebar is in a tab', () {
+    final tabs = {
+      for (final tab in docsJson['tabs'] as List<dynamic>)
+        (tab as Map<String, dynamic>)['id'] as String: tab['href'] as String,
+    };
+    final groups =
+        (docsJson['sidebar'] as List<dynamic>).cast<Map<String, dynamic>>();
+    final withoutTab = groups
+        .where((group) => !tabs.containsKey(group['tab']))
+        .map((group) => group['group']);
+    expect(withoutTab, isEmpty,
+        reason: 'give these groups a "tab" of docs.json: ${tabs.keys}');
+    for (final MapEntry(key: id, value: href) in tabs.entries) {
+      final hrefsOfTab = [
+        for (final group in groups.where((group) => group['tab'] == id))
+          for (final page
+              in (group['pages'] as List).cast<Map<String, dynamic>>())
+            page['href'],
+      ];
+      expect(hrefsOfTab, contains(href),
+          reason: 'the tab "$id" opens $href, a page in one of its groups');
+    }
+  });
+
+  // The first page of the Components and the Building blocks tab lists every
+  // page of its tab.
+  for (final (tab, overview) in [
+    ('components', '/components'),
+    ('building-blocks', '/building-blocks'),
+  ]) {
+    test('$overview links to every page of its tab', () {
+      final content = _pageFile(overview)!.readAsStringSync();
+      final missing = [
+        for (final group in (docsJson['sidebar'] as List<dynamic>)
+            .cast<Map<String, dynamic>>()
+            .where((group) => group['tab'] == tab))
+          for (final page
+              in (group['pages'] as List).cast<Map<String, dynamic>>())
+            if (page['href'] != overview &&
+                !content.contains('](${page['href']})'))
+              page['href'],
+      ];
+      expect(missing, isEmpty,
+          reason: 'add a row for these pages to ${_pageFile(overview)!.path}');
+    });
+  }
+
   test('every component of the README has a page', () {
     final components =
         _readmeList(readme, '### Component List', 'ImpaktfullUi');
