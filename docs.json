@@ -545,6 +545,18 @@
           "href": "/components/bottom-sheet"
         },
         {
+          "title": "Popover",
+          "href": "/components/popover"
+        },
+        {
+          "title": "Context Menu",
+          "href": "/components/context-menu"
+        },
+        {
+          "title": "Action Menu",
+          "href": "/components/action-menu"
+        },
+        {
           "title": "Loading Indicator",
           "href": "/components/loading-indicator"
         },

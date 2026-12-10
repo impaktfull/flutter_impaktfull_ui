@@ -125,6 +125,7 @@ An agent without skills can read it from https://raw.githubusercontent.com/impak
 Components are always prefixed with `ImpaktfullUi` to avoid conflicts with other libraries.
 
 - ImpaktfullUiAccordion
+- ImpaktfullUiActionMenu
 - ImpaktfullUiAdaptiveNavBar
   - ImpaktfullUiAdaptiveNavBarActionItem
 - ImpaktfullUiAdaptivePageRoute
@@ -166,6 +167,7 @@ Components are always prefixed with `ImpaktfullUi` to avoid conflicts with other
   - ImpaktfullUiCommandMenuWindow
 - ImpaktfullUiConfetti
 - ImpaktfullUiContainer
+- ImpaktfullUiContextMenu
 - ImpaktfullUiDateInputField
 - ImpaktfullUiDatePicker
   - ImpaktfullUiDatePicker.range
@@ -212,6 +214,7 @@ Components are always prefixed with `ImpaktfullUi` to avoid conflicts with other
 - ImpaktfullUiPieChart
 - ImpaktfullUiPinCode
 - ImpaktfullUiPlaceholder
+- ImpaktfullUiPopover
 - ImpaktfullUiProgressIndicator
   - ImpaktfullUiCircleProgressIndicator
   - ImpaktfullUiHalfCircleProgressIndicator
@@ -647,10 +650,10 @@ The components work with screen readers (TalkBack, VoiceOver, NVDA, ...), keyboa
 #### Screen readers
 
 - Checkboxes, radio buttons and switches announce their state (`checked`, `mixed`, `toggled`, in a mutually exclusive group), whether they are enabled, and can be activated. In `ImpaktfullUiCheckboxListItem`, `ImpaktfullUiRadioButtonListItem`, `ImpaktfullUiSwitchListItem` and `ImpaktfullUiSelectableListItem` the whole row is one element with the title as label.
-- Buttons, navigation items (bottom navigation, tab bar, horizontal tabs, sidebar), segmented control segments, chips and tappable badges and avatars are buttons with a `selected` state where it applies. Tabs have the tab role. Accordions, sidebar groups and the dropdown button announce whether they are expanded.
+- Buttons, navigation items (bottom navigation, tab bar, horizontal tabs, sidebar), segmented control segments, chips and tappable badges and avatars are buttons with a `selected` state where it applies. Tabs have the tab role. Accordions, sidebar groups, the dropdown button, the target of a popover and the button of an action menu announce whether they are expanded. The menus of a context menu and an action menu have the menu role, their items the menu item role.
 - A stepper announces every step (`Step 2 of 4`) and which step is completed or current, pagination announces the page when it changes, a carousel the current slide, a progress indicator its value as a percentage, a slider its value with increase and decrease actions, a notification badge the amount (`3 notifications`).
 - Loading indicators announce `Loading`, skeletons and illustrations of placeholders are hidden. The error of `ImpaktfullUiLoadingErrorData` is announced when it appears.
-- Modals, bottom sheets and the command menu hide the screen behind them. The command menu and the dropdown can be dismissed by screen readers.
+- Modals, bottom sheets and the command menu hide the screen behind them. The command menu, the dropdown, popovers and menus can be dismissed by screen readers. A context menu offers a "Show menu" action on its child.
 - Icon-only buttons of the library have a tooltip, which screen readers announce.
 
 Add a label where only you know what something means:
@@ -671,11 +674,11 @@ The texts that are only announced (`Loading`, `3 notifications`, `Step 2 of 4`, 
 
 #### Keyboard
 
-Every interactive component can be focused with tab, shows a focus ring while navigating with a keyboard and is activated with enter or space. The slider changes with the arrow keys (left and right follow the reading direction) and goes to its minimum and maximum with home and end. The dropdown moves the focus into its items when it opens (arrow keys or tab to move, escape to close). The command menu keeps the focus in its window: tab and the arrow keys move between the input and the results, enter selects a result, escape closes it.
+Every interactive component can be focused with tab, shows a focus ring while navigating with a keyboard and is activated with enter or space. The slider changes with the arrow keys (left and right follow the reading direction) and goes to its minimum and maximum with home and end. The dropdown moves the focus into its items when it opens (arrow keys or tab to move, escape to close). A popover, a context menu and an action menu move the focus to their first item when they open and give it back when they close (escape closes them); in a menu the arrow keys move between the items. The context menu key and shift + F10 open a context menu. The command menu keeps the focus in its window: tab and the arrow keys move between the input and the results, enter selects a result, escape closes it.
 
 #### Reduce motion
 
-When the user turns on "Remove animations" (Android), "Reduce motion" (iOS, macOS) or turns off "Show animations" (Windows), `MediaQuery.disableAnimations` is true and the components do not animate: skeletons do not shimmer, confetti is not shown, carousels do not autoplay, and accordions, the sidebar, dropdowns, modals, bottom sheets, switches, the segmented control and progress indicators change without a transition. Use the same helper in your own widgets:
+When the user turns on "Remove animations" (Android), "Reduce motion" (iOS, macOS) or turns off "Show animations" (Windows), `MediaQuery.disableAnimations` is true and the components do not animate: skeletons do not shimmer, confetti is not shown, carousels do not autoplay, and accordions, the sidebar, dropdowns, popovers, menus, modals, bottom sheets, switches, the segmented control and progress indicators change without a transition. Use the same helper in your own widgets:
 
 ```dart
 AnimatedContainer(

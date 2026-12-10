@@ -1,0 +1,96 @@
+---
+title: Action Menu
+description: ImpaktfullUiActionMenu, a button that opens a menu of actions, like a "more" button with Edit, Duplicate and Delete.
+---
+
+`ImpaktfullUiActionMenu` is a button that opens a menu of actions: the "more" button at the end of a row or a card, with Edit, Duplicate and Delete. The menu is the same as the menu of a [context menu](/components/context-menu), with the same items.
+
+![ImpaktfullUiActionMenu in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/action-menu.png)
+
+## Usage
+
+```dart
+ImpaktfullUiActionMenu(
+  items: [
+    ImpaktfullUiMenuItem(title: 'Edit', onTap: _onEditTapped),
+    ImpaktfullUiMenuItem(title: 'Duplicate', onTap: _onDuplicateTapped),
+    const ImpaktfullUiMenuDivider(),
+    ImpaktfullUiMenuItem(
+      title: 'Delete',
+      isDestructive: true,
+      onTap: _onDeleteTapped,
+    ),
+  ],
+)
+```
+
+With your own button:
+
+```dart
+ImpaktfullUiActionMenu(
+  items: items,
+  alignment: ImpaktfullUiPopoverAlignment.start,
+  buttonBuilder: (context, controller) => ImpaktfullUiButton(
+    type: ImpaktfullUiButtonType.secondaryGrey,
+    title: 'Actions',
+    onTap: controller.toggle,
+  ),
+)
+```
+
+<Info>
+An [`ImpaktfullUiDropdown`](/components/dropdown) shows any content below a button, and is the component to pick a value. The action menu is for actions: it takes the items of a menu (icons, shortcuts, destructive and disabled items, dividers) and gives them the menu roles and keyboard navigation of a menu.
+</Info>
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `items` | `List<ImpaktfullUiMenuEntry>` | **Required.** The items and dividers of the menu, see [`ImpaktfullUiMenuItem`](/components/context-menu#impaktfulluimenuitem). Without an item the button is disabled |
+| `asset` | `ImpaktfullUiAsset?` | The icon of the default button. Defaults to `assets.more` of the theme |
+| `tooltip` | `String?` | The tooltip and semantics label of the default button. Defaults to `moreOptions` of the localizations |
+| `buttonBuilder` | `Widget Function(BuildContext, ImpaktfullUiPopoverController)?` | Builds your own button instead of the icon button: call `controller.toggle` when it is tapped |
+| `controller` | `ImpaktfullUiPopoverController?` | Opens and closes the menu from code, see [Popover](/components/popover#impaktfulluipopovercontroller) |
+| `alignment` | `ImpaktfullUiPopoverAlignment` | The edge of the button the menu is aligned to (default: `end`, so the menu opens towards the start) |
+| `localizations` | `ImpaktfullUiMenuLocalizations?` | Overrides the texts of the app for this action menu |
+| `menuTheme` | `ImpaktfullUiMenuTheme?` | Overrides the theme of the menu for this action menu |
+| `theme` | `ImpaktfullUiActionMenuTheme?` | Overrides the theme of the button for this action menu |
+
+## Theming
+
+`ImpaktfullUiActionMenuTheme` is `theme.components.actionMenu`. Read it with `ImpaktfullUiActionMenuTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `assets` | `more` |
+
+`more` is the icon of the default button: vertical dots on Android, horizontal dots everywhere else. The button itself is an [icon button](/components/icon-button) with the theme of the icon button.
+
+The menu uses `ImpaktfullUiMenuTheme` (`theme.components.menu`), which it shares with the [context menu](/components/context-menu#theming).
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+`ImpaktfullUiMenuLocalizations`:
+
+| Text | Default |
+| ---- | ------- |
+| `moreOptions` | `More options`, the tooltip and semantics label of the default button |
+| `showMenu` | `Show menu`, used by the [context menu](/components/context-menu#localization) |
+
+See [Localization](/guides/localization).
+
+## Accessibility
+
+- The default button has `moreOptions` as its tooltip and label, and announces whether the menu is open (expanded).
+- The menu has the `menu` role and its items the `menuItem` role, with their enabled state.
+- When the menu opens, the focus moves to its first item. The arrow keys move between the items, enter and space activate the focused item, escape closes the menu and gives the focus back to the button.
+- The fade and scale of the menu respect "reduce motion".
+
+## Related
+
+- [Context Menu](/components/context-menu) for the same menu on a right click or a long press.
+- [Popover](/components/popover) for your own content next to a widget.
+- [Dropdown](/components/dropdown) to pick a value below a button.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

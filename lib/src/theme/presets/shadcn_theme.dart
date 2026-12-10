@@ -567,6 +567,27 @@ abstract final class ImpaktfullUiShadcnTheme {
             minWidth: 128,
           ),
         ),
+        // `popover.tsx`: `w-72 rounded-md border p-4 shadow-md` with
+        // `sideOffset={4}`.
+        popover: components.popover.copyWith(
+          dimens: components.popover.dimens.copyWith(
+            maxWidth: 288,
+            padding: const EdgeInsets.all(16),
+            spacing: 4,
+          ),
+        ),
+        // `dropdown-menu.tsx` and `context-menu.tsx`: the menu of a dropdown,
+        // with items of `rounded-sm px-2 py-1.5 text-sm` and `gap-2`, and a
+        // separator of `-mx-1 my-1 h-px`.
+        menu: components.menu.copyWith(
+          dimens: components.menu.dimens.copyWith(
+            itemBorderRadius: BorderRadius.circular(radiusSmall),
+            itemPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+            itemSpacing: 8,
+            minWidth: 128,
+            padding: const EdgeInsets.all(4),
+          ),
+        ),
         // An item of that menu: `rounded-sm px-2 py-1.5 text-sm` with
         // `gap-2`, which is also what a list of this package looks like in
         // shadcn/ui.

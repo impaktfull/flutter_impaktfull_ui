@@ -582,6 +582,24 @@ abstract final class ImpaktfullUiAntDesignTheme {
             spacing: 4,
           ),
         ),
+        // A popover is `padding: 12px` at `borderRadiusLG`.
+        popover: components.popover.copyWith(
+          dimens: components.popover.dimens.copyWith(
+            borderRadius: BorderRadius.circular(borderRadiusLarge),
+            padding: const EdgeInsets.all(12),
+          ),
+        ),
+        // The menu of a dropdown (and of a context menu) is the dropdown menu
+        // above, with items of `padding: 5px 12px` at `borderRadiusSM`.
+        menu: components.menu.copyWith(
+          dimens: components.menu.dimens.copyWith(
+            borderRadius: BorderRadius.circular(borderRadiusLarge),
+            itemBorderRadius: BorderRadius.circular(borderRadiusSmall),
+            itemPadding:
+                const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+            padding: const EdgeInsets.all(4),
+          ),
+        ),
         simpleListItem: components.simpleListItem.copyWith(
           dimens: components.simpleListItem.dimens.copyWith(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),

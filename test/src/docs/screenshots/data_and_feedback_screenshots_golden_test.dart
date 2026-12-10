@@ -590,6 +590,163 @@ void main() {
   );
 
   docsScreenshot(
+    'popover',
+    size: const Size(320, 220),
+    alignment: Alignment.topCenter,
+    pumpBeforeTest: (tester) async {
+      await tester.pumpAndSettle();
+      for (final button
+          in find.byType(ImpaktfullUiButton).evaluate().toList()) {
+        await tester.tap(find.byWidget(button.widget));
+        await tester.pumpAndSettle();
+      }
+    },
+    builder: () => ImpaktfullUiPopover(
+      alignment: ImpaktfullUiPopoverAlignment.center,
+      semanticLabel: 'Filters',
+      targetBuilder: (context, controller) => ImpaktfullUiButton(
+        type: ImpaktfullUiButtonType.secondaryGrey,
+        title: 'Filters',
+        leadingAsset: const ImpaktfullUiAsset.icon(PhosphorIcons.funnel),
+        onTap: controller.toggle,
+      ),
+      builder: (context) {
+        final theme = ImpaktfullUiTheme.of(context);
+        return SizedBox(
+          width: 220,
+          child: ImpaktfullUiAutoLayout.vertical(
+            spacing: 12,
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Only show projects that changed this week.',
+                style: theme.textStyles.onCard.text.small,
+              ),
+              const ImpaktfullUiButton(
+                type: ImpaktfullUiButtonType.primary,
+                title: 'Apply',
+                fullWidth: true,
+                onTap: _noop,
+              ),
+            ],
+          ),
+        );
+      },
+    ),
+  );
+
+  docsScreenshot(
+    'context-menu',
+    size: const Size(320, 260),
+    alignment: Alignment.topCenter,
+    pumpBeforeTest: (tester) async {
+      await tester.pumpAndSettle();
+      // A long press (touch) opens it where the finger is, without the
+      // keyboard focus ring on its first item.
+      for (final menu
+          in find.byType(ImpaktfullUiContextMenu).evaluate().toList()) {
+        await tester.longPressAt(
+          tester.getTopLeft(find.byWidget(menu.widget)) + const Offset(96, 64),
+        );
+        await tester.pumpAndSettle();
+      }
+    },
+    builder: () => ImpaktfullUiContextMenu(
+      items: const [
+        ImpaktfullUiMenuItem(
+          title: 'Copy',
+          leading: ImpaktfullUiAsset.icon(PhosphorIcons.copy),
+          shortcut: 'Ctrl+C',
+          onTap: _noop,
+        ),
+        ImpaktfullUiMenuItem(
+          title: 'Rename',
+          leading: ImpaktfullUiAsset.icon(PhosphorIcons.pencilSimple),
+          shortcut: 'F2',
+          onTap: _noop,
+        ),
+        ImpaktfullUiMenuItem(
+          title: 'Move to',
+          leading: ImpaktfullUiAsset.icon(PhosphorIcons.folder),
+        ),
+        ImpaktfullUiMenuDivider(),
+        ImpaktfullUiMenuItem(
+          title: 'Delete',
+          leading: ImpaktfullUiAsset.icon(PhosphorIcons.trash),
+          shortcut: 'Del',
+          isDestructive: true,
+          onTap: _noop,
+        ),
+      ],
+      child: ImpaktfullUiCard(
+        child: Builder(
+          builder: (context) => SizedBox(
+            width: 272,
+            height: 40,
+            child: Align(
+              alignment: AlignmentDirectional.topStart,
+              child: Text(
+                'Website redesign.fig',
+                style:
+                    ImpaktfullUiTheme.of(context).textStyles.onCard.text.small,
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+
+  docsScreenshot(
+    'action-menu',
+    size: const Size(320, 210),
+    alignment: Alignment.topCenter,
+    pumpBeforeTest: (tester) async {
+      await tester.pumpAndSettle();
+      for (final button
+          in find.byType(ImpaktfullUiIconButton).evaluate().toList()) {
+        await tester.tap(find.byWidget(button.widget));
+        await tester.pumpAndSettle();
+      }
+    },
+    builder: () => Builder(
+      builder: (context) => Row(
+        children: [
+          Expanded(
+            child: Text(
+              'Quarterly report',
+              style:
+                  ImpaktfullUiTheme.of(context).textStyles.onCanvas.text.small,
+            ),
+          ),
+          const ImpaktfullUiActionMenu(
+            items: [
+              ImpaktfullUiMenuItem(
+                title: 'Edit',
+                leading: ImpaktfullUiAsset.icon(PhosphorIcons.pencilSimple),
+                onTap: _noop,
+              ),
+              ImpaktfullUiMenuItem(
+                title: 'Duplicate',
+                leading: ImpaktfullUiAsset.icon(PhosphorIcons.copy),
+                onTap: _noop,
+              ),
+              ImpaktfullUiMenuDivider(),
+              ImpaktfullUiMenuItem(
+                title: 'Delete',
+                leading: ImpaktfullUiAsset.icon(PhosphorIcons.trash),
+                isDestructive: true,
+                onTap: _noop,
+              ),
+            ],
+          ),
+        ],
+      ),
+    ),
+  );
+
+  docsScreenshot(
     'loading-indicator',
     size: const Size(200, 100),
     pumpBeforeTest: pumpNTimes(5, const Duration(milliseconds: 100)),
