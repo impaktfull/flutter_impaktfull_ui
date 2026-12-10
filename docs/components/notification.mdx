@@ -1,0 +1,130 @@
+---
+title: Notification
+description: ImpaktfullUiNotification, an alert with an icon, a title and a subtitle in five types, inline or as a snack with ImpaktfullUiNotification.show.
+---
+
+`ImpaktfullUiNotification` tells the user what happened: a saved change, a warning, an error. Put it inline in a screen as an alert, or show it as a snack on top of the app with `ImpaktfullUiNotification.show`.
+
+![ImpaktfullUiNotification in every type, with and without a subtitle and close button](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/notification/goldens/macos/impaktfull_ui_notification_types.png)
+
+## Usage
+
+As a snack, from anywhere in the app:
+
+```dart
+ImpaktfullUiNotification.show(
+  title: 'Profile saved',
+  subtitle: 'Your changes are visible to your team.',
+  type: ImpaktfullUiNotificationType.success,
+  context: context,
+)
+```
+
+Inline, in a screen:
+
+```dart
+ImpaktfullUiNotification(
+  type: ImpaktfullUiNotificationType.warning,
+  title: 'Your subscription ends in 3 days',
+  subtitle: 'Renew it to keep your projects.',
+  onTap: _onRenewTapped,
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String` | **Required.** The main text |
+| `subtitle` | `String?` | A second text below the title |
+| `type` | `ImpaktfullUiNotificationType` | The icon and colour (default: `success`), see [Types](#types) |
+| `onTap` | `VoidCallback?` | Called when the notification is tapped. Shows a chevron at the end when there is no close button |
+| `onCloseTapped` | `VoidCallback?` | Shows a close button at the end and is called when it is tapped |
+| `width` | `double?` | The width of the notification |
+| `alignment` | `ImpaktfullUiNotificationAlignment?` | Where the icon and the actions sit next to the text: `top`, `center` or `bottom`. `null` uses `dimens.alignment` of the theme |
+| `leadingWidgetBuilder` | `Widget Function(BuildContext, ImpaktfullUiNotificationTypeConfig)?` | Builds a widget instead of the icon of the type |
+| `trailingWidgetBuilder` | `Widget Function(BuildContext, ImpaktfullUiNotificationTypeConfig)?` | Builds a widget at the end, before the close button |
+| `centerWidgetBuilder` | `Widget Function(BuildContext, ImpaktfullUiNotificationTypeConfig)?` | Builds a widget below the title and the subtitle |
+| `bottomWidgetBuilder` | `Widget Function(BuildContext, ImpaktfullUiNotificationTypeConfig)?` | Builds a widget below the whole row, over the full width |
+| `theme` | `ImpaktfullUiNotificationTheme?` | Overrides the theme of the app for this notification |
+
+The builders get an `ImpaktfullUiNotificationTypeConfig` with the `color` and the `asset` of the type, to match a custom widget with the type.
+
+### Types
+
+`ImpaktfullUiNotificationType.success` (the default), `warning`, `error`, `info` and `branded`. Every type has its own icon (`assets.success`, ...) and colour (`colors.success`, ...).
+
+### ImpaktfullUiNotification.show
+
+Shows a notification as a snack with the snacky controller of the app. See [Snacky Configurator](/components/snacky-configurator) for where and how long snacks are shown.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String` | **Required.** The main text |
+| `subtitle` | `String?` | A second text below the title |
+| `type` | `ImpaktfullUiNotificationType` | The icon and colour (default: `success`) |
+| `showDuration` | `Duration?` | How long the snack is shown. `null` uses the default of snacky |
+| `context` | `BuildContext?` | Finds the `snackyController` of the `ImpaktfullUiApp` or `ImpaktfullUiSnackyConfigurator` above it. Pass it when the app has a custom `snackyController` |
+| `controller` | `SnackyController?` | The controller to show the snack with. Wins over `context`. Without both, `SnackyController.instance` is used |
+| `cancelAll` | `bool` | Removes the snack on screen and every snack in the queue first (default: `true`) |
+| `cancelActive` | `bool` | Removes only the snack on screen first, and keeps the queue. Use it with `cancelAll: false` (default: `false`) |
+| `onTap` | `VoidCallback?` | Called when the snack is tapped |
+| `leading` | `Widget?` | A widget instead of the icon of the type |
+| `trailing` | `Widget?` | A widget at the end |
+| `width` | `double?` | The width of the snack. Without it, the snack takes the width of the snacky layout |
+
+Every snack can be closed with its close button. When one of `onTap`, `leading`, `trailing` or `width` is passed, the snack is always an `ImpaktfullUiNotification`, also when the app has a custom `snackyBuilder`.
+
+## Theming
+
+`ImpaktfullUiNotificationTheme` is `theme.components.notification`. Read it with `ImpaktfullUiNotificationTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `assets` | `success`, `warning`, `error`, `info`, `branded` (the icon of each type, `null` for no icon), `chevronRight`, `close` |
+| `colors` | `background`, `border`, `shadow`, `matchBorderWithType`; per type (`success`, `warning`, `error`, `info`, `branded`): the colour itself, `...Background` and `...Text` |
+| `dimens` | `borderRadius`, `borderWidth`, `leadingPadding`, `contentPadding`, `spacing`, `titleSpacing`, `actionSpacing`, `alignment`, `closePadding`, `closeIconSize`, `iconSize` |
+| `shadows` | `card` |
+| `textStyles` | `title`, `subtitle` |
+
+- The colour of a type colours its icon, and its border when `matchBorderWithType` is `true`. Otherwise the border has the colour of `border`, or there is none when it is `null`.
+- `dimens.alignment` is `center` by default. The [design system themes](/theming/design-system-themes) use `top`, which lines the icon up with the first line of the title.
+- `closePadding`, `closeIconSize` and `iconSize` are `null` by default: the close button then uses the [icon button](/components/icon-button) theme and the icon keeps the size of its asset.
+
+### A notification in the colours of its type
+
+By default every type has the same background and text, and the type only colours the icon. For a tinted alert, set a background and a text colour per type. A type without one keeps the shared `background` and the colours of the text styles. It applies to an inline notification and to a snack of `ImpaktfullUiNotification.show` alike:
+
+![ImpaktfullUiNotification with a background and text colour per type](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/notification/goldens/macos/impaktfull_ui_notification_tinted.png)
+
+```dart
+final notification = base.components.notification;
+final theme = base.copyWith(
+  components: base.components.copyWith(
+    notification: notification.copyWith(
+      colors: notification.colors.copyWith(
+        matchBorderWithType: true,
+        successBackground: const Color(0xFFF6FFED),
+        successText: const Color(0xFF135200),
+        errorBackground: const Color(0xFFFFF2F0),
+        errorText: const Color(0xFF820014),
+      ),
+    ),
+  ),
+);
+```
+
+The text colour is used for the title, the subtitle, the close button and the chevron. The icon keeps the colour of the type.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- The title and the subtitle are read as text.
+- A notification with `onTap` is focusable with tab and activated with enter and space. The close button is an [icon button](/components/icon-button), focusable on its own.
+
+## Related
+
+- [Snacky Configurator](/components/snacky-configurator) to configure where snacks are shown.
+- [Modal](/components/modal) for a message that needs an answer.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

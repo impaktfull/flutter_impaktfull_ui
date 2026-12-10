@@ -1,0 +1,41 @@
+---
+title: Adaptive Safe Area
+description: ImpaktfullUiAdaptiveSafeArea, a SafeArea with start and end sides and room for the title bar of a macOS window.
+---
+
+`ImpaktfullUiAdaptiveSafeArea` keeps its child out of the notch, the status bar and the home indicator, like Flutter's `SafeArea`. It takes `start` and `end` instead of `left` and `right`, so it follows a right-to-left layout, and it can keep room for the traffic lights of a macOS window.
+
+## Usage
+
+```dart
+ImpaktfullUiAdaptiveSafeArea(
+  bottom: false,
+  child: const MyHeader(),
+)
+```
+
+On macOS, a window with a transparent title bar has no menu bar above the content: pass `hasMacOsMenuBar: false` to keep 22 free at the top.
+
+```dart
+ImpaktfullUiAdaptiveSafeArea(
+  hasMacOsMenuBar: false,
+  child: const MySidebar(),
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `child` | `Widget` | **Required.** The content |
+| `top` | `bool` | Avoids the padding at the top (default: `true`) |
+| `bottom` | `bool` | Avoids the padding at the bottom (default: `true`) |
+| `start` | `bool` | Avoids the padding at the start: the left in a left-to-right layout, the right in a right-to-left layout (default: `true`) |
+| `end` | `bool` | Avoids the padding at the end (default: `true`) |
+| `hasMacOsMenuBar` | `bool` | On macOS, `false` adds 22 of padding at the top. Ignored on other platforms (default: `true`) |
+
+## Related
+
+- [Nav Bar](/components/nav-bar), which uses it to stay below the status bar.
+- [Right-to-left](/guides/right-to-left)
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

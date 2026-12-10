@@ -1,0 +1,74 @@
+---
+title: Color Input Field
+description: ImpaktfullUiColorInputField, a hex colour field with a swatch that can open a colour picker in a modal.
+---
+
+`ImpaktfullUiColorInputField` is a field for a colour: the user types a hex code or taps the swatch next to it to pick one. Use it in settings, an editor or a CMS where a user chooses a brand or a label colour.
+
+![ImpaktfullUiColorInputField empty, with a colour, with alpha, with a colour picker and disabled](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/color_input_field/goldens/macos/impaktfull_ui_color_input_field.png)
+
+## Usage
+
+```dart
+ImpaktfullUiColorInputField(
+  label: 'Primary color',
+  initialColor: _color,
+  colorPickerType: ImpaktfullUiColorPickerType.simple,
+  onChanged: (color) => setState(() => _color = color),
+)
+```
+
+The field accepts `RGB` and `RRGGBB`, and with `alphaEnabled` also `RGBA` and `RRGGBBAA`, with or without `#`. It adds the `#` itself and cuts off what is typed past the maximum length. `onChanged` is only called with a valid colour.
+
+The swatch only opens a colour picker when `colorPickerType` is set. The picker opens in a modal and closes when the user finished picking: after a tap on a colour (`simple`) or when the slider is released (`slider`).
+
+Pass `onChanged: null` to show a colour that can not be changed.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `label` | `String?` | The label above the field |
+| `initialColor` | `Color?` | The colour shown when the field is first built |
+| `onChanged` | `ValueChanged<Color>?` | Called with the new colour. `null` disables the text field |
+| `alphaEnabled` | `bool` | Accepts and shows an alpha channel in the hex code (default: `false`) |
+| `colorPickerType` | `ImpaktfullUiColorPickerType?` | The colour picker the swatch opens: `simple` or `slider`. No picker when `null` |
+| `colorPickerColors` | `List<Color>?` | The colours of the picker. The picker uses its own default colours when `null` |
+| `localizations` | `ImpaktfullUiColorInputFieldLocalizations?` | Overrides the texts of the field, see [Localization](#localization) |
+| `theme` | `ImpaktfullUiColorInputFieldTheme?` | Overrides the theme of the app for this field |
+
+`initialColor` is only read once. To change the colour from outside, give the field a new `key`.
+
+## Theming
+
+`ImpaktfullUiColorInputFieldTheme` is `theme.components.colorInputField`. Read it with `ImpaktfullUiColorInputFieldTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `border` (of the swatch) |
+| `dimens` | `borderRadius`, `swatchSize`, `borderWidth`, `spacing` (between the swatch and the field) |
+
+The text field uses the theme of the [Input Field](/components/input-field) and the picker the theme of the [Color Picker](/components/color-picker).
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+`ImpaktfullUiColorInputFieldLocalizations` has one text:
+
+| Text | Default |
+| ---- | ------- |
+| `colorPickerTitle` | Select a color |
+
+See [Localization](/guides/localization) to translate it.
+
+## Accessibility
+
+- The hex code is a text field for screen readers.
+- The swatch that opens the picker is focusable with tab and activated with enter and space. It has no label of its own.
+
+## Related
+
+- [Color Picker](/components/color-picker) to show the picker inline.
+- [Input Field](/components/input-field) for free text.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

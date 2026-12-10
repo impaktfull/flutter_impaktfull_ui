@@ -1,0 +1,56 @@
+---
+title: Section Title
+description: ImpaktfullUiSectionTitle, the title of a section with an optional overline, subtitle and actions.
+---
+
+`ImpaktfullUiSectionTitle` introduces a group of content on a screen. It shows a title, optionally with a small overline above it, a subtitle below it and actions at the end.
+
+![ImpaktfullUiSectionTitle with an overline, subtitle and actions](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/section_title/goldens/macos/impaktfull_ui_section_title_overline_subtitle.png)
+
+## Usage
+
+```dart
+ImpaktfullUiSectionTitle(
+  title: 'Team members',
+  subtitle: 'Invite people to work on this project',
+  actions: [
+    ImpaktfullUiIconButton(
+      asset: theme.assets.icons.add,
+      tooltip: 'Invite',
+      onTap: _onInviteTapped,
+    ),
+  ],
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String` | **Required.** The title |
+| `subtitle` | `String?` | A line of secondary text under the title |
+| `overline` | `String?` | A small line above the title, also called an eyebrow, e.g. "STEP 2 OF 3" |
+| `actions` | `List<Widget>` | Widgets at the end, centred vertically on the text (default: none). Icon colours are set to `colors.icons` of the theme |
+| `margin` | `EdgeInsetsGeometry?` | The space around the section title (default: `dimens.margin` of the theme, or `dimens.marginWithIconButtonActions` when all actions are icon buttons, asset widgets or buttons up to the `medium` size) |
+| `textAlign` | `TextAlign` | The alignment of the overline, title and subtitle (default: `TextAlign.start`) |
+| `theme` | `ImpaktfullUiSectionTitleTheme?` | Overrides the theme of the app for this section title |
+
+## Theming
+
+`ImpaktfullUiSectionTitleTheme` is `theme.components.sectionTitle`. Read it with `ImpaktfullUiSectionTitleTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `icons` |
+| `dimens` | `margin`, `marginWithIconButtonActions`, `overlineSpacing`, `spacing` (between the text and the actions), `subtitleSpacing` |
+| `textStyles` | `title`, `overline`, `subtitle` |
+
+`textStyles.overline` and `textStyles.subtitle` are nullable: `null` uses `title`.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Related
+
+- [Cms Header](/components/cms-header) for the header of a screen in a CMS.
+- [Separated Column](/components/separated-column) for a titled group with dividers.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

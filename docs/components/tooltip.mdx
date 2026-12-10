@@ -1,0 +1,54 @@
+---
+title: Tooltip
+description: ImpaktfullUiTooltip, a short message that appears on hover, long press or tap, in the colours of the theme.
+---
+
+`ImpaktfullUiTooltip` explains a widget in a few words: what an icon button does, what a shortened value means. It is Flutter's `Tooltip` with the colours, text style and spacing of the theme.
+
+![ImpaktfullUiTooltip below the widget it belongs to](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/tooltip/goldens/macos/impaktfull_ui_tooltip_open.png)
+
+## Usage
+
+```dart
+ImpaktfullUiTooltip(
+  message: 'Synced 2 minutes ago',
+  child: ImpaktfullUiAssetWidget(
+    asset: theme.assets.icons.checkCircle,
+  ),
+)
+```
+
+Most components take a `tooltip` parameter of their own (for example `ImpaktfullUiButton` and `ImpaktfullUiIconButton`) and wrap themselves in an `ImpaktfullUiTooltip`.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `message` | `String?` | **Required.** The text of the tooltip. `null` shows only the child, without a tooltip |
+| `child` | `Widget` | **Required.** The widget the tooltip belongs to |
+| `triggerMode` | `ImpaktfullUiTooltipTriggerMode` | How the tooltip opens on a touch screen: `longTap` (default) or `tap`. A pointer always opens it on hover |
+| `theme` | `ImpaktfullUiTooltipTheme?` | Overrides the theme of the app for this tooltip |
+
+## Theming
+
+`ImpaktfullUiTooltipTheme` is `theme.components.tooltip`. Read it with `ImpaktfullUiTooltipTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `background` |
+| `textStyles` | `text` |
+| `dimens` | `borderRadius`, `padding`, `margin` (the space between the tooltip and its child) |
+| `durations` | `wait`, how long a pointer hovers before the tooltip opens |
+
+`textStyles.text`, `dimens.padding` and `dimens.margin` are `null` by default: the tooltip then uses the defaults of Flutter.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- Screen readers announce the `message` with the child, as Flutter's `Tooltip` does.
+
+## Related
+
+- [Icon Button](/components/icon-button) for a button with a tooltip.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

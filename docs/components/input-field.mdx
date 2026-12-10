@@ -1,0 +1,171 @@
+---
+title: Input Field
+description: ImpaktfullUiInputField, a text field with a label, a placeholder, a hint, an error, a validator and actions, that also works as a field that opens a picker.
+---
+
+`ImpaktfullUiInputField` is the text field for every form: a name, an email address, a password, a search query or a multiline note. With `onTap` it becomes a picker field: a field that opens a picker of the app (a country, a date, an option of a list) instead of the keyboard.
+
+![ImpaktfullUiInputField with a placeholder, a label, a hint, an error, a password, actions and multiline text](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/input_field/goldens/macos/impaktfull_ui_input_field.png)
+
+## Usage
+
+```dart
+ImpaktfullUiInputField(
+  label: 'Email',
+  placeholder: 'name@example.com',
+  value: _email,
+  textInputType: TextInputType.emailAddress,
+  autofill: const [AutofillHints.email],
+  onChanged: (value) => setState(() => _email = value),
+)
+```
+
+A password field shows a button to show and hide the text:
+
+```dart
+ImpaktfullUiInputField(
+  label: 'Password',
+  value: _password,
+  obscureText: true,
+  autofill: const [AutofillHints.password],
+  onChanged: (value) => setState(() => _password = value),
+  onSubmitted: (_) => _login(),
+)
+```
+
+Pass `onChanged: null` to show the value of a field that can not be changed. The field is dimmed, unless `readOnly` is `true`.
+
+### Validation
+
+A `validator` runs on every change and shows its error under the field. An `error` passed to the field wins over the validator.
+
+```dart
+ImpaktfullUiInputField(
+  label: 'Name',
+  value: _name,
+  onChanged: (value) => setState(() => _name = value),
+  validator: (value) => value.isEmpty
+      ? const ImpaktfullUiInputFieldValidatorResult.invalid(
+          errorMessage: 'Enter a name',
+        )
+      : const ImpaktfullUiInputFieldValidatorResult.valid(),
+)
+```
+
+`ImpaktfullUiInputFieldValidatorResult` has three constructors: `.valid()`, `.invalid(errorMessage: ...)` and `.pendingFinalValidation()`, which shows no error yet (for a value that is still being typed).
+
+### A field that opens a picker
+
+With `onTap`, a tap on the field (or enter or space while it has focus) calls `onTap` and the field never opens the keyboard: it has no text cursor and its text can not be edited. It shows `value`, or the `placeholder` when that is empty. Update `value` after the user picked something.
+
+![ImpaktfullUiInputField as a picker field, with and without a value, a hint and an error](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/input_field/goldens/macos/impaktfull_ui_input_field_picker.png)
+
+```dart
+ImpaktfullUiInputField(
+  label: 'Country',
+  placeholder: 'Choose a country',
+  value: _country?.name,
+  onChanged: null,
+  onTap: () => _showCountryPicker(context),
+  trailingInputActions: [
+    Padding(
+      padding: const EdgeInsetsDirectional.only(end: 8),
+      child: ImpaktfullUiAssetWidget(
+        asset: theme.assets.icons.chevronDown,
+        size: 20,
+      ),
+    ),
+  ],
+)
+```
+
+The picker field looks enabled and keeps its `label`, `hint`, `error`, `leadingIcon`, `trailingInputActions` and the border of a hovered or focused field. `onTap` wins over `onChanged` and `readOnly`; `obscureText`, the `validator` and the keyboard parameters are not used.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `value` | `String?` | **Required.** The text of the field |
+| `onChanged` | `ValueChanged<String>?` | **Required.** Called with the new text. `null` shows the value without editing it |
+| `onSubmitted` | `ValueChanged<String>?` | Called when the user submits the field with the action key of the keyboard |
+| `onTap` | `VoidCallback?` | Turns the field into a picker field, see [A field that opens a picker](#a-field-that-opens-a-picker) |
+| `label` | `String?` | The label above the field |
+| `labelActions` | `List<Widget>` | Widgets at the end of the label row (default: `[]`) |
+| `placeholder` | `String?` | The text shown while the field is empty |
+| `hint` | `String?` | A text under the field. An error replaces it |
+| `error` | `String?` | An error under the field, also shown as a red border |
+| `leadingIcon` | `ImpaktfullUiAsset?` | An icon at the start of the field |
+| `leadingBuilder` | `WidgetBuilder?` | A widget at the start of the field, after the `leadingIcon` |
+| `topBuilder` | `WidgetBuilder?` | A widget inside the field, above the text |
+| `trailingAction` | `Widget?` | A widget attached to the end of the field, usually an `ImpaktfullUiInputFieldAction`. Not shown for a `multiline` field |
+| `trailingInputActions` | `List<Widget>` | Widgets inside the field, after the text, such as a clear button or a chevron (default: `[]`) |
+| `controller` | `TextEditingController?` | A controller for the text. The field creates one when `null` |
+| `focusNode` | `FocusNode?` | A focus node for the field. The field creates one when `null` |
+| `onFocusChange` | `ValueChanged<bool>?` | Called when the field gains or loses focus |
+| `autofocus` | `bool` | Requests focus after the first frame (default: `false`) |
+| `autocorrect` | `bool` | Whether the keyboard corrects the text (default: `true`) |
+| `obscureText` | `bool` | Hides the text and adds a button to show it, for passwords (default: `false`) |
+| `textInputType` | `TextInputType` | The type of keyboard (default: `TextInputType.text`) |
+| `textInputAction` | `TextInputAction` | The action key of the keyboard (default: `TextInputAction.done`) |
+| `multiline` | `bool` | Allows more than one line of text (default: `false`) |
+| `maxLines` | `int?` | The maximum number of lines of a `multiline` field |
+| `autofill` | `List<String>` | The autofill hints, such as `AutofillHints.email` (default: `[]`) |
+| `textAlign` | `TextAlign` | The alignment of the text (default: `TextAlign.start`) |
+| `readOnly` | `bool` | Shows the text as a normal field that can be selected but not changed (default: `false`) |
+| `textCapitalization` | `TextCapitalization` | How the keyboard capitalizes the text (default: `TextCapitalization.none`) |
+| `inputFormatters` | `List<TextInputFormatter>` | Formatters that restrict or change what is typed (default: `[]`) |
+| `validator` | `ImpaktfullUiInputFieldValidator?` | Validates the text on every change, see [Validation](#validation) |
+| `theme` | `ImpaktfullUiInputFieldTheme?` | Overrides the theme of the app for this field |
+
+With an `ImpaktfullUiVirtualKeyboardTextEditController` as `controller`, focusing the field opens the [Virtual Keyboard](/components/virtual-keyboard) instead of the keyboard of the system.
+
+### ImpaktfullUiInputFieldAction
+
+A button attached to the end of the field, passed as `trailingAction`, such as "Copy" or "Send".
+
+```dart
+ImpaktfullUiInputField(
+  value: _link,
+  onChanged: null,
+  readOnly: true,
+  trailingAction: ImpaktfullUiInputFieldAction(
+    title: 'Copy',
+    asset: theme.assets.icons.copy,
+    onTap: _onCopyTapped,
+  ),
+)
+```
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `onTap` | `VoidCallback` | **Required.** Called when the action is tapped |
+| `title` | `String?` | The text of the action |
+| `asset` | `ImpaktfullUiAsset?` | An icon before the title |
+| `theme` | `ImpaktfullUiInputFieldTheme?` | Overrides the theme of the app for this action |
+
+## Theming
+
+`ImpaktfullUiInputFieldTheme` is `theme.components.inputField`. Read it with `ImpaktfullUiInputFieldTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `background`, `border`, `borderError`, `borderFocused`, `borderHover`, `focusRing`, `cursor`, `selection`, `selectionHandle` |
+| `dimens` | `borderRadius`, `borderWidth`, `padding`, `paddingWithActions`, `contentPadding`, `readOnlyContentPadding`, `minHeight`, `multilineMinHeight`, `spacing`, `iconSize`, `focusRingWidth`, `labelMargin`, `labelSpacing`, `actionPadding`, `actionMinHeight` |
+| `textStyles` | `label`, `text`, `placeholder`, `hint`, `error`, `action` |
+| `assets` | `passwordHide`, `passwordShow` |
+
+`borderFocused`, `borderHover` and `focusRing` are `null` by default: the field then keeps `border` on hover and focus and draws no ring of its own. `borderWidth` is `null` by default and keeps the border width of the card theme. The field is as tall as its `contentPadding` plus the height of the text, or `minHeight`, whichever is larger.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- An editable field is a text field for screen readers.
+- The show/hide button of an `obscureText` field is announced as "Show password" or "Hide password", from `ImpaktfullUiAccessibilityLocalizations`.
+- A picker field is announced as a button with its `label` and its value, or the `placeholder` as hint when it is empty. It is focusable with tab and activated with enter and space.
+
+## Related
+
+- [Auto Complete](/components/auto-complete) for a field with suggestions.
+- [Number Input](/components/number-input) for a number with plus and minus buttons.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

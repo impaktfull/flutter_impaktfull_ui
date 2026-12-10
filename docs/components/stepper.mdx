@@ -1,0 +1,83 @@
+---
+title: Stepper
+description: ImpaktfullUiStepper, shows the progress through the steps of a flow, as bars or as icons, with an optional title per step.
+---
+
+`ImpaktfullUiStepper` shows where the user is in a flow with several steps, like a sign-up or a checkout. Every step is a bar, or an icon in a box when it has an asset, with an optional title and subtitle. Completed steps are shown in the active colour.
+
+![ImpaktfullUiStepper as bars, with titles, with assets and vertical](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/stepper/goldens/macos/impaktfull_ui_stepper.png)
+
+## Usage
+
+```dart
+ImpaktfullUiStepper.simple(
+  currentStep: 1,
+  amountOfSteps: 4,
+)
+```
+
+With a title per step:
+
+```dart
+ImpaktfullUiStepper(
+  items: const [
+    ImpaktfullUiStepperItem(isCompleted: true, title: 'Account', subtitle: 'Your email'),
+    ImpaktfullUiStepperItem(isCompleted: false, title: 'Profile', subtitle: 'Your name'),
+    ImpaktfullUiStepperItem(isCompleted: false, title: 'Done'),
+  ],
+)
+```
+
+The current step is the first step that is not completed. Every step before it is shown as active.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `items` | `List<ImpaktfullUiStepperItem>` | **Required.** The steps |
+| `orientation` | `ImpaktfullUiStepperOrientation` | `horizontal` puts the steps next to each other, each taking an equal part of the width; `vertical` puts them under each other, with three times the spacing (default: `horizontal`) |
+| `theme` | `ImpaktfullUiStepperTheme?` | Overrides the theme of the app for this stepper |
+
+The getters `currentStep` (the index of the first step that is not completed, `-1` when every step is) and `amountOfSteps` are available on the widget.
+
+### ImpaktfullUiStepper.simple
+
+A horizontal stepper of bars without titles.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `currentStep` | `int` | **Required.** The amount of completed steps |
+| `amountOfSteps` | `int` | **Required.** The amount of steps |
+| `theme` | `ImpaktfullUiStepperTheme?` | Overrides the theme of the app for this stepper |
+
+### ImpaktfullUiStepperItem
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `isCompleted` | `bool` | **Required.** Whether the step is completed |
+| `title` | `String?` | The title under the bar or the icon |
+| `subtitle` | `String?` | The text under the title. Only shown with a `title` |
+| `asset` | `ImpaktfullUiAsset?` | Shows the step as this icon in a box instead of a bar, with the title centered under it |
+
+## Theming
+
+`ImpaktfullUiStepperTheme` is `theme.components.stepper`. Read it with `ImpaktfullUiStepperTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `activeStep`, `inactiveStep` (the bars); `assetBorder`, `assetBackground`, `assetColor` and `assetBorderCompleted`, `assetBackgroundCompleted`, `assetColorCompleted` (the boxes with an icon) |
+| `dimens` | `spacing`, `height` (of a bar), `borderRadius`, `padding` (around an icon), `titleSpacing`, `lineWidth` (the border of a box with an icon) |
+| `textStyles` | `title`, `subtitle` |
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- Every step is announced as "Step 2 of 4", with the value "Completed" for a completed step and "Current step" for the current one, together with its title and subtitle.
+- These texts come from `ImpaktfullUiAccessibilityLocalizations` (`stepLabel`, `stepCompleted`, `stepCurrent`), see [Localization](/guides/localization).
+
+## Related
+
+- [Progress Indicator](/components/progress-indicator) for progress without steps.
+- [Introduction](/components/introduction) for an onboarding flow.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

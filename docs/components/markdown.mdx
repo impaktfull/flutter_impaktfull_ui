@@ -1,0 +1,55 @@
+---
+title: Markdown
+description: ImpaktfullUiMarkdown, renders a Markdown text with the headings, paragraphs, lists, links, code and images of the theme.
+---
+
+`ImpaktfullUiMarkdown` renders a Markdown text in the styles of the theme: release notes, help texts, terms and conditions or content from a CMS. It is built on [flutter_markdown_plus](https://pub.dev/packages/flutter_markdown_plus).
+
+![ImpaktfullUiMarkdown with a paragraph, lists, inline code and a code block](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/markdown/goldens/macos/impaktfull_ui_markdown.png)
+
+## Usage
+
+```dart
+ImpaktfullUiMarkdown(
+  data: '# Release notes\n\nA **new** look for the [settings](https://example.com/settings).',
+  onLinkTapped: (url) => launchUrl(Uri.parse(url)),
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `data` | `String` | **Required.** The Markdown text |
+| `onLinkTapped` | `ImpaktfullUiMarkdownLinkCallback?` | Called with the URL of a link that is tapped. Without it, links can not be tapped |
+| `theme` | `ImpaktfullUiMarkdownTheme?` | Overrides the theme of the app for this text |
+
+`ImpaktfullUiMarkdownLinkCallback` is `FutureOr<void> Function(String url)`.
+
+### Images
+
+An image URL that starts with `resource:` is loaded from the assets of the app (`![logo](resource:assets/images/logo.png)`). Any other URL is loaded from the network with [ImpaktfullUiNetworkImage](/components/network-image). URLs that end with `.svg` are drawn as SVG.
+
+## Theming
+
+`ImpaktfullUiMarkdownTheme` is `theme.components.markdown`. Read it with `ImpaktfullUiMarkdownTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `assets` | `unorderedListBullet` |
+| `colors` | `code` (the background of code), `error` |
+| `dimens` | `code` (the border radius of code), `codePadding` (the padding of a block of code) |
+| `textStyles` | `h1`, `h2`, `h3`, `h4`, `h5`, `h6`, `paragraph`, `link`, `orderedList`, `unorderedList`, `code`, `alt`, `error` |
+
+The bullet of a list uses `textStyles.unorderedList`. `assets.unorderedListBullet`, `colors.error`, `textStyles.orderedList`, `textStyles.alt` and `textStyles.error` are not used by the current version.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- The text is read as text, including the texts of the links.
+
+## Related
+
+- [Wysiwyg](/components/wysiwyg) to edit a Markdown text.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

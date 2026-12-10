@@ -1,0 +1,54 @@
+---
+title: Auto Layout
+description: ImpaktfullUiAutoLayout, a row or column with a fixed spacing between its children, that can wrap.
+---
+
+`ImpaktfullUiAutoLayout` lays out its children in a row or a column with the same spacing between each of them, like auto layout in Figma. Set `wrap` to continue on a new line when the children do not fit.
+
+![ImpaktfullUiAutoLayout horizontal, vertical and wrapped](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/auto_layout/goldens/macos/impaktfull_ui_auto_layout.png)
+
+## Usage
+
+```dart
+ImpaktfullUiAutoLayout.vertical(
+  spacing: 8,
+  children: [
+    ImpaktfullUiInputField(label: 'Email', value: _email, onChanged: _onEmailChanged),
+    ImpaktfullUiInputField(label: 'Password', value: _password, onChanged: _onPasswordChanged),
+  ],
+)
+```
+
+A horizontal layout that wraps to a new line:
+
+```dart
+ImpaktfullUiAutoLayout.horizontal(
+  spacing: 8,
+  wrap: true,
+  children: tags.map((tag) => ImpaktfullUiBadge(type: ImpaktfullUiBadgeType.secondary, title: tag)).toList(),
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `children` | `List<Widget>` | **Required.** The widgets to lay out |
+| `orientation` | `ImpaktfullUiAutoLayoutOrientation` | **Required.** `horizontal` (a row) or `vertical` (a column) |
+| `spacing` | `double` | The space between two children, and between two runs when `wrap` is `true` (default: `0`) |
+| `mainAxisAlignment` | `MainAxisAlignment` | How the children are placed along the main axis (default: `start`) |
+| `mainAxisSize` | `MainAxisSize` | How much space the layout takes along the main axis (default: `max`). Not used when `wrap` is `true` |
+| `crossAxisAlignment` | `CrossAxisAlignment` | How the children are placed along the cross axis (default: `start`) |
+| `wrap` | `bool` | Continues on a new run when the children do not fit, with a `Wrap` instead of a `Row` or `Column` (default: `false`) |
+
+With `wrap: true`, `mainAxisAlignment` maps to the `WrapAlignment` with the same name. `Wrap` has no `stretch` or `baseline` cross alignment: they are laid out as `start`.
+
+### ImpaktfullUiAutoLayout.horizontal and .vertical
+
+The same parameters without `orientation`. Prefer them over the main constructor.
+
+## Related
+
+- [Separated Column](/components/separated-column) for a column with dividers between its children.
+- [Wrap](/components/wrap) for a wrap with a different spacing between runs.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

@@ -1,0 +1,42 @@
+---
+title: Status Bar
+description: ImpaktfullUiStatusBar, sets the colour of the icons and the text of the system status bar for the screen below it.
+---
+
+`ImpaktfullUiStatusBar` tells Android and iOS whether the status bar (the clock, the battery) should be dark or light over its child. [`ImpaktfullUiScreen`](/components/screen) already sets it from the colour of its nav bar; use it for a screen with a custom header, like a full-screen image.
+
+## Usage
+
+```dart
+ImpaktfullUiStatusBar.light(
+  child: PhotoViewer(photo: photo),
+)
+```
+
+Let the colour of the background decide:
+
+```dart
+ImpaktfullUiStatusBar.onBackgroundColor(
+  backgroundColor: theme.colors.accent,
+  child: const MyHeader(),
+)
+```
+
+## Constructors
+
+`ImpaktfullUiStatusBar` has no default constructor. Every constructor takes a required `child`.
+
+| Constructor | Extra parameters | Status bar |
+| ----------- | ---------------- | ---------- |
+| `ImpaktfullUiStatusBar.dark` | | Dark icons and text, for a light background |
+| `ImpaktfullUiStatusBar.light` | | Light icons and text, for a dark background |
+| `ImpaktfullUiStatusBar.custom` | `isDark` (`bool`, required) | Dark when `isDark` is true, light otherwise |
+| `ImpaktfullUiStatusBar.onBackgroundColor` | `backgroundColor` (`Color?`, required) | Dark on a background with a luminance above 0.5, light otherwise. Dark when `backgroundColor` is `null` |
+
+The navigation bar of Android is made transparent in every case.
+
+## Related
+
+- [Screen](/components/screen), which sets the status bar for you.
+- [Nav Bar](/components/nav-bar)
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

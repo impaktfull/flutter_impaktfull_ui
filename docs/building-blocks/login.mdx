@@ -1,0 +1,95 @@
+---
+title: Login
+description: ImpaktfullUiBBLogin, a ready-made login form with an email address, a password and an optional link to create an account.
+---
+
+`ImpaktfullUiBBLogin` is a login form: a title, an email and a password field, a login button and an optional button to create a new account. It holds no state: your app keeps the email and password and does the login.
+
+![ImpaktfullUiBBLogin on a phone and on a desktop](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/building_block/login/goldens/macos/impaktfull_ui_bb_login.png)
+
+## Usage
+
+```dart
+ImpaktfullUiScreen(
+  child: ImpaktfullUiBBLogin(
+    email: _email,
+    password: _password,
+    onEmailChanged: (value) => setState(() => _email = value),
+    onPasswordChanged: (value) => setState(() => _password = value),
+    onLoginTapped: () => _authRepository.login(_email, _password),
+    onRegisterTapped: _goToRegister,
+  ),
+)
+```
+
+The login button shows a loading indicator until the `Future` of `onLoginTapped` completes. The "Create new account" button only shows when `onRegisterTapped` is set.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `email` | `String` | **Required.** The value of the email field |
+| `password` | `String` | **Required.** The value of the password field |
+| `onEmailChanged` | `ValueChanged<String>` | **Required.** Called when the email changes |
+| `onPasswordChanged` | `ValueChanged<String>` | **Required.** Called when the password changes |
+| `onLoginTapped` | `AsyncCallback` | **Required.** Called when the login button is tapped. The button shows a loading indicator until the `Future` completes |
+| `onRegisterTapped` | `VoidCallback?` | Called when the "Create new account" button is tapped. `null` hides the button |
+| `startBuilder` | `Widget? Function(BuildContext)?` | A widget before the form, see [the layout of a form](/building-blocks#the-layout-of-a-form). Return `null` to show nothing |
+| `endBuilder` | `Widget? Function(BuildContext)?` | A widget after the form, e.g. an illustration on a large screen. Return `null` to show nothing |
+| `topBuilder` | `WidgetBuilder?` | A widget above the form, filling the space above it |
+| `bottomBuilder` | `WidgetBuilder?` | A widget below the form, filling the space below it |
+| `alignment` | `Alignment` | Where the form is placed vertically (default: `Alignment.center`) |
+| `localizations` | `ImpaktfullUiBBLoginLocalizations?` | Overrides the texts of the app for this widget |
+
+## Theming
+
+The building block has no theme of its own. It is themed by the components it is made of:
+
+| Part | Theme |
+| ---- | ----- |
+| Title | `theme.textStyles.onCanvas.display.large` |
+| Subtitle | `theme.textStyles.onCardTertiary.text.small` |
+| Input fields | `theme.components.inputField`, see [Input Field](/components/input-field) |
+| Buttons | `theme.components.button`, see [Button](/components/button) |
+| Layout | `theme.components.unifiedScreenLayout`, see [Unified Screen Layout](/components/unified-screen-layout) |
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+`ImpaktfullUiBBLoginLocalizations` is `bbLogin` in `ImpaktfullUiLocalizations`:
+
+| Text | Default |
+| ---- | ------- |
+| `title` | Welcome back! |
+| `subtitle` | Log in to your account to continue |
+| `emailInputLabel` | Email |
+| `emailInputPlaceholder` | Enter your email |
+| `passwordInputLabel` | Password |
+| `passwordInputPlaceholder` | Enter your password |
+| `loginBtn` | Login |
+| `createNewAccountBtn` | Create new account |
+
+```dart
+ImpaktfullUiBBLogin(
+  // ...
+  localizations: const ImpaktfullUiBBLoginLocalizations(
+    title: 'Welkom terug!',
+    loginBtn: 'Inloggen',
+  ),
+)
+```
+
+See [Localization](/guides/localization).
+
+## Accessibility
+
+- The fields are [Input Fields](/components/input-field) with a label, announced by screen readers. The buttons are [Buttons](/components/button), focusable with tab and activated with enter and space.
+- The email field offers the `email` autofill hint and an email keyboard, the password field the `password` autofill hint and hides its text. Password managers can fill both.
+- The keyboard action of the email field is "next" and of the password field "done".
+
+## Related
+
+- [Register](/building-blocks/register) to create an account.
+- [Forget Password](/building-blocks/forget-password) to reset a password.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

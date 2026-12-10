@@ -1,0 +1,108 @@
+---
+title: Calendar
+description: ImpaktfullUiCalendar, a calendar of events as a week view with hours or as a list of upcoming events per day.
+---
+
+`ImpaktfullUiCalendar` shows events: a week view with a column per day and a row per hour, or a list of the upcoming events grouped per day. Use it for an agenda, bookings or a schedule.
+
+![ImpaktfullUiCalendar in the week view](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/calendar/goldens/macos/impaktfull_ui_calendar_week.png)
+
+## Usage
+
+```dart
+ImpaktfullUiCalendar(
+  type: ImpaktfullUiCalendarType.week,
+  selectedDate: DateTime.now(),
+  events: [
+    ImpaktfullUiCalendarEvent(
+      title: 'Design review',
+      startDate: DateTime(2026, 4, 14, 10),
+      endDate: DateTime(2026, 4, 14, 12),
+    ),
+  ],
+  onEventTapped: _onEventTapped,
+)
+```
+
+The calendar takes the height of its parent: put it in an `Expanded` or a `SizedBox` with a height.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `type` | `ImpaktfullUiCalendarType` | **Required.** `week` or `list`, see [Types](#types) |
+| `selectedDate` | `DateTime` | **Required.** The week view opens on the week of this date |
+| `events` | `List<ImpaktfullUiCalendarEvent>` | **Required.** The events to show |
+| `onEventTapped` | `ValueChanged<ImpaktfullUiCalendarEvent>` | **Required.** Called with the event that is tapped |
+| `firstDayOfWeek` | `int?` | The first day of the week (`DateTime.monday` ... `DateTime.sunday`). Defaults to the first day of the week of the locale, or Monday |
+| `use24HourFormat` | `bool?` | Whether times use 24 hours. Defaults to `MediaQuery.alwaysUse24HourFormat` and the time format of the locale |
+| `localizations` | `ImpaktfullUiCalendarLocalizations?` | The texts of the calendar. Defaults to the localizations of the app |
+| `theme` | `ImpaktfullUiCalendarTheme?` | Overrides the theme of the app for this calendar |
+
+See [Dates, times and numbers](/guides/dates-times-and-numbers) for the first day of the week and the time format.
+
+### Types
+
+| Type | Shows |
+| ---- | ----- |
+| `week` | A week with a column per day and the hours of the day below it. Events of 24 hours or longer are shown above the hours. A "Today" button and two arrows go to the current, previous and next week. It scrolls to 07:45 when it opens |
+| `list` | The events that have not ended yet, sorted and grouped per day. An event of several days is shown on every day it covers, with its progress, for example "(2/3 days)" |
+
+### ImpaktfullUiCalendarEvent
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String` | **Required.** The title of the event |
+| `startDate` | `DateTime` | **Required.** When the event starts |
+| `endDate` | `DateTime` | **Required.** When the event ends |
+
+`amountOfDaysCovered` returns the amount of calendar days the event is on.
+
+### ImpaktfullUiCalendarWeek and ImpaktfullUiCalendarList
+
+`ImpaktfullUiCalendar` builds one of these two widgets for its `type`. Use them directly when you always show the same view.
+
+`ImpaktfullUiCalendarWeek` takes the same parameters as `ImpaktfullUiCalendar`, without `type`.
+
+`ImpaktfullUiCalendarList` takes the same parameters as `ImpaktfullUiCalendar`, without `type` and `firstDayOfWeek`. It shows the events that end after now, whatever the `selectedDate`.
+
+## Theming
+
+`ImpaktfullUiCalendarTheme` is `theme.components.calendar`. Read it with `ImpaktfullUiCalendarTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `assets` | `chevronLeft`, `chevronRight` (mirrored in right-to-left) |
+| `colors` | `divider`, `eventBackground`, `headerBackground` |
+| `dimens` | `dividerHeight`, `sectionTitleWidth`, `weekHourHeight`, `weekEventMinHeightSmall`, `weekEventMinHeightExtraSmall`, `listPadding`, `eventPadding`, `eventSpacing`, `eventContentSpacing`, `hourSpacing`, `legendSpacing`, `listEventSpacing`, `listItemSpacing` |
+| `textStyles` | `sectionTitle`, `sectionSubtitle`, `listItemTitle`, `listItemTitleSmall`, `listItemSubtitle`, `listItemSubtitleSmall`, `dayTitle`, `dayOfTheWeekTitle` |
+
+`weekHourHeight` is the height of one hour in the week view.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+`ImpaktfullUiCalendarLocalizations` holds the texts of the calendar:
+
+| Text | Default |
+| ---- | ------- |
+| `todayBtn` | "Today", the button that goes to the current week |
+| `allDay` | "All day", instead of the time of an event that takes the whole day |
+| `multiDayProgress` | "(2/3 days)", before the time of an event of several days |
+| `noEventsFound` | "No events found", when the list has no events |
+| `previousWeek` | "Previous week", the tooltip of the previous button |
+| `nextWeek` | "Next week", the tooltip of the next button |
+
+The names of the days and the times follow the locale of the app. See [Localization](/guides/localization).
+
+## Accessibility
+
+- The titles and times of the events are read as text. Every event is focusable with tab and activated with enter and space.
+- The previous and next week buttons are announced with their tooltip.
+
+## Related
+
+- [Date Picker](/components/date-picker) to pick a date.
+- [List View](/components/list-view) for other lists with an empty state.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

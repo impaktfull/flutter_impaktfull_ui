@@ -1,0 +1,592 @@
+{
+  "$schema": "https://docs.page/schema.json",
+  "name": "impaktfull_ui",
+  "description": "A Flutter UI library of themeable components and ready-made screens, for every platform, with screen reader, keyboard and right-to-left support.",
+  "theme": {
+    "primaryLight": "#7D64F2",
+    "primaryDark": "#7D64F2"
+  },
+  "social": {
+    "github": "impaktfull/flutter_impaktfull_ui",
+    "website": "https://impaktfull.com",
+    "linkedin": "company/impaktfull/",
+    "instagram": "impaktfull"
+  },
+  "anchors": [
+    {
+      "title": "Live Demo",
+      "icon": "play",
+      "href": "https://example.impaktfull-ui.opensource.impaktfull.com"
+    },
+    {
+      "title": "pub.dev",
+      "icon": "box",
+      "href": "https://pub.dev/packages/impaktfull_ui"
+    },
+    {
+      "title": "GitHub",
+      "icon": "github",
+      "href": "https://github.com/impaktfull/flutter_impaktfull_ui"
+    }
+  ],
+  "sidebar": [
+    {
+      "group": "Getting Started",
+      "pages": [
+        {
+          "title": "📖 Overview",
+          "href": "/"
+        },
+        {
+          "title": "🚀 Quick Start",
+          "href": "/getting-started"
+        },
+        {
+          "title": "🌍 Platform support",
+          "href": "/platform-support"
+        },
+        {
+          "title": "⬆️ Upgrading",
+          "href": "/upgrading"
+        },
+        {
+          "title": "🧭 Migrating to 1.0.0",
+          "href": "/migrations/1-0-0"
+        }
+      ]
+    },
+    {
+      "group": "Theming",
+      "pages": [
+        {
+          "title": "🎨 How theming works",
+          "href": "/theming"
+        },
+        {
+          "title": "🧱 Base tokens",
+          "href": "/theming/base-tokens"
+        },
+        {
+          "title": "🎛️ Component tokens",
+          "href": "/theming/component-tokens"
+        },
+        {
+          "title": "🌗 Light and dark",
+          "href": "/theming/light-and-dark"
+        },
+        {
+          "title": "🧩 Design system themes",
+          "href": "/theming/design-system-themes"
+        },
+        {
+          "title": "🔤 Fonts, images and icons",
+          "href": "/theming/fonts-images-and-icons"
+        },
+        {
+          "title": "🔁 Overriding components",
+          "href": "/theming/overriding-components"
+        }
+      ]
+    },
+    {
+      "group": "Guides",
+      "pages": [
+        {
+          "title": "♿ Accessibility",
+          "href": "/guides/accessibility"
+        },
+        {
+          "title": "🌐 Localization",
+          "href": "/guides/localization"
+        },
+        {
+          "title": "📅 Dates, times and numbers",
+          "href": "/guides/dates-times-and-numbers"
+        },
+        {
+          "title": "↔️ Right-to-left",
+          "href": "/guides/right-to-left"
+        },
+        {
+          "title": "📂 Files on every platform",
+          "href": "/guides/files"
+        }
+      ]
+    },
+    {
+      "group": "🏗️ Building blocks",
+      "pages": [
+        {
+          "title": "Overview",
+          "href": "/building-blocks"
+        },
+        {
+          "title": "Forget Password",
+          "href": "/building-blocks/forget-password"
+        },
+        {
+          "title": "Licenses",
+          "href": "/building-blocks/licenses"
+        },
+        {
+          "title": "Login",
+          "href": "/building-blocks/login"
+        },
+        {
+          "title": "Not Found",
+          "href": "/building-blocks/not-found"
+        },
+        {
+          "title": "Register",
+          "href": "/building-blocks/register"
+        },
+        {
+          "title": "Verify Register Code",
+          "href": "/building-blocks/verify-register-code"
+        }
+      ]
+    },
+    {
+      "group": "📱 Components: App & screens",
+      "pages": [
+        {
+          "title": "App",
+          "href": "/components/app"
+        },
+        {
+          "title": "Screen",
+          "href": "/components/screen"
+        },
+        {
+          "title": "Adaptive Screen",
+          "href": "/components/adaptive-screen"
+        },
+        {
+          "title": "Adaptive Safe Area",
+          "href": "/components/adaptive-safe-area"
+        },
+        {
+          "title": "Unified Screen Layout",
+          "href": "/components/unified-screen-layout"
+        },
+        {
+          "title": "Master Detail",
+          "href": "/components/master-detail"
+        },
+        {
+          "title": "Adaptive Page Route",
+          "href": "/components/adaptive-page-route"
+        },
+        {
+          "title": "Desktop Page Route",
+          "href": "/components/desktop-page-route"
+        },
+        {
+          "title": "Status Bar",
+          "href": "/components/status-bar"
+        },
+        {
+          "title": "Introduction",
+          "href": "/components/introduction"
+        },
+        {
+          "title": "Snacky Configurator",
+          "href": "/components/snacky-configurator"
+        },
+        {
+          "title": "Theme",
+          "href": "/components/theme"
+        }
+      ]
+    },
+    {
+      "group": "📐 Components: Layout",
+      "pages": [
+        {
+          "title": "Auto Layout",
+          "href": "/components/auto-layout"
+        },
+        {
+          "title": "Container",
+          "href": "/components/container"
+        },
+        {
+          "title": "Card",
+          "href": "/components/card"
+        },
+        {
+          "title": "Divider",
+          "href": "/components/divider"
+        },
+        {
+          "title": "Separated Column",
+          "href": "/components/separated-column"
+        },
+        {
+          "title": "Wrap",
+          "href": "/components/wrap"
+        },
+        {
+          "title": "Grid View",
+          "href": "/components/grid-view"
+        },
+        {
+          "title": "List View",
+          "href": "/components/list-view"
+        },
+        {
+          "title": "Fluid Padding",
+          "href": "/components/fluid-padding"
+        },
+        {
+          "title": "Clamped Fractionally Sized Box",
+          "href": "/components/clamped-fractionally-sized-box"
+        },
+        {
+          "title": "Responsive Layout",
+          "href": "/components/responsive-layout"
+        },
+        {
+          "title": "Responsive Row",
+          "href": "/components/responsive-row"
+        },
+        {
+          "title": "Section Title",
+          "href": "/components/section-title"
+        },
+        {
+          "title": "Cms Header",
+          "href": "/components/cms-header"
+        }
+      ]
+    },
+    {
+      "group": "🧭 Components: Navigation",
+      "pages": [
+        {
+          "title": "Nav Bar",
+          "href": "/components/nav-bar"
+        },
+        {
+          "title": "Adaptive Nav Bar",
+          "href": "/components/adaptive-nav-bar"
+        },
+        {
+          "title": "Bottom Navigation",
+          "href": "/components/bottom-navigation"
+        },
+        {
+          "title": "Sidebar Navigation",
+          "href": "/components/sidebar-navigation"
+        },
+        {
+          "title": "Tab Bar",
+          "href": "/components/tab-bar"
+        },
+        {
+          "title": "Horizontal Tab",
+          "href": "/components/horizontal-tab"
+        },
+        {
+          "title": "Pagination",
+          "href": "/components/pagination"
+        },
+        {
+          "title": "Stepper",
+          "href": "/components/stepper"
+        },
+        {
+          "title": "Bottom Actions",
+          "href": "/components/bottom-actions"
+        },
+        {
+          "title": "Command Menu",
+          "href": "/components/command-menu"
+        }
+      ]
+    },
+    {
+      "group": "🔘 Components: Buttons",
+      "pages": [
+        {
+          "title": "Button",
+          "href": "/components/button"
+        },
+        {
+          "title": "Icon Button",
+          "href": "/components/icon-button"
+        },
+        {
+          "title": "Floating Action Button",
+          "href": "/components/floating-action-button"
+        },
+        {
+          "title": "Segmented Control",
+          "href": "/components/segmented-control"
+        },
+        {
+          "title": "Chip",
+          "href": "/components/chip"
+        }
+      ]
+    },
+    {
+      "group": "✍️ Components: Inputs & forms",
+      "pages": [
+        {
+          "title": "Input Field",
+          "href": "/components/input-field"
+        },
+        {
+          "title": "Auto Complete",
+          "href": "/components/auto-complete"
+        },
+        {
+          "title": "Number Input",
+          "href": "/components/number-input"
+        },
+        {
+          "title": "Pin Code",
+          "href": "/components/pin-code"
+        },
+        {
+          "title": "Password Strength Indicator",
+          "href": "/components/password-strength-indicator"
+        },
+        {
+          "title": "Checkbox",
+          "href": "/components/checkbox"
+        },
+        {
+          "title": "Checkbox List Item",
+          "href": "/components/checkbox-list-item"
+        },
+        {
+          "title": "Radio Button",
+          "href": "/components/radio-button"
+        },
+        {
+          "title": "Radio Button List Item",
+          "href": "/components/radio-button-list-item"
+        },
+        {
+          "title": "Switch",
+          "href": "/components/switch"
+        },
+        {
+          "title": "Switch List Item",
+          "href": "/components/switch-list-item"
+        },
+        {
+          "title": "Selectable List Item",
+          "href": "/components/selectable-list-item"
+        },
+        {
+          "title": "Slider",
+          "href": "/components/slider"
+        },
+        {
+          "title": "Dropdown",
+          "href": "/components/dropdown"
+        },
+        {
+          "title": "Option Selector",
+          "href": "/components/option-selector"
+        },
+        {
+          "title": "Color Input Field",
+          "href": "/components/color-input-field"
+        },
+        {
+          "title": "Color Picker",
+          "href": "/components/color-picker"
+        },
+        {
+          "title": "Date Input Field",
+          "href": "/components/date-input-field"
+        },
+        {
+          "title": "Date Picker",
+          "href": "/components/date-picker"
+        },
+        {
+          "title": "Date Time Picker",
+          "href": "/components/date-time-picker"
+        },
+        {
+          "title": "Time Picker",
+          "href": "/components/time-picker"
+        },
+        {
+          "title": "File Picker",
+          "href": "/components/file-picker"
+        },
+        {
+          "title": "Virtual Keyboard",
+          "href": "/components/virtual-keyboard"
+        },
+        {
+          "title": "Wysiwyg",
+          "href": "/components/wysiwyg"
+        }
+      ]
+    },
+    {
+      "group": "📊 Components: Data display",
+      "pages": [
+        {
+          "title": "List Item",
+          "href": "/components/list-item"
+        },
+        {
+          "title": "Table",
+          "href": "/components/table"
+        },
+        {
+          "title": "Avatar",
+          "href": "/components/avatar"
+        },
+        {
+          "title": "Badge",
+          "href": "/components/badge"
+        },
+        {
+          "title": "Notification Badge",
+          "href": "/components/notification-badge"
+        },
+        {
+          "title": "Metric",
+          "href": "/components/metric"
+        },
+        {
+          "title": "Line Chart",
+          "href": "/components/line-chart"
+        },
+        {
+          "title": "Calendar",
+          "href": "/components/calendar"
+        },
+        {
+          "title": "Markdown",
+          "href": "/components/markdown"
+        },
+        {
+          "title": "Tooltip",
+          "href": "/components/tooltip"
+        },
+        {
+          "title": "Accordion",
+          "href": "/components/accordion"
+        },
+        {
+          "title": "Chat",
+          "href": "/components/chat"
+        },
+        {
+          "title": "Placeholder",
+          "href": "/components/placeholder"
+        }
+      ]
+    },
+    {
+      "group": "🖼️ Components: Media",
+      "pages": [
+        {
+          "title": "Asset Widget",
+          "href": "/components/asset-widget"
+        },
+        {
+          "title": "Network Image",
+          "href": "/components/network-image"
+        },
+        {
+          "title": "Gallery",
+          "href": "/components/gallery"
+        },
+        {
+          "title": "Carousel",
+          "href": "/components/carousel"
+        },
+        {
+          "title": "Image Crop",
+          "href": "/components/image-crop"
+        },
+        {
+          "title": "Confetti",
+          "href": "/components/confetti"
+        }
+      ]
+    },
+    {
+      "group": "💬 Components: Feedback & overlays",
+      "pages": [
+        {
+          "title": "Notification",
+          "href": "/components/notification"
+        },
+        {
+          "title": "Modal",
+          "href": "/components/modal"
+        },
+        {
+          "title": "Bottom Sheet",
+          "href": "/components/bottom-sheet"
+        },
+        {
+          "title": "Loading Indicator",
+          "href": "/components/loading-indicator"
+        },
+        {
+          "title": "Progress Indicator",
+          "href": "/components/progress-indicator"
+        },
+        {
+          "title": "Skeleton",
+          "href": "/components/skeleton"
+        },
+        {
+          "title": "Loading Error Data",
+          "href": "/components/loading-error-data"
+        },
+        {
+          "title": "Refresh Indicator",
+          "href": "/components/refresh-indicator"
+        }
+      ]
+    },
+    {
+      "group": "👆 Components: Interaction",
+      "pages": [
+        {
+          "title": "Touch Feedback",
+          "href": "/components/touch-feedback"
+        },
+        {
+          "title": "Touch Feedback Sequence",
+          "href": "/components/touch-feedback-sequence"
+        },
+        {
+          "title": "Hover Feedback",
+          "href": "/components/hover-feedback"
+        },
+        {
+          "title": "Focus Feedback",
+          "href": "/components/focus-feedback"
+        },
+        {
+          "title": "Morse Code Touch Feedback",
+          "href": "/components/morse-code-touch-feedback"
+        }
+      ]
+    },
+    {
+      "group": "Legal",
+      "pages": [
+        {
+          "title": "📝 License",
+          "href": "/license"
+        }
+      ]
+    }
+  ]
+}

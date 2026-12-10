@@ -1,0 +1,83 @@
+---
+title: Option Selector
+description: ImpaktfullUiOptionSelector, a list of options to pick one from, shown in a modal or a screen with ImpaktfullUiOptionSelector.show.
+---
+
+`ImpaktfullUiOptionSelector` shows a list of options with a check mark next to the selected one. Use `ImpaktfullUiOptionSelector.show` to let the user pick one option: it opens a modal on a medium or bigger screen and a full screen on a small one, and returns the picked option.
+
+![ImpaktfullUiOptionSelector with and without a selected option, a long option and no options](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/option_selector/goldens/macos/impaktfull_ui_option_selector.png)
+
+## Usage
+
+```dart
+final country = await ImpaktfullUiOptionSelector.show<Country>(
+  context: context,
+  title: 'Country',
+  options: _countries,
+  value: _country,
+  titleBuilder: (country) => country.name,
+);
+if (country != null) setState(() => _country = country);
+```
+
+`show` returns the tapped option. Tapping the selected option again returns `null`, and so does closing the modal or the screen.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `options` | `List<T>` | **Required.** The options to pick from |
+| `titleBuilder` | `String Function(T)?` | The text of an option. Without it, an option shows itself when it is a `String` and its `toString()` otherwise |
+| `value` | `T?` | The selected option |
+| `padding` | `EdgeInsetsGeometry` | The padding around the list (default: `EdgeInsets.zero`) |
+| `localizations` | `ImpaktfullUiOptionSelectorLocalizations?` | Overrides the texts of the app for this option selector, see [Localization](#localization) |
+| `theme` | `ImpaktfullUiOptionSelectorTheme?` | Overrides the theme of the app for this option selector |
+
+Tapping an option pops the current route with the option, so place the widget in a route of its own, or use `show`.
+
+### ImpaktfullUiOptionSelector.show
+
+Opens the options in an `ImpaktfullUiModal` on a medium or bigger screen, and in an `ImpaktfullUiScreen` with a back button on a small one. Returns a `Future<T?>` with the picked option.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `context` | `BuildContext` | **Required.** |
+| `title` | `String` | **Required.** The title of the modal or the screen |
+| `options` | `List<T>` | **Required.** The options to pick from |
+| `titleBuilder` | `String Function(T)?` | The text of an option |
+| `value` | `T?` | The selected option |
+| `subtitle` | `String?` | A subtitle below the title |
+| `localizations` | `ImpaktfullUiOptionSelectorLocalizations?` | Overrides the texts of the app |
+
+## Theming
+
+`ImpaktfullUiOptionSelectorTheme` is `theme.components.optionSelector`. Read it with `ImpaktfullUiOptionSelectorTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `dimens` | `maxHeight`: the maximum height of the options in the modal (default: `600`) |
+| `assets`, `colors`, `textStyles` | No tokens yet |
+
+The options are `ImpaktfullUiSelectableListItem`s: their look comes from the [Selectable List Item](/components/selectable-list-item) theme.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+`ImpaktfullUiOptionSelectorLocalizations` has one text:
+
+| Text | Default |
+| ---- | ------- |
+| `noOptions` | `No options`, shown when `options` is empty |
+
+See [Localization](/guides/localization).
+
+## Accessibility
+
+- Every option is announced with its title and whether it is selected (checked).
+
+## Related
+
+- [Dropdown](/components/dropdown) for a menu below a button.
+- [Selectable List Item](/components/selectable-list-item) for the items of the list.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

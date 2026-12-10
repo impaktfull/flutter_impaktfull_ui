@@ -1,0 +1,37 @@
+---
+title: Touch Feedback Sequence
+description: ImpaktfullUiTouchFeedbackSequence, calls onTap only after its child is tapped a number of times in a row.
+---
+
+`ImpaktfullUiTouchFeedbackSequence` calls `onTap` only after its child is tapped `requiredTaps` times in a row. Use it for a hidden action, e.g. tapping the version number seven times to open a debug screen.
+
+## Usage
+
+```dart
+ImpaktfullUiTouchFeedbackSequence(
+  requiredTaps: 7,
+  onTap: _onOpenDebugScreen,
+  child: Text('Version $version'),
+)
+```
+
+The count goes back to zero one second after the last tap, and after `onTap` is called. The widget shows no visual feedback.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `child` | `Widget` | **Required.** The content that is tapped |
+| `onTap` | `VoidCallback` | **Required.** Called when the child is tapped `requiredTaps` times in a row |
+| `requiredTaps` | `int` | The number of taps in a row, at least 2 (default: `2`) |
+| `ignoreChildPointerEvents` | `bool` | Keeps the taps away from the child, so a button inside does not react to every single tap (default: `true`) |
+
+## Accessibility
+
+- The widget adds no semantics of its own and can not be focused: the hidden action is not reachable with a screen reader or a keyboard. Do not use it for an action that every user needs.
+
+## Related
+
+- [Morse Code Touch Feedback](/components/morse-code-touch-feedback) for a hidden action behind a morse code.
+- [Touch Feedback](/components/touch-feedback) for a normal tappable widget.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

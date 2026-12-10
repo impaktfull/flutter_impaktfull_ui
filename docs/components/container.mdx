@@ -1,0 +1,41 @@
+---
+title: Container
+description: ImpaktfullUiContainer, a box with a colour, border, rounded corners, shadow, padding and margin that clips its child.
+---
+
+`ImpaktfullUiContainer` is a box to draw a background, a border, rounded corners and a shadow behind its child. Its child is clipped to the rounded corners, so touch feedback stays inside. Use [Card](/components/card) for a themed surface.
+
+![ImpaktfullUiContainer with colours, borders and shadows](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/container/goldens/macos/impaktfull_ui_container.png)
+
+## Usage
+
+```dart
+ImpaktfullUiContainer(
+  color: theme.colors.card,
+  borderRadius: BorderRadius.circular(8),
+  border: Border.all(color: theme.colors.border),
+  padding: const EdgeInsets.all(16),
+  child: const Text('Content'),
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `child` | `Widget` | **Required.** The content of the box |
+| `width` | `double?` | A fixed width |
+| `height` | `double?` | A fixed height |
+| `color` | `Color?` | The background colour (default: transparent) |
+| `borderRadius` | `BorderRadiusGeometry?` | The rounded corners, also used to clip the child |
+| `border` | `BoxBorder?` | The border. A border with different sides is drawn on top of the child |
+| `shadow` | `List<BoxShadow>?` | The shadows behind the box |
+| `padding` | `EdgeInsetsGeometry` | The space between the border and the child (default: `EdgeInsets.zero`) |
+| `margin` | `EdgeInsetsGeometry` | The space around the box (default: `EdgeInsets.zero`) |
+
+A border with sides in different colours, or with a hairline (width `0`) side, can not be rounded by Flutter: it gets square corners.
+
+## Related
+
+- [Card](/components/card) for a surface with the colours, border and shadow of the theme.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

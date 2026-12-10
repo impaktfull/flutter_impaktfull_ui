@@ -1,0 +1,75 @@
+---
+title: Card
+description: ImpaktfullUiCard, a surface with the background, border, rounded corners and shadow of the theme, optionally tappable.
+---
+
+`ImpaktfullUiCard` groups related content on a surface that stands out from the background. Pass `onTap` to make the whole card tappable.
+
+![ImpaktfullUiCard](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/card/goldens/macos/impaktfull_ui_card.png)
+
+## Usage
+
+```dart
+ImpaktfullUiCard(
+  child: ImpaktfullUiAutoLayout.vertical(
+    spacing: 4,
+    children: [
+      Text('Revenue', style: theme.textStyles.onCard.text.small),
+      Text('€ 12.400', style: theme.textStyles.onCard.display.small),
+    ],
+  ),
+)
+```
+
+A tappable card, with an error border:
+
+```dart
+ImpaktfullUiCard(
+  onTap: _onCardTapped,
+  error: hasError,
+  child: const Text('Payment method'),
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `child` | `Widget` | **Required.** The content of the card |
+| `width` | `double?` | A fixed width |
+| `height` | `double?` | A fixed height |
+| `onTap` | `VoidCallback?` | Called when the card is tapped. `null` makes the card not tappable and not focusable |
+| `onFocus` | `VoidCallback?` | Called when the card gets the keyboard focus |
+| `cursor` | `MouseCursor` | The mouse cursor (default: `MouseCursor.defer`, which becomes the click cursor when `onTap` is set) |
+| `useFocusRing` | `bool` | Draws a focus ring around the card when it has focus. `false` for content that draws its own ring (default: `true`) |
+| `padding` | `EdgeInsetsGeometry?` | The space around the child (default: `dimens.padding` of the theme) |
+| `borderRadius` | `BorderRadiusGeometry?` | The rounded corners (default: `dimens.borderRadius` of the theme) |
+| `shadow` | `List<BoxShadow>?` | The shadow (default: `shadows.card` of the theme) |
+| `error` | `bool` | Draws the border in `colors.borderError` (default: `false`) |
+| `alignment` | `AlignmentGeometry?` | Aligns the child inside the card |
+| `theme` | `ImpaktfullUiCardTheme?` | Overrides the theme of the app for this card |
+
+## Theming
+
+`ImpaktfullUiCardTheme` is `theme.components.card`. Read it with `ImpaktfullUiCardTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `background`, `border`, `borderError` |
+| `dimens` | `borderRadius`, `padding`, `borderWidth` |
+| `shadows` | `card` |
+
+`border` and `borderError` are nullable. Without `border` the card has no border. Without `borderError`, a card with `error: true` keeps its normal border.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- A card with `onTap` is focusable with tab, shows a focus ring while navigating with a keyboard and is activated with enter and space.
+- A card without `onTap` is not focusable.
+
+## Related
+
+- [Container](/components/container) for a box with your own colours and border.
+- [List Item](/components/list-item) for a tappable row with a title and subtitle.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

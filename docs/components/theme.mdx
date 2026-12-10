@@ -1,0 +1,95 @@
+---
+title: Theme
+description: ImpaktfullUiTheme and the widgets that provide and read it, ImpaktfullUiThemeConfigurator, ImpaktfullUiThemeBuilder and ImpaktfullUiComponentThemeBuilder.
+---
+
+`ImpaktfullUiTheme` holds every token of the library: the base tokens (colors, text styles, dimens, durations, shadows, assets) and a theme per component in `components`. [`ImpaktfullUiApp`](/components/app) provides it to the whole app. This page lists the widgets to read it and to give part of the tree another theme; [How theming works](/theming) explains the theme itself.
+
+## Usage
+
+Read the theme in a `build` method:
+
+```dart
+final theme = ImpaktfullUiTheme.of(context);
+return Text('Hello', style: theme.textStyles.onCanvas.text.medium);
+```
+
+Read the theme of one component:
+
+```dart
+final buttonTheme = ImpaktfullUiButtonTheme.of(context);
+```
+
+Give part of the tree its own theme, e.g. a preview pane:
+
+```dart
+ImpaktfullUiThemeConfigurator(
+  theme: previewTheme,
+  child: const MyPreview(),
+)
+```
+
+## ImpaktfullUiTheme
+
+| Member | Description |
+| ------ | ----------- |
+| `ImpaktfullUiTheme.getDefault()` | The impaktfull branding on a light background |
+| `ImpaktfullUiTheme.getDefaultDark()` | The impaktfull branding on a dark background |
+| `ImpaktfullUiTheme.custom(...)` | A theme with your brand colours, see [Base tokens](/theming/base-tokens) |
+| `ImpaktfullUiTheme.of(context)` | The theme of the closest `ImpaktfullUiThemeConfigurator`. `maybeOf` returns `null` when there is none |
+| `copyWith(...)` | Replaces exactly what it is given. `copyWith(colors: ...)` leaves the component themes as they are |
+| `copyWithBaseTokens(...)` | Replaces base tokens and builds every component theme again from them, so the new token reaches every component. It discards changes made to the component themes |
+| `brightness` | Whether the theme is meant for a light or a dark background, e.g. to pick an asset |
+| `components` | The theme of every component, see [Component tokens](/theming/component-tokens) |
+
+`ImpaktfullUiTheme<T>` takes the type of a `customTheme` of your own, for tokens of your app that the library does not have. `ImpaktfullUiTheme.of<MyTokens>(context)` throws when the custom theme is not a `MyTokens`.
+
+## ImpaktfullUiThemeConfigurator
+
+Provides a theme to its subtree. `ImpaktfullUiApp` adds one with its theme; add your own for a part of the app with another theme.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `theme` | `ImpaktfullUiTheme` | **Required.** The theme of the subtree |
+| `child` | `Widget` | **Required.** The subtree |
+
+A widget that reads the theme only rebuilds when the theme is not equal to the previous one. A theme is a value: building it again with the same tokens gives an equal theme.
+
+## ImpaktfullUiThemeBuilder
+
+Builds a widget with the theme of the closest configurator, without a `build` method of your own.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `builder` | `Widget Function(BuildContext context, ImpaktfullUiTheme theme)` | **Required.** Builds the widget |
+
+```dart
+ImpaktfullUiThemeBuilder(
+  builder: (context, theme) => ColoredBox(color: theme.colors.card),
+)
+```
+
+## ImpaktfullUiComponentThemeBuilder
+
+Builds a widget with the theme of one component. Use it in a component of your own that reads a component theme of the library.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `builder` | `Widget Function(BuildContext context, T componentTheme)` | **Required.** Builds the widget |
+| `overrideComponentTheme` | `T?` | Used instead of the component theme of the app when it is set |
+
+```dart
+ImpaktfullUiComponentThemeBuilder<ImpaktfullUiCardTheme>(
+  overrideComponentTheme: widget.theme,
+  builder: (context, cardTheme) => DecoratedBox(
+    decoration: BoxDecoration(color: cardTheme.colors.background),
+    child: widget.child,
+  ),
+)
+```
+
+## Related
+
+- [How theming works](/theming)
+- [Base tokens](/theming/base-tokens) and [Component tokens](/theming/component-tokens)
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

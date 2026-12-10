@@ -1,0 +1,90 @@
+---
+title: Skeleton
+description: ImpaktfullUiSkeleton, a shimmering box or circle in the shape of content that is still loading.
+---
+
+`ImpaktfullUiSkeleton` takes the place of content while it loads: the lines of a text, an avatar, a card. It shows the layout of the screen before the data is there, with a shimmer that sweeps over it.
+
+![ImpaktfullUiSkeleton as boxes, a circle and lines of text](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/skeleton/goldens/macos/impaktfull_ui_skeleton.png)
+
+## Usage
+
+A skeleton of a list item:
+
+```dart
+const ImpaktfullUiAutoLayout.horizontal(
+  spacing: 12,
+  children: [
+    ImpaktfullUiSkeleton.circle(width: 40, height: 40),
+    Expanded(
+      child: ImpaktfullUiSkeleton.factor(
+        widthFactor: 0.6,
+        height: 16,
+      ),
+    ),
+  ],
+)
+```
+
+`ImpaktfullUiSkeleton` has no default constructor: pick the shape with a named constructor.
+
+## Parameters
+
+### ImpaktfullUiSkeleton.box
+
+A rectangle of a fixed size.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `width` | `double` | **Required.** The width |
+| `height` | `double` | **Required.** The height |
+| `borderRadius` | `BorderRadiusGeometry?` | Overrides `dimens.borderRadius` of the theme |
+| `theme` | `ImpaktfullUiSkeletonTheme?` | Overrides the theme of the app for this skeleton |
+
+### ImpaktfullUiSkeleton.circle
+
+A circle, or a pill when the width and height differ.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `width` | `double` | **Required.** The width |
+| `height` | `double` | **Required.** The height |
+| `theme` | `ImpaktfullUiSkeletonTheme?` | Overrides the theme of the app for this skeleton |
+
+### ImpaktfullUiSkeleton.factor
+
+A rectangle with a size relative to its parent, for example 60% of the width for the last line of a paragraph.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `widthFactor` | `double` | The part of the width of the parent (default: `1`) |
+| `heightFactor` | `double` | The part of the height of the parent (default: `1`) |
+| `width` | `double?` | A fixed width, which wins over `widthFactor` |
+| `height` | `double?` | A fixed height, which wins over `heightFactor` |
+| `borderRadius` | `BorderRadiusGeometry?` | Overrides `dimens.borderRadius` of the theme |
+| `theme` | `ImpaktfullUiSkeletonTheme?` | Overrides the theme of the app for this skeleton |
+
+A factor needs a parent with a bounded size in that direction: pass a fixed `height` when the skeleton is in a column or a list.
+
+## Theming
+
+`ImpaktfullUiSkeletonTheme` is `theme.components.skeleton`. Read it with `ImpaktfullUiSkeletonTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `background`, `highlight` (the colour that sweeps over the background) |
+| `dimens` | `borderRadius` |
+| `durations` | `shimmer`, how long one sweep takes |
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- A skeleton is hidden from screen readers: announce the loading state on the screen that shows it, for example with a [loading indicator](/components/loading-indicator).
+- With "reduce motion", the shimmer does not run.
+
+## Related
+
+- [Loading Indicator](/components/loading-indicator) for a spinner.
+- [Loading Error Data](/components/loading-error-data) for the loading, error and data states of a screen.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

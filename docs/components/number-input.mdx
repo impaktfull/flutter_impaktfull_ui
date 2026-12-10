@@ -1,0 +1,70 @@
+---
+title: Number Input
+description: ImpaktfullUiNumberInput, a number field with a minus and a plus button, an optional minimum, maximum and step.
+---
+
+`ImpaktfullUiNumberInput` is a field for a number that the user types or changes with a minus and a plus button: a quantity, a price or a number of people. It works with `int`, `double` and `num`.
+
+![ImpaktfullUiNumberInput with whole, decimal and negative numbers, with and without a label](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/number_input/goldens/macos/impaktfull_ui_number_input.png)
+
+## Usage
+
+```dart
+ImpaktfullUiNumberInput<int>(
+  label: 'Quantity',
+  value: _quantity,
+  min: 1,
+  max: 99,
+  onChanged: (value) => setState(() => _quantity = value),
+)
+```
+
+A decimal number with a step of 0.5:
+
+```dart
+ImpaktfullUiNumberInput<double>(
+  label: 'Price',
+  value: _price,
+  min: 0,
+  step: 0.5,
+  onChanged: (value) => setState(() => _price = value),
+)
+```
+
+A typed value outside `min` and `max` is reported clamped to the range; the field shows the clamped value when it loses focus. Text that is not a number (a letter, a second minus sign) is not accepted. A `double` field accepts both `.` and `,` as decimal separator. The minus and plus buttons do nothing when the next step falls outside the range.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `value` | `T` | **Required.** The number in the field. `T` is `int`, `double` or `num` |
+| `onChanged` | `ValueChanged<T>` | **Required.** Called with the new number |
+| `label` | `String?` | The label above the field |
+| `min` | `T?` | The lowest number. No minimum when `null` |
+| `max` | `T?` | The highest number. No maximum when `null` |
+| `step` | `T?` | How much the minus and plus buttons change the number (default: `1`) |
+| `theme` | `ImpaktfullUiNumberInputTheme?` | Overrides the theme of the app for this field |
+
+## Theming
+
+`ImpaktfullUiNumberInputTheme` is `theme.components.numberInput`. Read it with `ImpaktfullUiNumberInputTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `dimens` | `spacing` (between the field and the buttons, default: `8`), `buttonSpacing` (between the label and the field, default: `4`) |
+| `assets` | `minus`, `plus` |
+
+The field uses the theme of the [Input Field](/components/input-field) and the buttons the theme of the [Button](/components/button) (`secondaryGrey`, `small`).
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- The field is a text field for screen readers, with a numeric keyboard on mobile.
+- The minus and plus buttons are buttons, focusable with tab and activated with enter and space. They have no label of their own.
+
+## Related
+
+- [Input Field](/components/input-field) for free text.
+- [Slider](/components/slider) to pick a number in a range by dragging.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

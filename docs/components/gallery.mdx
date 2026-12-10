@@ -1,0 +1,131 @@
+---
+title: Gallery
+description: ImpaktfullUiGallery, a grid of images that opens a full screen view to swipe and zoom through them.
+---
+
+`ImpaktfullUiGallery` shows images in a grid. Tapping an image opens it full screen with a hero animation; there the user swipes or uses the arrows to go to the previous and next image, double taps to zoom, and taps outside the image to close it. Images come from a url, bytes, an `XFile` or any widget.
+
+![ImpaktfullUiGallery](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/gallery/goldens/macos/impaktfull_ui_gallery.png)
+
+## Usage
+
+```dart
+ImpaktfullUiGallery(
+  noDataLabel: 'No photos yet',
+  items: [
+    for (final photo in photos)
+      ImpaktfullUiGalleryItem.image(
+        imageUrl: photo.url,
+        title: photo.title,
+        description: photo.description,
+      ),
+  ],
+)
+```
+
+A picked file works on every platform, also on the web:
+
+```dart
+ImpaktfullUiGalleryItem.bytes(bytes: pngBytes);
+ImpaktfullUiGalleryItem.xFile(xFile: pickedFile);
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `items` | `List<ImpaktfullUiGalleryItem>` | **Required.** The images, see [ImpaktfullUiGalleryItem](#impaktfulluigalleryitem) |
+| `noDataLabel` | `String` | **Required.** The title of the placeholder shown when `items` is empty |
+| `crossAxisCount` | `int Function(BuildContext, ImpaktfullUiGridViewConfig)?` | Returns the number of columns for the available size (default: one column per 250 of width) |
+| `itemAspectRatio` | `double Function(BuildContext, ImpaktfullUiGridViewConfig)?` | Returns the width divided by the height of an item (default: `1`) |
+| `spacing` | `double` | The space between the items (default: `16`) |
+| `itemBorderRadius` | `BorderRadiusGeometry?` | The rounded corners of an item (default: `dimens.itemBorderRadius` of the theme) |
+| `itemFit` | `BoxFit?` | How an image fills its cell in the grid, unless the item has its own `imageFit` |
+| `localizations` | `ImpaktfullUiGalleryLocalizations?` | Overrides the texts, see [Localization](#localization) |
+| `theme` | `ImpaktfullUiGalleryTheme?` | Overrides the theme of the app for this gallery |
+
+The grid is an [ImpaktfullUiGridView](/components/grid-view).
+
+### ImpaktfullUiGalleryItem
+
+One image of the gallery. Every constructor takes an optional `id`, `title` and `description`. The `title` and `description` are shown at the bottom of the full screen view. The `id` (or else the url or the path of the file) is the tag of the hero animation: give items with the same image their own `id`.
+
+| Constructor | Image | Extra parameters |
+| ----------- | ----- | ---------------- |
+| `ImpaktfullUiGalleryItem.image` | From a url | `imageUrl` (`String`, required), `imageFit` (`BoxFit?`) |
+| `ImpaktfullUiGalleryItem.bytes` | From encoded bytes (PNG, JPEG, ...). Works on every platform | `bytes` (`Uint8List`, required), `imageFit` (`BoxFit?`) |
+| `ImpaktfullUiGalleryItem.xFile` | From an `XFile` of [cross_file](https://pub.dev/packages/cross_file), as `image_picker` and `file_selector` return. Works on every platform | `xFile` (`XFile`, required), `imageFit` (`BoxFit?`) |
+| `ImpaktfullUiGalleryItem` | Any widget | `child` (`Widget`, required) |
+
+`imageFit` overrides the `itemFit` of the gallery for this item. See [Files](/guides/files) for reading files on every platform.
+
+### ImpaktfullUiGalleryFullScreen
+
+The full screen view the gallery opens. Open it yourself with the static `show`:
+
+```dart
+ImpaktfullUiGalleryFullScreen.show(
+  context: context,
+  componentTheme: ImpaktfullUiGalleryTheme.of(context),
+  items: items,
+  initialItem: items.first,
+);
+```
+
+| Parameter of `show` | Type | Description |
+| ------------------- | ---- | ----------- |
+| `context` | `BuildContext` | **Required.** The context to push the route with |
+| `componentTheme` | `ImpaktfullUiGalleryTheme` | **Required.** The theme of the full screen view |
+| `items` | `List<ImpaktfullUiGalleryItem>` | **Required.** The images to swipe through |
+| `initialItem` | `ImpaktfullUiGalleryItem` | **Required.** The image to open first, one of `items` |
+| `barrierDismissible` | `bool` | Whether tapping the barrier closes the view (default: `true`) |
+| `localizations` | `ImpaktfullUiGalleryLocalizations?` | Overrides the texts |
+
+The widget itself takes `items`, `initialItem`, `theme` (`ImpaktfullUiGalleryTheme`, required) and `localizations`.
+
+### ImpaktfullUiGalleryHeroItem
+
+The image of an item inside a `Hero`, with the tag of the item. Use it to build your own grid that animates into the full screen view.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `item` | `ImpaktfullUiGalleryItem` | **Required.** The item to show |
+| `fit` | `BoxFit?` | How the image fills its box, unless the item has its own `imageFit` |
+
+## Theming
+
+`ImpaktfullUiGalleryTheme` is `theme.components.gallery`. Read it with `ImpaktfullUiGalleryTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `assets` | `close`, `arrowRight`, `arrowLeft` |
+| `colors` | `icons`, `background`, `iconButtonBackground` |
+| `dimens` | `itemBorderRadius`, `padding`, `fullScreenPadding`, `fullScreenActionPadding` |
+| `durations` | `pageTransition`, `zoom` |
+| `textStyles` | `itemTitle`, `itemDescription` |
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+`ImpaktfullUiGalleryLocalizations`:
+
+| Text | Default |
+| ---- | ------- |
+| `closeFullscreenTooltip` | `Close fullscreen` |
+| `previousTooltip` | `Previous` |
+| `nextTooltip` | `Next` |
+
+See [Localization](/guides/localization).
+
+## Accessibility
+
+- The close, previous and next buttons of the full screen view are [icon buttons](/components/icon-button) with a tooltip, which screen readers announce.
+- In the full screen view, the left and right arrow keys go to the previous and next image. In a right-to-left layout they are mirrored, like the arrow buttons.
+- The double tap zoom does not animate when "reduce motion" is on.
+
+## Related
+
+- [Carousel](/components/carousel) to swipe through content inline.
+- [Network Image](/components/network-image) for a single image from a url.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

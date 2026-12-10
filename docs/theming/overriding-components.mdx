@@ -1,0 +1,88 @@
+---
+title: Overriding components
+description: Replace the widget a component renders with one of your own, for the whole app or part of the tree, while keeping its API and its theme.
+---
+
+When tokens are not enough, replace what a component renders altogether. Your code keeps using `ImpaktfullUiRadioButton`; your override decides what it looks like.
+
+## For the whole app
+
+Pass the overrides to `ImpaktfullUiApp`:
+
+```dart
+ImpaktfullUiApp(
+  title: 'My App',
+  overrideComponents: [
+    ImpaktfullUiOverridableComponent<ImpaktfullUiButton, ImpaktfullUiButtonTheme>(
+      builder: (context, component, theme) => MyButton(
+        title: component.title,
+        onTap: component.onTap,
+        color: theme.colors.primary,
+      ),
+    ),
+  ],
+  home: const MyHomeScreen(),
+);
+```
+
+The builder gets:
+
+| Argument | What it is |
+| -------- | ---------- |
+| `context` | The `BuildContext` of the component |
+| `component` | The component widget itself, with every parameter it was built with |
+| `theme` | Its component theme: the `theme` parameter of the widget, or the one of the app |
+
+## For part of the tree
+
+Wrap a subtree in `ImpaktfullUiOverridableComponentConfigurator`:
+
+```dart
+ImpaktfullUiOverridableComponentConfigurator(
+  overrideComponents: [
+    ImpaktfullUiOverridableComponent<ImpaktfullUiRadioButton<bool?>, ImpaktfullUiRadioButtonTheme>(
+      builder: (context, component, theme) => MyRadioButton(component: component),
+    ),
+  ],
+  child: ImpaktfullUiRadioButton<bool?>(
+    value: true,
+    groupValue: _value,
+    onChanged: _onChanged,
+  ),
+);
+```
+
+A component looks for an override in the nearest configurator first, and then in the ones above it, up to the one of `ImpaktfullUiApp`.
+
+<Info>
+The override matches on both type arguments. A generic component needs its exact type: an override for `ImpaktfullUiRadioButton<bool?>` does not replace an `ImpaktfullUiRadioButton<String>`.
+</Info>
+
+## Which components can be overridden
+
+Components that build through `ImpaktfullUiOverridableComponentBuilder` can be overridden; that is almost every component with a theme. The same builder makes a component of your own overridable:
+
+```dart
+class MyComponent extends StatelessWidget {
+  final ImpaktfullUiCardTheme? theme;
+
+  const MyComponent({this.theme, super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ImpaktfullUiOverridableComponentBuilder(
+      component: this,
+      overrideComponentTheme: theme,
+      builder: (context, componentTheme) => ImpaktfullUiCard(
+        theme: componentTheme,
+        child: const Text('Hello'),
+      ),
+    );
+  }
+}
+```
+
+## Keep in mind
+
+- An override replaces the semantics, the focus handling and the keyboard support of the component too. Keep your replacement [accessible](/guides/accessibility).
+- Prefer [component tokens](/theming/component-tokens) when they can express the change: an override has to follow every new parameter of the component itself.

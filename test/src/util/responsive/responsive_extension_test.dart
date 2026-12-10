@@ -117,7 +117,7 @@ void main() {
   // isExtraLargeOrBigger is true from breakpointLarge (>=), not above
   // breakpointExtraLarge like ImpaktfullUiResponsiveLayout.build. This is
   // kept on purpose until 1.0.0, see "Planned breaking changes" in
-  // doc/migrations/1.0.0.md.
+  // docs/migrations/1-0-0.mdx.
   testWidgets('extra large or bigger starts at the large breakpoint',
       (tester) async {
     expect(await isExtraLargeFor(tester, dimens.breakpointLarge - 1), isFalse);

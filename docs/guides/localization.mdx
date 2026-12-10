@@ -1,0 +1,74 @@
+---
+title: Localization
+description: Translate every text of the components and building blocks, for the whole app or a single widget.
+---
+
+Every text of the components and building blocks (buttons, tooltips, empty states, semantics labels) comes from a localizations class with English defaults, for example `ImpaktfullUiDatePickerLocalizations` or `ImpaktfullUiBBLoginLocalizations`. `ImpaktfullUiLocalizations` groups all of them.
+
+## Translate the whole app
+
+Pass your translations to `ImpaktfullUiApp`. Only pass what you translate, the rest stays English:
+
+```dart
+ImpaktfullUiApp(
+  title: 'My App',
+  locale: const Locale('nl'),
+  supportedLocales: const [Locale('en'), Locale('nl')],
+  localizationsDelegates: GlobalMaterialLocalizations.delegates,
+  localizations: ImpaktfullUiLocalizations(
+    datePicker: const ImpaktfullUiDatePickerLocalizations(
+      cancelBtn: 'Annuleren',
+      applyBtn: 'Toepassen',
+      selectYearTitle: 'Kies een jaar',
+    ),
+    pagination: ImpaktfullUiPaginationLocalizations(
+      pageLabel: (page, amountOfPages) => 'Pagina $page van $amountOfPages',
+    ),
+    bbLogin: const ImpaktfullUiBBLoginLocalizations(
+      title: 'Welkom terug!',
+      loginBtn: 'Inloggen',
+    ),
+  ),
+  home: const MyHomeScreen(),
+);
+```
+
+Texts with a value (`Page 1 of 10`, `(2/3 days)`, `John is typing`) are functions, so every language can place the value (and handle plurals) where it needs to. To support more than one language, build `ImpaktfullUiLocalizations` for the current locale (e.g. from your own `AppLocalizations`) and pass it again when the locale changes. Use `copyWith` to change a single text:
+
+```dart
+const ImpaktfullUiLocalizations().copyWith(
+  navBar: const ImpaktfullUiNavBarLocalizations().copyWith(backTooltip: 'Terug'),
+);
+```
+
+## Translate a single widget
+
+Every component with texts has a `localizations` parameter that wins over the ones of the app:
+
+```dart
+ImpaktfullUiPagination(
+  page: 0,
+  itemsPerPage: 20,
+  amountOfItems: 200,
+  onPageChanged: _onPageChanged,
+  localizations: ImpaktfullUiPaginationLocalizations(
+    pageLabel: (page, amountOfPages) => '$page / $amountOfPages',
+  ),
+);
+```
+
+`ImpaktfullUiDatePicker.showModal`, `ImpaktfullUiDateTimePicker.showModal` and `ImpaktfullUiOptionSelector.show` take a `localizations` parameter too.
+
+## Screen reader texts
+
+The texts that are only announced by screen readers (`Loading`, `3 notifications`, `Step 2 of 4`, ...) come from `ImpaktfullUiAccessibilityLocalizations`:
+
+```dart
+ImpaktfullUiLocalizations(
+  accessibility: ImpaktfullUiAccessibilityLocalizations(...),
+);
+```
+
+## Dates, times and numbers
+
+Dates, times and numbers are formatted in the locale of the app. See [Dates, times and numbers](/guides/dates-times-and-numbers).

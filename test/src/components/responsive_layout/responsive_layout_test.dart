@@ -27,7 +27,7 @@ void main() {
 
   /// The helpers follow the theme breakpoints (`breakpointSmall` is the
   /// largest small width, ...). This differs from build(), see
-  /// doc/migrations/1.0.0.md.
+  /// docs/migrations/1-0-0.mdx.
   Map<String, bool> expectedHelpers(
     double width,
     ImpaktfullUiResponsiveLayoutDimensTheme dimens,

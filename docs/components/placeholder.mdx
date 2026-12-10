@@ -1,0 +1,65 @@
+---
+title: Placeholder
+description: ImpaktfullUiPlaceholder, an empty state with an illustration, a title, a subtitle and actions.
+---
+
+`ImpaktfullUiPlaceholder` fills a screen or a list that has nothing to show yet: no search results, an empty inbox, a feature that needs setup. It centres an illustration, a title, a subtitle and a row of actions.
+
+![ImpaktfullUiPlaceholder with and without an illustration, a subtitle and actions](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/placeholder/goldens/macos/impaktfull_ui_placeholder.png)
+
+## Usage
+
+```dart
+ImpaktfullUiPlaceholder(
+  title: 'No projects yet',
+  subtitle: 'Create a project to get started',
+  actions: [
+    ImpaktfullUiButton(
+      type: ImpaktfullUiButtonType.primary,
+      title: 'Create project',
+      leadingAsset: theme.assets.icons.add,
+      onTap: _onCreateProjectTapped,
+    ),
+  ],
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String?` | The main text |
+| `subtitle` | `String?` | A text below the title |
+| `asset` | `ImpaktfullUiAsset?` | The illustration above the text. Overrides `assets.asset` of the theme |
+| `assetBuilder` | `WidgetBuilder?` | Builds a widget instead of the illustration, for example an animation |
+| `showAsset` | `bool` | `false` hides the illustration, also the one of the theme (default: `true`) |
+| `actions` | `List<Widget>` | Widgets in a row below the text, usually buttons (default: `[]`) |
+| `titleStyle` | `TextStyle?` | Overrides `textStyles.title` of the theme |
+| `subtitleStyle` | `TextStyle?` | Overrides `textStyles.subtitle` of the theme |
+| `margin` | `EdgeInsets?` | The space around the placeholder. Overrides `dimens.margin` of the theme |
+| `theme` | `ImpaktfullUiPlaceholderTheme?` | Overrides the theme of the app for this placeholder |
+
+## Theming
+
+`ImpaktfullUiPlaceholderTheme` is `theme.components.placeholder`. Read it with `ImpaktfullUiPlaceholderTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `assets` | `asset`, the default illustration (`null` by default: no illustration) |
+| `dimens` | `margin`, `assetWidth`, `assetHeight`, `spacing`, `titleSpacing`, `actionSpacing`, `assetPlaceholderHeight` |
+| `textStyles` | `title`, `subtitle` |
+
+`assetPlaceholderHeight` is the space that takes the place of the illustration when there is none and the placeholder has actions.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- The title and the subtitle are read as text.
+- The illustration of `asset` is decorative and not announced. A widget of `assetBuilder` is announced as it is.
+
+## Related
+
+- [Loading Error Data](/components/loading-error-data) for the loading, error and data states of a screen.
+- [List View](/components/list-view), which shows a placeholder when it has no items.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

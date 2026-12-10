@@ -1,0 +1,62 @@
+---
+title: Pin Code
+description: ImpaktfullUiPinCode, a number pad with a row of dots that shows how many digits of a pin code are entered.
+---
+
+`ImpaktfullUiPinCode` is a number pad to enter a pin code, for example to unlock an app or confirm an action. A row of dots shows how many digits are entered; the digits themselves are never shown.
+
+![ImpaktfullUiPinCode with 4 and 6 digits, empty, partly and fully entered](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/pin_code/goldens/macos/impaktfull_ui_pin_code.png)
+
+## Usage
+
+```dart
+SizedBox(
+  height: 400,
+  child: ImpaktfullUiPinCode(
+    code: _code,
+    length: 6,
+    onChanged: (code) => setState(() => _code = code),
+    onSubmitted: (code) => _unlock(code),
+  ),
+)
+```
+
+The number pad fills the height it gets, so give it a bounded height (a `SizedBox` or an `Expanded`). The buttons are square.
+
+A digit is ignored once `length` digits are entered. With `onSubmitted`, the pad shows a check button in the bottom right corner that is enabled once the code is complete. Without it, that spot stays empty.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `code` | `String` | **Required.** The digits entered so far |
+| `onChanged` | `void Function(String)` | **Required.** Called with the new code after a digit is added or removed |
+| `onSubmitted` | `ValueChanged<String>?` | Called with the complete code when the check button or enter is pressed. Shows the check button |
+| `length` | `int` | The number of digits of the code (default: `4`) |
+| `theme` | `ImpaktfullUiPinCodeTheme?` | Overrides the theme of the app for this pin code |
+
+## Theming
+
+`ImpaktfullUiPinCodeTheme` is `theme.components.pinCode`. Read it with `ImpaktfullUiPinCodeTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `valueBackground`, `valueBackgroundSelected`, `valueBorder` |
+| `dimens` | `valueBorderRadius`, `spacing` (between the dots and the pad), `fieldSpacing` (between the dots and between the buttons) |
+| `durations` | `submitOpacity` |
+| `assets` | `backspace`, `check` |
+
+The buttons of the pad use the theme of the [Button](/components/button) (`secondary`).
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- The digit buttons are buttons with the digit as label, focusable with tab and activated with enter and space.
+- With a hardware keyboard, the digit keys (also of the numpad) add a digit, backspace removes the last one and enter submits a complete code. The pin code takes the focus when it is shown.
+
+## Related
+
+- [Virtual Keyboard](/components/virtual-keyboard) for an on-screen keyboard for text.
+- [Input Field](/components/input-field) for a code that is typed in a text field.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

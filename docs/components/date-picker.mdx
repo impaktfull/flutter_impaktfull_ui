@@ -1,0 +1,134 @@
+---
+title: Date Picker
+description: ImpaktfullUiDatePicker, a calendar to pick one date or a range of dates, inline or in a modal.
+---
+
+`ImpaktfullUiDatePicker` shows a month as a grid of days. Tap the title to pick a month or a year instead. Use the default constructor for one date, `ImpaktfullUiDatePicker.range` for a start and an end date, and `showModal` / `showRangeModal` to show it in a modal with cancel and apply buttons.
+
+![ImpaktfullUiDatePicker with a selected date and a selected range](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/date_picker/goldens/macos/impaktfull_ui_date_picker.png)
+
+## Usage
+
+```dart
+ImpaktfullUiDatePicker(
+  selectedDate: _date,
+  onDateChanged: (value) => setState(() => _date = value),
+)
+```
+
+A range:
+
+```dart
+ImpaktfullUiDatePicker.range(
+  selectedStartDate: _startDate,
+  selectedEndDate: _endDate,
+  firstDate: DateTime.now(),
+  onStartDateChanged: (value) => setState(() => _startDate = value),
+  onEndDateChanged: (value) => setState(() => _endDate = value),
+)
+```
+
+In a modal:
+
+```dart
+final date = await ImpaktfullUiDatePicker.showModal(
+  context: context,
+  selectedDate: _date,
+);
+if (date == null) return;
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `selectedDate` | `DateTime?` | **Required.** The selected date, `null` for none |
+| `onDateChanged` | `ValueChanged<DateTime?>` | **Required.** Called when the user taps a day |
+| `margin` | `EdgeInsetsGeometry` | The space around the header and the grid (default: `EdgeInsets.zero`) |
+| `firstDayOfWeek` | `int?` | The first day of the week (`DateTime.monday` ... `DateTime.sunday`). Defaults to the locale, or Monday |
+| `firstDate` | `DateTime?` | The earliest date the user can pick, `null` (the default) for no limit |
+| `lastDate` | `DateTime?` | The latest date the user can pick, `null` (the default) for no limit |
+| `localizations` | `ImpaktfullUiDatePickerLocalizations?` | The texts of the picker. Defaults to the localizations of the app |
+| `theme` | `ImpaktfullUiDatePickerTheme?` | Overrides the theme of the app for this picker |
+
+The picker opens on the month of `selectedDate`, or on the current month without one. How `firstDate`, `lastDate` and the first day of the week work is explained in [Dates, times and numbers](/guides/dates-times-and-numbers).
+
+### ImpaktfullUiDatePicker.range
+
+Picks a start and an end date. The first tap sets the start date. The second tap sets the end date, or a new start date when it is on or before the start date. A tap after a complete range starts a new range: it sets the start date and calls `onEndDateChanged` with `null`. The days in between get the `inRange` colour.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `selectedStartDate` | `DateTime?` | **Required.** The start of the range, `null` for none |
+| `selectedEndDate` | `DateTime?` | **Required.** The end of the range, `null` for none |
+| `onStartDateChanged` | `ValueChanged<DateTime?>` | **Required.** Called with the new start date |
+| `onEndDateChanged` | `ValueChanged<DateTime?>?` | **Required.** Called with the new end date, or `null` when a new range starts |
+
+`margin`, `firstDayOfWeek`, `firstDate`, `lastDate`, `localizations` and `theme` work as on the default constructor.
+
+### showModal and showRangeModal
+
+`ImpaktfullUiDatePicker.showModal` shows the picker in a [modal](/components/modal) with a cancel and an apply button. It returns the picked date, or `null` when the user cancels.
+
+`ImpaktfullUiDatePicker.showRangeModal` does the same with the range picker and returns a `DateTimeRange`. It returns `null` when the user cancels or applies without both a start and an end date.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `context` | `BuildContext` | **Required.** |
+| `selectedDate` | `DateTime?` | `showModal` only: the date selected when the modal opens |
+| `selectedStartDate`, `selectedEndDate` | `DateTime?` | `showRangeModal` only: the range selected when the modal opens |
+| `showDividers` | `bool` | Shows a divider between the picker and the buttons (default: `false`) |
+| `hasBlurredBackground` | `bool` | Blurs the screen behind the modal (default: `false`) |
+| `isDismissible` | `bool` | Closes the modal on a tap on the barrier outside it (default: `false`) |
+| `rootNavigator` | `bool` | Pushes the modal on the root navigator (default: `false`) |
+| `localizations` | `ImpaktfullUiDatePickerLocalizations?` | The texts of the picker and the buttons |
+| `firstDayOfWeek` | `int?` | The first day of the week |
+| `firstDate` | `DateTime?` | The earliest date the user can pick |
+| `lastDate` | `DateTime?` | The latest date the user can pick |
+
+The width of the modal is `dimens.width` of the theme.
+
+### ImpaktfullUiDatePickerType
+
+`single` or `range`: the kind of picker, set by the constructor you use.
+
+## Theming
+
+`ImpaktfullUiDatePickerTheme` is `theme.components.datePicker`. Read it with `ImpaktfullUiDatePickerTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `assets` | `arrowLeft`, `arrowRight` |
+| `colors` | `selected`, `inRange` |
+| `dimens` | `borderRadius`, `borderRadiusRangeStart`, `borderRadiusRangeEnd`, `borderRadiusRangeBetween`, `width`, `contentWidth`, `daysHeight`, `monthsHeight`, `spacing`, `selectedBorderWidth` |
+| `textStyles` | `headerTitle`, `weekday`, `cell`, `cellInActive`, `cellSelected`, `cellDisabled` |
+
+`cellDisabled` styles the days, months and years outside `firstDate` / `lastDate`. It is `null` by default and then falls back to `cellInActive`. Today gets a border in the `selected` colour, `selectedBorderWidth` wide. The arrows follow the text direction, see [Right-to-left](/guides/right-to-left).
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+`ImpaktfullUiDatePickerLocalizations` holds:
+
+| Text | Default |
+| ---- | ------- |
+| `selectYearTitle` | `Select a year`, the title while the years are shown |
+| `cancelBtn` | `Cancel`, the cancel button of the modal |
+| `applyBtn` | `Apply`, the apply button of the modal |
+| `noDays` | `No Days`, shown when there are no days to pick from |
+
+The names of the months and the weekdays come from the locale. See [Localization](/guides/localization).
+
+## Accessibility
+
+- Every day, month and year is focusable with tab and picked with enter and space.
+- A day outside `firstDate` / `lastDate` is not focusable and is announced as a disabled button, with `ImpaktfullUiAccessibilityLocalizations.unavailableDate` as tooltip.
+- The previous and next arrows are disabled at the edge of `firstDate` / `lastDate`.
+
+## Related
+
+- [Date Input Field](/components/date-input-field) for a form field that opens this picker.
+- [Date Time Picker](/components/date-time-picker) to pick a date and a time.
+- [Calendar](/components/calendar) to show events in a month or a week.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

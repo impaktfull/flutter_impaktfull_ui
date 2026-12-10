@@ -1,0 +1,113 @@
+---
+title: Screen
+description: ImpaktfullUiScreen, a screen with a nav bar, a drawer, a floating action button and a bottom child.
+---
+
+`ImpaktfullUiScreen` is the base of a screen: it shows an [`ImpaktfullUiNavBar`](/components/nav-bar) when it has a title, a back action or actions, and places a floating action button, a bottom child and a drawer around its content. Use [Adaptive Screen](/components/adaptive-screen) for a screen that changes its layout with the width of the window.
+
+![ImpaktfullUiScreen with and without nav bar, with a drawer, a floating action button and a bottom child](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/screen/goldens/macos/impaktfull_ui_screen.png)
+
+## Usage
+
+```dart
+ImpaktfullUiScreen(
+  title: 'Profile',
+  subtitle: 'John Doe',
+  onBackTapped: () => Navigator.of(context).pop(),
+  actions: [
+    ImpaktfullUiIconButton(
+      asset: theme.assets.icons.settings,
+      tooltip: 'Settings',
+      onTap: _onSettingsTapped,
+    ),
+  ],
+  floatingActionButton: ImpaktfullUiFloatingActionButton(
+    asset: theme.assets.icons.add,
+    onTap: _onAddTapped,
+  ),
+  bottomChild: ImpaktfullUiBottomActions(
+    children: [
+      ImpaktfullUiButton(
+        type: ImpaktfullUiButtonType.primary,
+        title: 'Continue',
+        onTap: _onContinueTapped,
+      ),
+    ],
+  ),
+  child: const ProfileContent(),
+)
+```
+
+The nav bar is shown when `title`, `subtitle`, `onBackTapped`, `actions` or `bottomNavBarChild` is set. Without them, the content starts at the top of the screen.
+
+With a `drawer`, the nav bar shows a menu button instead of the back button:
+
+```dart
+ImpaktfullUiScreen(
+  title: 'Home',
+  drawer: ImpaktfullUiSidebarNavigation(items: _items),
+  child: const HomeContent(),
+)
+```
+
+A nested screen without a drawer of its own can open the drawer of a screen above it with `isDrawerEnabled: true`.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `child` | `Widget` | **Required.** The content of the screen |
+| `title` | `String?` | The title in the nav bar |
+| `subtitle` | `String?` | The text under the title in the nav bar |
+| `onBackTapped` | `VoidCallback?` | Shows a back button in the nav bar (a close button when `isFullScreen` is true). Ignored when there is a `drawer` |
+| `centerTitle` | `bool` | Centers the title in the nav bar (default: `false`) |
+| `isFullScreen` | `bool` | Shows a close button at the end of the nav bar instead of a back button at the start, for a screen that is opened as a full screen dialog (default: `false`) |
+| `actions` | `List<Widget>` | Widgets at the end of the nav bar, usually icon buttons (default: none) |
+| `bottomNavBarChild` | `Widget?` | A widget under the title in the nav bar, e.g. a search field or tabs |
+| `drawer` | `Widget?` | A drawer that slides in from the start. It is at most the width of the screen minus 64 |
+| `isDrawerEnabled` | `bool` | Shows the menu button without a `drawer`, to open the drawer of a screen above this one (default: `false`) |
+| `floatingActionButton` | `Widget?` | A button that floats above the content, usually an [`ImpaktfullUiFloatingActionButton`](/components/floating-action-button) |
+| `floatingActionButtonAlignment` | `AlignmentGeometry` | Where the floating action button is placed (default: `AlignmentDirectional.bottomEnd`, the bottom left corner in a right-to-left layout) |
+| `bottomChild` | `Widget?` | A widget under the content, e.g. [`ImpaktfullUiBottomActions`](/components/bottom-actions) or a [`ImpaktfullUiBottomNavigation`](/components/bottom-navigation) |
+| `canPop` | `bool` | Whether the back gesture and the system back button can close the screen (default: `true`) |
+| `onPopInvoked` | `VoidCallback?` | Called when the screen is popped or a pop is tried |
+| `resizeToAvoidBottomInset` | `bool` | Shrinks the content when the keyboard opens (default: `true`) |
+| `theme` | `ImpaktfullUiScreenTheme?` | Overrides the theme of the app for this screen |
+
+Tapping the content outside a focused field closes the keyboard.
+
+### ImpaktfullUiScreen.of
+
+`ImpaktfullUiScreen.of(context)` returns the state of the closest screen (`maybeOf` returns `null` when there is none). Use it to control the drawer:
+
+| Member | Description |
+| ------ | ----------- |
+| `openDrawer()` | Opens the drawer of this screen, or of the closest screen above it with a drawer |
+| `closeDrawer()` | Closes that drawer |
+| `isDrawerOpen`, `isDrawerClosed` | Whether the drawer of this screen is open |
+
+An [`ImpaktfullUiSidebarNavigationItem`](/components/sidebar-navigation) without sub items closes the drawer when it is tapped.
+
+## Theming
+
+`ImpaktfullUiScreenTheme` is `theme.components.screen`. Read it with `ImpaktfullUiScreenTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `background` |
+| `dimens` | `floatingActionButtonPadding`: the space between the floating action button and the edges of the screen, the safe area is added to it |
+
+The nav bar has its own theme, see [Nav Bar](/components/nav-bar). The status bar icons follow the background of the nav bar, or of the screen without one (see [Status Bar](/components/status-bar)).
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- The buttons of the nav bar have a tooltip that screen readers announce, see [Nav Bar](/components/nav-bar).
+- The floating action button is placed at the end of the screen, so it follows the reading direction in a right-to-left layout.
+
+## Related
+
+- [Adaptive Screen](/components/adaptive-screen) for a screen with a layout per screen size.
+- [Nav Bar](/components/nav-bar) for the bar at the top.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

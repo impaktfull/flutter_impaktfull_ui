@@ -5,7 +5,7 @@
 // `lib/fix_data.yaml`). They are all removed in 1.0.0: delete this file and
 // its export in `lib/impaktfull_ui.dart`.
 //
-// See doc/migrations/1.0.0.md.
+// See docs/migrations/1-0-0.mdx.
 import 'package:impaktfull_ui/impaktfull_ui.dart';
 
 // Carousel (was misspelled as "Carrousel")

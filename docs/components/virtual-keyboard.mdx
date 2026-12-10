@@ -1,0 +1,130 @@
+---
+title: Virtual Keyboard
+description: ImpaktfullUiVirtualKeyboard, an on-screen keyboard with its own input line, for kiosks and devices without a system keyboard.
+---
+
+`ImpaktfullUiVirtualKeyboard` is a keyboard drawn by the app, with an input line above the keys. Use it on a kiosk or a device where the system keyboard is not available or not wanted. The text lives in an `ImpaktfullUiVirtualKeyboardTextEditController`, which also holds the layout of the keys.
+
+![ImpaktfullUiVirtualKeyboard empty, with text, with obscured text and narrow](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/virtual_keyboard/goldens/macos/impaktfull_ui_virtual_keyboard.png)
+
+## Usage
+
+```dart
+final controller = ImpaktfullUiVirtualKeyboardTextEditController(
+  config: ImpaktfullUiVirtualQwertyKeyboardConfig(),
+);
+
+ImpaktfullUiVirtualKeyboard(
+  controller: controller,
+  onChanged: (text) => setState(() => _name = text),
+  onSubmitted: _onSubmitted,
+)
+```
+
+Open it in a bottom sheet from an input field of your own:
+
+```dart
+controller.openKeyboard(
+  context,
+  obscureText: true,
+  onSubmitted: _onLoginTapped,
+);
+```
+
+Holding a key repeats it. Swiping down on a key types its shifted character (e.g. `!` on the `1` key). Enter calls `onSubmitted`; it does not add a new line.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `controller` | `ImpaktfullUiVirtualKeyboardTextEditController` | **Required.** Holds the text and the layout of the keys |
+| `onChanged` | `ValueChanged<String>?` | Called with the new text after every key |
+| `onSubmitted` | `VoidCallback?` | Called when the enter key is tapped |
+| `obscureText` | `bool` | Shows dots instead of the text, with a button to show and hide it (default: `false`) |
+| `width` | `double?` | The width of the keyboard. The keys scale to fit it |
+| `theme` | `ImpaktfullUiVirtualKeyboardTheme?` | Overrides the theme of the app for this keyboard |
+
+### ImpaktfullUiVirtualKeyboard.show
+
+Opens the keyboard in a modal bottom sheet of 40% of the height of the screen. It takes `context`, `controller` (both required), `onChanged`, `onSubmitted` and `obscureText`. `controller.openKeyboard(context, ...)` calls it with the same parameters.
+
+### ImpaktfullUiVirtualKeyboardTextEditController
+
+A `TextEditingController` with the layout of the keys.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `config` | `ImpaktfullUiVirtualKeyboardConfig` | **Required.** The rows of keys. `ImpaktfullUiVirtualQwertyKeyboardConfig` is the QWERTY layout of the package |
+| `text` | `String?` | The initial text |
+
+### Your own layout
+
+Extend `ImpaktfullUiVirtualKeyboardConfig` and return the rows in `keys`, a `List<List<ImpaktfullUiVirtualKeyboardKeyItem>>`.
+
+`ImpaktfullUiVirtualKeyboardKeyItem`:
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `defaultKey` | `ImpaktfullUiVirtualKeyboardKey` | **Required.** The key |
+| `shiftKey` | `ImpaktfullUiVirtualKeyboardKey?` | The key typed with shift or a swipe down, shown above the default key |
+| `flex` | `int` | The width of the key compared to the others in its row (default: `1`) |
+
+`ImpaktfullUiVirtualKeyboardKey`:
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `key` | `LogicalKeyboardKey` | **Required.** The key. Backspace, the left and right arrows, enter, shift, caps lock and control act as those keys |
+| `label` | `String?` | The text on the key (default: the label of `key`) |
+| `value` | `String?` | The text the key types (default: `label`, then the label of `key`) |
+
+```dart
+class PinKeyboardConfig extends ImpaktfullUiVirtualKeyboardConfig {
+  const PinKeyboardConfig();
+
+  @override
+  List<List<ImpaktfullUiVirtualKeyboardKeyItem>> get keys => const [
+        [
+          ImpaktfullUiVirtualKeyboardKeyItem(
+            defaultKey: ImpaktfullUiVirtualKeyboardKey(key: LogicalKeyboardKey.digit1),
+          ),
+          ImpaktfullUiVirtualKeyboardKeyItem(
+            defaultKey: ImpaktfullUiVirtualKeyboardKey(key: LogicalKeyboardKey.digit2),
+          ),
+          ImpaktfullUiVirtualKeyboardKeyItem(
+            defaultKey: ImpaktfullUiVirtualKeyboardKey(
+              label: 'Backspace',
+              key: LogicalKeyboardKey.backspace,
+            ),
+          ),
+        ],
+      ];
+}
+```
+
+## Theming
+
+`ImpaktfullUiVirtualKeyboardTheme` is `theme.components.virtualKeyboard`. Read it with `ImpaktfullUiVirtualKeyboardTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `cursor` |
+| `dimens` | `padding`, `maxWidth`, `spacing`, `keyHeight`, `inputPadding`, `cursorHeight`, `cursorWidth` |
+| `textStyles` | `text` |
+| `durations` | `cursorBlink`, `keySlide`, `repeatDelay`, `repeatInterval` |
+| `assets` | `passwordHide`, `passwordShow` |
+
+`textStyles.text` is `null` by default: the input line then takes the text style around the keyboard. `repeatDelay` is how long a key is held before it repeats, `repeatInterval` the time between two repeats. The keys take their colours from the base tokens: `card`, and `accent` for an active shift or caps lock key.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- The show and hide button of an obscured text is an [Icon Button](/components/icon-button) with a "show password" or "hide password" tooltip from `ImpaktfullUiAccessibilityLocalizations`.
+- The keys react to touch and mouse input only: they are not focusable and have no button semantics. The keyboard is meant for touch screens; keep the system keyboard available for screen reader and keyboard users.
+- The slide of a key on a swipe down respects "reduce motion".
+
+## Related
+
+- [Input Field](/components/input-field) for text input with the system keyboard.
+- [Pin Code](/components/pin-code) for a numeric code.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

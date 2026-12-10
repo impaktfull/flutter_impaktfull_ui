@@ -1,0 +1,166 @@
+---
+title: App
+description: ImpaktfullUiApp, the root widget of an app that sets the theme, the dark theme, the localizations, the snacks and the component overrides.
+---
+
+`ImpaktfullUiApp` is the root of an app built with impaktfull_ui. It wraps a `MaterialApp` and provides everything the components read from the tree: the theme (light and dark), the localizations, the overridden components and the snacks. Use it instead of `MaterialApp`.
+
+## Usage
+
+```dart
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ImpaktfullUiApp(
+      title: 'My App',
+      impaktfullUiTheme: ImpaktfullUiTheme.getDefault(),
+      impaktfullUiDarkTheme: ImpaktfullUiTheme.getDefaultDark(),
+      home: const MyHomeScreen(),
+    );
+  }
+}
+```
+
+Pass `home`, `onGenerateRoute` or `builder`: the app asserts that at least one of them is set.
+
+### Theme
+
+`impaktfullUiTheme` is the theme of the whole app. Without one, the app uses `ImpaktfullUiTheme.getDefault()`, created once and shared. Build your own brand with `ImpaktfullUiDefaultTheme.withMinimalChanges`:
+
+```dart
+final theme = ImpaktfullUiDefaultTheme.withMinimalChanges(
+  primary: const Color(0xFF007AFF),
+  accent: const Color(0xFF5856D6),
+  secondary: const Color(0xFFFF9500),
+  radius: 8,
+);
+
+ImpaktfullUiApp(
+  title: 'My App',
+  impaktfullUiTheme: theme,
+  home: const MyHomeScreen(),
+)
+```
+
+Build the theme once (in a field or a `final` outside `build`), not on every build. A theme is a value, so an equal theme rebuilds nothing, but building it is not free. See [How theming works](/theming).
+
+### Dark theme and theme mode
+
+Pass a second theme as `impaktfullUiDarkTheme`. `themeMode` decides which of the two is used:
+
+| `ImpaktfullUiThemeMode` | Theme |
+| ----------------------- | ----- |
+| `system` | The dark theme when `MediaQuery.platformBrightness` is dark, the light theme otherwise (the default) |
+| `light` | Always `impaktfullUiTheme` |
+| `dark` | Always `impaktfullUiDarkTheme` |
+
+Without an `impaktfullUiDarkTheme` the app always uses `impaktfullUiTheme`, whatever the `themeMode`. The mode is passed to the `MaterialApp` too, so `materialLightTheme` and `materialDarkTheme` follow the same mode:
+
+```dart
+ImpaktfullUiApp(
+  title: 'My App',
+  impaktfullUiTheme: lightTheme,
+  impaktfullUiDarkTheme: darkTheme,
+  themeMode: ImpaktfullUiThemeMode.dark,
+  home: const MyHomeScreen(),
+)
+```
+
+See [Light and dark](/theming/light-and-dark).
+
+### Localizations
+
+Every text of the components comes from `ImpaktfullUiLocalizations`, with English defaults. Pass only what you translate; the rest stays English:
+
+```dart
+ImpaktfullUiApp(
+  title: 'My App',
+  locale: const Locale('nl'),
+  supportedLocales: const [Locale('en'), Locale('nl')],
+  localizationsDelegates: GlobalMaterialLocalizations.delegates,
+  localizations: ImpaktfullUiLocalizations(
+    pagination: ImpaktfullUiPaginationLocalizations(
+      pageLabel: (page, amountOfPages) => 'Pagina $page van $amountOfPages',
+    ),
+  ),
+  home: const MyHomeScreen(),
+)
+```
+
+`locale` also sets the text direction of the snacks: a right-to-left language shows them right-to-left. See [Localization](/guides/localization) and [Right-to-left](/guides/right-to-left).
+
+### Overriding components
+
+`overrideComponents` replaces a component of the library by your own widget, everywhere in the app. The builder receives the original component and its theme:
+
+```dart
+ImpaktfullUiApp(
+  title: 'My App',
+  overrideComponents: [
+    ImpaktfullUiOverridableComponent<ImpaktfullUiRadioButton<bool?>, ImpaktfullUiRadioButtonTheme>(
+      builder: (context, component, theme) => MyRadioButton(component: component),
+    ),
+  ],
+  home: const MyHomeScreen(),
+)
+```
+
+See [Overriding components](/theming/overriding-components).
+
+### Material and Cupertino (Flutter 3.50)
+
+Flutter 3.50 moves Material and Cupertino out of the framework into the packages `material_ui` and `cupertino_ui`. impaktfull_ui is built on those packages. Their `ThemeData`, `Theme` and `MaterialLocalizations` are other types than the ones of `package:flutter/material.dart`, so:
+
+- `materialLightTheme` and `materialDarkTheme` take a `ThemeData` of `package:material_ui`. Run `dart fix --apply --code=migrate_design_widgets` to move your imports.
+- Use `GlobalMaterialLocalizations` and `GlobalCupertinoLocalizations` of `material_ui` and `cupertino_ui` for `localizationsDelegates`.
+- Widgets of `package:flutter/material.dart` keep working inside the app: `ImpaktfullUiApp` puts Flutter's `MaterialUiCompatibilityBridge` around its pages, which hands them the theme and the localizations of the app.
+
+See [Upgrading](/upgrading).
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String` | **Required.** The title of the app, used by the operating system (task switcher, browser tab) |
+| `home` | `Widget?` | The first screen of the app |
+| `impaktfullUiTheme` | `ImpaktfullUiTheme?` | The theme of the app. Defaults to `ImpaktfullUiTheme.getDefault()` |
+| `impaktfullUiDarkTheme` | `ImpaktfullUiTheme?` | The theme when `themeMode` resolves to dark, e.g. `ImpaktfullUiTheme.getDefaultDark()` |
+| `themeMode` | `ImpaktfullUiThemeMode` | Which of the two themes is used (default: `system`) |
+| `materialLightTheme` | `ThemeData?` | The Material theme of the `MaterialApp`. Defaults to the default `ThemeData` |
+| `materialDarkTheme` | `ThemeData?` | The dark Material theme. Defaults to `materialLightTheme` |
+| `targetPlatform` | `TargetPlatform?` | Overrides the platform of the Material theme, e.g. to preview iOS behaviour on Android |
+| `locale` | `Locale?` | The locale of the app |
+| `supportedLocales` | `Iterable<Locale>` | The locales the app supports (default: `[Locale('en')]`) |
+| `localizationsDelegates` | `Iterable<LocalizationsDelegate<dynamic>>?` | The localization delegates of the `MaterialApp` |
+| `localizations` | `ImpaktfullUiLocalizations` | The texts of the components (default: the English texts) |
+| `overrideComponents` | `List<ImpaktfullUiOverridableComponent<Widget, ImpaktfullUiComponentTheme>>` | Components that replace the ones of the library (default: none) |
+| `navigatorKey` | `GlobalKey<NavigatorState>?` | The key of the navigator |
+| `initialRoute` | `String?` | The name of the first route |
+| `onGenerateRoute` | `RouteFactory?` | Builds a route for a name |
+| `onGenerateInitialRoutes` | `InitialRouteListFactory?` | Builds the first routes. With only `onGenerateRoute`, the app builds the initial route with `onGenerateRoute` and throws when it returns `null` |
+| `navigatorObservers` | `List<NavigatorObserver>` | Observers of the navigator (default: none) |
+| `builder` | `Widget Function(BuildContext context, Widget app)?` | Wraps the `MaterialApp`, e.g. in an [`ImpaktfullUiCommandMenu`](/components/command-menu) |
+| `snackyController` | `SnackyController?` | The controller of the snacks. Defaults to `SnackyController.instance` |
+| `snackyUseNavigationObserver` | `bool` | Adds the `SnackyNavigationObserver` to the navigator (default: `true`) |
+| `snackyBuilder` | `SnackyBuilder?` | Renders the snacks. Wins over the one of the theme, see [Snacky Configurator](/components/snacky-configurator) |
+| `showDebugFlag` | `bool` | Shows a "Debug" banner in the top end corner, and the debug banner of the `MaterialApp` (default: `kDebugMode`) |
+| `flavorBannerText` | `String?` | Shows a banner with this text in the top start corner, e.g. the flavor of the build |
+| `flavorBannerColor` | `Color?` | The colour of the flavor banner. Defaults to `colors.accent` of the theme |
+
+### ImpaktfullUiApp.of
+
+`ImpaktfullUiApp.of(context)` returns the closest `ImpaktfullUiApp`, `ImpaktfullUiApp.maybeOf(context)` returns `null` when there is none.
+
+## Accessibility
+
+`ImpaktfullUiApp` adds no semantics of its own. The `MaterialApp` inside it reads the accessibility settings of the platform (text scale, bold text, reduce motion), which every component then respects. See [Accessibility](/guides/accessibility).
+
+## Related
+
+- [Theme](/components/theme) to read or change the theme below the app.
+- [Screen](/components/screen) for the screens inside the app.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

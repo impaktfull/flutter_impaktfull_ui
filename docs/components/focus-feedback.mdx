@@ -1,0 +1,56 @@
+---
+title: Focus Feedback
+description: ImpaktfullUiFocusFeedback, draws the focus ring of the theme around its child.
+---
+
+`ImpaktfullUiFocusFeedback` draws the focus ring of the theme around its child while `hasFocus` is true. [Touch Feedback](/components/touch-feedback) uses it for every focusable component. Use it directly for a custom widget that handles its own focus.
+
+![ImpaktfullUiFocusFeedback with and without focus](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/interaction_feedback/goldens/macos/impaktfull_ui_focus_feedback.png)
+
+## Usage
+
+```dart
+ImpaktfullUiFocusFeedback(
+  hasFocus: _focusNode.hasFocus,
+  borderRadius: BorderRadius.circular(8),
+  child: _MyFocusableField(focusNode: _focusNode),
+)
+```
+
+The ring is drawn on top of the child, outside its edge, and does not change the size of the child. It never takes taps.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `child` | `Widget` | **Required.** The content |
+| `hasFocus` | `bool` | **Required.** Shows the ring when true. When false, the ring is transparent |
+| `borderRadius` | `BorderRadiusGeometry?` | The radius of the ring |
+| `enabled` | `bool` | Draws the ring at all. False returns the child as it is (default: `true`) |
+| `theme` | `ImpaktfullUiFocusRingTheme?` | The ring to draw. Without one, the `focusRing` of `theme.components.touchFeedback` is used |
+
+## Theming
+
+The ring is `ImpaktfullUiTouchFeedbackTheme.focusRing` (`theme.components.touchFeedback.focusRing`), an `ImpaktfullUiFocusRingTheme`:
+
+| Token | Description |
+| ----- | ----------- |
+| `enabled` | Whether a focused component draws a ring at all (default: `true`). False turns it off everywhere |
+| `color` | The colour of the ring. `null` uses the `accent` of the theme at 66% |
+| `width` | The thickness of the ring (default: `2`) |
+| `offset` | The space between the edge of the child and the inside of the ring (default: `1`). A negative offset draws the ring over the child |
+
+`ImpaktfullUiFocusRingTheme.inset` draws the same ring against the inside edge, for a widget inside a scroller that would clip it. Without an `ImpaktfullUiApp` above it, the ring of the default theme is used. [Touch Feedback](/components/touch-feedback#the-focus-ring) shows how to turn the ring off for the whole app.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- The ring shows keyboard and switch users where the focus is. Pass `hasFocus` only when the focus comes from the keyboard (`FocusManager.instance.highlightMode` is `FocusHighlightMode.traditional`), like the touch feedback does, so it does not show after a tap.
+- The widget adds no semantics of its own.
+
+## Related
+
+- [Touch Feedback](/components/touch-feedback), which draws this ring for every focusable component.
+- [Hover Feedback](/components/hover-feedback) for the hover state.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

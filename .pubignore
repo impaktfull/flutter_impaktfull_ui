@@ -41,5 +41,8 @@ build/
 /AGENTS.md
 /CLAUDE.md
 /release-please-config.json
+# The documentation on docs.page, linked from pubspec.yaml `documentation:`
+/docs/
+/docs.json
 /.release-please-manifest.json
 **/failures/

@@ -1,0 +1,107 @@
+---
+title: List Item
+description: ImpaktfullUiListItem, a row with a title, a subtitle, a leading and a trailing asset, that shows a chevron when it can be tapped.
+---
+
+`ImpaktfullUiListItem` is a row in a list: a setting, a menu entry or a link to a detail screen. Use `ImpaktfullUiSimpleListItem` when the row needs widgets instead of assets.
+
+![ImpaktfullUiListItem in the neutral and danger type](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/list_item/goldens/macos/impaktfull_ui_list_item.png)
+
+## Usage
+
+```dart
+ImpaktfullUiListItem(
+  title: 'Settings',
+  subtitle: 'Notifications, language and privacy',
+  leading: theme.assets.icons.settings,
+  onTap: _onSettingsTapped,
+)
+```
+
+A list item that can be tapped shows a chevron at the end, unless you pass a `trailing` asset. With an async action, it shows a loading indicator there until the `Future` completes and ignores taps in the meantime:
+
+```dart
+ImpaktfullUiListItem(
+  title: 'Log out',
+  type: ImpaktfullUiListItemType.danger,
+  onAsyncTap: () async => _authRepository.logout(),
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String` | **Required.** The main text |
+| `subtitle` | `String?` | A second line below the title |
+| `leading` | `ImpaktfullUiAsset?` | An icon or image before the title, in the colour of the type |
+| `trailing` | `ImpaktfullUiAsset?` | An icon or image at the end. Replaces the chevron of a list item that can be tapped |
+| `onTap` | `VoidCallback?` | Called when the list item is tapped |
+| `onAsyncTap` | `AsyncCallback?` | Called when the list item is tapped. Shows a loading indicator at the end until the `Future` completes |
+| `type` | `ImpaktfullUiListItemType` | `neutral` (default) or `danger`, which colours the texts and the assets with the danger colour |
+| `theme` | `ImpaktfullUiListItemTheme?` | Overrides the theme of the app for this list item |
+
+Pass `null` to both `onTap` and `onAsyncTap` for a list item that can not be tapped: it then shows no chevron.
+
+### ImpaktfullUiSimpleListItem
+
+The row that `ImpaktfullUiListItem` is built on. It takes builders for the leading, center and trailing widget, and shows no chevron or loading indicator of its own.
+
+```dart
+ImpaktfullUiSimpleListItem(
+  title: 'Dark mode',
+  subtitle: 'Follows the system',
+  trailingWidgetBuilder: (context) => ImpaktfullUiSwitch(
+    value: _isDarkMode,
+    onChanged: _onDarkModeChanged,
+  ),
+)
+```
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String` | **Required.** The main text |
+| `subtitle` | `String?` | A second line below the title |
+| `leadingWidgetBuilder` | `WidgetBuilder?` | Builds the widget before the title. An `ImpaktfullUiAssetWidget` without a colour gets the colour of the title |
+| `centerWidgetBuilder` | `WidgetBuilder?` | Builds a widget that replaces the title and the subtitle |
+| `trailingWidgetBuilder` | `WidgetBuilder?` | Builds the widget at the end. An `ImpaktfullUiAssetWidget` without a colour gets the colour of the title |
+| `onTap` | `VoidCallback?` | Called when the row is tapped. `null` makes it not tappable |
+| `padding` | `EdgeInsetsGeometry?` | Overrides `dimens.padding` of the theme |
+| `borderRadius` | `BorderRadiusGeometry?` | Overrides `dimens.borderRadius` of the theme |
+| `type` | `ImpaktfullUiSimpleListItemType` | `neutral` (default) or `danger` |
+| `theme` | `ImpaktfullUiSimpleListItemTheme?` | Overrides the theme of the app for this row |
+
+`ImpaktfullUiSimpleListItem.custom` takes the same parameters as the default constructor.
+
+## Theming
+
+`ImpaktfullUiListItem` has two themes: its own for the assets, and the theme of `ImpaktfullUiSimpleListItem` for the row and the texts.
+
+`ImpaktfullUiListItemTheme` is `theme.components.listItem`. Read it with `ImpaktfullUiListItemTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `assets` | `chevronRight`, the chevron of a list item that can be tapped (mirrored in right-to-left) |
+| `colors` | `icons`, `danger` |
+| `dimens` | `leadingSize`, the size of the leading asset |
+
+`ImpaktfullUiSimpleListItemTheme` is `theme.components.simpleListItem`. Read it with `ImpaktfullUiSimpleListItemTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `background` |
+| `dimens` | `padding`, `borderRadius`, `crossAxisAlignment`, `spacing`, `titleSpacing` (the space between the title and the subtitle) |
+| `textStyles` | `title`, `titleDanger`, `subtitle`, `subtitleDanger` |
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- The title and the subtitle are read as text.
+- A list item with `onTap` or `onAsyncTap` is focusable with tab, shows the focus ring and is activated with enter and space.
+
+## Related
+
+- [Selectable List Item](/components/selectable-list-item) for a row that can be selected.
+- [List View](/components/list-view) for a list with loading, empty and error states.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

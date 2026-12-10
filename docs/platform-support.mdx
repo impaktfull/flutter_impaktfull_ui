@@ -1,0 +1,27 @@
+---
+title: Platform support
+description: impaktfull_ui runs on Android, iOS, macOS, Windows, Linux and the web, compiled to JS and to Wasm, and CI proves it on every pull request.
+---
+
+| Android | iOS | macOS | Windows | Linux | Web (JS) | Web (Wasm) |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+Every component works on every platform. CI proves it on each pull request:
+
+- The tests run on the Dart VM and in Chrome, compiled to JS and to Wasm.
+- The example app is built for Android, iOS, macOS, Windows, Linux and the web (JS and Wasm).
+- [pana](https://pub.dev/packages/pana) must report every platform and Wasm as supported.
+
+## Local files
+
+`dart:io` and its `File` do not exist on the web. The components that show or edit a local file take bytes or an `XFile` (from [`cross_file`](https://pub.dev/packages/cross_file), which `image_picker` and `file_selector` return) instead, and read it asynchronously. See [Files on every platform](/guides/files).
+
+## Adaptive components
+
+Some components adapt to where they run. [Adaptive Page Route](/components/adaptive-page-route) uses a desktop transition on macOS, Windows and Linux, and [Adaptive Safe Area](/components/adaptive-safe-area) leaves room for the window buttons of macOS. [Adaptive Screen](/components/adaptive-screen), [Adaptive Nav Bar](/components/adaptive-nav-bar) and [Responsive Layout](/components/responsive-layout) adapt to the width of the screen instead.
+
+## Requirements
+
+- Flutter 3.47 or newer (3.50 recommended).
+- Dart 3.4.1 or newer.

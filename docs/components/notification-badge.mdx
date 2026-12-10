@@ -1,0 +1,78 @@
+---
+title: Notification Badge
+description: ImpaktfullUiNotificationBadge, a dot or a count in a corner of an icon, an avatar or any other widget.
+---
+
+`ImpaktfullUiNotificationBadge` puts a dot or a short text such as a count in a corner of its child: unread messages on an inbox icon, a new item on a navigation item. It fades in and out when `show` changes.
+
+![ImpaktfullUiNotificationBadge as a dot and with a count in every corner](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/notification_badge/goldens/macos/impaktfull_ui_notification_badge.png)
+
+## Usage
+
+```dart
+ImpaktfullUiNotificationBadge(
+  show: unreadCount > 0,
+  text: unreadCount > 99 ? '99+' : '$unreadCount',
+  color: null,
+  child: ImpaktfullUiAssetWidget(
+    asset: theme.assets.icons.list,
+  ),
+)
+```
+
+Leave `text` out for a dot. Pass `color: null` to use `colors.background` of the theme.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `show` | `bool` | **Required.** Whether the badge is visible. It fades in and out |
+| `child` | `Widget` | **Required.** The widget the badge is on |
+| `color` | `Color?` | **Required.** The background of the badge. `null` uses `colors.background` of the theme |
+| `text` | `String?` | The text in the badge, for example a count. `null` shows a dot |
+| `size` | `double` | The minimum width and height of the badge (default: `16`) |
+| `location` | `ImpaktfullUiNotificationBadgeLocation` | The corner of the child (default: `topRight`) |
+| `semanticLabel` | `String?` | What screen readers announce. Defaults to the amount of notifications, for example "3 notifications" |
+| `theme` | `ImpaktfullUiNotificationBadgeTheme?` | Overrides the theme of the app for this badge |
+
+### Locations
+
+`ImpaktfullUiNotificationBadgeLocation.topRight` (the default), `topLeft`, `bottomRight` and `bottomLeft`. Left and right follow the reading direction: in a right-to-left layout `topRight` shows the badge in the top-left corner. See [Right-to-left](/guides/right-to-left).
+
+## Theming
+
+`ImpaktfullUiNotificationBadgeTheme` is `theme.components.notificationBadge`. Read it with `ImpaktfullUiNotificationBadgeTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `background`, `border` |
+| `dimens` | `borderRadius`, `textPadding`, `borderWidth` |
+| `durations` | `opacity`, the fade when `show` changes |
+| `textStyles` | `text` |
+
+`colors.border` is `null` by default. Set it to draw a border around the badge, which separates it from the child it is on.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+Without a `semanticLabel`, the badge is announced with texts of `ImpaktfullUiAccessibilityLocalizations`:
+
+| Text | Default | Used for |
+| ---- | ------- | -------- |
+| `notificationCount` | "1 notification", "3 notifications" | A `text` that is a number |
+| `notificationText` | "99+ notifications" | A `text` that is not a number |
+| `newNotification` | "New notification" | A dot |
+
+See [Localization](/guides/localization).
+
+## Accessibility
+
+- A visible badge is announced with the element it is on, for example "Inbox, 3 notifications". A hidden badge is not announced.
+- The fade respects "reduce motion".
+
+## Related
+
+- [Badge](/components/badge) for a label with a text.
+- [Bottom Navigation](/components/bottom-navigation) for navigation items with a badge.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

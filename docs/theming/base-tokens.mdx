@@ -1,0 +1,109 @@
+---
+title: Base tokens
+description: Build a theme from your brand with withMinimalChanges, and change a base token everywhere with copyWithBaseTokens.
+---
+
+Base tokens are the colours, text styles, radius and spacing scale, durations, shadows and assets of a theme. Every component theme is built from them, so a base token you change reaches every component.
+
+## Your brand in one call
+
+```dart
+final theme = ImpaktfullUiDefaultTheme.withMinimalChanges(
+  primary: const Color(0xFF007AFF),
+  accent: const Color(0xFF5856D6),
+  secondary: const Color(0xFFFF9500),
+  radius: 8,
+);
+
+ImpaktfullUiApp(
+  title: 'My App',
+  impaktfullUiTheme: theme,
+  home: const MyHomeScreen(),
+);
+```
+
+`withMinimalChanges` builds the base tokens from what you pass, and the 88 component themes from those with `ImpaktfullUiComponentsTheme.getDefault`.
+
+| Token | Parameter | Default |
+| --- | --- | --- |
+| colors | `primary`, `accent`, `secondary`, `canvas`, `card`, `border`, `text`, `warning`, ... or a whole `colors:` group | the impaktfull palette per `brightness` |
+| border radius | `radius` (the seed), or a single step: `borderRadius`, `borderRadiusSmall`, `borderRadiusLarge`, ..., `borderRadiusCircle` | `radius: 8` → 4 / 6 / 8 / 12 / 16 |
+| spacing | `spacingUnit`, or a whole `dimens:` group | `4` → 4 / 8 / 12 / 16 / 24 / 32 |
+| typography | `fontSizeText` (the seed of the text scale), `fontFamilyDisplay`, `fontFamilyText`, `heightDisplay`, `heightText`, `letterSpacingDisplay`, `letterSpacingText`, `fontWeightDisplay`, `fontWeightText` | `fontSizeText: 16` → 20 / 18 / 16 / 14 / 12, Ubuntu / Geologica, and Flutter's defaults for the rest |
+| durations | `durations:` | 200 / 350 / 500 ms |
+| shadows | `shadows:` | derived from `colors.shadow` |
+| assets | `package`, `assetSuffix`, or a whole `assets:` group | the assets of this package |
+| brightness | `brightness` | `Brightness.light`, see [Light and dark](/theming/light-and-dark) |
+
+### Radius
+
+`radius` is one value for the whole radius scale, the way shadcn/ui's `--radius` and Ant Design's `borderRadius` are: the steps are `radius - 4`, `radius - 2`, `radius`, `radius + 4` and `radius + 8`, and a step you pass wins over the seed. Almost every radius of the package reads `dimens.borderRadius`, the radius of a control.
+
+### Whole token groups
+
+`colors`, `textStyles`, `dimens`, `durations`, `shadows` and `assets` take a fully built token group and replace what the individual parameters would build, for a token that has no parameter of its own:
+
+```dart
+final theme = ImpaktfullUiDefaultTheme.withMinimalChanges(
+  primary: const Color(0xFF1677FF),
+  accent: const Color(0xFF1677FF),
+  secondary: const Color(0xFF1677FF),
+  radius: 6,           // Ant Design's radius scale
+  heightText: 1.5714,  // and its line height
+  durations: const ImpaktfullUiDurationTheme(
+    short: Duration(milliseconds: 100),
+    medium: Duration(milliseconds: 200),
+    long: Duration(milliseconds: 300),
+  ),
+);
+```
+
+With a `colors:` group, `primary`, `accent` and `secondary` can be left out.
+
+## The tokens
+
+| Group | Class | Tokens |
+| ----- | ----- | ------ |
+| `colors` | `ImpaktfullUiColorTheme` | `primary`, `accent`, `secondary`, `tertiary`, `canvas`, `card`, `card2`, `border`, `shadow`, `text`, `textSecondary`, `textTertiary`, `textOnPrimary`, `textOnAccent`, `textOnSecondary`, `textOnDestructive`, `warning`, `error`, `info`, `success`, `destructive` |
+| `textStyles` | `ImpaktfullUiTextStylesTheme` | a set per background: `onCanvas`, `onCanvasAccent`, `onCanvasSecondary`, `onCanvasTertiary`, `onCard`, `onCardAccent`, `onCardSecondary`, `onCardTertiary`, `onCardDestructive`, `onPrimary`, `onAccent`, `onSecondary`, `onDestructive`. Each has `display` (`extraLarge2` to `extraSmall`) and `text` (`extraLarge` to `extraSmall`) |
+| `dimens` | `ImpaktfullUiDimensTheme` | `borderRadiusExtraSmall`, `borderRadiusSmall`, `borderRadius`, `borderRadiusLarge`, `borderRadiusExtraLarge`, `borderRadiusCircle`, and `spacing` (`extraSmall`, `small`, `medium`, `large`, `extraLarge`, `extraLarge2`) |
+| `durations` | `ImpaktfullUiDurationTheme` | `short`, `medium`, `long` |
+| `shadows` | `ImpaktfullUiShadowsTheme` | `extraSmall`, `small`, `medium`, `large`, `extraLarge` |
+| `assets` | `ImpaktfullUiAssetTheme` | `icons`, `images`, `lotties`, see [Fonts, images and icons](/theming/fonts-images-and-icons) |
+
+```dart
+final theme = ImpaktfullUiTheme.of(context);
+final padding = theme.dimens.spacing.medium;
+final style = theme.textStyles.onCanvasSecondary.text.small;
+```
+
+## Change a base token everywhere: copyWithBaseTokens
+
+`copyWith` replaces exactly what you pass it, so `theme.copyWith(colors: ...)` changes `theme.colors` and leaves the 88 component themes alone: they were built from the old colours and keep them. That is on purpose: `copyWith` never throws away a per-component token you layered on top.
+
+To change a base token *everywhere*, use `copyWithBaseTokens`. It replaces the base token groups and builds every component theme again from them:
+
+```dart
+final base = ImpaktfullUiTheme.getDefault();
+final theme = base.copyWithBaseTokens(
+  colors: base.colors.copyWith(accent: const Color(0xFF00B894)),
+  durations: const ImpaktfullUiDurationTheme(
+    short: Duration(milliseconds: 100),
+    medium: Duration(milliseconds: 200),
+    long: Duration(milliseconds: 300),
+  ),
+);
+// theme.components.button.colors.primary is the new accent
+```
+
+<Warning>
+Because it builds the component themes from scratch, `copyWithBaseTokens` discards a change you made to a component theme of that theme. Apply those after it.
+</Warning>
+
+```dart
+final theme = base
+    .copyWithBaseTokens(colors: colors)
+    .copyWith(components: ...); // the per-component tokens, on top
+```
+
+`ImpaktfullUiComponentsTheme.getDefault(assets:, colors:, textStyles:, dimens:, durations:, shadows:)` is what both `withMinimalChanges` and `copyWithBaseTokens` build the component themes with, if you want to build them yourself.

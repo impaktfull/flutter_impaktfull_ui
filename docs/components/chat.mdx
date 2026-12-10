@@ -1,0 +1,111 @@
+---
+title: Chat
+description: ImpaktfullUiChat, a list of chat messages with date labels, avatars in a group chat and a typing indicator.
+---
+
+`ImpaktfullUiChat` shows the messages of a conversation, newest at the bottom: a support chat, a chat between two users or a group chat. It adds a date label above the first message of every day, avatars in a group chat and a typing indicator. It does not include the input field to write a message.
+
+![ImpaktfullUiChat between two people, in a group and with a custom item builder](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/chat/goldens/macos/impaktfull_ui_chat.png)
+
+## Usage
+
+```dart
+ImpaktfullUiChat(
+  senderConfig: const ImpaktfullUiChatSenderConfig.oneToOne(
+    me: ImpaktfullUiChatSender(id: 'me'),
+    other: ImpaktfullUiChatSender(id: 'jane', name: 'Jane'),
+  ),
+  items: [
+    // The newest message first.
+    ImpaktfullUiChatItem(
+      senderId: 'me',
+      message: 'See you tomorrow!',
+      timestamp: DateTime(2026, 3, 15, 9, 30),
+    ),
+    ImpaktfullUiChatItem(
+      senderId: 'jane',
+      message: 'Are we still on for lunch?',
+      timestamp: DateTime(2026, 3, 15, 9, 12),
+    ),
+  ],
+)
+```
+
+Pass the items with the newest message first: the list is reversed, so it starts at the bottom.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `items` | `List<ImpaktfullUiChatItem>` | **Required.** The messages, the newest first |
+| `senderConfig` | `ImpaktfullUiChatSenderConfig` | **Required.** Who is in the chat, see [ImpaktfullUiChatSenderConfig](#impaktfulluichatsenderconfig) |
+| `senderIdsTypingStream` | `Stream<List<String>>?` | The ids of the senders that are typing. Shows a typing indicator below the newest message for every sender other than `me` |
+| `padding` | `EdgeInsetsGeometry` | The padding around the messages (default: `EdgeInsets.all(16)`) |
+| `itemBuilder` | `Widget Function(BuildContext, ImpaktfullUiChatItem, ImpaktfullUiChatItem?, ImpaktfullUiChatItem?)?` | Builds a message instead of the default bubble. It gets the item, the next (newer) and the previous (older) item |
+| `shrinkWrap` | `bool` | Takes the height of the messages instead of the height of the parent (default: `false`) |
+| `localizations` | `ImpaktfullUiChatLocalizations?` | The texts of the chat. Defaults to the localizations of the app |
+| `theme` | `ImpaktfullUiChatTheme?` | Overrides the theme of the app for this chat |
+
+### ImpaktfullUiChat.stream
+
+Takes the messages from a stream instead of a list, and rebuilds on every new list. It takes the same parameters, with `itemsStream` instead of `items`:
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `itemsStream` | `Stream<List<ImpaktfullUiChatItem>>` | **Required.** The messages, the newest first |
+
+### ImpaktfullUiChatItem
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `senderId` | `String` | **Required.** The id of the sender, one of the ids in the `senderConfig` |
+| `timestamp` | `DateTime` | **Required.** When the message was sent. Used for the date labels |
+| `message` | `String?` | The text of the message |
+| `status` | `ImpaktfullUiChatStatus?` | `sending`, `sent` or `received`. Not shown by the default bubble |
+
+### ImpaktfullUiChatSender
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `id` | `String` | **Required.** The id that the items use as `senderId` |
+| `name` | `String?` | The name, used in the label of the typing indicator |
+| `avatarUrl` | `String?` | The picture shown in a group chat |
+| `isOnline` | `bool?` | Shows the online badge on the avatar. `null` shows it too |
+
+### ImpaktfullUiChatSenderConfig
+
+| Constructor | Description |
+| ----------- | ----------- |
+| `ImpaktfullUiChatSenderConfig.oneToOne(me: ..., other: ...)` | A chat between two people |
+| `ImpaktfullUiChatSenderConfig(me: ..., others: [...])` | A chat with a list of other people. With two or more others it is a group chat, and the messages of the other senders show their avatar |
+
+`me` is the user of the app: their messages are on the end side, in the colours of `ownMessage...`.
+
+## Theming
+
+`ImpaktfullUiChatTheme` is `theme.components.chat`. Read it with `ImpaktfullUiChatTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `ownMessageBackground`, `ownMessageBorder`, `otherMessageBackground`, `otherMessageBorder`, `dateLabelBackground`, `typingContainerBackground`, `typingContainerDots`, `onlineBadge` |
+| `dimens` | `messagePadding`, `dateLabelBorderRadius`, `typingContainerBorderRadius`, `typingDotsBorderRadius`, `messageSpacing`, `contentSpacing` |
+| `durations` | `typingDot` (one bounce of a dot), `typingDotDelay` (the delay between two dots) |
+| `textStyles` | `ownMessage`, `otherMessage`, `dateLabel` |
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+`ImpaktfullUiChatLocalizations` holds the label of the typing indicator for screen readers: `typingLabel`, by default "Jane is typing", or "Typing" for a sender without a name. The date labels follow the locale of the app. See [Localization](/guides/localization) and [Dates, times and numbers](/guides/dates-times-and-numbers).
+
+## Accessibility
+
+- The messages and the date labels are read as text.
+- The typing indicator is announced with `typingLabel`.
+- With "reduce motion", the dots of the typing indicator do not bounce.
+
+## Related
+
+- [Input Field](/components/input-field) to write a message.
+- [Avatar](/components/avatar) for the avatars of the senders.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

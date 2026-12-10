@@ -18,6 +18,16 @@ Learn how to work with this codebase:
 - [Theme System](.claude/skills/theme_system/SKILL.md) - How the theming architecture works
 - [Architecture Overview](.claude/skills/architecture/SKILL.md) - Project structure, patterns, and conventions
 
+## Documentation
+
+The documentation is published with [docs.page](https://docs.page) at **https://docs.page/impaktfull/flutter_impaktfull_ui**, straight from the `main` branch: `docs.json` holds the sidebar and `docs/` the pages (`.mdx`). A branch can be previewed at `https://docs.page/impaktfull/flutter_impaktfull_ui~<branch>`.
+
+- Every component of the README has a page in `docs/components/`, every building block one in `docs/building-blocks/`, both in the sidebar of `docs.json`. `docs/components/button.mdx` is the template of a component page.
+- A pull request that changes the public API of a component (a parameter, a default, a theme token, a text of its localizations, its semantics) updates its page in the same pull request. A theming, accessibility or localization change updates its page in `docs/theming/` or `docs/guides/`.
+- MDX reads `<` and `{` outside code as markup: put generic types in backticks (`List<T>`). Link to another page with its absolute path (`/components/button`), and show a golden with its `https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/...` URL.
+- `test/src/docs/docs_source_test.dart` fails on a component or building block without a page, a page outside the sidebar, a link to a page or a golden that does not exist, and invalid MDX.
+- The 1.0.0 migration guide is `docs/migrations/1-0-0.mdx` (https://docs.page/impaktfull/flutter_impaktfull_ui/migrations/1-0-0).
+
 ## Releases & Changelog
 
 Releases are automated with [release-please](https://github.com/googleapis/release-please). **Do not edit `CHANGELOG.md`, the `version` in `pubspec.yaml` or `.release-please-manifest.json` by hand.**
@@ -72,12 +82,12 @@ The package has many users: **never rename or remove a public API in one step.**
    - Members of an enum need `inClass`, not `inEnum`.
    - A renamed constructor of a renamed class needs a second transform with the old class name in `inClass`, or `dart fix` produces `NewClass.NewClass(...)`.
 4. **Test that the old API still works** in `test/src/deprecated/deprecated_api_test.dart`.
-5. **Document it** in `doc/migrations/1.0.0.md` (old → new), including any internal change a user could notice (renamed files under `lib/src/`, changed defaults).
+5. **Document it** in `docs/migrations/1-0-0.mdx` (old → new), including any internal change a user could notice (renamed files under `lib/src/`, changed defaults).
 6. **Changelog:** a `feat:` line for the new API and a `deprecate:` line per deprecated API in the commit body (see above).
 
 Deprecated APIs are removed together in the next major release (1.0.0), never in a minor or patch release.
 
-**The release that deprecates is the upgrade step.** Users can only migrate automatically on a release where the old and the new name both exist. So the README and `doc/migrations/1.0.0.md` tell users to upgrade to that release first (today: 0.80.0), run `dart fix --apply` there, and only then move on. When a later release deprecates more API, say in the migration guide which release introduced it, so users know which version to step through. Removing them is a `feat!:` pull request that deletes the aliases, their `fix_data.yaml` transforms, `test_fixes` cases and tests, and keeps the migration guide.
+**The release that deprecates is the upgrade step.** Users can only migrate automatically on a release where the old and the new name both exist. So the README and `docs/migrations/1-0-0.mdx` tell users to upgrade to that release first (today: 0.80.0), run `dart fix --apply` there, and only then move on. When a later release deprecates more API, say in the migration guide which release introduced it, so users know which version to step through. Removing them is a `feat!:` pull request that deletes the aliases, their `fix_data.yaml` transforms, `test_fixes` cases and tests, and keeps the migration guide.
 
 ## Naming public parameters
 

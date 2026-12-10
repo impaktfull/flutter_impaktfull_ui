@@ -1,0 +1,106 @@
+---
+title: Sidebar Navigation
+description: ImpaktfullUiSidebarNavigation, the navigation at the side of a tablet or desktop app, with a logo, items, sub items, a footer and a secondary column.
+---
+
+`ImpaktfullUiSidebarNavigation` is the navigation at the side of an app on a tablet or a desktop, or inside the drawer of an [`ImpaktfullUiScreen`](/components/screen) on a phone. It shows a logo or header, a scrolling list of `ImpaktfullUiSidebarNavigationItem`s, items at the bottom and an optional second column.
+
+![ImpaktfullUiSidebarNavigation with items, with a header and a footer, and with secondary items](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/sidebar_navigation/goldens/macos/impaktfull_ui_sidebar_navigation.png)
+
+## Usage
+
+```dart
+ImpaktfullUiSidebarNavigation(
+  asset: theme.assets.images.logo,
+  items: [
+    ImpaktfullUiSidebarNavigationItem(
+      leading: theme.assets.icons.home,
+      title: 'Home',
+      isSelected: _page == Page.home,
+      onTap: () => _goTo(Page.home),
+    ),
+    ImpaktfullUiSidebarNavigationItem(
+      leading: theme.assets.icons.settings,
+      title: 'Settings',
+      items: [
+        ImpaktfullUiSidebarNavigationItem(
+          title: 'Account',
+          isSelected: _page == Page.account,
+          onTap: () => _goTo(Page.account),
+        ),
+      ],
+    ),
+  ],
+  footerItems: [
+    ImpaktfullUiSidebarNavigationItem(
+      title: 'Help',
+      onTap: _onHelpTapped,
+    ),
+  ],
+)
+```
+
+An item with `items` is a group: tapping it expands and collapses its sub items. A group with a selected sub item starts expanded, and expands when one of its sub items becomes selected.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `asset` | `ImpaktfullUiAsset?` | A logo at the top, within `assetConstraints` of the theme |
+| `header` | `Widget?` | A widget at the top, below the logo |
+| `items` | `List<Widget>` | The items, in a scrolling list (default: none) |
+| `content` | `Widget?` | Replaces the list of `items` with a widget of your own |
+| `footerItems` | `List<Widget>` | Items at the bottom, below the list (default: none) |
+| `footer` | `Widget?` | A widget at the bottom, below a divider, e.g. the profile of the user |
+| `width` | `double?` | The width of the navigation, at most the available width (default: `350`) |
+| `secondaryItems` | `List<Widget>` | Items in a second column next to the navigation, `secondaryWidth` of the theme wide (default: none) |
+| `secondaryContent` | `Widget?` | Replaces the second column with a widget of your own |
+| `theme` | `ImpaktfullUiSidebarNavigationTheme?` | Overrides the theme of the app for this navigation |
+
+The navigation keeps its content out of the safe area at the top, the bottom and the start.
+
+### ImpaktfullUiSidebarNavigationItem
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String` | **Required.** The title |
+| `leading` | `ImpaktfullUiAsset?` | An icon before the title |
+| `isSelected` | `bool` | Shows the item as the current page (default: `false`) |
+| `onTap` | `VoidCallback?` | Called when the item is tapped |
+| `items` | `List<Widget>` | Sub items, shown below the item when it is expanded (default: none) |
+| `theme` | `ImpaktfullUiSidebarNavigationItemTheme?` | Overrides the theme of the app for this item |
+
+An item without sub items closes the drawer of the closest [`ImpaktfullUiScreen`](/components/screen) when it is tapped.
+
+## Theming
+
+`ImpaktfullUiSidebarNavigationTheme` is `theme.components.sidebarNavigation`. Read it with `ImpaktfullUiSidebarNavigationTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `backgroundColor`, `border` (between the navigation and the second column) |
+| `dimens` | `padding`, `secondaryWidth`, `assetConstraints`, `spacing`, `borderWidth` |
+
+`ImpaktfullUiSidebarNavigationItemTheme` is `theme.components.sidebarNavigationItem`. Read it with `ImpaktfullUiSidebarNavigationItemTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `background` (of the selected item), `icons` |
+| `dimens` | `borderRadius`, `padding`, `paddingWithSubItems`, `spacing` (between the item and its sub items), `contentSpacing` (between the icon and the title) |
+| `textStyles` | `title` |
+| `durations` | `dropdownRotation` |
+| `assets` | `chevronDown` |
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- Every item is announced as a button with its selected state. A group is also announced as expanded or collapsed.
+- Every item is focusable with tab and activated with enter and space; a group expands and collapses with them. The focus ring is drawn inside the item, so the scrolling list does not clip it.
+- The expand animation and the turn of the chevron follow "reduce motion".
+
+## Related
+
+- [Bottom Navigation](/components/bottom-navigation) for the navigation on phones.
+- [Screen](/components/screen) to show the sidebar in a drawer.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

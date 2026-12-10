@@ -2,7 +2,7 @@
 // `dart:io` until they are removed in 1.0.0. The web equivalent is
 // test/src/util/io_file/io_file_test.dart.
 //
-// See doc/migrations/1.0.0.md.
+// See docs/migrations/1-0-0.mdx.
 // ignore_for_file: deprecated_member_use_from_same_package
 @TestOn('vm')
 library;
