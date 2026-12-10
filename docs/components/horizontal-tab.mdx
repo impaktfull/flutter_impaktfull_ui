@@ -1,0 +1,105 @@
+---
+title: Horizontal Tab
+description: ImpaktfullUiHorizontalTabs and ImpaktfullUiHorizontalTab, a scrolling row of tabs with an optional badge, that selects a value.
+---
+
+`ImpaktfullUiHorizontalTabs` is a row of tabs that scrolls when it is wider than the screen. Every tab has a title, an optional badge (e.g. a count) and a value; the tab with the current `value` is selected. Every tab is an `ImpaktfullUiHorizontalTab`, which you can also use on its own. Use [Tab Bar](/components/tab-bar) for tabs driven by a `TabController`.
+
+![ImpaktfullUiHorizontalTabs in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/horizontal-tab.png)
+
+## Usage
+
+```dart
+ImpaktfullUiHorizontalTabs<InboxFilter>(
+  value: _filter,
+  onChanged: (filter) => setState(() => _filter = filter),
+  tabs: [
+    ImpaktfullUiHorizontalTabConfig(
+      title: 'Overview',
+      value: InboxFilter.overview,
+    ),
+    ImpaktfullUiHorizontalTabConfig(
+      title: 'Inbox',
+      value: InboxFilter.inbox,
+      badge: '12',
+    ),
+    ImpaktfullUiHorizontalTabConfig(
+      title: 'Errors',
+      value: InboxFilter.errors,
+      badge: '3',
+      badgeType: ImpaktfullUiBadgeType.error,
+    ),
+  ],
+)
+```
+
+`onChanged` is only called for a tab that is not selected yet. A `value` that matches no tab selects nothing.
+
+## Parameters
+
+### ImpaktfullUiHorizontalTabs
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `value` | `T` | **Required.** The value of the selected tab |
+| `onChanged` | `ValueChanged<T>` | **Required.** Called with the value of a tab that is tapped |
+| `tabs` | `List<ImpaktfullUiHorizontalTabConfig<T>>` | **Required.** The tabs |
+| `theme` | `ImpaktfullUiHorizontalTabsTheme?` | Overrides the theme of the app for this row |
+
+### ImpaktfullUiHorizontalTabConfig
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String` | **Required.** The title of the tab |
+| `value` | `T` | **Required.** The value the tab selects |
+| `badge` | `String?` | A small badge after the title, e.g. a count |
+| `badgeType` | `ImpaktfullUiBadgeType?` | The type of the badge when the tab is not selected. The badge of the selected tab is always `primary` (default: `primary`) |
+
+### ImpaktfullUiHorizontalTab
+
+A single tab, for a row of your own.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String` | **Required.** The title |
+| `onTap` | `VoidCallback` | **Required.** Called when the tab is tapped |
+| `isSelected` | `bool` | Shows the tab as selected (default: `false`) |
+| `badge` | `String?` | A small badge after the title |
+| `badgeType` | `ImpaktfullUiBadgeType?` | The type of the badge when the tab is not selected (default: `primary`) |
+| `theme` | `ImpaktfullUiHorizontalTabTheme?` | Overrides the theme of the app for this tab |
+
+## Theming
+
+`ImpaktfullUiHorizontalTabsTheme` is `theme.components.horizontalTabs`. Read it with `ImpaktfullUiHorizontalTabsTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `background` |
+| `dimens` | `padding`, `margin`, `height`, `spacing`, `borderRadius` |
+
+`colors.background` draws a track behind the tabs; it is `null` by default. `padding` is the space inside the track, `margin` the space around it (default: `EdgeInsets.zero`, the row runs from edge to edge).
+
+`ImpaktfullUiHorizontalTabTheme` is `theme.components.horizontalTab`. Read it with `ImpaktfullUiHorizontalTabTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `backgroundSelectedTab`, `backgroundUnSelectedTab`, `backgroundHoveredTab`, `selectedMarker` |
+| `dimens` | `borderRadius`, `padding`, `badgeSpacing`, `selectedMarkerHeight`, `selectedMarkerWidth`, `selectedMarkerBorderRadius` |
+| `textStyles` | `selected`, `unselected`, `hovered` |
+
+- `backgroundHoveredTab` is `null` by default: the hover overlay of the touch feedback is shown. `Colors.transparent` shows none.
+- `hovered` is the title of a tab that is not selected while the pointer is over it. `null` keeps `unselected`.
+- `selectedMarker` draws a bar under the selected tab, like the ink bar of Ant Design. `null` (the default) draws none. A `selectedMarkerWidth` of `null` runs it under the whole tab.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- Every tab is announced as a tab with its selected state and its title.
+- Every tab is focusable with tab and activated with enter and space. The focus ring is drawn inside the tab, so the scrolling row does not clip it.
+
+## Related
+
+- [Tab Bar](/components/tab-bar) for tabs with a `TabController`.
+- [Adaptive Nav Bar](/components/adaptive-nav-bar), which takes the tabs as its `bottomChild`.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

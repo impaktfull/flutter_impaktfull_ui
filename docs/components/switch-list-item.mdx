@@ -1,0 +1,57 @@
+---
+title: Switch List Item
+description: ImpaktfullUiSwitchListItem, a list item with a title, an optional subtitle and leading icon, and a switch at the end.
+---
+
+`ImpaktfullUiSwitchListItem` is a row in a settings list that turns a setting on or off. The whole row is the tap target.
+
+![ImpaktfullUiSwitchListItem in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/switch-list-item.png)
+
+## Usage
+
+```dart
+ImpaktfullUiSwitchListItem(
+  title: 'Dark mode',
+  subtitle: 'Follows the system when off',
+  leading: theme.assets.icons.settings,
+  value: _darkMode,
+  onChanged: (value) => setState(() => _darkMode = value),
+)
+```
+
+Pass `null` to `onChanged` to disable the list item.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String` | **Required.** The title of the row, also the label for screen readers |
+| `value` | `bool` | **Required.** Whether the switch is on |
+| `onChanged` | `ValueChanged<bool>?` | **Required.** Called with the new value when the row is tapped. `null` disables the row |
+| `subtitle` | `String?` | A second line below the title |
+| `leading` | `ImpaktfullUiAsset?` | An icon before the title, in the `icons` colour of the theme |
+| `theme` | `ImpaktfullUiSwitchListItemTheme?` | Overrides the theme of the app for this list item |
+
+## Theming
+
+`ImpaktfullUiSwitchListItemTheme` is `theme.components.switchListItem`. Read it with `ImpaktfullUiSwitchListItemTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `icons`, the colour of the `leading` icon |
+
+`assets`, `dimens` and `textStyles` have no tokens yet. The switch uses the [Switch](/components/switch) theme.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- The whole row is one element: announced as a switch that is toggled on or off, with its enabled state and the title as label.
+- The row is focusable with tab and toggled with enter and space. The switch itself is not focused or announced a second time.
+- The `minTapTargetSize` of the switch theme does not apply here: the row is the tap target.
+
+## Related
+
+- [Switch](/components/switch) for a switch on its own.
+- [Checkbox List Item](/components/checkbox-list-item) for an option in a list that is applied later.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

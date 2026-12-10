@@ -15,7 +15,7 @@ Components are themeable, reusable UI widgets prefixed with `ImpaktfullUi` (e.g.
 | Theme registration | `lib/src/theme/component_theme.dart` |
 | Default theme | `lib/src/theme/theme_default.dart` |
 | Exports | `lib/impaktfull_ui.dart` |
-| Documentation | `README.md` (Component List section) |
+| Documentation | `README.md` (Component List section), `docs/components/<kebab-name>.mdx` and `docs.json` |
 
 ## Step-by-Step Guide
 
@@ -489,6 +489,14 @@ If the component has sub-components, indent them:
   - ImpaktfullUiTabsItem
 ```
 
+### 8. Write the docs page
+
+Write `docs/components/<kebab-name>.mdx` (`ImpaktfullUiCheckboxListItem` → `checkbox-list-item.mdx`) and add it to the right group of the sidebar in `docs.json`. Follow `docs/components/button.mdx`: what it is, a golden as preview, usage, a table of every constructor parameter, the theme tokens, localization, accessibility and related components. Sub-components get a section on the page of their parent. The page is published on [docs.page](https://docs.page/impaktfull/flutter_impaktfull_ui) when it is merged.
+
+MDX reads `<` and `{` outside code as markup: put generic types in backticks (`ValueChanged<bool>`). Add its screenshot: a `docsScreenshot('<kebab-name>', size:, builder:)` in `test/src/docs/screenshots/` (see `buttons_screenshots_golden_test.dart`), rendered with `flutter test --update-goldens test/src/docs/screenshots/`, shown on the page as `![ImpaktfullUi<Name> in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/<kebab-name>.png)`.
+
+`test/src/docs/docs_source_test.dart` checks that every README component has a page in the sidebar, that the links and images exist and that the page is valid MDX.
+
 ## Checklist
 
 - [ ] Create component directory
@@ -502,5 +510,6 @@ If the component has sub-components, indent them:
 - [ ] Create library item and variant
 - [ ] Register in component library
 - [ ] Add to README.md Component List
+- [ ] Write `docs/components/<kebab-name>.mdx` and add it to `docs.json`, with a screenshot in `test/src/docs/screenshots/`
 - [ ] Run `./tool/format.sh && ./tool/analyze.sh`
 - [ ] Run `dart run tool/public_api/bin/check_public_api.dart`

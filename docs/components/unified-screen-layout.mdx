@@ -1,0 +1,60 @@
+---
+title: Unified Screen Layout
+description: ImpaktfullUiUnifiedScreenLayout, a layout with a centered column of limited width and optional parts above, below and next to it.
+---
+
+`ImpaktfullUiUnifiedScreenLayout` places its main content in a column that keeps a readable width on every screen: half of the width, at least 500 and at most 700 by default. Use it for forms and other screens that should look the same on a phone and on a desktop, like the login and register [building blocks](/building-blocks).
+
+![ImpaktfullUiUnifiedScreenLayout in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/unified-screen-layout.png)
+
+## Usage
+
+```dart
+ImpaktfullUiUnifiedScreenLayout(
+  topBuilder: (context) => const Center(child: Logo()),
+  centerChild: const LoginForm(),
+  bottomBuilder: (context) => const TermsAndConditions(),
+)
+```
+
+`topBuilder` and `bottomBuilder` share the space above and below `centerChild`. `startBuilder` and `endBuilder` build a widget next to the column, e.g. an illustration on a desktop. Return `null` to show nothing:
+
+```dart
+ImpaktfullUiUnifiedScreenLayout(
+  alignment: Alignment.topCenter,
+  centerChild: const RegisterForm(),
+  endBuilder: (context) => ImpaktfullUiResponsiveLayout.isMediumOrBigger(context)
+      ? const Illustration()
+      : null,
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `centerChild` | `Widget` | **Required.** The main content, in the centered column |
+| `topBuilder` | `WidgetBuilder?` | Builds the part above `centerChild`. It takes the free space above it |
+| `bottomBuilder` | `WidgetBuilder?` | Builds the part below `centerChild`. It takes the free space below it |
+| `startBuilder` | `Widget? Function(BuildContext)?` | Builds a widget at the start of the column, or `null` for none |
+| `endBuilder` | `Widget? Function(BuildContext)?` | Builds a widget at the end of the column, or `null` for none |
+| `alignment` | `Alignment` | The vertical position of the content in the column: only `y` is used, so `topCenter`, `center` or `bottomCenter` (default: `Alignment.center`) |
+| `theme` | `ImpaktfullUiUnifiedScreenLayoutTheme?` | Overrides the theme of the app for this layout |
+
+The safe area of the device is added to the padding of the column.
+
+## Theming
+
+`ImpaktfullUiUnifiedScreenLayoutTheme` is `theme.components.unifiedScreenLayout`. Read it with `ImpaktfullUiUnifiedScreenLayoutTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `dimens` | `centerWidthFactor` (default: `0.5`), `centerMinWidth` (default: `500`), `centerMaxWidth` (default: `700`), `centerPadding` (default: 16 on every side) |
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Related
+
+- [Screen](/components/screen) to put the layout in.
+- [Responsive Layout](/components/responsive-layout) for a layout per screen size.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

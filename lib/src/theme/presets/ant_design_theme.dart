@@ -6,12 +6,15 @@ import 'package:impaktfull_ui/impaktfull_ui.dart';
 ///
 /// This is not a port of Ant Design and it is not affiliated with it: the
 /// components of this package are built differently, so a few details cannot
-/// be reached from a theme. `doc/design-system-themes.md` lists what differs.
+/// be reached from a theme. The
+/// [design system themes](https://docs.page/impaktfull/flutter_impaktfull_ui/theming/design-system-themes)
+/// page lists what differs.
 ///
 /// ```dart
-/// ImpaktfullUiThemeBuilder(
-///   theme: ImpaktfullUiAntDesignTheme.light(),
-///   builder: (context) => const MyApp(),
+/// ImpaktfullUiApp(
+///   title: 'My App',
+///   impaktfullUiTheme: ImpaktfullUiAntDesignTheme.light(),
+///   home: const MyHomeScreen(),
 /// )
 /// ```
 ///

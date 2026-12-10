@@ -1,0 +1,41 @@
+---
+title: Hover Feedback
+description: ImpaktfullUiHoverFeedback, builds its child with whether a mouse pointer hovers over it.
+---
+
+`ImpaktfullUiHoverFeedback` builds its child with whether a mouse pointer hovers over it, and shows a mouse cursor. Use it to change the look of a widget on hover, e.g. its colour.
+
+![ImpaktfullUiHoverFeedback in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/hover-feedback.png)
+
+## Usage
+
+```dart
+final theme = ImpaktfullUiTheme.of(context);
+ImpaktfullUiHoverFeedback(
+  builder: (context, isHovered) => Container(
+    color: isHovered ? theme.colors.accent : theme.colors.card,
+    padding: const EdgeInsets.all(16),
+    child: const Text('Hover me'),
+  ),
+)
+```
+
+It only tracks the hover state. Wrap it in [Touch Feedback](/components/touch-feedback) to make the widget tappable.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `builder` | `Widget Function(BuildContext, bool isHovered)` | **Required.** Builds the child, again every time the pointer enters or leaves it |
+| `cursor` | `MouseCursor` | The mouse cursor while hovering (default: `SystemMouseCursors.click`) |
+| `canRequestFocus` | `bool` | Not used: the widget can not take the focus (default: `true`) |
+
+## Accessibility
+
+- The widget adds no semantics and can not be focused. Hover does not exist on touch screens and with a keyboard, so never show information only on hover.
+
+## Related
+
+- [Touch Feedback](/components/touch-feedback) for a tappable widget with a hover overlay.
+- [Focus Feedback](/components/focus-feedback) for the focus ring.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

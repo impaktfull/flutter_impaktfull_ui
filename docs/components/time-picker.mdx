@@ -1,0 +1,55 @@
+---
+title: Time Picker
+description: ImpaktfullUiTimePicker, two fields to type the hours and minutes of a time, with an AM/PM toggle in the 12-hour format.
+---
+
+`ImpaktfullUiTimePicker` picks a `TimeOfDay` with a field for the hours and one for the minutes. With the 12-hour format it shows an AM/PM button next to them.
+
+![ImpaktfullUiTimePicker in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/time-picker.png)
+
+## Usage
+
+```dart
+ImpaktfullUiTimePicker(
+  label: 'Start time',
+  value: _startTime,
+  onChanged: (value) => setState(() => _startTime = value),
+)
+```
+
+Without a `value` the picker shows the current time. A typed value above the maximum is clamped: 80 hours becomes 23 (or 12 with the 12-hour format) and 80 minutes becomes 59.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `value` | `TimeOfDay?` | **Required.** The selected time, `null` shows the current time |
+| `onChanged` | `ValueChanged<TimeOfDay>` | **Required.** Called on every change of the hours, the minutes or AM/PM |
+| `label` | `String?` | A label above the fields |
+| `use24HourFormat` | `bool?` | `true` for hours from 0 to 23, `false` for 1 to 12 with an AM/PM toggle. Defaults to the device setting and the locale |
+| `theme` | `ImpaktfullUiTimePickerTheme?` | Overrides the theme of the app for this picker |
+
+See [Dates, times and numbers](/guides/dates-times-and-numbers) for how the 24-hour format is chosen.
+
+## Theming
+
+`ImpaktfullUiTimePickerTheme` is `theme.components.timePicker`. Read it with `ImpaktfullUiTimePickerTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `dimens` | `labelMargin`, `spacing` (between the label and the fields), `fieldSpacing` (between the fields) |
+
+`assets`, `colors` and `textStyles` have no tokens. The fields use the theme of [Input Field](/components/input-field) and the AM/PM toggle the theme of [Button](/components/button).
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- The hours and the minutes are text fields with a number keyboard, focusable with tab. The hours field moves to the next field on the keyboard action.
+- The AM/PM toggle is a button with the AM or PM label of the locale.
+
+## Related
+
+- [Date Time Picker](/components/date-time-picker) to pick a date and a time.
+- [Number Input](/components/number-input) for a number with plus and minus buttons.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

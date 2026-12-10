@@ -1,0 +1,41 @@
+---
+title: Responsive Row
+description: ImpaktfullUiResponsiveRow, lays out its children in rows with a number of columns per screen size.
+---
+
+`ImpaktfullUiResponsiveRow` puts its children in rows of equal-width columns. The number of columns changes with the screen size, for example one column on a phone and three on a desktop. It uses the breakpoints of [Responsive Layout](/components/responsive-layout).
+
+![ImpaktfullUiResponsiveRow in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/responsive-row.png)
+
+## Usage
+
+```dart
+ImpaktfullUiResponsiveRow(
+  maxColumns: 1,
+  mediumMaxColumns: 2,
+  largeMaxColumns: 3,
+  horizontalSpacing: 16,
+  verticalSpacing: 16,
+  children: metrics.map((metric) => _MetricCard(metric: metric)).toList(),
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `children` | `List<Widget>` | **Required.** The widgets to lay out. Every child takes the width of a column |
+| `maxColumns` | `int` | The number of columns on a small screen (default: `1`) |
+| `mediumMaxColumns` | `int?` | The number of columns on a medium screen (default: `maxColumns`) |
+| `largeMaxColumns` | `int?` | The number of columns on a large screen (default: `mediumMaxColumns`) |
+| `extraLargeMaxColumns` | `int?` | The number of columns on an extra large screen (default: `largeMaxColumns`) |
+| `horizontalSpacing` | `double` | The space between two columns (default: `0`) |
+| `verticalSpacing` | `double` | The space between two rows (default: `0`) |
+
+When there is more than one row, the last row is filled with empty cells, so its children line up with the columns above. A single row shares the full width between its children.
+
+## Related
+
+- [Responsive Layout](/components/responsive-layout) to show another widget per screen size.
+- [Grid View](/components/grid-view) for a scrollable grid.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

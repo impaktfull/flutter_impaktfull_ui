@@ -1,0 +1,122 @@
+---
+title: List View
+description: ImpaktfullUiListView, a scrollable list with spacing or separators, a loading state, an empty placeholder and pull to refresh.
+---
+
+`ImpaktfullUiListView` is the scrollable list of a screen. It adds the safe area to its padding, shows a loading indicator while `isLoading` is `true`, a placeholder when there are no items and supports pull to refresh.
+
+![ImpaktfullUiListView in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/list-view.png)
+
+## Usage
+
+```dart
+ImpaktfullUiListView<User>.builder(
+  items: users,
+  isLoading: isLoading,
+  spacing: 8,
+  padding: const EdgeInsets.all(16),
+  itemBuilder: (context, user, index) => ImpaktfullUiSimpleListItem(
+    title: user.name,
+    onTap: () => _onUserTapped(user),
+  ),
+  placeholderData: const ImpaktfullUiListViewPlaceholderData(
+    title: 'No users found',
+  ),
+  onRefresh: _onRefresh,
+)
+```
+
+A list with a divider between the items:
+
+```dart
+ImpaktfullUiListView<User>.separated(
+  items: users,
+  itemBuilder: (context, user, index) => ImpaktfullUiSimpleListItem(title: user.name),
+  placeholderData: null,
+)
+```
+
+## Parameters
+
+### ImpaktfullUiListView
+
+A list of widgets, laid out with `spacing` between them.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `children` | `List<Widget>` | **Required.** The widgets to show |
+| `spacing` | `double` | The space between the items (default: `0`) |
+| `padding` | `EdgeInsetsGeometry` | The space around the list, added to the safe area (default: `EdgeInsetsDirectional.zero`) |
+| `useSafeArea` | `bool` | Adds the padding of the safe area (`MediaQuery.paddingOf`) to `padding` (default: `true`) |
+| `isLoading` | `bool` | Shows a loading indicator instead of the list (default: `false`) |
+| `onRefresh` | `AsyncCallback?` | Enables pull to refresh |
+| `shrinkWrap` | `bool` | Takes the size of its content instead of all the available space (default: `false`) |
+| `reversed` | `bool` | Scrolls from the end, like a chat (default: `false`) |
+| `scrollDirection` | `Axis` | The direction to scroll in (default: `Axis.vertical`) |
+| `scrollPhysics` | `ScrollPhysics?` | The scroll physics. With `onRefresh`, the list can always be pulled, also when the items do not fill it |
+| `controller` | `ScrollController?` | Controls the scroll position |
+| `leadingBuilder` | `Widget? Function(BuildContext)?` | Builds a widget before the first item |
+| `trailingBuilder` | `Widget? Function(BuildContext)?` | Builds a widget after the last item |
+| `itemsPerRow` | `int` | Accepted, but only used by `.builder` (default: `1`) |
+| `placeholderData` | `ImpaktfullUiListViewPlaceholderData?` | Accepted, but only used by `.builder` and `.separated` |
+| `localizations` | `ImpaktfullUiListViewLocalizations?` | Overrides the texts, see [Localization](#localization) |
+| `theme` | `ImpaktfullUiListViewTheme?` | Overrides the theme of the app for this list |
+
+### ImpaktfullUiListView.builder
+
+Builds the items lazily, with `spacing` between them. Takes `items`, `itemBuilder` and `placeholderData` instead of `children`; the other parameters are the same as above.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `items` | `List<T>` | **Required.** The items to show |
+| `itemBuilder` | `Widget Function(BuildContext context, T item, int index)` | **Required.** Builds the widget of an item |
+| `placeholderData` | `ImpaktfullUiListViewPlaceholderData?` | **Required.** The placeholder shown when `items` is empty, see [Placeholder data](#placeholder-data) |
+| `itemsPerRow` | `int` | Shows this many items next to each other in a row, each with the same width (default: `1`) |
+
+### ImpaktfullUiListView.separated
+
+Like `.builder`, with a separator instead of `spacing` between the rows. Takes an extra `separatorBuilder` (`Widget Function(BuildContext context, T item, int index)?`) that builds the separator after an item, default an [ImpaktfullUiDivider](/components/divider).
+
+### ImpaktfullUiListView.child
+
+Scrolls a single `child` (`Widget`, required), with `leadingBuilder` and `trailingBuilder` around it. It has no `spacing`, `itemsPerRow` or `placeholderData`.
+
+### Placeholder data
+
+`ImpaktfullUiListViewPlaceholderData` configures the [Placeholder](/components/placeholder) shown when `items` is empty.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String?` | **Required.** The title of the placeholder |
+| `subtitle` | `String?` | A second line |
+| `asset` | `ImpaktfullUiAsset?` | The illustration (default: the asset of the placeholder theme) |
+| `showAsset` | `bool` | Whether the illustration is shown (default: `true`) |
+| `showRefreshBtn` | `bool` | Adds a refresh button when `onRefresh` is set (default: `true`) |
+| `actions` | `List<Widget>` | Extra buttons below the texts (default: none) |
+
+## Theming
+
+`ImpaktfullUiListViewTheme` is `theme.components.listView`. Read it with `ImpaktfullUiListViewTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `dimens` | `borderRadius`, `padding`, `imageSize` (the size of the loading indicator when `shrinkWrap` is `true`) |
+| `textStyles` | `title` |
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+`ImpaktfullUiListViewLocalizations`:
+
+| Text | Default |
+| ---- | ------- |
+| `refreshBtnLabel` | `Refresh` |
+
+See [Localization](/guides/localization).
+
+## Related
+
+- [Grid View](/components/grid-view) for a grid with a computed number of columns.
+- [Separated Column](/components/separated-column) for a short, non-scrolling group with dividers.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

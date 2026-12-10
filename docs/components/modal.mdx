@@ -1,0 +1,129 @@
+---
+title: Modal
+description: ImpaktfullUiModal, a dialog with a header, content and actions, shown on top of the screen with ImpaktfullUiModal.show.
+---
+
+`ImpaktfullUiModal` asks the user to confirm, choose or fill in something before going on: delete a project, pick an option, edit a setting. Show it with `ImpaktfullUiModal.show` or `ImpaktfullUiModal.showSimple`; it can also be used inline in a page.
+
+![ImpaktfullUiModal in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/modal.png)
+
+## Usage
+
+A confirmation with a text and two actions:
+
+```dart
+final deleted = await ImpaktfullUiModal.show<bool>(
+  context: context,
+  builder: (context) => ImpaktfullUiModal.simple(
+    type: ImpaktfullUiModalType.danger,
+    title: 'Delete project',
+    content: 'Are you sure you want to delete this project?',
+    secondaryActionTitle: 'Cancel',
+    onSecondaryActionTapped: () => Navigator.of(context).pop(false),
+    primaryActionTitle: 'Delete',
+    onPrimaryActionTapped: () => Navigator.of(context).pop(true),
+  ),
+);
+```
+
+A modal with your own content:
+
+```dart
+ImpaktfullUiModal.showSimple(
+  context: context,
+  title: 'Settings',
+  showDividers: true,
+  child: const SettingsForm(),
+  actions: [
+    ImpaktfullUiButton(
+      type: ImpaktfullUiButtonType.primary,
+      title: 'Save',
+      onTap: _onSaveTapped,
+    ),
+  ],
+);
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String?` | The title of the header |
+| `subtitle` | `String?` | A text below the title. Only shown with a `title` |
+| `headerIcon` | `ImpaktfullUiAsset?` | An icon in a bordered box in the header |
+| `headerIconColor` | `Color?` | The colour of `headerIcon`. Overrides `colors.leadingHeaderIcon` of the theme |
+| `headerChild` | `Widget?` | A widget in the header, before `headerIcon` |
+| `headerChildLocation` | `ImpaktfullUiModalHeaderChildLocation?` | Where `headerChild` and `headerIcon` are shown: `leading` (before the title) or `top` (above the title). `null` does not show them |
+| `child` | `Widget?` | The content below the header |
+| `childPadding` | `EdgeInsetsGeometry?` | The padding around `child`. Overrides `dimens.padding` of the theme |
+| `primaryActionTitle` | `String?` | Shows a primary button as the last action |
+| `onPrimaryActionTapped` | `VoidCallback?` | Called when the primary button is tapped |
+| `secondaryActionTitle` | `String?` | Shows a secondary button before the primary one |
+| `onSecondaryActionTapped` | `VoidCallback?` | Called when the secondary button is tapped |
+| `actions` | `List<Widget>` | Widgets before the secondary and primary buttons, usually buttons (default: `[]`) |
+| `type` | `ImpaktfullUiModalType` | `neutral` (default) or `danger`, which makes the primary button `destructivePrimary` |
+| `hasClose` | `bool` | Shows a close button in the top end corner (default: `true`) |
+| `onCloseTapped` | `Future<bool> Function()?` | Called when the close button is tapped. The modal closes when it returns `true`. Without it the close button pops the route |
+| `showDividers` | `bool` | Draws a divider below the header and above the actions (default: `false`) |
+| `width` | `double` | The maximum width (default: `400`) |
+| `isDismissible` | `bool` | Used by `showSimple`: `false` keeps the modal open on a tap outside it (default: `true`) |
+| `theme` | `ImpaktfullUiModalTheme?` | Overrides the theme of the app for this modal |
+
+The actions are shown next to each other, each with the same width. They are shown below each other when there are more than two `actions` or the modal is wider than 400.
+
+### ImpaktfullUiModal.simple
+
+A modal with a text as content instead of a widget. It takes the same parameters, with `content` instead of `child`, and without `actions` and `childPadding`:
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `content` | `String?` | The text below the header, in `textStyles.content` |
+
+### ImpaktfullUiModal.show
+
+Pushes a modal route with the widget of `builder` and returns the result it is popped with.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `context` | `BuildContext` | **Required.** The context to find the navigator and the theme |
+| `builder` | `Widget Function(BuildContext context)` | **Required.** Builds the modal |
+| `routeSettings` | `RouteSettings?` | The settings of the route |
+| `hasBlurredBackground` | `bool` | Blurs the screen behind the modal (default: `false`) |
+| `barrierDismissible` | `bool` | Closes the modal on a tap outside it (default: `true`) |
+| `rootNavigator` | `bool` | Pushes on the root navigator, above a nested navigator (default: `false`) |
+
+### ImpaktfullUiModal.showSimple
+
+Builds an `ImpaktfullUiModal` and shows it with `show`. It takes `context`, `routeSettings`, `hasBlurredBackground`, `barrierDismissible`, `rootNavigator` and these parameters of the modal: `headerChildLocation`, `headerIcon`, `headerIconColor`, `headerChild`, `title`, `subtitle`, `child`, `actions`, `onCloseTapped`, `hasClose`, `isDismissible`, `showDividers`, `width` and `childPadding`. A tap outside closes it only when both `barrierDismissible` and `isDismissible` are `true`.
+
+### ImpaktfullUiDefaultModalRoute
+
+The route that `show` pushes. It scales the modal in on iOS and macOS, fades it in on other platforms, and can blur the screen behind it. Push it yourself only when you need a route object, for example with your own navigator.
+
+## Theming
+
+`ImpaktfullUiModalTheme` is `theme.components.modal`. Read it with `ImpaktfullUiModalTheme.of(context)`. The card of the modal uses the [card](/components/card) theme.
+
+| Group | Tokens |
+| ----- | ------ |
+| `assets` | `close` |
+| `colors` | `background`, `closeIcon`, `leadingHeaderIcon`, `barrier` (the colour that covers the screen behind the modal) |
+| `dimens` | `borderRadius`, `borderWidth`, `closeIconButtonPadding`, `leadingIconPadding`, `padding`, `barrierBlurSigma`, `contentPadding`, `spacing`, `titleSpacing`, `closeIconButtonSize` |
+| `durations` | `transition`, how long the modal takes to appear and disappear |
+| `textStyles` | `title`, `subtitle`, `content` |
+
+`barrierBlurSigma` is how much the screen behind the modal is blurred with `hasBlurredBackground`.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- The screen behind a shown modal is hidden from screen readers. A tap outside it can be done by screen readers too, when the modal is dismissible.
+- The close button is announced as a button with the label "Close" (`close` of `ImpaktfullUiAccessibilityLocalizations`). See [Localization](/guides/localization).
+- With "reduce motion", the modal appears and disappears without a transition.
+
+## Related
+
+- [Bottom Sheet](/components/bottom-sheet) for content that slides up from the bottom.
+- [Notification](/components/notification) for a message that needs no answer.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

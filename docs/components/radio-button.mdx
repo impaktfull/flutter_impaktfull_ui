@@ -1,0 +1,78 @@
+---
+title: Radio Button
+description: ImpaktfullUiRadioButton, a radio button that selects one value out of a group.
+---
+
+`ImpaktfullUiRadioButton` selects one option out of a group: every radio button of the group gets the same `groupValue`, and the one whose `value` equals it is selected. In a list, use a [Radio Button List Item](/components/radio-button-list-item) instead.
+
+![ImpaktfullUiRadioButton in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/radio-button.png)
+
+## Usage
+
+```dart
+Row(
+  children: [
+    for (final plan in Plan.values)
+      ImpaktfullUiRadioButton<Plan>(
+        value: plan,
+        groupValue: _plan,
+        onChanged: (value) => setState(() => _plan = value),
+        semanticLabel: plan.name,
+      ),
+  ],
+)
+```
+
+Pass `null` to `onChanged` to disable the radio button.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `value` | `T` | **Required.** The value this radio button stands for |
+| `groupValue` | `T` | **Required.** The selected value of the group. The radio button is selected when it equals `value` |
+| `onChanged` | `ValueChanged<T>?` | **Required.** Called with `value` when the radio button is tapped. `null` disables the radio button |
+| `semanticLabel` | `String?` | What screen readers announce for the radio button, e.g. `Monthly` |
+| `theme` | `ImpaktfullUiRadioButtonTheme?` | Overrides the theme of the app for this radio button |
+
+## Theming
+
+`ImpaktfullUiRadioButtonTheme` is `theme.components.radioButton`. Read it with `ImpaktfullUiRadioButtonTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `selected`, `unselected`, `border`, `borderSelected`, `centerSelectedBackground`, `centerUnSelectedBackground` |
+| `dimens` | `borderRadius`, `size` (default 20), `borderWidth` (default 1), `dotInset` (default 6), `minTapTargetSize` |
+
+`assets` and `textStyles` have no tokens yet.
+
+`borderSelected` is `null` by default: a selected radio button then keeps `border`. `dotInset` is the space between the edge and the dot in the middle, so the dot is `size - 2 * dotInset` wide.
+
+`minTapTargetSize` is an opt-in and `null` by default. Set it, e.g. to `Size.square(48)` for the Android or `Size.square(44)` for the iOS tap target guideline, and the radio button looks the same but takes at least that much space in the layout, and a tap anywhere in that area selects it. In a [Radio Button List Item](/components/radio-button-list-item) the whole row is the tap target, so the radio button keeps its own size there.
+
+```dart
+final radioButtonTheme = ImpaktfullUiRadioButtonTheme.of(context);
+ImpaktfullUiRadioButton<Plan>(
+  value: Plan.monthly,
+  groupValue: _plan,
+  onChanged: _onPlanChanged,
+  theme: radioButtonTheme.copyWith(
+    dimens: radioButtonTheme.dimens.copyWith(
+      minTapTargetSize: const Size.square(48),
+    ),
+  ),
+)
+```
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- Announced as a radio button in a mutually exclusive group, checked when selected, with its enabled state and `semanticLabel` as label.
+- Focusable with tab and selected with enter and space.
+
+## Related
+
+- [Radio Button List Item](/components/radio-button-list-item) for a radio button with a title in a list.
+- [Segmented Control](/components/segmented-control) and [Option Selector](/components/option-selector) for other ways to pick one option.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

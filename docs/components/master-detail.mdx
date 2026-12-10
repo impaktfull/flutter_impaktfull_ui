@@ -1,0 +1,94 @@
+---
+title: Master Detail
+description: ImpaktfullUiMasterDetail, a list with its detail next to it on big screens and on top of it on small screens.
+---
+
+`ImpaktfullUiMasterDetail` shows a navigation (the master, usually a list) and the detail of the selected item. On a big screen they are side by side; on a small screen the detail replaces the navigation, and the back button closes it. A detail wrapped in `ImpaktfullUiMasterDetailItemScreen` sets the title and the actions of the header.
+
+![ImpaktfullUiMasterDetail in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/master-detail.png)
+
+## Usage
+
+```dart
+ImpaktfullUiMasterDetail(
+  title: 'Users',
+  onCloseDetail: () => setState(() => _selectedUser = null),
+  emptyDetail: const Center(child: Text('Select a user')),
+  navigation: ImpaktfullUiSeparatedColumn(
+    children: [
+      for (final user in _users)
+        ImpaktfullUiListItem(
+          title: user.name,
+          onTap: () => setState(() => _selectedUser = user),
+        ),
+    ],
+  ),
+  detail: (context) {
+    final user = _selectedUser;
+    if (user == null) return null;
+    return ImpaktfullUiMasterDetailItemScreen(
+      title: user.name,
+      subtitle: user.email,
+      child: UserDetail(user: user),
+    );
+  },
+)
+```
+
+`detail` returns `null` when no item is selected. On a big screen the `emptyDetail` is shown next to the navigation; on a small screen the navigation is shown.
+
+Above 1024 wide (the medium breakpoint of [`ImpaktfullUiResponsiveLayout`](/components/responsive-layout)) the navigation and the detail are side by side, with a divider between them. Up to 1024 wide only one of them is shown.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `navigation` | `Widget` | **Required.** The master, e.g. a list of items |
+| `detail` | `Widget? Function(BuildContext context)?` | **Required.** Builds the detail of the selected item, or returns `null` when nothing is selected |
+| `emptyDetail` | `Widget?` | Shown instead of the detail when nothing is selected |
+| `onCloseDetail` | `VoidCallback?` | Called when the back button closes the detail. Clear the selection in it. On a small screen the navigation is only shown when it is set |
+| `closeDetailBeforeMaster` | `bool` | On a big screen, the back button closes an open detail (with `onCloseDetail`) instead of calling `onBackTapped` (default: `false`) |
+| `onBackTapped` | `VoidCallback?` | Shows a back button that leaves the master |
+| `title` | `String?` | The title of the header |
+| `subtitle` | `String?` | The text under the title |
+| `actions` | `List<ImpaktfullUiAdaptiveNavBarActionItem>` | The actions of the header (default: none) |
+| `headerBottomChild` | `Widget?` | A widget under the title in the header |
+| `detailFlex` | `int` | How much wider the detail is than the navigation on a big screen (default: `3`, the navigation takes a quarter) |
+| `localizations` | `ImpaktfullUiMasterDetailLocalizations?` | Overrides the texts of the app for this master detail |
+
+The header is an [`ImpaktfullUiAdaptiveScreen`](/components/adaptive-screen) header.
+
+### ImpaktfullUiMasterDetailItemScreen
+
+Wrap the detail in an `ImpaktfullUiMasterDetailItemScreen` to replace the title, subtitle, actions and header bottom child of the master while the detail is open. When the detail closes, the header of the master comes back.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `child` | `Widget` | **Required.** The content of the detail |
+| `title` | `String?` | The title of the header while the detail is open |
+| `subtitle` | `String?` | The subtitle of the header while the detail is open |
+| `keepOriginalMasterTitle` | `bool` | On a big screen, keeps the title of the master and shows the detail as a breadcrumb in the subtitle, e.g. `Users > John` (default: `false`) |
+| `actions` | `List<ImpaktfullUiAdaptiveNavBarActionItem>` | The actions of the header while the detail is open (default: none) |
+| `headerBottomChild` | `Widget?` | A widget under the title of the header while the detail is open |
+
+The detail gets its own `FocusScope`.
+
+### ImpaktfullUiMasterDetail.of
+
+`ImpaktfullUiMasterDetail.of(context)` returns the state of the closest master detail and throws when there is none. It has `setTitle`, `setSubtitle`, `setActions` and `setHeaderBottomChild` to change the header yourself.
+
+## Localization
+
+`ImpaktfullUiMasterDetailLocalizations` has one text:
+
+| Text | Default |
+| ---- | ------- |
+| `breadcrumb` | A function of the title and the subtitle of the detail: `'$title > $subtitle'` |
+
+See [Localization](/guides/localization).
+
+## Related
+
+- [Adaptive Screen](/components/adaptive-screen) for a screen with a builder per screen size.
+- [List Item](/components/list-item) for the items of the navigation.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

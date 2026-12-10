@@ -1,0 +1,100 @@
+---
+title: Grid View
+description: ImpaktfullUiGridView, a scrollable grid with a loading state, an empty placeholder and pull to refresh.
+---
+
+`ImpaktfullUiGridView` shows items in a grid with a number of columns that you compute from the available size. It shows a loading indicator while `isLoading` is `true` and a placeholder when there are no items.
+
+![ImpaktfullUiGridView in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/grid-view.png)
+
+## Usage
+
+```dart
+ImpaktfullUiGridView<Photo>.builder(
+  items: photos,
+  isLoading: isLoading,
+  spacing: 8,
+  padding: const EdgeInsets.all(16),
+  crossAxisCount: (context, config) => config.maxWidth > 800 ? 4 : 2,
+  itemBuilder: (context, photo, index) => ImpaktfullUiNetworkImage(url: photo.url),
+  placeholderData: const ImpaktfullUiGridViewPlaceholderData(
+    title: 'No photos yet',
+  ),
+  onRefresh: _onRefresh,
+)
+```
+
+## Parameters
+
+### ImpaktfullUiGridView.builder
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `items` | `List<T>` | **Required.** The items to show |
+| `itemBuilder` | `Widget Function(BuildContext, T, int)` | **Required.** Builds the widget of an item, with its index |
+| `crossAxisCount` | `int Function(BuildContext, ImpaktfullUiGridViewConfig)` | **Required.** Returns the number of columns for the available size |
+| `placeholderData` | `ImpaktfullUiGridViewPlaceholderData?` | **Required.** The placeholder shown when `items` is empty, see [Placeholder data](#placeholder-data) |
+| `itemAspectRatio` | `double Function(BuildContext, ImpaktfullUiGridViewConfig)?` | Returns the width divided by the height of an item (default: `1`) |
+| `spacing` | `double` | The space between the items, horizontally and vertically (default: `0`) |
+| `padding` | `EdgeInsetsGeometry` | The space around the grid (default: `EdgeInsets.zero`) |
+| `isLoading` | `bool` | Shows a loading indicator instead of the items (default: `false`) |
+| `onRefresh` | `AsyncCallback?` | Enables pull to refresh, and a refresh button in the placeholder |
+| `shrinkWrap` | `bool` | Takes the height of its content instead of all the available height (default: `false`) |
+| `scrollPhysics` | `ScrollPhysics?` | The scroll physics. With `onRefresh`, the grid can always be pulled, also when the items do not fill it |
+| `controller` | `ScrollController?` | Controls the scroll position |
+| `localizations` | `ImpaktfullUiGridViewLocalizations?` | Overrides the texts, see [Localization](#localization) |
+| `theme` | `ImpaktfullUiGridViewTheme?` | Overrides the theme of the app for this grid |
+
+`ImpaktfullUiGridViewConfig` holds the `maxWidth` and `maxHeight` available to the grid.
+
+### ImpaktfullUiGridView
+
+Takes `children` (a `List<T>` of widgets) instead of `items` and `itemBuilder`. The other parameters are the same.
+
+```dart
+ImpaktfullUiGridView<Widget>(
+  crossAxisCount: (context, config) => 3,
+  placeholderData: null,
+  children: const [Text('A'), Text('B'), Text('C')],
+)
+```
+
+### Placeholder data
+
+`ImpaktfullUiGridViewPlaceholderData` configures the [Placeholder](/components/placeholder) shown when there are no items.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String?` | **Required.** The title of the placeholder |
+| `subtitle` | `String?` | A second line |
+| `asset` | `ImpaktfullUiAsset?` | The illustration (default: the asset of the placeholder theme) |
+| `showAsset` | `bool` | Whether the illustration is shown (default: `true`) |
+| `showRefreshBtn` | `bool` | Adds a refresh button when `onRefresh` is set (default: `true`) |
+| `actions` | `List<Widget>` | Extra buttons below the texts (default: none) |
+
+## Theming
+
+`ImpaktfullUiGridViewTheme` is `theme.components.gridView`. Read it with `ImpaktfullUiGridViewTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `dimens` | `imageSize`, the size of the loading indicator when `shrinkWrap` is `true` |
+| `textStyles` | `title` |
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+`ImpaktfullUiGridViewLocalizations`:
+
+| Text | Default |
+| ---- | ------- |
+| `refreshBtnLabel` | `Refresh` |
+
+See [Localization](/guides/localization).
+
+## Related
+
+- [List View](/components/list-view) for a list, optionally with several items per row.
+- [Placeholder](/components/placeholder) for the empty state on its own.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

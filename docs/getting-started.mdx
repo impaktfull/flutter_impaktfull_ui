@@ -1,0 +1,143 @@
+---
+title: Quick Start
+description: Add impaktfull_ui to a Flutter app, wrap it in ImpaktfullUiApp, give it your brand and build a first screen.
+---
+
+This guide adds impaktfull_ui to an app, gives it your brand and builds a first screen.
+
+## Requirements
+
+- Flutter 3.47 or newer (3.50 recommended).
+- impaktfull_ui is built on [`material_ui`](https://pub.dev/packages/material_ui) and [`cupertino_ui`](https://pub.dev/packages/cupertino_ui), the packages Material and Cupertino moved to in Flutter 3.50. If your app still imports `package:flutter/material.dart`, see [Upgrading](/upgrading).
+
+## 1. Add the dependency
+
+```bash
+flutter pub add impaktfull_ui
+```
+
+## 2. Wrap your app in ImpaktfullUiApp
+
+`ImpaktfullUiApp` replaces `MaterialApp`. It provides the theme, the localizations, the snack bars and the overridden components to everything below it.
+
+```dart
+import 'package:flutter/widgets.dart';
+import 'package:impaktfull_ui/impaktfull_ui.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ImpaktfullUiApp(
+      title: 'My App',
+      impaktfullUiTheme: ImpaktfullUiTheme.getDefault(),
+      impaktfullUiDarkTheme: ImpaktfullUiTheme.getDefaultDark(),
+      home: const HomeScreen(),
+    );
+  }
+}
+```
+
+Without a theme it uses `ImpaktfullUiTheme.getDefault()`, the impaktfull branding. See [App](/components/app) for every parameter: routes, navigator observers, the locale and a `builder`.
+
+## 3. Use your brand
+
+Build a theme from your own colours and radius. Every component follows:
+
+```dart
+final theme = ImpaktfullUiDefaultTheme.withMinimalChanges(
+  primary: const Color(0xFF007AFF),
+  accent: const Color(0xFF5856D6),
+  secondary: const Color(0xFFFF9500),
+  radius: 8,
+);
+
+final darkTheme = ImpaktfullUiDefaultTheme.withMinimalChanges(
+  brightness: Brightness.dark,
+  primary: const Color(0xFF007AFF),
+  accent: const Color(0xFF5856D6),
+  secondary: const Color(0xFFFF9500),
+  radius: 8,
+);
+```
+
+```dart
+ImpaktfullUiApp(
+  title: 'My App',
+  impaktfullUiTheme: theme,
+  impaktfullUiDarkTheme: darkTheme,
+  home: const HomeScreen(),
+);
+```
+
+Or start from a design system: `ImpaktfullUiShadcnTheme.light()` and `ImpaktfullUiAntDesignTheme.light()`, see [Design system themes](/theming/design-system-themes).
+
+## 4. Add your fonts
+
+The package ships no fonts. The default theme asks for Ubuntu (headings) and Geologica (text), the impaktfull branding: bundle them in your `pubspec.yaml`, or pass your own families:
+
+```dart
+ImpaktfullUiTheme.getDefault(
+  fontFamilyDisplay: 'Inter', // declared in your pubspec.yaml
+  fontFamilyText: 'Inter',
+);
+```
+
+See [Fonts, images and icons](/theming/fonts-images-and-icons).
+
+## 5. Build a screen
+
+```dart
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ImpaktfullUiScreen(
+      title: 'Home',
+      child: ImpaktfullUiListView(
+        padding: const EdgeInsets.all(16),
+        spacing: 16,
+        children: [
+          ImpaktfullUiInputField(
+            label: 'Name',
+            value: _name,
+            onChanged: _onNameChanged,
+          ),
+          ImpaktfullUiButton(
+            type: ImpaktfullUiButtonType.primary,
+            title: 'Save',
+            onAsyncTap: _save,
+          ),
+        ],
+      ),
+    );
+  }
+}
+```
+
+Read the values of the theme in your own widgets with `ImpaktfullUiTheme.of(context)`:
+
+```dart
+final theme = ImpaktfullUiTheme.of(context);
+Text('Hello', style: theme.textStyles.onCanvas.text.medium);
+```
+
+## 6. Show a message
+
+```dart
+ImpaktfullUiNotification.show(
+  title: 'Saved',
+  type: ImpaktfullUiNotificationType.success,
+);
+```
+
+## Next steps
+
+- [How theming works](/theming): base tokens, component tokens and a theme for part of the tree.
+- [Building blocks](/building-blocks): a login, register or licenses screen in one widget.
+- [Localization](/guides/localization): translate every text of the components.
+- [Accessibility](/guides/accessibility): what you get for free, and the labels only you can add.

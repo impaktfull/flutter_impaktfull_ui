@@ -1,0 +1,102 @@
+---
+title: Bottom Sheet
+description: ImpaktfullUiBottomSheet, a sheet with a title, content and actions that slides up from the bottom with ImpaktfullUiBottomSheet.show.
+---
+
+`ImpaktfullUiBottomSheet` shows options or a short task on top of the screen, within reach of the thumb: share options, a filter, a quick edit. Show it with `ImpaktfullUiBottomSheet.show` or `ImpaktfullUiBottomSheet.showSimple`.
+
+![ImpaktfullUiBottomSheet in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/bottom-sheet.png)
+
+## Usage
+
+```dart
+ImpaktfullUiBottomSheet.showSimple(
+  context: context,
+  title: 'Share',
+  subtitle: 'Choose how you want to share',
+  child: const ShareOptions(),
+);
+```
+
+With actions and a handle, built yourself:
+
+```dart
+final saved = await ImpaktfullUiBottomSheet.show<bool>(
+  context: context,
+  builder: (context) => ImpaktfullUiBottomSheet(
+    title: 'Rename',
+    showHandle: true,
+    child: const RenameForm(),
+    actions: [
+      ImpaktfullUiButton(
+        type: ImpaktfullUiButtonType.secondaryGrey,
+        title: 'Cancel',
+        onTap: () => Navigator.of(context).pop(false),
+      ),
+      ImpaktfullUiButton(
+        type: ImpaktfullUiButtonType.primary,
+        title: 'Save',
+        onTap: () => Navigator.of(context).pop(true),
+      ),
+    ],
+  ),
+);
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String?` | The title at the top |
+| `subtitle` | `String?` | A text below the title. Only shown with a `title` |
+| `child` | `Widget?` | The content below the title |
+| `padding` | `EdgeInsets?` | The padding around `child`. Overrides `dimens.padding` of the theme |
+| `actions` | `List<Widget>` | Widgets at the bottom, usually buttons (default: `[]`) |
+| `hasClose` | `bool` | Shows a close button in the top end corner (default: `true`) |
+| `onCloseTapped` | `Future<bool> Function()?` | Called when the close button is tapped. The sheet closes when it returns `true`. Without it the close button pops the route |
+| `showHandle` | `bool` | Shows a drag handle at the top (default: `false`) |
+| `useSafeArea` | `bool` | Keeps the content out of the system areas, such as the home indicator (default: `true`) |
+| `theme` | `ImpaktfullUiBottomSheetTheme?` | Overrides the theme of the app for this sheet |
+
+The actions are shown next to each other, each with the same width. They are shown below each other when there are more than two or the sheet is wider than 400.
+
+### ImpaktfullUiBottomSheet.show
+
+Shows a modal bottom sheet with the widget of `builder`, with the background and border radius of the theme, and returns the result it is popped with. The sheet takes the height of its content.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `context` | `BuildContext` | **Required.** The context to find the navigator and the theme |
+| `builder` | `Widget Function(BuildContext context)` | **Required.** Builds the sheet |
+| `routeSettings` | `RouteSettings?` | The settings of the route |
+| `rootNavigator` | `bool` | Pushes on the root navigator, above a nested navigator (default: `false`) |
+| `theme` | `ImpaktfullUiBottomSheetTheme?` | The theme for the background and the border radius of the sheet |
+
+### ImpaktfullUiBottomSheet.showSimple
+
+Builds an `ImpaktfullUiBottomSheet` and shows it with `show`. It takes `context`, `routeSettings`, `rootNavigator`, `theme` and these parameters of the sheet: `title`, `subtitle`, `child`, `actions`, `hasClose` and `onCloseTapped`.
+
+## Theming
+
+`ImpaktfullUiBottomSheetTheme` is `theme.components.bottomSheet`. Read it with `ImpaktfullUiBottomSheetTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `assets` | `close` |
+| `colors` | `background`, `handle`, `icons` (the close button) |
+| `dimens` | `closeIconButtonPadding`, `padding`, `borderRadius`, `handleBorderRadius`, `handleHeight`, `handleWidth`, `spacing`, `titleSpacing`, `actionSpacing`, `closeIconButtonSize` |
+| `textStyles` | `title`, `subtitle` |
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- The screen behind a shown sheet is hidden from screen readers.
+- The close button is announced as a button with the label "Close" (`close` of `ImpaktfullUiAccessibilityLocalizations`). See [Localization](/guides/localization).
+- With "reduce motion", the sheet appears and disappears without sliding.
+
+## Related
+
+- [Modal](/components/modal) for a dialog in the middle of the screen.
+- [Bottom Actions](/components/bottom-actions) for actions at the bottom of a screen.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

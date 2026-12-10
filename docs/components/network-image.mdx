@@ -1,0 +1,51 @@
+---
+title: Network Image
+description: ImpaktfullUiNetworkImage, an image loaded from a url, with an alt text and a fallback when it can not be loaded.
+---
+
+`ImpaktfullUiNetworkImage` loads and shows an image from a url. When the image can not be loaded, it does not throw: in debug mode it shows a red placeholder with the error, so a broken url is noticed during development; in profile and release mode it keeps the size of the image and shows nothing.
+
+![ImpaktfullUiNetworkImage in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/network-image.png)
+
+## Usage
+
+```dart
+ImpaktfullUiNetworkImage(
+  url: product.imageUrl,
+  width: 120,
+  height: 120,
+  fit: BoxFit.cover,
+  semanticLabel: product.name,
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `url` | `String` | **Required.** The url of the image |
+| `width` | `double?` | The width |
+| `height` | `double?` | The height |
+| `fit` | `BoxFit?` | How the image fills its box |
+| `semanticLabel` | `String?` | What screen readers announce for the image (the alt text), e.g. `Profile picture of Jane` |
+| `excludeFromSemantics` | `bool` | Hides the image from screen readers, for a decorative image (default: `false`) |
+| `theme` | `ImpaktfullUiNetworkImageTheme?` | Overrides the theme of the app for this image |
+
+### ImpaktfullUiNetworkImage.random
+
+The same parameters without `url`: shows a random photo from picsum.photos in the given `width` and `height` (default: 300 by 300). For prototypes and demos.
+
+## Theming
+
+`ImpaktfullUiNetworkImageTheme` is `theme.components.networkImage`. Read it with `ImpaktfullUiNetworkImageTheme.of(context)`. It has no tokens yet; use it with [Overriding components](/theming/overriding-components).
+
+## Accessibility
+
+- With a `semanticLabel`, the image is announced with that label.
+- `excludeFromSemantics: true` hides it from screen readers.
+
+## Related
+
+- [Asset Widget](/components/asset-widget): `ImpaktfullUiAsset.network` shows a network image wherever a component takes an asset.
+- [Gallery](/components/gallery) for a grid of images with a full screen view.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

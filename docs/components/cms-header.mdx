@@ -1,0 +1,82 @@
+---
+title: Cms Header
+description: ImpaktfullUiCmsHeader, the header of a CMS screen with a title, subtitle, badge, back or drawer button, actions and a bottom child.
+---
+
+`ImpaktfullUiCmsHeader` is the header at the top of a screen in a CMS or dashboard. It shows a back button or a drawer button, a title with an optional badge and subtitle, actions at the end and an optional widget below, like tabs.
+
+![ImpaktfullUiCmsHeader in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/cms-header.png)
+
+## Usage
+
+```dart
+ImpaktfullUiCmsHeader(
+  title: 'Products',
+  subtitle: '128 products',
+  badge: 'Beta',
+  onBackTapped: () => Navigator.of(context).pop(),
+  actions: [
+    ImpaktfullUiButton(
+      type: ImpaktfullUiButtonType.primary,
+      title: 'Add product',
+      onTap: _onAddTapped,
+    ),
+  ],
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String?` | The title |
+| `subtitle` | `String?` | A line under the title |
+| `badge` | `String?` | The text of a primary [badge](/components/badge) next to the title |
+| `onBackTapped` | `VoidCallback?` | Shows a back button and is called when it is tapped. Not shown when `onDrawerTapped` is set |
+| `onDrawerTapped` | `VoidCallback?` | Shows a drawer (menu) button and is called when it is tapped |
+| `isDrawerOpen` | `bool` | Whether the drawer is open, for the tooltip of the drawer button (default: `false`) |
+| `actions` | `List<Widget>` | Widgets at the end of the header (default: none). Icon colours are set to `colors.icons` of the theme |
+| `bottomChild` | `Widget?` | A widget below the title, for example [horizontal tabs](/components/horizontal-tab) |
+| `localizations` | `ImpaktfullUiCmsHeaderLocalizations?` | Overrides the texts, see [Localization](#localization) |
+| `theme` | `ImpaktfullUiCmsHeaderTheme?` | Overrides the theme of the app for this header |
+
+The header adds the top safe area, so it can be the first widget of a screen.
+
+## Theming
+
+`ImpaktfullUiCmsHeaderTheme` is `theme.components.cmsHeader`. Read it with `ImpaktfullUiCmsHeaderTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `assets` | `back`, `drawerMenu` |
+| `colors` | `background`, `border`, `icons` |
+| `dimens` | `borderWidth`, `minHeight`, `spacing`, `titleSpacing` |
+| `shadows` | `background` |
+| `textStyles` | `title`, `subtitle` |
+
+`colors.border` is nullable: without it the header has no bottom border.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+`ImpaktfullUiCmsHeaderLocalizations`:
+
+| Text | Default |
+| ---- | ------- |
+| `backTooltip` | `Back` |
+| `drawerOpenTooltip` | `Open drawer` |
+| `drawerCloseTooltip` | `Close drawer` |
+
+See [Localization](/guides/localization).
+
+## Accessibility
+
+- The back and drawer buttons are [icon buttons](/components/icon-button) with a tooltip, which screen readers announce: `Back`, `Open drawer` or `Close drawer` (depending on `isDrawerOpen`).
+- The back icon points in the reading direction, see [Right-to-left](/guides/right-to-left).
+
+## Related
+
+- [Section Title](/components/section-title) for a title inside the content.
+- [Nav Bar](/components/nav-bar) for the navigation bar of an app screen.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

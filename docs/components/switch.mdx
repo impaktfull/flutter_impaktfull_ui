@@ -1,0 +1,74 @@
+---
+title: Switch
+description: ImpaktfullUiSwitch, a switch that turns a setting on or off.
+---
+
+`ImpaktfullUiSwitch` turns a setting on or off, for a change that takes effect immediately. In a list, use a [Switch List Item](/components/switch-list-item) instead.
+
+![ImpaktfullUiSwitch in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/switch.png)
+
+## Usage
+
+```dart
+ImpaktfullUiSwitch(
+  value: _notifications,
+  onChanged: (value) => setState(() => _notifications = value),
+  semanticLabel: 'Notifications',
+)
+```
+
+Pass `null` to `onChanged` to disable the switch. A disabled switch is shown at 50% opacity.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `value` | `bool` | **Required.** Whether the switch is on |
+| `onChanged` | `ValueChanged<bool>?` | **Required.** Called with the new value when the switch is tapped. `null` disables the switch |
+| `semanticLabel` | `String?` | What screen readers announce for the switch, e.g. `Notifications` |
+| `theme` | `ImpaktfullUiSwitchTheme?` | Overrides the theme of the app for this switch |
+
+## Theming
+
+`ImpaktfullUiSwitchTheme` is `theme.components.switchTheme`. Read it with `ImpaktfullUiSwitchTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `activeBackground`, `inactiveBackground` (the track), `active`, `inactive` (the knob), `border`, `accessibleActiveIcon`, `accessibleInactiveIcon` |
+| `dimens` | `borderRadius`, `thumbBorderRadius`, `borderWidth`, `verticalPadding`, `horizontalPadding`, `thumbSize` (default 16), `iconSize` (default 12), `minTapTargetSize` |
+| `durations` | `selected` |
+| `assets` | `active`, `inactive` |
+
+`textStyles` has no tokens yet.
+
+The size of the track follows from the knob: `thumbSize + verticalPadding * 2` high and `thumbSize + verticalPadding + horizontalPadding` wide. `borderWidth` is `null` by default, for a switch without a border.
+
+`minTapTargetSize` is an opt-in and `null` by default. Set it, e.g. to `Size.square(48)` for the Android or `Size.square(44)` for the iOS tap target guideline, and the switch looks the same but takes at least that much space in the layout, and a tap anywhere in that area toggles it. In a [Switch List Item](/components/switch-list-item) the whole row is the tap target, so the switch keeps its own size there.
+
+```dart
+final switchTheme = ImpaktfullUiSwitchTheme.of(context);
+ImpaktfullUiSwitch(
+  value: _notifications,
+  onChanged: _onNotificationsChanged,
+  theme: switchTheme.copyWith(
+    dimens: switchTheme.dimens.copyWith(
+      minTapTargetSize: const Size.square(48),
+    ),
+  ),
+)
+```
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- Announced as a switch that is toggled on or off, with its enabled state and `semanticLabel` as label.
+- Focusable with tab and toggled with enter and space.
+- When the "accessible navigation" setting of the platform is on, the knob shows the `active` (check) or `inactive` (close) asset, so the state does not depend on colour alone.
+- The knob slides to its new position; with "reduce motion" on, it moves without a transition.
+
+## Related
+
+- [Switch List Item](/components/switch-list-item) for a switch with a title in a list.
+- [Checkbox](/components/checkbox) for an option that is applied later, e.g. when a form is submitted.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

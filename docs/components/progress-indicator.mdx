@@ -1,0 +1,94 @@
+---
+title: Progress Indicator
+description: ImpaktfullUiProgressIndicator, the progress of a task as a line, a circle or a half circle, with an optional percentage.
+---
+
+`ImpaktfullUiProgressIndicator` shows how far a task is: an upload, the steps of an onboarding, a storage quota. It animates to a new value and can show the percentage. Use a [loading indicator](/components/loading-indicator) when you do not know the progress.
+
+![ImpaktfullUiProgressIndicator in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/progress-indicator.png)
+
+## Usage
+
+```dart
+ImpaktfullUiProgressIndicator(
+  value: 0.4,
+  showText: true,
+  semanticLabel: 'Upload',
+)
+```
+
+A circle takes the smallest side of its parent, so give it a size:
+
+```dart
+SizedBox.square(
+  dimension: 96,
+  child: ImpaktfullUiProgressIndicator(
+    type: ImpaktfullUiProgressIndicatorType.circle,
+    value: _progress,
+    showText: true,
+  ),
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `value` | `double` | **Required.** The progress, from `0` to `1` |
+| `type` | `ImpaktfullUiProgressIndicatorType` | `line` (default), `circle` or `halfCircle`, see [Types](#types) |
+| `showText` | `bool` | Shows the value as a percentage (default: `false`) |
+| `color` | `Color?` | The colour of the progress. Overrides `colors.foreground` of the theme |
+| `width` | `double?` | The thickness of the line or the stroke. Overrides `dimens.width` of the theme |
+| `animate` | `bool` | Animates to a new value (default: `true`) |
+| `semanticLabel` | `String?` | What screen readers announce before the percentage, for example "Upload". Defaults to "Progress" |
+| `theme` | `ImpaktfullUiProgressIndicatorTheme?` | Overrides the theme of the app for this progress indicator |
+
+The percentage follows the locale of the app, see [Dates, times and numbers](/guides/dates-times-and-numbers).
+
+### Types
+
+| Type | Widget | Shows |
+| ---- | ------ | ----- |
+| `line` | `ImpaktfullUiLineProgressIndicator` | A horizontal bar over the full width, with the percentage after it |
+| `circle` | `ImpaktfullUiCircleProgressIndicator` | A ring with the percentage in the middle |
+| `halfCircle` | `ImpaktfullUiHalfCircleProgressIndicator` | An arc of half a circle, like a gauge, with the percentage inside the arc |
+
+![ImpaktfullUiProgressIndicator as a line](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/progress_indicator/goldens/macos/impaktfull_ui_progress_indicator_line.png)
+
+![ImpaktfullUiProgressIndicator as a half circle](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/test/src/components/progress_indicator/goldens/macos/impaktfull_ui_progress_indicator_halfCircle.png)
+
+### ImpaktfullUiLineProgressIndicator, ImpaktfullUiCircleProgressIndicator and ImpaktfullUiHalfCircleProgressIndicator
+
+`ImpaktfullUiProgressIndicator` builds one of these widgets for its `type`. Use them directly when you always show the same type. They take the same parameters as `ImpaktfullUiProgressIndicator`, without `type`: `value` (required), `showText`, `color`, `width`, `animate`, `semanticLabel` and `theme`.
+
+```dart
+const ImpaktfullUiLineProgressIndicator(value: 0.75)
+```
+
+## Theming
+
+`ImpaktfullUiProgressIndicatorTheme` is `theme.components.progressIndicator`. Read it with `ImpaktfullUiProgressIndicatorTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `background` (the track), `border` (around the track), `foreground` (the progress) |
+| `dimens` | `width` (the thickness of the line or the stroke), `borderRadius` (of the line), `spacing` (between the line and the percentage) |
+| `durations` | `progress`, how long the animation to a new value takes |
+| `textStyles` | `text`, the percentage |
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+Without a `semanticLabel`, the progress indicator is announced with `progress` of `ImpaktfullUiAccessibilityLocalizations`, "Progress" by default. See [Localization](/guides/localization).
+
+## Accessibility
+
+- Announced as one element with its label and the value as a percentage, for example "Upload, 40%".
+- With "reduce motion", the progress jumps to a new value without an animation.
+
+## Related
+
+- [Loading Indicator](/components/loading-indicator) when you do not know the progress.
+- [Password Strength Indicator](/components/password-strength-indicator) for the strength of a password.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

@@ -1,0 +1,67 @@
+---
+title: Accordion
+description: ImpaktfullUiAccordion, a header with a title and a chevron that expands and collapses the content below it.
+---
+
+`ImpaktfullUiAccordion` hides content behind a header until the user opens it: the answers of a FAQ, advanced settings, the details of an order. The app keeps the expanded state, like a `Switch` keeps its value.
+
+![ImpaktfullUiAccordion in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/accordion.png)
+
+## Usage
+
+```dart
+ImpaktfullUiAccordion(
+  title: 'How do I reset my password?',
+  expanded: _isExpanded,
+  onExpansionChanged: (value) => setState(() => _isExpanded = value),
+  expandedBuilder: (context) => const Padding(
+    padding: EdgeInsets.all(16),
+    child: Text('Tap "Forgot password" on the login screen.'),
+  ),
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String` | **Required.** The title of the header |
+| `expanded` | `bool` | **Required.** Whether the content is shown |
+| `expandedBuilder` | `WidgetBuilder` | **Required.** Builds the content below the header |
+| `onExpansionChanged` | `ValueChanged<bool>?` | Called with the new value when the header is tapped |
+| `subtitle` | `String?` | A second line below the title |
+| `trailingWidgetBuilder` | `WidgetBuilder?` | Replaces the chevron at the end of the header |
+| `animated` | `bool` | Animates the content in and out (default: `true`) |
+| `revealType` | `ImpaktfullUiAccordionRevealType` | How the content appears (default: `topDown`), see [Reveal types](#reveal-types) |
+| `theme` | `ImpaktfullUiAccordionTheme?` | Overrides the theme of the app for this accordion |
+
+### Reveal types
+
+| Value | The content |
+| ----- | ----------- |
+| `topDown` (default) | Grows from the top, its bottom slides in first |
+| `reveal` | Grows from the top, its top shows first |
+| `expand` | Grows from the center |
+
+## Theming
+
+`ImpaktfullUiAccordionTheme` is `theme.components.accordion`. Read it with `ImpaktfullUiAccordionTheme.of(context)`. The header is an [ImpaktfullUiSimpleListItem](/components/list-item) and uses its theme.
+
+| Group | Tokens |
+| ----- | ------ |
+| `assets` | `chevronDown`, it turns upside down when expanded |
+| `durations` | `expand`, how long the content takes to expand or collapse and the chevron takes to turn |
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- The header is announced with its title, subtitle and its expanded or collapsed state.
+- The header is focusable with tab and toggled with enter and space.
+- With "reduce motion", the content and the chevron change without an animation.
+
+## Related
+
+- [List Item](/components/list-item) for a row that opens another screen.
+- [Sidebar Navigation](/components/sidebar-navigation) for navigation items that expand.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

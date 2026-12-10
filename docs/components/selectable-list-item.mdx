@@ -1,0 +1,73 @@
+---
+title: Selectable List Item
+description: ImpaktfullUiSelectableListItem, a list item that shows a check mark at the end when it is selected.
+---
+
+`ImpaktfullUiSelectableListItem` is a row in a list of options that shows a check mark when it is selected, like the options of a picker. It is lighter than a checkbox or radio button: an unselected row shows nothing at the end. The whole row is the tap target.
+
+![ImpaktfullUiSelectableListItem in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/selectable-list-item.png)
+
+## Usage
+
+```dart
+ImpaktfullUiSelectableListItem(
+  title: 'English',
+  isSelected: _language == 'en',
+  onChanged: (isSelected) => setState(() => _language = 'en'),
+)
+```
+
+`trailingBuilder` replaces the check mark with a widget of your own, built with the current selection:
+
+```dart
+ImpaktfullUiSelectableListItem(
+  title: 'Green',
+  isSelected: _isGreenSelected,
+  trailingBuilder: (context, isSelected) => ColoredBox(
+    color: isSelected ? Colors.green : Colors.grey,
+    child: const SizedBox.square(dimension: 16),
+  ),
+  onChanged: (isSelected) => setState(() => _isGreenSelected = isSelected),
+)
+```
+
+Leave `onChanged` out (or pass `null`) to disable the list item.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String` | **Required.** The title of the row, also the label for screen readers |
+| `isSelected` | `bool` | **Required.** Whether the row is selected |
+| `subtitle` | `String?` | A second line below the title |
+| `leading` | `ImpaktfullUiAsset?` | An icon before the title, in the `icons` colour of the theme |
+| `trailingBuilder` | `Widget Function(BuildContext, bool)?` | Builds the widget at the end of the row instead of the check mark. Returning `null` keeps the check mark |
+| `onChanged` | `ValueChanged<bool>?` | Called with the opposite of `isSelected` when the row is tapped. `null` disables the row |
+| `theme` | `ImpaktfullUiSelectableListItemTheme?` | Overrides the theme of the app for this list item |
+
+## Theming
+
+`ImpaktfullUiSelectableListItemTheme` is `theme.components.selectableListItem`. Read it with `ImpaktfullUiSelectableListItemTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `icons` (the `leading` icon), `selected`, `unselected` (the check mark, transparent by default) |
+| `dimens` | `leadingWidth`, `leadingHeight`, `trailingWidth`, `trailingHeight` |
+| `durations` | `color`, the fade of the check mark |
+| `assets` | `check` |
+
+`textStyles` has no tokens yet. The sizes in `dimens` are `null` by default: the icons then take their own size.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- The whole row is one element: announced as checked or unchecked, with its enabled state and the title as label.
+- The row is focusable with tab and toggled with enter and space.
+- The check mark fades in and out; with "reduce motion" on, it changes without a transition.
+
+## Related
+
+- [Radio Button List Item](/components/radio-button-list-item) for a list of options with radio buttons.
+- [Checkbox List Item](/components/checkbox-list-item) for a list of options with checkboxes.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

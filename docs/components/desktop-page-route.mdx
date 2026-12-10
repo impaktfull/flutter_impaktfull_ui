@@ -1,0 +1,31 @@
+---
+title: Desktop Page Route
+description: ImpaktfullUiDesktopPageRoute, a page route that shows the new screen at once, without a transition.
+---
+
+`ImpaktfullUiDesktopPageRoute` shows a new screen without an animation, in and out, the way a desktop app changes its content. [`ImpaktfullUiAdaptivePageRoute`](/components/adaptive-page-route) uses it on macOS, Windows and Linux; use it directly to skip the transition on every platform.
+
+## Usage
+
+```dart
+Navigator.of(context).push(
+  ImpaktfullUiDesktopPageRoute<void>(
+    builder: (context) => const SettingsScreen(),
+  ),
+);
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `builder` | `Widget Function(BuildContext context)` | **Required.** Builds the screen |
+| `settings` | `RouteSettings?` | The name and arguments of the route |
+| `fullscreenDialog` | `bool` | Whether the screen is a full screen dialog (default: `false`) |
+
+It is a `PageRouteBuilder<T>` with a transition and a reverse transition of `Duration.zero`.
+
+## Related
+
+- [Adaptive Page Route](/components/adaptive-page-route) to use it on desktop only.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

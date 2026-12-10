@@ -1,0 +1,125 @@
+---
+title: Touch Feedback
+description: ImpaktfullUiTouchFeedback, the tap, hover, focus and pressed feedback that every interactive component of impaktfull_ui is built on.
+---
+
+`ImpaktfullUiTouchFeedback` makes any widget tappable. It shows a hover and pressed overlay, a splash on Android, a tooltip and the focus ring, and it can be focused and activated with the keyboard. Use it for a custom tappable widget that is not a button or a list item.
+
+![ImpaktfullUiTouchFeedback in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/touch-feedback.png)
+
+## Usage
+
+```dart
+ImpaktfullUiTouchFeedback(
+  borderRadius: BorderRadius.circular(8),
+  tooltip: 'Open the profile',
+  onTap: _onProfileTapped,
+  child: const Padding(
+    padding: EdgeInsets.all(16),
+    child: Text('Profile'),
+  ),
+)
+```
+
+With a background, a border and a shadow:
+
+```dart
+final theme = ImpaktfullUiTheme.of(context);
+ImpaktfullUiTouchFeedback(
+  color: theme.colors.card,
+  border: Border.all(color: theme.colors.border),
+  borderRadius: BorderRadius.circular(8),
+  shadow: theme.shadows.small,
+  onTap: _onCardTapped,
+  onLongPress: _onCardLongPressed,
+  child: const Padding(
+    padding: EdgeInsets.all(16),
+    child: Text('Card'),
+  ),
+)
+```
+
+`onTap` is required, but can be `null`. Without `onTap`, `onTapDown` and `onTapUp`, the widget is not interactive: it only draws its `color`, `border`, `borderRadius` and `shadow` around the child, shows no feedback and can not take the focus. A `tooltip` is then still announced by screen readers, but not shown on hover.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `onTap` | `VoidCallback?` | **Required.** Called when the widget is tapped or activated with the keyboard. `null` together with `onTapDown` and `onTapUp` makes the widget not interactive |
+| `child` | `Widget` | **Required.** The content |
+| `onTapDown` | `ValueChanged<TapDownDetails>?` | Called when a pointer touches the widget |
+| `onTapUp` | `ValueChanged<TapUpDetails>?` | Called when the pointer that touched the widget is lifted |
+| `onTapCancel` | `VoidCallback?` | Called when a tap is cancelled, e.g. when the pointer moves away |
+| `onDoubleTap` | `VoidCallback?` | Called on a double tap |
+| `onLongPress` | `VoidCallback?` | Called on a long press |
+| `onFocus` | `VoidCallback?` | Called when the widget gets the focus |
+| `borderRadius` | `BorderRadiusGeometry?` | The radius of the background, the border, the overlay and the focus ring |
+| `color` | `Color?` | The background colour (default: transparent) |
+| `border` | `BoxBorder?` | A border around the widget |
+| `shadow` | `List<BoxShadow>` | The shadow of the widget (default: none) |
+| `cursor` | `MouseCursor` | The mouse cursor on hover (default: `SystemMouseCursors.click`) |
+| `tooltip` | `String?` | A tooltip, announced by screen readers too |
+| `focusNode` | `FocusNode?` | The focus node. Without one, the widget creates its own |
+| `canRequestFocus` | `bool` | Whether the widget can take the keyboard focus (default: `true`) |
+| `autofocus` | `bool` | Takes the focus when it is first built (default: `false`) |
+| `useFocusColor` | `bool` | Shows the focus overlay and the focus ring while it has the keyboard focus (default: `true`) |
+| `theme` | `ImpaktfullUiTouchFeedbackTheme?` | Overrides the theme of the app for this widget |
+
+## Theming
+
+`ImpaktfullUiTouchFeedbackTheme` is `theme.components.touchFeedback`. Read it with `ImpaktfullUiTouchFeedbackTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `highlight` (while pressed), `hover` (while a pointer hovers), `focus` (while it has the keyboard focus), `splash` (the ink splash, Android only) |
+| `focusRing` | `enabled`, `color`, `width`, `offset` |
+
+Every colour is `null` by default: the widget then uses the colours of the Material `ThemeData`, and the `hoverColor` of the `ThemeData` for `focus`. The default theme is `ImpaktfullUiTouchFeedbackTheme.fallback` and does not depend on the base tokens.
+
+Only Android shows a splash. The other platforms only show the pressed overlay.
+
+### The focus ring
+
+Every component that can take the focus draws the same ring, from `ImpaktfullUiTouchFeedbackTheme.focusRing` (an `ImpaktfullUiFocusRingTheme`). The touch feedback draws it with [Focus Feedback](/components/focus-feedback).
+
+| Token | Type | Description |
+| ----- | ---- | ----------- |
+| `enabled` | `bool` | Whether a focused component draws a ring at all (default: `true`) |
+| `color` | `Color?` | The colour of the ring. `null` uses the `accent` of the theme at 66% (default: `null`) |
+| `width` | `double` | The thickness of the ring (default: `2`) |
+| `offset` | `double` | The space between the edge of the component and the inside of the ring (default: `1`). The ring is always drawn outside that edge: a bigger offset moves it further away, a negative offset draws it over the component, e.g. over its border |
+
+`ImpaktfullUiFocusRingTheme.inset` is the same ring drawn against the inside edge of the component (an `offset` of minus the `width`). Use it for a component inside a scroller that clips, such as a tab of a horizontal tab bar or a row of a table: the viewport would cut off a ring outside the component.
+
+An app that shows the focus in its own way turns the ring off everywhere at once:
+
+```dart
+final base = ImpaktfullUiTheme.getDefault();
+final theme = base.copyWith(
+  components: base.components.copyWith(
+    touchFeedback: base.components.touchFeedback.copyWith(
+      focusRing: base.components.touchFeedback.focusRing.copyWith(enabled: false),
+    ),
+  ),
+);
+```
+
+<Warning>
+Keyboard and switch users depend on seeing where they are. Turn the ring off only when something else shows the focus.
+</Warning>
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- Exposes a tap action, and a long press action when `onLongPress` is set, to screen readers. It does not add a role: a component built on it adds its own semantics, e.g. a button role.
+- The `tooltip` is announced by screen readers, also when the widget is not interactive.
+- Focusable with tab and activated with enter and space. Pass `canRequestFocus: false` to leave it out of the focus order.
+- The focus ring and the focus overlay only show when the focus comes from the keyboard, not after a touch.
+
+## Related
+
+- [Focus Feedback](/components/focus-feedback) for the focus ring on its own.
+- [Hover Feedback](/components/hover-feedback) to build a widget from its hover state.
+- [Button](/components/button), built on the touch feedback.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

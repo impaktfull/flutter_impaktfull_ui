@@ -1,0 +1,36 @@
+---
+title: Files on every platform
+description: Show and crop local images on every platform, the web included, by passing bytes or an XFile instead of a dart:io File.
+---
+
+`dart:io` and its `File` do not exist on the web. The components that show or edit a local file take bytes (`Uint8List`) or an `XFile` instead, and read it asynchronously. `XFile` comes from [`cross_file`](https://pub.dev/packages/cross_file), and is what `image_picker` and `file_selector` return.
+
+## Show a local image in a gallery
+
+```dart
+ImpaktfullUiGallery(
+  noDataLabel: 'No photos yet',
+  items: [
+    ImpaktfullUiGalleryItem.bytes(bytes: pngBytes),
+    ImpaktfullUiGalleryItem.xFile(xFile: pickedFile),
+  ],
+);
+```
+
+See [Gallery](/components/gallery).
+
+## Crop a local image
+
+```dart
+// from bytes
+final cropped = await imageCropController.cropImageBytes(cropInfo: cropInfo, bytes: pngBytes);
+
+// from an XFile
+final cropped = await imageCropController.cropXFile(cropInfo: cropInfo, xFile: pickedFile);
+```
+
+See [Image Crop](/components/image-crop).
+
+## Deprecated File APIs
+
+`ImpaktfullUiGalleryItem.file` and `ImpaktfullUiImageCropController.cropImageFile` take a `dart:io` `File`. They keep working on Android, iOS, macOS, Windows and Linux, but can not read a file on the web. They are deprecated and removed in 1.0.0: use the bytes or `XFile` variant instead.

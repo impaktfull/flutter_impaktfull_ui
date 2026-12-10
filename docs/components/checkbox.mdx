@@ -1,0 +1,91 @@
+---
+title: Checkbox
+description: ImpaktfullUiCheckbox, a checkbox that is checked or unchecked, with an indeterminate variant for a third, mixed state.
+---
+
+`ImpaktfullUiCheckbox` lets the user turn an option on or off. Use `ImpaktfullUiCheckbox.indeterminate` for a checkbox that also has a mixed state, like a "select all" for a partly selected list. In a list, use a [Checkbox List Item](/components/checkbox-list-item) instead.
+
+![ImpaktfullUiCheckbox in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/checkbox.png)
+
+## Usage
+
+```dart
+ImpaktfullUiCheckbox(
+  value: _acceptedTerms,
+  onChanged: (value) => setState(() => _acceptedTerms = value),
+  semanticLabel: 'Accept the terms',
+)
+```
+
+Pass `null` to `onChanged` to disable the checkbox.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `value` | `bool` | **Required.** Whether the checkbox is checked |
+| `onChanged` | `ValueChanged<bool>?` | **Required.** Called with the new value when the checkbox is tapped. `null` disables the checkbox |
+| `semanticLabel` | `String?` | What screen readers announce for the checkbox, e.g. `Accept the terms` |
+| `theme` | `ImpaktfullUiCheckboxTheme?` | Overrides the theme of the app for this checkbox |
+
+### ImpaktfullUiCheckbox.indeterminate
+
+A checkbox with three states: `true` (checked), `false` (unchecked) and `null` (indeterminate, shown with a minus). A tap on a checked checkbox calls `onChanged` with `false`, a tap on an unchecked or indeterminate one with `true`.
+
+```dart
+ImpaktfullUiCheckbox.indeterminate(
+  value: _allSelected, // true, false or null
+  onChanged: (value) => _selectAll(value ?? false),
+)
+```
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `value` | `bool?` | **Required.** `true`, `false` or `null` for the indeterminate state |
+| `onChanged` | `ValueChanged<bool?>?` | **Required.** Called with the new value when the checkbox is tapped. `null` disables the checkbox |
+| `semanticLabel` | `String?` | What screen readers announce for the checkbox |
+| `theme` | `ImpaktfullUiCheckboxTheme?` | Overrides the theme of the app for this checkbox |
+
+The `type` field of a checkbox is an `ImpaktfullUiCheckboxType`: `normal` for the default constructor, `indeterminate` for `ImpaktfullUiCheckbox.indeterminate`.
+
+## Theming
+
+`ImpaktfullUiCheckboxTheme` is `theme.components.checkbox`. Read it with `ImpaktfullUiCheckboxTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `borderColor`, `activeColor`, `inactiveColor`, `checkMarkColor`, `backgroundColor` |
+| `dimens` | `borderRadius`, `size` (default 24), `iconSize` (default 20), `borderWidth` (default 1), `activeBorderWidth` (default 2), `minTapTargetSize` |
+| `durations` | `selected` |
+| `assets` | `check`, `indeterminate` |
+
+A checked or indeterminate checkbox is filled with `activeColor`, an unchecked one with `backgroundColor`.
+
+`minTapTargetSize` is an opt-in and `null` by default. Set it, e.g. to `Size.square(48)` for the Android or `Size.square(44)` for the iOS tap target guideline, and the checkbox looks the same but takes at least that much space in the layout, and a tap anywhere in that area toggles it. In a [Checkbox List Item](/components/checkbox-list-item) the whole row is the tap target, so the checkbox keeps its own size there.
+
+```dart
+final checkboxTheme = ImpaktfullUiCheckboxTheme.of(context);
+ImpaktfullUiCheckbox(
+  value: _acceptedTerms,
+  onChanged: _onAcceptedTermsChanged,
+  theme: checkboxTheme.copyWith(
+    dimens: checkboxTheme.dimens.copyWith(
+      minTapTargetSize: const Size.square(48),
+    ),
+  ),
+)
+```
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- Announced as checked or unchecked (and mixed for an indeterminate checkbox with a `null` value), with its enabled state and `semanticLabel` as label.
+- Focusable with tab and toggled with enter and space.
+- The check mark fades in and out; with "reduce motion" on, it changes without a transition.
+
+## Related
+
+- [Checkbox List Item](/components/checkbox-list-item) for a checkbox with a title in a list.
+- [Switch](/components/switch) for a setting that takes effect immediately.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

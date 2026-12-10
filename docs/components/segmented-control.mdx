@@ -1,0 +1,60 @@
+---
+title: Segmented Control
+description: ImpaktfullUiSegmentedControl, a row of equal-width segments to pick one value, with an animated indicator.
+---
+
+`ImpaktfullUiSegmentedControl` lets the user pick one of a few options that are all visible at once, like a period filter (day, week, month) or a view mode. An indicator slides to the selected segment.
+
+![ImpaktfullUiSegmentedControl in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/segmented-control.png)
+
+## Usage
+
+```dart
+ImpaktfullUiSegmentedControl<Period>(
+  value: _period,
+  items: Period.values,
+  titleBuilder: (context, period) => period.title,
+  onChanged: (period) => setState(() => _period = period),
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `value` | `T` | **Required.** The selected item. A value that is not in `items` shows no indicator |
+| `items` | `List<T>` | **Required.** The options, one segment each |
+| `onChanged` | `ValueChanged<T>` | **Required.** Called with the item of the tapped segment |
+| `titleBuilder` | `String Function(BuildContext context, T item)?` | Returns the text of a segment (default: `item.toString()`) |
+| `leadingBuilder` | `Widget Function(BuildContext context, T item)?` | Builds a widget before the text of a segment, like an icon |
+| `trailingBuilder` | `Widget Function(BuildContext context, T item)?` | Builds a widget after the text of a segment |
+| `theme` | `ImpaktfullUiSegmentedControlTheme?` | Overrides the theme of the app for this control |
+
+Every segment has the same width. A text that does not fit is cut off with an ellipsis.
+
+## Theming
+
+`ImpaktfullUiSegmentedControlTheme` is `theme.components.segmentedControl`. Read it with `ImpaktfullUiSegmentedControlTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `background`, `border`, `activeBackground`, `activeBorder` |
+| `dimens` | `borderRadius`, `padding`, `activeBorderRadius`, `activeSpacing`, `spacing`, `height` |
+| `durations` | `selected` |
+| `textStyles` | `label`, `activeLabel` |
+
+`activeBorderRadius` is nullable: `null` gives the indicator the `borderRadius` of the control.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- Every segment is announced as a button in a mutually exclusive group, with its `selected` state and its text as label.
+- Every segment is focusable with tab and selected with enter and space.
+- The indicator moves without animation when "reduce motion" is on.
+
+## Related
+
+- [Chip](/components/chip) for options that wrap over several lines or allow more than one selection.
+- [Tab Bar](/components/tab-bar) to switch between the pages of a screen.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

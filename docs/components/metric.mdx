@@ -1,0 +1,92 @@
+---
+title: Metric
+description: ImpaktfullUiMetric, a card with a title, a large value, an optional trend and actions, for a dashboard.
+---
+
+`ImpaktfullUiMetric` shows one number on a dashboard: the amount of users, the revenue of this month. It can show a trend next to the value, a chart next to or below it, a "more" button and a row of actions.
+
+![ImpaktfullUiMetric in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/metric.png)
+
+## Usage
+
+```dart
+ImpaktfullUiMetric(
+  title: 'Users',
+  value: '1.024',
+  extraTextValue: '12%',
+  leadingExtraTextValue: theme.assets.icons.arrowUp,
+  impactType: ImpaktfullUiMetricImpactType.positive,
+  leadingAsset: theme.assets.icons.user,
+  onMoreTapped: _onMoreTapped,
+)
+```
+
+With a button below a divider:
+
+```dart
+ImpaktfullUiMetric(
+  title: 'Revenue',
+  value: '€ 12.400',
+  actions: [
+    ImpaktfullUiButton(
+      type: ImpaktfullUiButtonType.secondary,
+      title: 'Details',
+      onTap: _onDetailsTapped,
+    ),
+  ],
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String` | **Required.** The name of the metric, on one line |
+| `value` | `String` | **Required.** The value, in a large text |
+| `subtitle` | `String?` | Not shown in the current version |
+| `leadingAsset` | `ImpaktfullUiAsset?` | An icon before the title and the value |
+| `leadingBuilder` | `WidgetBuilder?` | Builds a widget before the title and the value. Wins over `leadingAsset` |
+| `extraTextValue` | `String?` | A text after the value, for example a trend such as `12%`, in the style of the `impactType` |
+| `leadingExtraTextValue` | `ImpaktfullUiAsset?` | An icon before `extraTextValue`, in the same colour |
+| `leftValueBuilder` | `WidgetBuilder?` | Builds a widget at the end of the row of the value, for example a small chart |
+| `bottomValueBuilder` | `WidgetBuilder?` | Builds a widget below the value |
+| `onTap` | `VoidCallback?` | Called when the metric is tapped |
+| `onMoreTapped` | `VoidCallback?` | Shows a "more" icon button in the top end corner and is called when it is tapped |
+| `impactType` | `ImpaktfullUiMetricImpactType` | The style of `extraTextValue` (default: `custom`), see [Impact types](#impact-types) |
+| `type` | `ImpaktfullUiMetricType` | The layout. `simple` (default) is the only one |
+| `actions` | `List<Widget>` | Widgets in a row at the bottom, below a divider (default: `[]`) |
+| `theme` | `ImpaktfullUiMetricTheme?` | Overrides the theme of the app for this metric |
+
+### Impact types
+
+| Value | Text style |
+| ----- | ---------- |
+| `positive` | `textStyles.value2Growth` |
+| `neutral` | `textStyles.value2Neutral` |
+| `negative` | `textStyles.value2Decline` |
+| `branded` | `textStyles.value2Branded` |
+| `custom` (default) | `textStyles.value2Custom` |
+
+## Theming
+
+`ImpaktfullUiMetricTheme` is `theme.components.metric`. Read it with `ImpaktfullUiMetricTheme.of(context)`. The card around it uses the [card](/components/card) theme.
+
+| Group | Tokens |
+| ----- | ------ |
+| `assets` | `more` |
+| `dimens` | `padding`, `spacing`, `contentSpacing`, `trendSpacing`, `trendIconSize`, `valueSpacing` |
+| `textStyles` | `title`, `value`, `value2Growth`, `value2Neutral`, `value2Decline`, `value2Branded`, `value2Custom` |
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- The title, the value and the extra text are read as text.
+- The "more" button has the tooltip "More options" (`moreOptions` of `ImpaktfullUiAccessibilityLocalizations`), which screen readers announce. See [Localization](/guides/localization).
+- A metric with `onTap` is focusable with tab and activated with enter and space.
+
+## Related
+
+- [Line Chart](/components/line-chart) for a chart in or next to a metric.
+- [Card](/components/card) for other content in a card.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

@@ -1,0 +1,98 @@
+---
+title: Tab Bar
+description: ImpaktfullUiTabBar, a row of tabs driven by a TabController, with a marker under the selected tab.
+---
+
+`ImpaktfullUiTabBar` is a row of tabs that switches between views of the same screen. It works with Flutter's `TabController`, so it pairs with a `TabBarView`. Every tab is an `ImpaktfullUiTabBarItem`. Use [Horizontal Tab](/components/horizontal-tab) for a scrolling row of tabs with a value instead of a controller.
+
+![ImpaktfullUiTabBar in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/tab-bar.png)
+
+## Usage
+
+```dart
+class _InboxScreenState extends State<InboxScreen>
+    with SingleTickerProviderStateMixin {
+  late final _controller = TabController(length: 2, vsync: this);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ImpaktfullUiScreen(
+      title: 'Inbox',
+      bottomNavBarChild: ImpaktfullUiTabBar(
+        controller: _controller,
+        items: [
+          ImpaktfullUiTabBarItem(title: 'Unread', index: 0, controller: _controller),
+          ImpaktfullUiTabBarItem(title: 'All', index: 1, controller: _controller),
+        ],
+      ),
+      child: TabBarView(
+        controller: _controller,
+        children: const [UnreadList(), AllList()],
+      ),
+    );
+  }
+}
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `controller` | `TabController` | **Required.** The controller of the tabs |
+| `items` | `List<Widget>` | **Required.** The tabs, usually `ImpaktfullUiTabBarItem`s |
+| `theme` | `ImpaktfullUiTabBarTheme?` | Overrides the theme of the app for this tab bar |
+
+### ImpaktfullUiTabBarItem
+
+A tab of the bar. It is selected when `index` is the index of the `controller`, and tapping it animates the controller to its `index`.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String` | **Required.** The title of the tab |
+| `index` | `int` | **Required.** The index of the tab in the controller |
+| `controller` | `TabController` | **Required.** The controller of the tab bar |
+| `theme` | `ImpaktfullUiTabBarItemTheme?` | Overrides the theme of the app for this tab |
+
+## Theming
+
+`ImpaktfullUiTabBarTheme` is `theme.components.tabBar`. Read it with `ImpaktfullUiTabBarTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `background`, `divider` |
+| `dimens` | `padding`, `height`, `spacing`, `dividerHeight`, `borderRadius`, `expandItems` |
+
+- `colors.background` draws a track behind the tabs and `colors.divider` a line under the bar. Both are `null` by default: nothing is drawn.
+- `dimens.expandItems` (default: `true`) gives every tab the same part of the width. `false` sizes a tab to its title, with `spacing` between two tabs.
+- `dimens.height` is `null` by default: the tabs decide the height. With a height, the tabs fill it.
+
+`ImpaktfullUiTabBarItemTheme` is `theme.components.tabBarItem`. Read it with `ImpaktfullUiTabBarItemTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `background`, `selectedBackground`, `selectedMarker` |
+| `dimens` | `padding`, `spacing`, `borderRadius`, `selectedMarkerHeight`, `selectedMarkerWidth`, `selectedMarkerBorderRadius` |
+| `textStyles` | `label`, `selectedLabel` |
+| `durations` | `selected` |
+
+`selectedBackground`, `selectedMarker` and `selectedLabel` are `null` by default: the selected tab keeps the background and the text style of the others, and its marker takes the colour of the text. A `selectedMarkerWidth` of `null` stretches the marker over the full width of the tab, like an ink bar. The [design system themes](/theming/design-system-themes) use these tokens for the shadcn/ui and Ant Design tabs.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- Every tab is announced as a tab with its selected state and its title.
+- Every tab is focusable with tab and activated with enter and space.
+- With "reduce motion" the controller jumps to the tab instead of animating, and the marker appears without fading.
+
+## Related
+
+- [Horizontal Tab](/components/horizontal-tab) for a scrolling row of tabs with badges.
+- [Segmented Control](/components/segmented-control) for a choice between a few options.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

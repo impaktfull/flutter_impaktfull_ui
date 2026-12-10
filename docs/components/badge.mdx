@@ -1,0 +1,103 @@
+---
+title: Badge
+description: ImpaktfullUiBadge, a small label with a type colour, three sizes, leading and trailing widgets and an optional close button.
+---
+
+`ImpaktfullUiBadge` labels a status, a category or a filter: "Active", "Beta", "3 new". It can be tapped and can show a close button to remove it.
+
+![ImpaktfullUiBadge in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/badge.png)
+
+## Usage
+
+```dart
+const ImpaktfullUiBadge(
+  type: ImpaktfullUiBadgeType.success,
+  title: 'Active',
+)
+```
+
+With an icon and a close button, for a filter that can be removed:
+
+```dart
+ImpaktfullUiBadge(
+  type: ImpaktfullUiBadgeType.neutral,
+  size: ImpaktfullUiBadgeSize.medium,
+  title: 'Belgium',
+  leadingAsset: theme.assets.icons.home,
+  onCloseTapped: _onBelgiumRemoved,
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `type` | `ImpaktfullUiBadgeType` | **Required.** The colours of the badge, see [Types](#types) |
+| `title` | `String?` | The text of the badge |
+| `semanticLabel` | `String?` | What screen readers announce instead of the title, when the title alone is not clear (`3 unread messages` for a badge with the title `3`) |
+| `size` | `ImpaktfullUiBadgeSize` | `small` (default), `medium` or `large` |
+| `leading` | `Widget?` | A widget before the title |
+| `leadingAsset` | `ImpaktfullUiAsset?` | An icon or image before the title |
+| `trailing` | `Widget?` | A widget after the title |
+| `trailingAsset` | `ImpaktfullUiAsset?` | An icon or image after the title |
+| `onTap` | `VoidCallback?` | Called when the badge is tapped |
+| `onCloseTapped` | `VoidCallback?` | Shows a close button after the title and is called when it is tapped. Replaces the trailing widget and asset |
+| `theme` | `ImpaktfullUiBadgeTheme?` | Overrides the theme of the app for this badge |
+
+A leading or trailing `Icon` or `ImpaktfullUiAssetWidget` gets the size of the badge size and the text colour at 66% opacity. Any other widget is put in a square of that size. Wrap a widget in `ImpaktfullUiCustomBadgeWidget` to show it as it is.
+
+### ImpaktfullUiCustomBadgeWidget
+
+Shows a leading or trailing widget without the size and colour the badge gives it.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `child` | `Widget` | **Required.** The widget to show |
+
+```dart
+ImpaktfullUiBadge(
+  type: ImpaktfullUiBadgeType.primary,
+  title: 'Online',
+  leading: ImpaktfullUiCustomBadgeWidget(
+    child: Container(
+      width: 8,
+      height: 8,
+      decoration: const BoxDecoration(
+        color: Colors.green,
+        shape: BoxShape.circle,
+      ),
+    ),
+  ),
+)
+```
+
+### Types
+
+`ImpaktfullUiBadgeType.primary`, `secondary`, `error`, `warning`, `success` and `neutral`. Each type has a text, a border and a background colour in the theme.
+
+## Theming
+
+`ImpaktfullUiBadgeTheme` is `theme.components.badge`. Read it with `ImpaktfullUiBadgeTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `assets` | `close` |
+| `colors` | `...Text`, `...Border` and `...Background` for `primary`, `secondary`, `neutral`, `error`, `warning` and `success` |
+| `dimens` | `borderRadius`, `borderWidth`, `closeIconSize`, `closePadding`, `closeSpacing`, and per size in `sizes` (`small`, `medium`, `large`): `horizontalPadding`, `verticalPadding`, `paddingOffset`, `spacing`, `widgetSize` |
+| `textStyles` | `small`, `medium`, `large` |
+
+A side with a leading or a trailing widget uses half the `horizontalPadding` minus `paddingOffset`, because the icon brings its own whitespace.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- The `title` is read as the label, or `semanticLabel` when it is set.
+- A badge with `onTap` is announced as a button, is focusable with tab and is activated with enter and space.
+- The close button is announced as a button with the label "Remove", from `ImpaktfullUiAccessibilityLocalizations`. See [Localization](/guides/localization).
+
+## Related
+
+- [Notification Badge](/components/notification-badge) for a count or a dot on top of an icon.
+- [Chip](/components/chip) for a selectable option or filter.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

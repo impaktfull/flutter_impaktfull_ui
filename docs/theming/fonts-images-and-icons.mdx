@@ -1,0 +1,129 @@
+---
+title: Fonts, images and icons
+description: The fonts the theme asks for, the logo and splash images, the loading animation and every icon of the theme, and how to replace them.
+---
+
+The package ships no fonts and no images, only the loading animation (`assets/lottie/loading.json`). What the theme asks for, your app provides.
+
+## Fonts
+
+`fontFamilyDisplay` defaults to `'Ubuntu'` and `fontFamilyText` to `'Geologica'`, the impaktfull branding. A font family is resolved against the fonts of your app, so **bundle those fonts in your own `pubspec.yaml`** (the example app does) to get that typography. Pass your own families, or `null` for the font of the platform:
+
+```dart
+ImpaktfullUiTheme.getDefault(
+  fontFamilyDisplay: 'Inter', // your own font, declared in your pubspec.yaml
+  fontFamilyText: 'Inter',
+);
+ImpaktfullUiTheme.getDefault(
+  fontFamilyDisplay: null, // the font of the platform
+  fontFamilyText: null,
+);
+```
+
+`withMinimalChanges` takes the same parameters, together with `fontSizeText`, `heightDisplay`, `heightText`, `letterSpacingDisplay`, `letterSpacingText`, `fontWeightDisplay` and `fontWeightText`. See [Base tokens](/theming/base-tokens).
+
+## Images
+
+`assets.images.logo` and `assets.images.splashLogo` render nothing by default: the package has no logo to ship. Build the theme with `package: null` to read `assets/images/logo.svg` and `assets/images/splash_logo.svg` of your own app, or set `assets.images` yourself:
+
+```dart
+final theme = ImpaktfullUiTheme.getDefault(package: null);
+// or
+final base = ImpaktfullUiTheme.getDefault();
+final theme = base.copyWith(
+  assets: base.assets.copyWith(
+    images: const ImpaktfullUiImageTheme(
+      logo: ImpaktfullUiAsset.svg('logo.svg', directory: 'assets/images/'),
+      splashLogo: ImpaktfullUiAsset.svg('splash.svg', directory: 'assets/images/'),
+    ),
+  ),
+);
+```
+
+The [example app](https://github.com/impaktfull/flutter_impaktfull_ui/tree/main/example/assets/images) has sample files.
+
+## Lottie animations
+
+`assets.lotties.loading` is the animation of the [loading indicator](/components/loading-indicator), `assets/lottie/loading.json` of this package. Replace it with a file of your own by adding it to your assets and building the theme with your own `package` (or `null`).
+
+## Icons
+
+Every icon the components use comes from `theme.assets.icons`, so a theme can replace each one with an `ImpaktfullUiAsset` of its own: an `IconData`, an SVG, a PNG or a Lottie animation. See [Asset Widget](/components/asset-widget).
+
+```dart
+final base = ImpaktfullUiTheme.getDefault();
+final theme = base.copyWith(
+  assets: base.assets.copyWith(
+    icons: base.assets.icons.copyWith(
+      close: const ImpaktfullUiAsset.icon(Icons.close_rounded),
+      chevronRight: const ImpaktfullUiAsset.icon(
+        Icons.chevron_right_rounded,
+        matchTextDirection: true,
+      ),
+    ),
+  ),
+);
+```
+
+Mark a directional icon (an arrow, a chevron) with `matchTextDirection: true`, so it mirrors in a [right-to-left](/guides/right-to-left) layout.
+
+Use the icons of the theme in your own widgets:
+
+```dart
+ImpaktfullUiAssetWidget(asset: ImpaktfullUiTheme.of(context).assets.icons.search);
+```
+
+| Icon |
+| ---- |
+| `add` |
+| `arrowLeft` |
+| `arrowRight` |
+| `arrowUp` |
+| `arrowDown` |
+| `backspace` |
+| `check` |
+| `checkCircle` |
+| `chevronDown` |
+| `chevronLeft` |
+| `chevronRight` |
+| `chevronUp` |
+| `circle` |
+| `close` |
+| `closeCircle` |
+| `cloudUpload` |
+| `confetti` |
+| `copy` |
+| `delete` |
+| `dot` |
+| `cloudDownload` |
+| `edit` |
+| `error` |
+| `file` |
+| `home` |
+| `info` |
+| `leaf` |
+| `lineVertical` |
+| `list` |
+| `logout` |
+| `minus` |
+| `moreHorizontal` |
+| `moreVertical` |
+| `passwordHide` |
+| `passwordShow` |
+| `refresh` |
+| `search` |
+| `settings` |
+| `share` |
+| `success` |
+| `user` |
+| `warning` |
+| `wysiwygBold` |
+| `wysiwygCode` |
+| `wysiwygCodeBlock` |
+| `wysiwygHeader` |
+| `wysiwygItalic` |
+| `wysiwygLink` |
+| `wysiwygOrderedList` |
+| `wysiwygPhoto` |
+| `wysiwygUnorderedList` |
+| `wysiwygUnorderedListItem` |

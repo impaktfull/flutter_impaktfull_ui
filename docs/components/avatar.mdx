@@ -1,0 +1,55 @@
+---
+title: Avatar
+description: ImpaktfullUiAvatar, a profile picture from a URL with a placeholder icon while it loads or when there is none.
+---
+
+`ImpaktfullUiAvatar` shows the picture of a user or an organisation. It shows a placeholder icon when there is no URL, while the image loads and when it fails to load.
+
+![ImpaktfullUiAvatar in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/avatar.png)
+
+## Usage
+
+```dart
+ImpaktfullUiAvatar(
+  url: user.pictureUrl,
+  semanticLabel: user.name,
+  onTap: _onProfileTapped,
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `url` | `String?` | **Required.** The URL of the image. `null` shows only the placeholder |
+| `semanticLabel` | `String?` | What screen readers announce, for example the name of the user. Without it the avatar is decorative, unless it has an `onTap` |
+| `placeholderAsset` | `ImpaktfullUiAsset?` | The icon behind the image. Overrides `assets.placeholder` of the theme |
+| `width` | `double` | The width (default: `40`). The placeholder icon is half of it |
+| `height` | `double` | The height (default: `40`) |
+| `fit` | `BoxFit?` | How the image fills the avatar |
+| `onTap` | `VoidCallback?` | Called when the avatar is tapped |
+| `theme` | `ImpaktfullUiAvatarTheme?` | Overrides the theme of the app for this avatar |
+
+## Theming
+
+`ImpaktfullUiAvatarTheme` is `theme.components.avatar`. Read it with `ImpaktfullUiAvatarTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `assets` | `placeholder` |
+| `colors` | `border`, `background`, `placeholder` (the colour of the placeholder icon) |
+| `dimens` | `borderRadius`, `borderWidth` |
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- With a `semanticLabel`, the avatar is announced as an image with that label.
+- Without a `semanticLabel` and without `onTap`, the avatar is decorative and hidden from screen readers.
+- With `onTap`, it is announced as a button, is focusable with tab and is activated with enter and space.
+
+## Related
+
+- [Network Image](/components/network-image) for an image from a URL in any shape.
+- [Notification Badge](/components/notification-badge) for a count on top of an avatar.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

@@ -1,0 +1,49 @@
+---
+title: Divider
+description: ImpaktfullUiDivider, a thin horizontal or vertical line in the border colour of the theme.
+---
+
+`ImpaktfullUiDivider` separates content with a line that takes the full width (or, `vertical`, the full height) of its parent.
+
+![ImpaktfullUiDivider in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/divider.png)
+
+## Usage
+
+```dart
+ImpaktfullUiDivider(
+  margin: const EdgeInsets.symmetric(vertical: 8),
+)
+```
+
+A vertical divider needs a parent with a bounded height:
+
+```dart
+SizedBox(
+  height: 24,
+  child: ImpaktfullUiDivider(vertical: true),
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `vertical` | `bool` | Draws a vertical line instead of a horizontal one (default: `false`) |
+| `margin` | `EdgeInsetsGeometry?` | The space around the line (default: `dimens.margin` of the theme) |
+| `theme` | `ImpaktfullUiDividerTheme?` | Overrides the theme of the app for this divider |
+
+## Theming
+
+`ImpaktfullUiDividerTheme` is `theme.components.divider`. Read it with `ImpaktfullUiDividerTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `color` |
+| `dimens` | `margin`, `thickness` |
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Related
+
+- [Separated Column](/components/separated-column) to put a divider between every child of a column.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

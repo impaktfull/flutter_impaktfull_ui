@@ -1,0 +1,64 @@
+---
+title: Radio Button List Item
+description: ImpaktfullUiRadioButtonListItem, a list item with a title, an optional subtitle and leading icon, and a radio button at the end.
+---
+
+`ImpaktfullUiRadioButtonListItem` is a row in a list of options of which the user picks one, like a language or a sort order. The whole row is the tap target.
+
+![ImpaktfullUiRadioButtonListItem in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/radio-button-list-item.png)
+
+## Usage
+
+```dart
+Column(
+  children: [
+    for (final sortOrder in SortOrder.values)
+      ImpaktfullUiRadioButtonListItem<SortOrder>(
+        title: sortOrder.title,
+        value: sortOrder,
+        groupValue: _sortOrder,
+        onChanged: (value) => setState(() => _sortOrder = value),
+      ),
+  ],
+)
+```
+
+Pass `null` to `onChanged` to disable the list item.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String` | **Required.** The title of the row, also the label for screen readers |
+| `value` | `T` | **Required.** The value this row stands for |
+| `groupValue` | `T` | **Required.** The selected value of the group. The row is selected when it equals `value` |
+| `onChanged` | `ValueChanged<T>?` | **Required.** Called with `value` when the row is tapped. `null` disables the row |
+| `subtitle` | `String?` | A second line below the title |
+| `leading` | `ImpaktfullUiAsset?` | An icon before the title, in the `icons` colour of the theme |
+| `theme` | `ImpaktfullUiRadioButtonListItemTheme?` | Overrides the theme of the app for this list item |
+
+## Theming
+
+`ImpaktfullUiRadioButtonListItemTheme` is `theme.components.radioButtonListItem`. Read it with `ImpaktfullUiRadioButtonListItemTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `icons`, the colour of the `leading` icon |
+| `dimens` | `borderRadius`, the shape of the radio button in the row |
+
+`assets` and `textStyles` have no tokens yet. The radio button uses the [Radio Button](/components/radio-button) theme, with the `borderRadius` of this theme.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- The whole row is one element: announced as a radio button in a mutually exclusive group, checked when selected, with its enabled state and the title as label.
+- The row is focusable with tab and selected with enter and space. The radio button itself is not focused or announced a second time.
+- The `minTapTargetSize` of the radio button theme does not apply here: the row is the tap target.
+
+## Related
+
+- [Radio Button](/components/radio-button) for a radio button on its own.
+- [Checkbox List Item](/components/checkbox-list-item) when the user can pick more than one option.
+- [Selectable List Item](/components/selectable-list-item) for a row that shows a check mark when selected.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

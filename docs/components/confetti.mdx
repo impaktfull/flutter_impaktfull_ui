@@ -1,0 +1,68 @@
+---
+title: Confetti
+description: ImpaktfullUiConfetti, falling confetti, snow or leaves drawn over the content to celebrate.
+---
+
+`ImpaktfullUiConfetti` draws particles that fall from the top of the available space, to celebrate a success like a finished onboarding or a first sale. Put it in a `Stack` above your content: it never blocks taps and is not announced by screen readers.
+
+![ImpaktfullUiConfetti in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/confetti.png)
+
+## Usage
+
+```dart
+Stack(
+  children: [
+    const _SuccessContent(),
+    Positioned.fill(
+      child: ImpaktfullUiConfetti(
+        repeat: false,
+        randomColors: [theme.colors.accent, theme.colors.success, theme.colors.warning],
+        excludedTypesWithRandom: [ImpaktfullUiConfettiType.snow, ImpaktfullUiConfettiType.leaf],
+      ),
+    ),
+  ],
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `type` | `ImpaktfullUiConfettiType?` | The shape of every particle. `null` gives every particle a random type, see [Types](#types) |
+| `excludedTypesWithRandom` | `List<ImpaktfullUiConfettiType>?` | Types that are never picked when `type` is `null` |
+| `color` | `Color?` | The colour of every particle (default: `colors.particleColor` of the theme) |
+| `randomColors` | `List<Color>?` | Gives every particle a random colour from this list. Overrides `color` |
+| `asset` | `ImpaktfullUiAsset?` | An SVG or icon asset drawn for the `leaf` particles, instead of `assets.leaf` of the theme |
+| `repeat` | `bool` | Keeps adding particles. `false` stops adding them after `duration` and ends when the last one has fallen (default: `true`) |
+| `duration` | `Duration` | How long particles are added when `repeat` is `false` (default: 5 seconds) |
+| `initialDelay` | `Duration` | Waits this long before the first particles fall (default: `Duration.zero`) |
+| `initialYOffset` | `double` | How far above the top a particle starts (default: `100`) |
+| `theme` | `ImpaktfullUiConfettiTheme?` | Overrides the theme of the app for this confetti |
+
+The confetti fills the constraints of its parent, so give it a bounded size, e.g. with `Positioned.fill`.
+
+### Types
+
+`ImpaktfullUiConfettiType`: `circle`, `square`, `rectangle`, `roundedSquare`, `roundedRectangle`, `snow` and `leaf`. Each type has an `aspectRatio`, and `ImpaktfullUiConfettiType.random(excludedTypes)` returns a random type.
+
+## Theming
+
+`ImpaktfullUiConfettiTheme` is `theme.components.confetti`. Read it with `ImpaktfullUiConfettiTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `assets` | `leaf` |
+| `colors` | `particleColor` |
+| `durations` | `resizeDebounce`, how long the confetti waits after a resize before it lays out again |
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- Decorative: the confetti is not announced by screen readers and does not take taps.
+- With "reduce motion" on, no confetti is shown.
+
+## Related
+
+- [Notification](/components/notification) to tell the user what succeeded.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

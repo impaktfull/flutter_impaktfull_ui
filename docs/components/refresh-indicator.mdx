@@ -1,0 +1,46 @@
+---
+title: Refresh Indicator
+description: ImpaktfullUiRefreshIndicator, pull to refresh for a scrollable list, in the colours of the theme.
+---
+
+`ImpaktfullUiRefreshIndicator` adds pull to refresh to a scrollable child: the user pulls the list down to load the latest data. It is Flutter's `RefreshIndicator` with the colours of the theme.
+
+![ImpaktfullUiRefreshIndicator in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/refresh-indicator.png)
+
+## Usage
+
+```dart
+ImpaktfullUiRefreshIndicator(
+  onRefresh: () async => _repository.loadMessages(),
+  child: ListView.builder(
+    itemCount: _messages.length,
+    itemBuilder: (context, index) => MessageItem(message: _messages[index]),
+  ),
+)
+```
+
+The indicator spins until the `Future` of `onRefresh` completes. [ImpaktfullUiListView](/components/list-view) has an `onRefresh` of its own.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `onRefresh` | `AsyncCallback?` | **Required.** Called when the user pulls down far enough. `null` turns pull to refresh off and shows only the child |
+| `child` | `Widget` | **Required.** The scrollable widget, for example a `ListView` |
+| `theme` | `ImpaktfullUiRefreshIndicatorTheme?` | Overrides the theme of the app for this refresh indicator |
+
+## Theming
+
+`ImpaktfullUiRefreshIndicatorTheme` is `theme.components.refreshIndicator`. Read it with `ImpaktfullUiRefreshIndicatorTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `loadingIndicator` (the spinner), `backgroundColor` (the circle around it) |
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Related
+
+- [List View](/components/list-view) for a list with pull to refresh built in.
+- [Loading Indicator](/components/loading-indicator) for a spinner on its own.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

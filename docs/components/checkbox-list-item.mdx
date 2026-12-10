@@ -1,0 +1,73 @@
+---
+title: Checkbox List Item
+description: ImpaktfullUiCheckboxListItem, a list item with a title, an optional subtitle and leading icon, and a checkbox at the end.
+---
+
+`ImpaktfullUiCheckboxListItem` is a row in a list that the user checks or unchecks, like an option in a settings screen or a filter. The whole row is the tap target.
+
+![ImpaktfullUiCheckboxListItem in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/checkbox-list-item.png)
+
+## Usage
+
+```dart
+ImpaktfullUiCheckboxListItem(
+  title: 'Email notifications',
+  subtitle: 'A summary once a week',
+  leading: theme.assets.icons.info,
+  value: _emailNotifications,
+  onChanged: (value) => setState(() => _emailNotifications = value),
+)
+```
+
+Pass `null` to `onChanged` to disable the list item.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String` | **Required.** The title of the row, also the label for screen readers |
+| `value` | `bool` | **Required.** Whether the checkbox is checked |
+| `onChanged` | `ValueChanged<bool>?` | **Required.** Called with the new value when the row is tapped. `null` disables the row |
+| `subtitle` | `String?` | A second line below the title |
+| `leading` | `ImpaktfullUiAsset?` | An icon before the title, in the `icons` colour of the theme |
+| `theme` | `ImpaktfullUiCheckboxListItemTheme?` | Overrides the theme of the app for this list item |
+
+### ImpaktfullUiCheckboxListItem.indeterminate
+
+A list item with an [indeterminate checkbox](/components/checkbox): `value` is `true`, `false` or `null` (indeterminate). A tap on the row calls `onChanged` with `false` when it is checked and with `true` otherwise.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String` | **Required.** The title of the row |
+| `value` | `bool?` | **Required.** `true`, `false` or `null` for the indeterminate state |
+| `onChanged` | `ValueChanged<bool?>?` | **Required.** Called with the new value when the row is tapped. `null` disables the row |
+| `subtitle` | `String?` | A second line below the title |
+| `leading` | `ImpaktfullUiAsset?` | An icon before the title |
+| `theme` | `ImpaktfullUiCheckboxListItemTheme?` | Overrides the theme of the app for this list item |
+
+The `type` field of the list item is an `ImpaktfullUiCheckboxListItemType`: `normal` or `indeterminate`.
+
+## Theming
+
+`ImpaktfullUiCheckboxListItemTheme` is `theme.components.checkboxListItem`. Read it with `ImpaktfullUiCheckboxListItemTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `icons`, the colour of the `leading` icon |
+
+`assets`, `dimens` and `textStyles` have no tokens yet. The checkbox uses the [Checkbox](/components/checkbox) theme, the row the theme of the simple list item.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- The whole row is one element: announced as checked or unchecked (and mixed for an indeterminate `null` value), with its enabled state and the title as label.
+- The row is focusable with tab and toggled with enter and space. The checkbox itself is not focused or announced a second time.
+- The `minTapTargetSize` of the checkbox theme does not apply here: the row is the tap target.
+
+## Related
+
+- [Checkbox](/components/checkbox) for a checkbox on its own.
+- [Switch List Item](/components/switch-list-item) for a setting that takes effect immediately.
+- [Selectable List Item](/components/selectable-list-item) for a row that shows a check mark when selected.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

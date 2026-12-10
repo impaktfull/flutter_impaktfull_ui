@@ -1,0 +1,116 @@
+---
+title: Dropdown
+description: ImpaktfullUiDropdown, a button that opens a menu with your own content or a list of items below it.
+---
+
+`ImpaktfullUiDropdown` is a button that opens a floating menu. Use it for a short list of choices or actions next to the element they belong to. The menu stays inside the window: it opens above the button when there is no room below it.
+
+![ImpaktfullUiDropdown in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/dropdown.png)
+
+## Usage
+
+With a list of items, built with `ImpaktfullUiDropdown.builder`. The `controller` of the item builder closes the menu:
+
+```dart
+ImpaktfullUiDropdown<String>.builder(
+  buttonTitle: 'Sort by',
+  items: const [
+    ImpaktfullUiDropdownItem(title: 'Name', value: 'name'),
+    ImpaktfullUiDropdownItem(title: 'Date', value: 'date'),
+  ],
+  noDataLabel: 'No options',
+  itemBuilder: (context, item, index, controller) => ImpaktfullUiSimpleListItem(
+    title: item.title,
+    onTap: () {
+      _onSortChanged(item.value);
+      controller.close();
+    },
+  ),
+)
+```
+
+With your own content in the menu:
+
+```dart
+final controller = ImpaktfullUiDropdownController();
+
+ImpaktfullUiDropdown<void>(
+  buttonTitle: 'Filters',
+  controller: controller,
+  alignment: ImpaktfullUiDropdownAlignment.bottomLeft,
+  childWidth: 280,
+  child: _FilterForm(onApplied: controller.close),
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `child` | `Widget` | **Required.** The content of the menu |
+| `buttonTitle` | `String?` | The title of the default button. Required when there is no `button` |
+| `button` | `WidgetBuilder?` | Builds your own button instead of the default one. Open the menu with the `controller` |
+| `controller` | `ImpaktfullUiDropdownController?` | Opens and closes the menu from code |
+| `childWidth` | `double?` | The width of the menu. Without it, the menu takes the width of the button, at least `dimens.minWidth` of the theme |
+| `alignment` | `ImpaktfullUiDropdownAlignment` | The edge of the button the menu is aligned to (default: `bottomCenter`) |
+| `height` | `double?` | The height of the menu (default: `300`) |
+| `fullWidth` | `bool` | Makes the default button take the full width of its parent (default: `false`) |
+| `theme` | `ImpaktfullUiDropdownTheme?` | Overrides the theme of the app for this dropdown |
+
+### ImpaktfullUiDropdown.builder
+
+Builds the menu as a list of `ImpaktfullUiDropdownItem`s. It takes the parameters above except `child`, and:
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `items` | `List<ImpaktfullUiDropdownItem<T>>` | **Required.** The items of the menu |
+| `itemBuilder` | `Widget Function(BuildContext, ImpaktfullUiDropdownItem<T>, int, ImpaktfullUiDropdownController)` | **Required.** Builds the widget of an item. Call `close()` on the controller to close the menu |
+| `noDataLabel` | `String` | **Required.** The text shown when `items` is empty |
+
+### ImpaktfullUiDropdownItem
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String` | **Required.** The text of the item |
+| `value` | `T` | **Required.** The value of the item |
+
+### ImpaktfullUiDropdownController
+
+| Member | Description |
+| ------ | ----------- |
+| `open()` | Opens the menu |
+| `close()` | Closes the menu |
+| `isOpen` | Whether the menu is open |
+
+### Alignment
+
+`ImpaktfullUiDropdownAlignment.bottomCenter` (the default), `bottomLeft` and `bottomRight`. Left and right follow the reading direction: in a [right-to-left](/guides/right-to-left) layout `bottomLeft` aligns the menu to the right edge of the button. A menu that does not fit below the button opens above it, and slides along the edge of the window to stay visible.
+
+## Theming
+
+`ImpaktfullUiDropdownTheme` is `theme.components.dropdown`. Read it with `ImpaktfullUiDropdownTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `menuBackground`, `menuBorder` |
+| `dimens` | `borderRadius`, `overlayWidth`, `padding`, `spacing`, `windowMargin`, `minWidth` |
+| `durations` | `overlay` |
+| `shadows` | `overlay` |
+| `assets` | `dropDown`, `dropUp` |
+
+`spacing` is the space between the button and the menu, `windowMargin` the space the menu keeps from the edge of the window. `minWidth` (176) keeps a menu that takes the width of a narrow button usable. `padding` is `EdgeInsets.zero` by default. The default button shows the `dropDown` asset while the menu is closed and `dropUp` while it is open.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- The button announces whether the menu is open (expanded).
+- When the menu opens, it takes the keyboard focus: the arrow keys and tab move through the items, escape closes it and gives the focus back to the button.
+- Screen readers close the menu with their dismiss action.
+- The fade of the menu respects "reduce motion".
+
+## Related
+
+- [Option Selector](/components/option-selector) to pick one option in a modal or a screen.
+- [Auto Complete](/components/auto-complete) to pick an option while typing.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

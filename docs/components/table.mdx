@@ -1,0 +1,201 @@
+---
+title: Table
+description: ImpaktfullUiTable, a table with a header, rows of text, badge, checkbox or custom cells, a loading state and horizontal scrolling.
+---
+
+`ImpaktfullUiTable` shows rows of data in columns: a list of users, orders or invoices. It shares one column config with its header and rows, scrolls horizontally when the columns do not fit and shows a loading indicator while the data loads.
+
+![ImpaktfullUiTable in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/table.png)
+
+## Usage
+
+```dart
+ImpaktfullUiTable(
+  columnConfig: const [
+    ImpaktfullUiTableColumnConfig.fixedSize(size: 64),
+    ImpaktfullUiTableColumnConfig(flex: 3),
+    ImpaktfullUiTableColumnConfig(flex: 1),
+  ],
+  titles: [
+    ImpaktfullUiTableHeaderItem.checkbox(
+      isSelected: _allSelected,
+      onChanged: _onAllSelectedChanged,
+    ),
+    ImpaktfullUiTableHeaderItem(
+      title: 'Name',
+      ascending: _ascending,
+      onTap: _onSortTapped,
+    ),
+    const ImpaktfullUiTableHeaderItem(title: 'Status'),
+  ],
+  content: [
+    for (final user in _users)
+      ImpaktfullUiTableRow(
+        isSelected: _selected.contains(user),
+        onTap: () => _onUserTapped(user),
+        columns: [
+          ImpaktfullUiTableRowItem.checkbox(
+            isSelected: _selected.contains(user),
+            onChanged: (value) => _onUserSelectedChanged(user, value),
+          ),
+          ImpaktfullUiTableRowItem.text(
+            title: user.name,
+            subtitle: user.email,
+          ),
+          ImpaktfullUiTableRowItem.badge(
+            title: user.status,
+            badgeType: ImpaktfullUiBadgeType.success,
+          ),
+        ],
+      ),
+  ],
+)
+```
+
+The table takes the height of its parent and scrolls its rows. Pass `shrinkWrap: true` to give it the height of its rows, for example inside a scrolling screen.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `titles` | `List<ImpaktfullUiTableHeaderItem>` | **Required.** The cells of the header. Their number is the number of columns |
+| `content` | `List<ImpaktfullUiTableRow>` | **Required.** The rows |
+| `columnConfig` | `List<ImpaktfullUiTableColumnConfig>` | The width of every column, used by the header and every row without a `columnConfig` of its own (default: `[]`, every column `flex: 1`) |
+| `shrinkWrap` | `bool` | Takes the height of the rows instead of the height of the parent (default: `false`) |
+| `isLoading` | `bool` | Shows a loading indicator instead of the rows (default: `false`) |
+| `theme` | `ImpaktfullUiTableTheme?` | Overrides the theme of the app for this table |
+
+When the width of the table is smaller than the minimum width of its columns, the table scrolls horizontally. A column with a `flex` needs at least `flex` times `dimens.minColumnWidth` of the theme.
+
+### ImpaktfullUiTableColumnConfig
+
+The width of one column. A column without a config gets `flex: 1`.
+
+| Constructor | Description |
+| ----------- | ----------- |
+| `ImpaktfullUiTableColumnConfig(flex: 2)` | Takes a share of the free width, like `Expanded` |
+| `ImpaktfullUiTableColumnConfig.size(minWidth: 80, maxWidth: 160)` | Between a minimum and a maximum width |
+| `ImpaktfullUiTableColumnConfig.fixedSize(size: 64)` | A fixed width |
+
+### ImpaktfullUiTableHeader
+
+The header row. `ImpaktfullUiTable` builds it from `titles`: use it on its own only for a custom layout.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `titles` | `List<ImpaktfullUiTableHeaderItem>` | **Required.** The cells of the header |
+| `columnConfig` | `List<ImpaktfullUiTableColumnConfig>` | The width of every column. When empty (the default), the `columnConfig` of the table it is in is used |
+| `theme` | `ImpaktfullUiTableHeaderTheme?` | Overrides the theme of the app for this header |
+
+### ImpaktfullUiTableHeaderItem
+
+A cell of the header, with a title and an optional sort direction.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String?` | The title of the column. Without a title the cell is empty |
+| `onTap` | `VoidCallback?` | Called when the cell is tapped, for example to change the sorting |
+| `ascending` | `bool?` | Shows a caret up (`true`) or down (`false`) after the title. `null` (default) shows no caret |
+| `padding` | `EdgeInsets?` | Overrides `dimens.padding` of the theme |
+| `theme` | `ImpaktfullUiTableHeaderItemTheme?` | Overrides the theme of the app for this cell |
+
+`ImpaktfullUiTableHeaderItem.checkbox` shows a checkbox before the optional title, to select every row. It takes the same parameters plus:
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `isSelected` | `bool?` | **Required.** The value of the checkbox. `null` shows the indeterminate state, for a selection of some rows |
+| `onChanged` | `ValueChanged<bool?>?` | **Required.** Called with the new value. `null` disables the checkbox |
+
+### ImpaktfullUiTableRow
+
+A row of the table.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `columns` | `List<ImpaktfullUiTableRowItem>` | **Required.** The cells of the row |
+| `columnConfig` | `List<ImpaktfullUiTableColumnConfig>` | The width of every column. When empty (the default), the `columnConfig` of the table it is in is used |
+| `onTap` | `VoidCallback?` | Called when the row is tapped |
+| `isSelected` | `bool` | Uses `backgroundSelected` of the theme and is announced as selected (default: `false`) |
+| `theme` | `ImpaktfullUiTableRowTheme?` | Overrides the theme of the app for this row |
+
+### ImpaktfullUiTableRowItem
+
+A cell of a row. It has no default constructor: pick the kind of cell with a named constructor.
+
+`ImpaktfullUiTableRowItem.text`: a title with an optional subtitle, each on one line.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String` | **Required.** The main text |
+| `subtitle` | `String?` | A second line, at 50% opacity |
+| `onTap` | `VoidCallback?` | Called when the cell is tapped |
+| `padding` | `EdgeInsets?` | Overrides `dimens.padding` of the theme |
+| `theme` | `ImpaktfullUiTableRowItemTheme?` | Overrides the theme of the app for this cell |
+
+`ImpaktfullUiTableRowItem.checkbox`: a checkbox with an optional title and subtitle.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `isSelected` | `bool` | **Required.** The value of the checkbox |
+| `onChanged` | `ValueChanged<bool>?` | **Required.** Called with the new value. `null` disables the checkbox |
+| `title` | `String?` | A text after the checkbox |
+| `subtitle` | `String?` | A second line below the title |
+| `onTap` | `VoidCallback?` | Called when the cell is tapped |
+| `padding` | `EdgeInsets?` | Overrides `dimens.padding` of the theme |
+| `theme` | `ImpaktfullUiTableRowItemTheme?` | Overrides the theme of the app for this cell |
+
+`ImpaktfullUiTableRowItem.badge`: an [ImpaktfullUiBadge](/components/badge). An empty or `null` title shows nothing.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String?` | **Required.** The title of the badge |
+| `badgeType` | `ImpaktfullUiBadgeType?` | The type of the badge (default: `primary`) |
+| `padding` | `EdgeInsets?` | Overrides `dimens.padding` of the theme |
+| `theme` | `ImpaktfullUiTableRowItemTheme?` | Overrides the theme of the app for this cell |
+
+`ImpaktfullUiTableRowItem.custom`: any widget.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `builder` | `Widget Function(BuildContext, ImpaktfullUiTableRowItemTheme)?` | **Required.** Builds the content of the cell |
+| `padding` | `EdgeInsets?` | Overrides `dimens.customPadding` of the theme |
+| `theme` | `ImpaktfullUiTableRowItemTheme?` | Overrides the theme of the app for this cell |
+
+## Theming
+
+Every part of the table has a theme of its own. Read them with `ImpaktfullUiTableTheme.of(context)`, `ImpaktfullUiTableHeaderTheme.of(context)` and so on.
+
+| Theme | Field | Group | Tokens |
+| ----- | ----- | ----- | ------ |
+| `ImpaktfullUiTableTheme` | `theme.components.table` | `colors` | `background`, `border`, `divider` |
+| | | `dimens` | `borderRadius`, `borderWidth`, `minColumnWidth` |
+| `ImpaktfullUiTableHeaderTheme` | `theme.components.tableHeader` | `colors` | `background`, `border` |
+| | | `dimens` | `borderRadius`, `borderWidth`, `minHeight` |
+| `ImpaktfullUiTableHeaderItemTheme` | `theme.components.tableHeaderItem` | `colors` | `sortIcon` |
+| | | `textStyles` | `title` |
+| | | `dimens` | `minHeight`, `padding`, `sortIconSize`, `sortIconSpacing`, `spacing` |
+| `ImpaktfullUiTableRowTheme` | `theme.components.tableRow` | `colors` | `background`, `backgroundAlternate`, `backgroundHover`, `backgroundSelected`, `border` |
+| | | `dimens` | `minHeight`, `borderWidth` |
+| `ImpaktfullUiTableRowItemTheme` | `theme.components.tableRowItem` | `textStyles` | `title`, `subtitle` |
+| | | `dimens` | `minHeight`, `padding`, `customPadding`, `spacing` |
+
+Most colours are `null` by default and keep the plain look:
+
+- `table.colors.border` draws a border around the table. `table.colors.divider` colours the dividers below the header and between the rows; `null` uses the [divider](/components/divider) theme.
+- `tableHeader.colors.border` and `tableRow.colors.border` draw a border below the header or a row.
+- `tableRow.colors.backgroundAlternate` colours every second row of a table, for zebra stripes. `backgroundHover` colours the row under the pointer, `backgroundSelected` a row with `isSelected`.
+- `tableHeaderItem.colors.sortIcon` colours the sort caret; `null` uses the colour of the `IconTheme` around the table.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- The texts of the header and the cells are read as text.
+- A row with `isSelected` is announced as selected.
+- A row or cell with `onTap` is focusable with tab, shows the focus ring (drawn inside the row) and is activated with enter and space. The checkboxes work like [ImpaktfullUiCheckbox](/components/checkbox).
+
+## Related
+
+- [Badge](/components/badge) for the badges in a cell.
+- [Checkbox](/components/checkbox) for the checkboxes in a cell.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

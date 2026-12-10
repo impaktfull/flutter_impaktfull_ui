@@ -4,7 +4,7 @@
 // to DateTime, TextStyle, BorderRadiusGeometry and EdgeInsetsGeometry of every
 // app that imports this package, where they can clash with the app's own
 // extensions. 1.0.0 no longer exports them: copy the ones you use into your
-// app. See doc/migrations/1.0.0.md.
+// app. See docs/migrations/1-0-0.mdx.
 //
 // The analyzer only reports the use of a member of an extension when the
 // member itself is deprecated (the annotation on the extension is only

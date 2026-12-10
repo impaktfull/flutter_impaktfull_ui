@@ -1,0 +1,104 @@
+---
+title: Wysiwyg
+description: ImpaktfullUiWysiwyg, a Markdown editor with formatting actions and a preview.
+---
+
+`ImpaktfullUiWysiwyg` is a multiline editor for Markdown with a row of formatting actions below the text, and a button to switch between the editor and a rendered preview. Use it for descriptions, notes and other formatted text that is stored as Markdown.
+
+![ImpaktfullUiWysiwyg in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/wysiwyg.png)
+
+## Usage
+
+```dart
+ImpaktfullUiWysiwyg(
+  value: _description,
+  onChanged: (value) => setState(() => _description = value),
+)
+```
+
+With only some actions and without the preview button:
+
+```dart
+ImpaktfullUiWysiwyg(
+  value: _note,
+  showPreview: false,
+  actions: const [
+    ImpaktfullUiWysiwygAction.bold,
+    ImpaktfullUiWysiwygAction.italic,
+  ],
+  onChanged: (value) => setState(() => _note = value),
+)
+```
+
+An action adds Markdown around the selected text, for example `**` before and after it for bold, and calls `onChanged` with the result.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `value` | `String` | **Required.** The text |
+| `onChanged` | `ValueChanged<String>` | **Required.** Called with the new text |
+| `showPreview` | `bool` | Shows the button that switches between the editor and the preview (default: `true`) |
+| `type` | `ImpaktfullUiWysiwygType` | The format of the text. `markdown` is the only type (default: `markdown`) |
+| `actions` | `List<ImpaktfullUiWysiwygAction>` | The formatting actions below the text (default: `ImpaktfullUiWysiwygAction.basicValues`), see [Actions](#actions) |
+| `localizations` | `ImpaktfullUiWysiwygLocalizations?` | Overrides the texts of the app for this editor, see [Localization](#localization) |
+| `theme` | `ImpaktfullUiWysiwygTheme?` | Overrides the theme of the app for this editor |
+
+### Actions
+
+| Action | Adds around the selection |
+| ------ | ------------------------- |
+| `header` | `#` before it |
+| `bold` | `**` before and after it |
+| `italic` | `_` before and after it |
+| `unorderedList` | `- ` before it |
+| `orderedList` | Nothing: shows a "not yet supported" warning notification |
+| `link` | `[text](url)` around it. A selected URL becomes the url |
+| `code` | A backtick before and after it |
+| `codeBlock` | Three backticks before and after it |
+| `photo` | `![text](url)` around it. A selected path under `assets/` or a file name of an image becomes the url |
+
+`ImpaktfullUiWysiwygAction.basicValues` holds every action except `orderedList`. The actions are shown in a fixed order (header, bold, italic, unordered list, ordered list, code, code block, link, photo), whatever the order of the list.
+
+## Theming
+
+`ImpaktfullUiWysiwygTheme` is `theme.components.wysiwyg`. Read it with `ImpaktfullUiWysiwygTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `assets` | `header`, `bold`, `italic`, `unorderedList`, `orderedList`, `link`, `code`, `codeBlock`, `photo` |
+| `dimens` | `spacing`, `actionsHeight`, `actionsPadding` |
+| `textStyles` | `previewText` |
+| `colors` | No tokens yet |
+
+The editor takes its border, radius and text styles from the [Input Field](/components/input-field) theme, and the preview is a [Markdown](/components/markdown) widget with the Markdown theme.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+`ImpaktfullUiWysiwygLocalizations` has these texts:
+
+| Text | Default |
+| ---- | ------- |
+| `editorBtn` | `Editor`, the button that goes back from the preview |
+| `previewBtn` | `Preview` |
+| `notYetSupportedTitle` | `Not yet supported` |
+| `orderedListNotYetSupported` | `Ordered list is not yet supported` |
+| `headerTooltip`, `boldTooltip`, `italicTooltip` | `Header`, `Bold`, `Italic` |
+| `unorderedListTooltip`, `orderedListTooltip` | `Unordered List`, `Ordered List` |
+| `linkTooltip`, `codeTooltip`, `codeBlockTooltip`, `photoTooltip` | `Link`, `Code`, `Code Block`, `Photo` |
+
+See [Localization](/guides/localization).
+
+## Accessibility
+
+- Every action is an [Icon Button](/components/icon-button) with its tooltip as label, focusable and activated with enter and space.
+- The editor and preview switch is a [Button](/components/button).
+- The text field has no label of its own: put a [Section Title](/components/section-title) or a text above it that says what to write.
+
+## Related
+
+- [Markdown](/components/markdown) to show the Markdown text.
+- [Input Field](/components/input-field) for plain multiline text.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

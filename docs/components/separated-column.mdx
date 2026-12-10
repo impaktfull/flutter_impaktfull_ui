@@ -1,0 +1,52 @@
+---
+title: Separated Column
+description: ImpaktfullUiSeparatedColumn, a column of children with a divider between them, on a background with an optional title.
+---
+
+`ImpaktfullUiSeparatedColumn` stacks its children in a box with a divider between each of them, for a group of list items or settings. An optional `title` is shown above the box as a section title.
+
+![ImpaktfullUiSeparatedColumn in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/separated-column.png)
+
+## Usage
+
+```dart
+ImpaktfullUiSeparatedColumn(
+  title: 'Account',
+  children: [
+    ImpaktfullUiSimpleListItem(title: 'Profile', onTap: _onProfileTapped),
+    ImpaktfullUiSimpleListItem(title: 'Notifications', onTap: _onNotificationsTapped),
+    ImpaktfullUiSimpleListItem(title: 'Log out', onTap: _onLogOutTapped),
+  ],
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `children` | `List<Widget>` | **Required.** The widgets to show, with a divider between every two of them |
+| `title` | `String?` | A [section title](/components/section-title) above the box |
+| `showFirstDivider` | `bool` | Adds a divider before the first child (default: `false`) |
+| `showLastDivider` | `bool` | Adds a divider after the last child (default: `false`) |
+| `titleMargin` | `EdgeInsetsGeometry?` | The margin of the title (default: `dimens.titleMargin` of the theme) |
+| `separatorMargin` | `EdgeInsetsGeometry?` | The margin of every divider (default: `dimens.separatorMargin` of the theme) |
+| `theme` | `ImpaktfullUiSeparatedColumnTheme?` | Overrides the theme of the app for this column |
+
+## Theming
+
+`ImpaktfullUiSeparatedColumnTheme` is `theme.components.separatedColumn`. Read it with `ImpaktfullUiSeparatedColumnTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `background`, `border` |
+| `dimens` | `borderRadius`, `titleMargin`, `separatorMargin`, `spacing` (between the title and the box), `separatorWidth` (the width of the border around the box) |
+
+`border` is nullable: without it the box has no border. The dividers take their colour and thickness from the [Divider](/components/divider) theme.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Related
+
+- [Divider](/components/divider) for a single line.
+- [Section Title](/components/section-title) for a title above your own content.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

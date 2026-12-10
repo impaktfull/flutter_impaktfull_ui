@@ -1,0 +1,84 @@
+---
+title: Slider
+description: ImpaktfullUiSlider, a slider to pick a value between a minimum and a maximum, with an optional legend.
+---
+
+`ImpaktfullUiSlider` lets the user pick a value in a range by dragging or tapping the track, like a volume or a price limit.
+
+![ImpaktfullUiSlider in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/slider.png)
+
+## Usage
+
+```dart
+ImpaktfullUiSlider(
+  value: _volume,
+  min: 0,
+  max: 10,
+  step: 1,
+  semanticLabel: 'Volume',
+  onChanged: (value) => setState(() => _volume = value),
+)
+```
+
+A legend shows the current value next to the track:
+
+```dart
+ImpaktfullUiSlider(
+  value: _price,
+  min: 0,
+  max: 100,
+  legendAlignment: ImpaktfullUiSliderLegendAlignment.belowSlider,
+  legendBuilder: (context, value) => Text('€${value.round()}'),
+  semanticFormatterCallback: (value) => '${value.round()} euro',
+  onChanged: (value) => setState(() => _price = value),
+)
+```
+
+Leave `onChanged` out (or pass `null`) to disable the slider.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `value` | `double` | **Required.** The current value |
+| `min` | `double` | **Required.** The smallest value |
+| `max` | `double` | **Required.** The largest value |
+| `onChanged` | `ValueChanged<double>?` | Called with the new value while the user drags or taps the slider. `null` disables the slider |
+| `step` | `double?` | How much the arrow keys and the increase and decrease actions of screen readers change the value (default: a tenth of the range). Dragging is not snapped to it |
+| `legendBuilder` | `Widget Function(BuildContext, double)?` | Builds a legend for the current value |
+| `legendAlignment` | `ImpaktfullUiSliderLegendAlignment?` | Where the legend is shown (default: `aboveSlider`) |
+| `semanticLabel` | `String?` | What screen readers announce for the slider, e.g. `Volume` |
+| `semanticFormatterCallback` | `String Function(double)?` | Formats the value for screen readers, e.g. `12 kg`. Defaults to the number in the locale of the app |
+| `theme` | `ImpaktfullUiSliderTheme?` | Overrides the theme of the app for this slider |
+
+### ImpaktfullUiSliderLegendAlignment
+
+| Value | Shows the legend |
+| ----- | ---------------- |
+| `aboveSlider` | Above the track, in a row of `dimens.legendHeight` |
+| `belowSlider` | Below the track, in a row of `dimens.legendHeight` |
+| `behindSlider` | Behind the track, as high as the slider |
+
+## Theming
+
+`ImpaktfullUiSliderTheme` is `theme.components.slider`. Read it with `ImpaktfullUiSliderTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `track`, `activeTrack`, `trackBorder`, `thumb`, `thumbBorder` |
+| `dimens` | `height` (the area a pointer can grab it in), `legendHeight`, `trackHeight`, `trackBorderRadius`, `trackBorderWidth`, `thumbSize`, `thumbBorderRadius`, `thumbBorderWidth` |
+
+`assets` and `textStyles` have no tokens yet. The focus ring is the `focusRing` of the touch feedback theme, so it matches the other components.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- Announced as a slider with its value, the value after an increase and after a decrease, its enabled state and `semanticLabel` as label. Screen readers can increase and decrease it by `step`.
+- Focusable with tab, and shows a focus ring while navigating with a keyboard. The arrow keys change the value by `step`, home and end go to `min` and `max`.
+- In a [right-to-left](/guides/right-to-left) layout the minimum is on the right, and the left and right arrow keys follow the reading direction.
+
+## Related
+
+- [Number Input](/components/number-input) to type or step an exact number.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

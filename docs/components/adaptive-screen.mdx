@@ -1,0 +1,61 @@
+---
+title: Adaptive Screen
+description: ImpaktfullUiAdaptiveScreen, a screen with an adaptive nav bar and a builder per screen size.
+---
+
+`ImpaktfullUiAdaptiveScreen` is a screen for apps that run on phones, tablets and desktops. Its header is an [`ImpaktfullUiAdaptiveNavBar`](/components/adaptive-nav-bar): a nav bar with icon buttons on small screens, a header with buttons on bigger ones. The content comes from a builder per screen size.
+
+![ImpaktfullUiAdaptiveScreen in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/adaptive-screen.png)
+
+## Usage
+
+```dart
+ImpaktfullUiAdaptiveScreen(
+  title: 'Projects',
+  badge: 'Beta',
+  onBackTapped: () => Navigator.of(context).pop(),
+  actions: [
+    ImpaktfullUiAdaptiveNavBarActionItem(
+      title: 'Add',
+      asset: theme.assets.icons.add,
+      onTap: _onAddTapped,
+    ),
+  ],
+  builder: (context) => const ProjectList(),
+  largeBuilder: (context) => const ProjectGrid(),
+)
+```
+
+The builders fall back to the next smaller one: without a `largeBuilder`, a large screen uses `mediumBuilder`, and without that one `builder`. The breakpoints come from the theme of [`ImpaktfullUiResponsiveLayout`](/components/responsive-layout): by default `mediumBuilder` is used above 1024 wide, `largeBuilder` above 1440 and `extraLargeBuilder` above 1920.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `builder` | `WidgetBuilder` | **Required.** Builds the content on a small screen, and on every screen without a builder of its own |
+| `mediumBuilder` | `WidgetBuilder?` | Builds the content on a medium screen |
+| `largeBuilder` | `WidgetBuilder?` | Builds the content on a large screen |
+| `extraLargeBuilder` | `WidgetBuilder?` | Builds the content on an extra large screen |
+| `title` | `String?` | The title in the header |
+| `subtitle` | `String?` | The text under the title |
+| `badge` | `String?` | A badge next to the title, e.g. `Beta` |
+| `onBackTapped` | `VoidCallback?` | Shows a back button in the header |
+| `actions` | `List<ImpaktfullUiAdaptiveNavBarActionItem>` | The actions of the header: icon buttons on small screens, buttons on bigger ones (default: none). See [Adaptive Nav Bar](/components/adaptive-nav-bar#impaktfulluiadaptivenavbaractionitem) |
+| `headerBottomChild` | `Widget?` | A widget under the title in the header, e.g. [`ImpaktfullUiHorizontalTabs`](/components/horizontal-tab) |
+| `drawer` | `Widget?` | A drawer that slides in from the start |
+| `isDrawerEnabled` | `bool` | Shows the menu button in the header that opens the `drawer` (default: `false`) |
+| `floatingActionButton` | `Widget?` | A button that floats above the content |
+| `floatingActionButtonAlignment` | `AlignmentGeometry` | Where the floating action button is placed (default: `AlignmentDirectional.bottomEnd`) |
+
+The screen has no theme of its own: its background is the one of [`ImpaktfullUiScreen`](/components/screen), and the header uses the themes of [Nav Bar](/components/nav-bar) and [Cms Header](/components/cms-header).
+
+## Accessibility
+
+- The buttons in the header have a tooltip that screen readers announce. On small screens, an action is an icon button with its `title` as tooltip.
+- An action with an `onAsyncTap` shows a loading indicator until its `Future` completes.
+
+## Related
+
+- [Screen](/components/screen) for a screen with a single layout.
+- [Master Detail](/components/master-detail) for a list with a detail next to it on big screens.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

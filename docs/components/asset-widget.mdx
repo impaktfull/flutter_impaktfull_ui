@@ -1,0 +1,94 @@
+---
+title: Asset Widget
+description: ImpaktfullUiAssetWidget, shows an ImpaktfullUiAsset, an icon, SVG, image, Lottie or Rive animation or network image, with one API.
+---
+
+`ImpaktfullUiAssetWidget` renders an `ImpaktfullUiAsset`. Every component that takes an icon or image (`leadingAsset`, `asset`, ...) takes an `ImpaktfullUiAsset`, so you can pass an icon, an SVG, a PNG, a Lottie or Rive animation or a network image in the same place.
+
+![ImpaktfullUiAssetWidget in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/asset-widget.png)
+
+## Usage
+
+```dart
+ImpaktfullUiAssetWidget(
+  asset: theme.assets.icons.warning,
+  color: theme.colors.warning,
+  size: 24,
+  semanticLabel: 'Warning',
+)
+```
+
+```dart
+ImpaktfullUiAssetWidget(
+  asset: const ImpaktfullUiAsset.svg('logo.svg', directory: 'assets/images/'),
+  height: 32,
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `asset` | `ImpaktfullUiAsset?` | **Required.** The asset to show. `null` and `ImpaktfullUiAsset.none()` show nothing |
+| `color` | `Color?` | Tints an icon, an SVG or a pixel image. Not used for Lottie, Rive and network assets |
+| `size` | `double?` | The width and height |
+| `width` | `double?` | The width, overrides `size` |
+| `height` | `double?` | The height, overrides `size` |
+| `fit` | `BoxFit?` | How the asset fills its box (default: `BoxFit.contain` for SVG, Rive and network assets) |
+| `semanticLabel` | `String?` | What screen readers announce, for an asset that shows something that is not in a text next to it |
+| `excludeFromSemantics` | `bool` | Hides the asset from screen readers, for a decorative image (default: `false`) |
+
+An icon without `size` takes the larger of `width` and `height`.
+
+## ImpaktfullUiAsset
+
+An `ImpaktfullUiAsset` describes what to show. It has one constructor per kind.
+
+| Constructor | Shows |
+| ----------- | ----- |
+| `ImpaktfullUiAsset.icon(IconData icon)` | An `IconData`, e.g. from `Icons` or `PhosphorIcons` |
+| `ImpaktfullUiAsset.svg(String svgAsset)` | An SVG file from the assets of your app |
+| `ImpaktfullUiAsset.pixel(String pixelAsset)` | A PNG, JPEG, WebP or GIF file from the assets of your app |
+| `ImpaktfullUiAsset.lottie(String lottieAsset)` | A Lottie animation (JSON) from the assets of your app |
+| `ImpaktfullUiAsset.rive(String riveAsset)` | A Rive animation (`.riv`) from the assets of your app |
+| `ImpaktfullUiAsset.network(String networkUrl)` | An image from a url, rendered with [Network Image](/components/network-image), which shows a fallback when it can not be loaded |
+| `ImpaktfullUiAsset.none()` | Nothing. The default of the logos of the theme, as the package ships no logo |
+
+There is no constructor for bytes or a file: use an `Image.memory` for those, or the `.bytes` and `.xFile` items of the [Gallery](/components/gallery).
+
+The file constructors (`svg`, `pixel`, `lottie`, `rive`) take these named parameters:
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `directory` | `String?` | A directory put before the file name, e.g. `assets/images/` |
+| `package` | `String?` | The package that holds the asset |
+| `suffix` | `String?` | Added to the file name before the extension with an underscore: `logo.svg` with suffix `dark` becomes `logo_dark.svg` |
+| `matchTextDirection` | `bool` | Mirrors the asset in a right-to-left layout (default: `false`) |
+
+`icon` and `network` take only `matchTextDirection`.
+
+### matchTextDirection
+
+Set `matchTextDirection: true` on directional assets, such as back arrows and chevrons, to mirror them in a right-to-left layout. Use `copyWith` to change it on an existing asset:
+
+```dart
+ImpaktfullUiAssetWidget(
+  asset: theme.assets.icons.arrowLeft.copyWith(matchTextDirection: true),
+)
+```
+
+An icon whose `IconData.matchTextDirection` is already `true` is mirrored by Flutter and is not mirrored twice. See [Right-to-left](/guides/right-to-left).
+
+The icons, images and animations of the theme are described in [Fonts, images and icons](/theming/fonts-images-and-icons).
+
+## Accessibility
+
+- With a `semanticLabel`, the asset is announced as an image with that label.
+- Without one, an icon or image is not given a label: leave it `null` for decorative assets and for icons next to a text.
+- `excludeFromSemantics: true` hides the asset from screen readers.
+
+## Related
+
+- [Network Image](/components/network-image) for an image from a url with an alt text.
+- [Icon Button](/components/icon-button) for a tappable icon.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

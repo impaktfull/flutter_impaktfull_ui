@@ -1,0 +1,74 @@
+---
+title: Color Picker
+description: ImpaktfullUiColorPicker, picks a colour from a row of swatches or from a vertical gradient.
+---
+
+`ImpaktfullUiColorPicker` lets the user pick a colour. The `simple` type shows a set of swatches to tap, the `slider` type a gradient to drag over. Use [Color Input Field](/components/color-input-field) to type a hex code instead.
+
+![ImpaktfullUiColorPicker in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/color-picker.png)
+
+## Usage
+
+```dart
+ImpaktfullUiColorPicker(
+  selectedColor: _color,
+  showActiveColor: true,
+  onChanged: (color) => setState(() => _color = color),
+)
+```
+
+A slider over your own colours, saving the colour when the user lets go:
+
+```dart
+ImpaktfullUiColorPicker(
+  type: ImpaktfullUiColorPickerType.slider,
+  selectedColor: _color,
+  allowedColors: const [Colors.black, Colors.white],
+  onChanged: (color) => setState(() => _color = color),
+  onChangeEnd: _saveColor,
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `onChanged` | `ValueChanged<Color>` | **Required.** Called with the picked colour. For the slider it is called for every change while dragging |
+| `selectedColor` | `Color?` | **Required.** The selected colour, `null` for none |
+| `onChangeEnd` | `ValueChanged<Color>?` | Called when the user finished picking: after tapping a swatch, or when releasing the slider |
+| `type` | `ImpaktfullUiColorPickerType` | `simple` or `slider` (default: `simple`), see [Types](#types) |
+| `allowedColors` | `List<Color>` | The colours to pick from. Empty (the default) uses `ImpaktfullUiColorPicker.defaultColors` for `simple` and every hue for `slider` |
+| `showActiveColor` | `bool` | Shows a swatch of `selectedColor` below the swatches of the `simple` type (default: `false`) |
+| `theme` | `ImpaktfullUiColorPickerTheme?` | Overrides the theme of the app for this colour picker |
+
+`ImpaktfullUiColorPicker.defaultColors` is red, yellow, green, cyan, blue and purple.
+
+### Types
+
+| Type | Shows |
+| ---- | ----- |
+| `simple` | A wrapping row of swatches. Tapping one picks it |
+| `slider` | A vertical gradient through `allowedColors`, from top to bottom. Dragging over it picks the colour under the pointer |
+
+## Theming
+
+`ImpaktfullUiColorPickerTheme` is `theme.components.colorPicker`. Read it with `ImpaktfullUiColorPickerTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `dimens` | `simpleColorPickerItemBorderRadius`, `simpleColorPickerItemSize`, `sliderHeight`, `spacing`, `sectionSpacing` |
+| `assets`, `colors`, `textStyles` | No tokens yet |
+
+`spacing` is the space between the swatches, `sectionSpacing` the space above the swatch of the active colour.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- Every swatch of the `simple` type is focusable, activated with enter and space, and has its hex code as tooltip, which screen readers announce.
+- The `slider` type only reacts to dragging: it has no semantics and no keyboard support. Offer the `simple` type or a [Color Input Field](/components/color-input-field) next to it.
+
+## Related
+
+- [Color Input Field](/components/color-input-field) to type or paste a hex code.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)
