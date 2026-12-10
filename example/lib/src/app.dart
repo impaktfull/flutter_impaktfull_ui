@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:impaktfull_ui/impaktfull_ui.dart';
@@ -6,7 +5,14 @@ import 'package:impaktfull_ui_example/src/navigator/navigator.dart';
 import 'package:impaktfull_ui_example/src/util/themes.dart';
 
 class MyApp extends StatefulWidget {
-  const MyApp({super.key});
+  /// The route the app opens on. Defaults to the route of the platform (the
+  /// URL on the web).
+  final String? initialRoute;
+
+  const MyApp({
+    this.initialRoute,
+    super.key,
+  });
 
   @override
   State<MyApp> createState() => MyAppState();
@@ -28,6 +34,12 @@ class MyAppState extends State<MyApp> {
 
   TargetPlatform? get targetPlatform => _targetPlatform;
 
+  /// The light theme of the app, or the only theme when [darkTheme] is null.
+  ImpaktfullUiTheme get lightTheme => _theme;
+
+  /// The dark variant of [lightTheme], when it has one.
+  ImpaktfullUiTheme? get darkTheme => _darkTheme;
+
   @override
   Widget build(BuildContext context) {
     return ImpaktfullUiApp(
@@ -36,7 +48,7 @@ class MyAppState extends State<MyApp> {
       impaktfullUiDarkTheme: _darkTheme,
       themeMode: _themeMode,
       targetPlatform: _targetPlatform,
-      flavorBannerText: kDebugMode ? null : 'Prod',
+      showDebugFlag: false,
       builder: (context, app) => ImpaktfullUiCommandMenu(
         shortcutActivator: const SingleActivator(
           LogicalKeyboardKey.space,
@@ -51,7 +63,8 @@ class MyAppState extends State<MyApp> {
         child: app,
       ),
       navigatorKey: ImpaktfullUiNavigator.instance.navigatorKey,
-      initialRoute: ImpaktfullUiNavigator.instance.initialRoute,
+      initialRoute:
+          widget.initialRoute ?? ImpaktfullUiNavigator.instance.initialRoute,
       onGenerateRoute: ImpaktfullUiNavigator.instance.onGenerateRoute,
     );
   }
@@ -79,6 +92,29 @@ class MyAppState extends State<MyApp> {
         _darkTheme = dark;
       }
       _themeMode = themeMode;
+    });
+  }
+
+  /// Shows [light] and [dark] (the themes of the theme builder) with
+  /// [themeMode].
+  void setThemes({
+    required ImpaktfullUiTheme light,
+    required ImpaktfullUiTheme? dark,
+    required ImpaktfullUiThemeMode themeMode,
+  }) {
+    setState(() {
+      _theme = light;
+      _darkTheme = dark;
+      _themeMode = themeMode;
+    });
+  }
+
+  /// Back to the default themes of the app, keeping the appearance.
+  void resetThemes() {
+    final (light, dark) = ExampleThemes.defaultPair;
+    setState(() {
+      _theme = light;
+      _darkTheme = dark;
     });
   }
 
