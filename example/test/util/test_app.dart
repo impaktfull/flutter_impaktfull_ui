@@ -21,6 +21,10 @@ const testThemeModes = [
 /// Loads every font of the app (Geist, Geist Mono and the icon fonts)
 /// instead of the test font, whose wide square glyphs overflow layouts that
 /// fit with any real font. Call it in `setUpAll`.
+///
+/// A theme with the font of the platform (a font family of `null`: shadcn/ui,
+/// Ant Design, the "System" font of the theme builder) keeps the test font:
+/// its layouts must cope with text twice as wide, like at a large text scale.
 Future<void> loadAppFonts() async {
   final manifest = json.decode(
     await rootBundle.loadString('FontManifest.json'),
@@ -54,6 +58,10 @@ Future<void> pumpApp(
 
 /// Removes the app and lets its timers (notifications, tooltips) end.
 Future<void> disposeApp(WidgetTester tester) async {
+  // The notifications live in a global controller: let the last one leave
+  // while its overlay still exists, or the next test can not show one.
+  SnackyController.instance.cancelAll();
+  await tester.pump(const Duration(seconds: 2));
   await tester.pumpWidget(const SizedBox.shrink());
   await tester.pump(const Duration(seconds: 10));
 }

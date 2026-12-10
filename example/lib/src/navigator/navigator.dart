@@ -23,6 +23,8 @@ import 'package:impaktfull_ui_example/src/shell/app_shell.dart';
 import 'package:impaktfull_ui_example/src/styles_library/config/styles_library.dart';
 import 'package:impaktfull_ui_example/src/styles_library/config/styles_library_item.dart';
 import 'package:impaktfull_ui_example/src/theme_builder/theme_builder_screen.dart';
+import 'package:impaktfull_ui_example/src/theme_builder/theme_recipe.dart';
+import 'package:impaktfull_ui_example/src/theme_gallery/theme_gallery_screen.dart';
 
 /// The routes of the example app. Every screen has a route of its own, so a
 /// link to it works on the web:
@@ -33,7 +35,8 @@ import 'package:impaktfull_ui_example/src/theme_builder/theme_builder_screen.dar
 /// | `/demos/<slug>` | one demo, e.g. `/demos/fernbank` |
 /// | `/catalog` | every component, searchable |
 /// | `/catalog/<slug>` | one component, e.g. `/catalog/button` |
-/// | `/theme-builder` | the theme builder |
+/// | `/themes` | the theme gallery |
+/// | `/theme-builder` | the theme builder, `?theme=<base64url JSON>` opens it on a theme |
 ///
 /// The routes of the earlier versions of the app (`/components/<slug>`,
 /// `/library`, `/building-blocks`, `/styles`, `/examples`, `/settings`) keep
@@ -80,6 +83,11 @@ class ImpaktfullUiNavigator {
         return const AppShell(
           section: AppSection.catalog,
           child: CatalogScreen(),
+        );
+      case '/themes':
+        return const AppShell(
+          section: AppSection.themes,
+          child: ThemeGalleryScreen(),
         );
       case '/theme-builder':
         return AppShell(
@@ -174,6 +182,13 @@ class ImpaktfullUiNavigator {
   void goToCatalog() => goToSection(AppSection.catalog);
 
   void goToThemeBuilder() => goToSection(AppSection.themeBuilder);
+
+  void goToThemes() => goToSection(AppSection.themes);
+
+  /// Opens the theme builder on [recipe], with the link of the recipe as its
+  /// route so the address bar shares it.
+  void goToThemeBuilderWith(ThemeRecipe recipe) =>
+      _navigator?.pushNamedAndRemoveUntil(recipe.route, (route) => false);
 
   /// Opens [demo] on top of the demos, so back returns to them.
   void goToDemo(Demo demo) => _navigator?.pushNamedAndRemoveUntil(

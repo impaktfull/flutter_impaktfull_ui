@@ -143,26 +143,31 @@ class _PreviewFormState extends State<_PreviewForm> {
               ),
             ],
           ),
-          ImpaktfullUiAutoLayout.horizontal(
-            spacing: 8,
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              ImpaktfullUiButton(
-                type: ImpaktfullUiButtonType.secondaryGrey,
-                title: 'Cancel',
-                onTap: () {},
-              ),
-              ImpaktfullUiButton(
-                type: ImpaktfullUiButtonType.primary,
-                title: 'Create project',
-                onTap: () => ImpaktfullUiNotification.show(
-                  context: context,
-                  title: '$_name is ready',
-                  subtitle: 'Your team can find it in the sidebar.',
-                  type: ImpaktfullUiNotificationType.success,
+          // The buttons wrap when a wide font or a large text scale does not
+          // fit them next to each other.
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: ImpaktfullUiWrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                ImpaktfullUiButton(
+                  type: ImpaktfullUiButtonType.secondaryGrey,
+                  title: 'Cancel',
+                  onTap: () {},
                 ),
-              ),
-            ],
+                ImpaktfullUiButton(
+                  type: ImpaktfullUiButtonType.primary,
+                  title: 'Create project',
+                  onTap: () => ImpaktfullUiNotification.show(
+                    context: context,
+                    title: '$_name is ready',
+                    subtitle: 'Your team can find it in the sidebar.',
+                    type: ImpaktfullUiNotificationType.success,
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -279,6 +284,122 @@ class _PreviewTasks extends StatelessWidget {
               ),
             ),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+/// A small sample of [theme] for a card of the theme gallery: a heading with
+/// a badge, an input field, chips, a switch, a bar chart and two buttons, on
+/// the canvas of the theme. It is a picture: it can not be tapped or focused
+/// and is hidden from screen readers, the card around it says what it is.
+/// The bars grow in once, like they do in an app (not with "reduce motion").
+class ThemeCardPreview extends StatelessWidget {
+  final ImpaktfullUiTheme theme;
+
+  const ThemeCardPreview({
+    required this.theme,
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ExcludeSemantics(
+      child: IgnorePointer(
+        child: ExcludeFocus(
+          child: ImpaktfullUiThemeConfigurator(
+            theme: theme,
+            child: ColoredBox(
+              color: theme.colors.canvas,
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: DefaultTextStyle(
+                  style: theme.textStyles.onCanvas.text.medium,
+                  child: const _CardPreviewContent(),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CardPreviewContent extends StatelessWidget {
+  const _CardPreviewContent();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = ImpaktfullUiTheme.of(context);
+    return ImpaktfullUiCard(
+      padding: const EdgeInsets.all(16),
+      child: ImpaktfullUiAutoLayout.vertical(
+        spacing: 12,
+        children: [
+          ImpaktfullUiAutoLayout.horizontal(
+            spacing: 8,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                child: Text(
+                  'Website relaunch',
+                  style: theme.textStyles.onCard.display.extraSmall,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              const ImpaktfullUiBadge(
+                type: ImpaktfullUiBadgeType.success,
+                title: 'On track',
+              ),
+            ],
+          ),
+          ImpaktfullUiInputField(
+            value: 'maya@northpeak.studio',
+            leadingIcon: ImpaktfullUiAsset.icon(PhosphorIcons.envelopeSimple),
+            onChanged: (_) {},
+          ),
+          ImpaktfullUiAutoLayout.horizontal(
+            spacing: 6,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              ImpaktfullUiChip(title: 'Design', value: true, onTap: () {}),
+              ImpaktfullUiChip(title: 'Research', value: false, onTap: () {}),
+              const Spacer(),
+              ImpaktfullUiSwitch(value: true, onChanged: (_) {}),
+            ],
+          ),
+          ImpaktfullUiBarChart(
+            height: 104,
+            showLegend: false,
+            categories: const ['M', 'T', 'W', 'T', 'F'],
+            series: [
+              ImpaktfullUiBarChartSeries(
+                title: 'Tasks done',
+                values: const [9, 14, 11, 17, 13],
+              ),
+            ],
+          ),
+          ImpaktfullUiAutoLayout.horizontal(
+            spacing: 8,
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              ImpaktfullUiButton(
+                type: ImpaktfullUiButtonType.secondaryGrey,
+                size: ImpaktfullUiButtonSize.small,
+                title: 'Later',
+                onTap: () {},
+              ),
+              ImpaktfullUiButton(
+                type: ImpaktfullUiButtonType.primary,
+                size: ImpaktfullUiButtonSize.small,
+                title: 'Share',
+                onTap: () {},
+              ),
+            ],
+          ),
         ],
       ),
     );

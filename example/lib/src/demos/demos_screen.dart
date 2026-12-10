@@ -90,6 +90,12 @@ class _DemosHero extends StatelessWidget {
               ),
               ImpaktfullUiButton(
                 type: ImpaktfullUiButtonType.secondaryGrey,
+                title: 'Browse themes',
+                leadingAsset: AppSection.themes.icon(),
+                onTap: () => ImpaktfullUiNavigator.instance.goToThemes(),
+              ),
+              ImpaktfullUiButton(
+                type: ImpaktfullUiButtonType.secondaryGrey,
                 title: 'Browse the catalog',
                 leadingAsset: AppSection.catalog.icon(),
                 onTap: () => ImpaktfullUiNavigator.instance.goToCatalog(),
