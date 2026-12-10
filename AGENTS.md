@@ -26,7 +26,7 @@ The documentation is published with [docs.page](https://docs.page) at **https://
 - A pull request that changes the public API of a component (a parameter, a default, a theme token, a text of its localizations, its semantics) updates its page in the same pull request. A theming, accessibility or localization change updates its page in `docs/theming/` or `docs/guides/`.
 - MDX reads `<` and `{` outside code as markup: put generic types in backticks (`List<T>`). Link to another page with its absolute path (`/components/button`), and show a golden with its `https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/...` URL.
 - `test/src/docs/docs_source_test.dart` fails on a component or building block without a page, a page outside the sidebar, a link to a page or a golden that does not exist, and invalid MDX.
-- The 1.0.0 migration guide is `docs/migrations/1-0-0.mdx` (https://docs.page/impaktfull/flutter_impaktfull_ui/migrations/1-0-0). `doc/migrations/1.0.0.md` only points to it: the README of 0.80.0 on pub.dev links to that path, so keep the file.
+- The 1.0.0 migration guide is `docs/migrations/1-0-0.mdx` (https://docs.page/impaktfull/flutter_impaktfull_ui/migrations/1-0-0).
 
 ## Releases & Changelog
 
