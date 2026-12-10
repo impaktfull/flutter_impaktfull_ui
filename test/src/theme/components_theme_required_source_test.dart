@@ -1,8 +1,10 @@
-import 'dart:convert';
+// Reads the sources with dart:io, so it only runs on the Dart VM.
+@TestOn('vm')
+library;
+
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-
-import '../../util/test_file/test_file.dart';
 
 /// The parameters `ImpaktfullUiComponentsTheme(...)` required in 0.80.1.
 ///
@@ -97,9 +99,8 @@ const _requiredIn0801 = {
 
 void main() {
   test('a new component theme is not a required parameter', () {
-    final source = utf8.decode(
-      readTestFile('lib/src/theme/component_theme.dart'),
-    );
+    final source =
+        File('lib/src/theme/component_theme.dart').readAsStringSync();
     final start = source.indexOf('  ImpaktfullUiComponentsTheme({');
     expect(start, isNot(-1));
     final end = source.indexOf('})', start);
