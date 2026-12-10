@@ -208,6 +208,7 @@ tester.state<RawTooltipState>(find.byType(RawTooltip)).ensureTooltipVisible();
 | `ImpaktfullUiInputField` | The card around the text field was a stop of the keyboard focus of its own: shift+tab from the text field went to the card and back into the text field. | The text field is the only focus stop. |
 | `ImpaktfullUiModal` | Appeared and disappeared in 150ms. | Appears in 200ms and disappears in 120ms (`ImpaktfullUiModalDurationsTheme`). |
 | `ImpaktfullUiTouchFeedback` on Android | An ink splash (`InkSparkle`, `InkRipple` on the web). | No splash: a transparent `splash` turns it off. Build `touchFeedback.colors` with the constructor of `ImpaktfullUiTouchFeedbackColorTheme` and without a `splash` for the splash of the Material `ThemeData`. |
+| `ImpaktfullUiTheme.copyWithBaseTokens` | `colors` did not reach `textStyles`: after `copyWithBaseTokens(colors: colors.copyWith(text: ...))` every text kept the old colour. | The text styles follow `colors`: a text style in the colour of its token takes the new colour, with its font, size and letter spacing unchanged. Pass `textStyles: theme.textStyles` to keep the old colours. |
 
 ## Migrate automatically
 
@@ -882,6 +883,12 @@ replaces the base token groups **and** builds every component theme again from
 them, so the new token reaches every component. It builds the component themes
 from scratch, so it discards a customisation that was applied to a component
 theme of that theme: apply those with `copyWith` afterwards.
+
+Since 0.81.0 the text styles follow `colors` too: every text style in the
+colour of its token (`onCard` in `text`, `onCardSecondary` in `textSecondary`,
+...) is re-coloured with the new value of that token, and only its colour
+changes. A text style in a colour of its own and a `textStyles` that is passed
+are kept as they are.
 
 ### New parameters on `withMinimalChanges` and `ImpaktfullUiTheme.custom`
 

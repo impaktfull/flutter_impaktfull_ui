@@ -456,7 +456,7 @@ class _ThemeControls extends StatelessWidget {
         _ControlGroup(
           title: 'Palette',
           note: base.hasPalettesAndLooks
-              ? 'The colour of the canvas, the cards and the borders.'
+              ? 'The colour of the canvas, the cards, the borders and the text.'
               : '${base.title} keeps the neutral surfaces of its design '
                   'system.',
           child: !base.hasPalettesAndLooks

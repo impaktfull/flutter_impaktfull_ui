@@ -40,7 +40,7 @@ ImpaktfullUiThemeConfigurator(
 | `ImpaktfullUiTheme.custom(...)` | A theme with your brand colours, see [Base tokens](/theming/base-tokens) |
 | `ImpaktfullUiTheme.of(context)` | The theme of the closest `ImpaktfullUiThemeConfigurator`. `maybeOf` returns `null` when there is none |
 | `copyWith(...)` | Replaces exactly what it is given. `copyWith(colors: ...)` leaves the component themes as they are |
-| `copyWithBaseTokens(...)` | Replaces base tokens and builds every component theme again from them, so the new token reaches every component. It discards changes made to the component themes |
+| `copyWithBaseTokens(...)` | Replaces base tokens and builds every component theme again from them, so the new token reaches every component. The text styles follow the new text colours. It discards changes made to the component themes |
 | `brightness` | Whether the theme is meant for a light or a dark background, e.g. to pick an asset |
 | `components` | The theme of every component, see [Component tokens](/theming/component-tokens) |
 

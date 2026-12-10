@@ -260,10 +260,12 @@ final theme = base
     .copyWith(components: ...); // the per-component tokens, on top
 ```
 
-It does not derive `textStyles` from `colors` (a copied theme already has its
-text styles, and their colors are not always the ones of `colors`): pass both,
-or build the theme again with `withMinimalChanges`, which derives everything
-from nothing.
+The text styles follow `colors`: every text style in the colour of its token
+(`onCard` in `text`, `onCardSecondary` in `textSecondary`, the mapping of
+`ImpaktfullUiTextStylesTheme.getDefault`) is re-coloured with the new value of
+that token, and nothing else of it changes (fonts, sizes, letter spacing stay).
+A style in a colour of its own keeps it, and a `textStyles` that is passed is
+used as it is.
 
 `test/src/theme/theme_base_tokens_test.dart` guards all of this: every base
 token group reaching the component themes and the widgets, the radius seed, the

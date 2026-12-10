@@ -3,9 +3,14 @@ import 'package:impaktfull_ui/impaktfull_ui.dart';
 import 'package:impaktfull_ui_example/src/theme_builder/theme_recipe.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Every palette keeps the text of the theme readable: text and secondary
-/// text at 4.5:1 (WCAG AA for body text) or more on the canvas, the card and
-/// the muted card, in light and in dark, with every accent of the builder.
+/// Every palette keeps the text of the theme readable: text, secondary and
+/// tertiary text at 4.5:1 (WCAG AA for body text) or more on the canvas, the
+/// card and the muted card, in light and in dark, with every accent of the
+/// builder.
+///
+/// Tertiary text needs 4.5:1 too: the impaktfull theme uses it for small
+/// text that carries information (subtitles, hints, placeholders, table
+/// headers, chart labels), not only for large or decorative text.
 void main() {
   /// [color] as it shows on [background]: the light text of the impaktfull
   /// theme is ink at an opacity.
@@ -17,6 +22,7 @@ void main() {
       test('${palette.title} in ${brightness.name} keeps text readable', () {
         final theme = ThemeRecipe(palette: palette).buildTheme(brightness);
         final colors = theme.colors;
+        final textStyles = theme.textStyles;
         final surfaces = {
           'canvas': colors.canvas,
           'card': colors.card,
@@ -27,11 +33,18 @@ void main() {
           'textSecondary': colors.textSecondary,
           'textTertiary': colors.textTertiary,
           // What a widget really paints: the text styles of the theme.
-          'onCanvas': theme.textStyles.onCanvas.text.medium.color!,
-          'onCanvasTertiary':
-              theme.textStyles.onCanvasTertiary.text.medium.color!,
-          'onCardSecondary':
-              theme.textStyles.onCardSecondary.text.medium.color!,
+          'onCanvas': textStyles.onCanvas.text.medium.color!,
+          'onCanvasSecondary': textStyles.onCanvasSecondary.text.medium.color!,
+          'onCanvasTertiary': textStyles.onCanvasTertiary.text.medium.color!,
+          'onCard': textStyles.onCard.text.medium.color!,
+          'onCardSecondary': textStyles.onCardSecondary.text.medium.color!,
+          'onCardTertiary': textStyles.onCardTertiary.text.medium.color!,
+          // And a few component texts in the muted colour.
+          'input placeholder':
+              theme.components.inputField.textStyles.placeholder.color!,
+          'section subtitle':
+              theme.components.sectionTitle.textStyles.subtitle!.color!,
+          'chip': theme.components.chip.textStyles.title.color!,
         };
         for (final MapEntry(key: surfaceName, value: surface)
             in surfaces.entries) {
@@ -47,23 +60,43 @@ void main() {
           }
         }
       });
+
+      test('${palette.title} in ${brightness.name} colours the text', () {
+        final theme = ThemeRecipe(palette: palette).buildTheme(brightness);
+        final colors = palette.colors(brightness);
+        final textStyles = theme.textStyles;
+        expect(textStyles.onCanvas.text.medium.color, colors.text);
+        expect(textStyles.onCard.display.small.color, colors.text);
+        expect(textStyles.onCardSecondary.text.small.color, colors.textMuted);
+        expect(textStyles.onCanvasTertiary.text.small.color, colors.textMuted);
+        expect(theme.components.button.textStyles.grey.color, colors.text);
+        // The typography of the impaktfull theme stays.
+        final base = ThemeRecipe().buildTheme(brightness).textStyles;
+        expect(
+          textStyles.onCard.display.large,
+          base.onCard.display.large.copyWith(color: colors.text),
+        );
+      });
     }
   }
 
-  test('a palette changes only the surfaces', () {
+  test('a palette changes only its colours', () {
     for (final brightness in Brightness.values) {
       final base = ThemeRecipe().buildTheme(brightness).colors;
       for (final palette in ThemePalette.values) {
         final colors =
             ThemeRecipe(palette: palette).buildTheme(brightness).colors;
-        final surfaces = palette.surfaces(brightness);
+        final paletteColors = palette.colors(brightness);
         expect(
           colors,
           base.copyWith(
-            canvas: surfaces.canvas,
-            card: surfaces.card,
-            card2: surfaces.card2,
-            border: surfaces.border,
+            canvas: paletteColors.canvas,
+            card: paletteColors.card,
+            card2: paletteColors.card2,
+            border: paletteColors.border,
+            text: paletteColors.text,
+            textSecondary: paletteColors.textMuted,
+            textTertiary: paletteColors.textMuted,
           ),
         );
       }
