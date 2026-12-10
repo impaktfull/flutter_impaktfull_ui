@@ -209,11 +209,15 @@ class ImpaktfullUiComponentsTheme {
 
   ImpaktfullUiComponentsTheme({
     required this.accordion,
-    required this.actionMenu,
+    // Optional, so adding it does not break code that creates this class.
+    // Defaults to the actionMenu theme of ImpaktfullUiTheme.getDefault().
+    ImpaktfullUiActionMenuTheme? actionMenu,
     required this.avatar,
     required this.autoComplete,
     required this.badge,
-    required this.barChart,
+    // Optional, so adding it does not break code that creates this class.
+    // Defaults to the barChart theme of ImpaktfullUiTheme.getDefault().
+    ImpaktfullUiBarChartTheme? barChart,
     required this.bbLicenses,
     required this.bottomActions,
     required this.bottomNavigation,
@@ -274,7 +278,9 @@ class ImpaktfullUiComponentsTheme {
     required this.loadingErrorData,
     required this.loadingIndicator,
     required this.markdown,
-    required this.menu,
+    // Optional, so adding it does not break code that creates this class.
+    // Defaults to the menu theme of ImpaktfullUiTheme.getDefault().
+    ImpaktfullUiMenuTheme? menu,
     required this.metric,
     required this.modal,
     required this.navBar,
@@ -285,10 +291,14 @@ class ImpaktfullUiComponentsTheme {
     required this.optionSelector,
     required this.pagination,
     required this.passwordStrengthIndicator,
-    required this.pieChart,
+    // Optional, so adding it does not break code that creates this class.
+    // Defaults to the pieChart theme of ImpaktfullUiTheme.getDefault().
+    ImpaktfullUiPieChartTheme? pieChart,
     required this.pinCode,
     required this.placeholder,
-    required this.popover,
+    // Optional, so adding it does not break code that creates this class.
+    // Defaults to the popover theme of ImpaktfullUiTheme.getDefault().
+    ImpaktfullUiPopoverTheme? popover,
     required this.progressIndicator,
     required this.radioButton,
     required this.radioButtonListItem,
@@ -338,6 +348,11 @@ class ImpaktfullUiComponentsTheme {
             'checkboxListItem is required'),
         checkboxListItem = (checkboxListItem ?? checkBoxListItem)!,
         breadcrumbs = breadcrumbs ?? ImpaktfullUiBreadcrumbsTheme.fallback,
+        actionMenu = actionMenu ?? _defaultComponents.actionMenu,
+        barChart = barChart ?? _defaultComponents.barChart,
+        menu = menu ?? _defaultComponents.menu,
+        pieChart = pieChart ?? _defaultComponents.pieChart,
+        popover = popover ?? _defaultComponents.popover,
         buttonGroup = buttonGroup ?? ImpaktfullUiButtonGroupTheme.fallback,
         chip = chip ?? ImpaktfullUiChipTheme.fallback,
         iconButton = iconButton ?? ImpaktfullUiIconButtonTheme.fallback,
@@ -348,6 +363,14 @@ class ImpaktfullUiComponentsTheme {
             tagInputField ?? ImpaktfullUiTagInputFieldTheme.fallback,
         touchFeedback =
             touchFeedback ?? ImpaktfullUiTouchFeedbackTheme.fallback;
+
+  /// The component themes of `ImpaktfullUiTheme.getDefault()`: the defaults of
+  /// the component themes that were added after this class was published, for
+  /// code that creates this class without them. Built once, when it is first
+  /// needed: `getDefault()` passes every component theme, so it never reads
+  /// this.
+  static final ImpaktfullUiComponentsTheme _defaultComponents =
+      ImpaktfullUiTheme.getDefault().components;
 
   @Deprecated('Use carousel instead. Will be removed in 1.0.0.')
   ImpaktfullUiCarouselTheme get carrousel => carousel;

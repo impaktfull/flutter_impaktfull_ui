@@ -24,7 +24,7 @@ Skipping 0.80.0 means upgrading straight into a release where the old names are 
 
 ## Upgrading to 0.81.0: the new default look
 
-0.81.0 gives the default theme a new look and every theme new interaction defaults. An app that uses `ImpaktfullUiTheme.getDefault()` (or no theme at all) looks and moves differently after the upgrade, without a change to its code. Two changes also need a change to your code if you use them.
+0.81.0 gives the default theme a new look and every theme new interaction defaults. An app that uses `ImpaktfullUiTheme.getDefault()` (or no theme at all) looks and moves differently after the upgrade, without a change to its code. Your code keeps compiling: no public API is removed or renamed, and the component themes that are new in 0.81.0 are optional in `ImpaktfullUiComponentsTheme(...)`. One change can fail a widget test of yours.
 
 ### What changed
 
@@ -33,7 +33,6 @@ Skipping 0.80.0 means upgrading straight into a release where the old names are 
 | Look of `getDefault()` / `getDefaultDark()` | `withMinimalChanges` with the impaktfull colours: grey text, radius 8, one shadow per step | the impaktfull.com branding: ink and paper with the purple accent, hairline borders, radius 10 for controls and 16 for cards, very soft shadows, compact controls (see [The impaktfull branding](#the-impaktfull-branding)) |
 | Fonts of `getDefault()` / `getDefaultDark()` | Ubuntu (display) and Geologica (text) | Geist for display and text, Geist Mono for badges, chips, overlines and code |
 | Interactions of every theme | the hover, pressed and splash colours of the Material `ThemeData`, nothing scales, a fade for the dropdown and the modal (a Cupertino scale on iOS and macOS), no transition for the command menu, Flutter's `Tooltip` | a quiet overlay of the theme, no ink splash, a pressed control scales to 0.97, hover and pressed colours on a solid button, overlays that fade in while they grow (see [Interaction states and motion](#interaction-states-and-motion)) |
-| `ImpaktfullUiComponentsTheme(...)` | | five new `required` parameters: `actionMenu`, `barChart`, `menu`, `pieChart`, `popover` (compile error) |
 | `ImpaktfullUiTooltip` in a widget test | builds a Material `Tooltip` | builds a `RawTooltip`: `find.byType(Tooltip)` finds nothing (test failure) |
 
 The interactions also change for `ImpaktfullUiDefaultTheme.withMinimalChanges`, `ImpaktfullUiTheme.custom` and the shadcn/ui and Ant Design themes: they build their component themes with the same defaults. Their look (colours, fonts, sizes) does not change.
@@ -185,30 +184,7 @@ ImpaktfullUiTheme<T> withInteractionsOf080<T extends Object>(
 
 Leave out the parts you want to keep new, e.g. only the `touchFeedback` for the overlay of 0.80 without the press scale. `copyWithBaseTokens` builds the component themes again: call `withInteractionsOf080` after it.
 
-### Fix the compile-level breaks
-
-**`ImpaktfullUiComponentsTheme(...)` has five new required parameters.** Only code that calls the constructor itself is affected; `copyWith` and `ImpaktfullUiComponentsTheme.getDefault` are not. Pass the defaults of the five new components:
-
-```dart
-final defaults = ImpaktfullUiComponentsTheme.getDefault(
-  assets: assets,
-  colors: colors,
-  textStyles: textStyles,
-  dimens: dimens,
-  durations: durations,
-  shadows: shadows,
-);
-ImpaktfullUiComponentsTheme(
-  // ... the themes you already passed
-  actionMenu: defaults.actionMenu,
-  barChart: defaults.barChart,
-  menu: defaults.menu,
-  pieChart: defaults.pieChart,
-  popover: defaults.popover,
-);
-```
-
-Better: start from `ImpaktfullUiComponentsTheme.getDefault(...)` and `copyWith` the themes you change, so the next new component does not break your code.
+### Fix a widget test that looks for the Material tooltip
 
 **`ImpaktfullUiTooltip` builds a `RawTooltip`, not a Material `Tooltip`.** It looks and behaves the same (the `TooltipThemeData` of your app still sets the vertical offset, `preferBelow`, the show and exit durations of a touch and the constraints), but a widget test that looks for the Material widget finds nothing:
 

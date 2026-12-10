@@ -185,7 +185,7 @@ Every pull request and push to `main` runs `.github/workflows/validate.yml`, whi
 
 The `example (<platform>)` jobs catch a plugin or native project setting (deployment target, CMake, Gradle) that breaks the build of one platform. Together with the web builds, the example app is built for every supported platform on each pull request. The native projects live in `example/android`, `example/ios`, `example/macos`, `example/linux` and `example/windows`; regenerate a missing one with `flutter create --platforms=<platform> .` in `example/` (Windows needs `flutter config --enable-windows-desktop` for that).
 
-When a golden test fails because of an intended visual change, regenerate the goldens with `flutter test --update-goldens` on macOS using the pinned Flutter version, and review the image diff before committing.
+When a golden test fails because of an intended visual change, regenerate the goldens with `flutter test --update-goldens` on macOS using the pinned Flutter version, and review the image diff before committing. CI resolves the newest versions of the dependencies on every run (the `pubspec.lock` of the package is not committed), and a newer version of a dependency can move a few pixels: run `flutter pub upgrade` before you regenerate, or a golden made with an old `pubspec.lock` passes locally and fails on CI. A failing golden on CI uploads the image it rendered and the diff as the `golden-failures` artifact of the run.
 
 ### Coverage
 
