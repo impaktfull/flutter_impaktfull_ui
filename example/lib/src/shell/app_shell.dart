@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
-/// The frame of every screen of the example app: a sidebar with the three
+/// The frame of every screen of the example app: a sidebar with the
 /// sections on a wide screen, a bottom navigation on a phone.
 ///
 /// A screen that is opened from a section (a demo, a component of the
@@ -114,7 +114,11 @@ class _AppSidebar extends StatelessWidget {
             ],
           ],
         ),
-        for (final item in [AppSection.catalog, AppSection.themeBuilder]) ...[
+        for (final item in [
+          AppSection.catalog,
+          AppSection.themes,
+          AppSection.themeBuilder,
+        ]) ...[
           ImpaktfullUiSidebarNavigationItem(
             leading: item.icon(selected: section == item),
             title: item.title,
