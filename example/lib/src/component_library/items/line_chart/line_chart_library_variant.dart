@@ -22,9 +22,10 @@ class LineChartLibraryVariant
         child: ImpaktfullUiLineChart(
           data: [
             ImpaktfullUiLineChartItemData(
+              // The series to compare with: a tint of the accent, no fill.
               style: ImpaktfullUiLineChartItemStyle(
-                lineColor: theme.colors.text,
-                gradientEnabled: true,
+                lineColor: theme.colors.accent.withOpacityPercentage(0.35),
+                isCurved: true,
               ),
               offsetBuilder: (x, y) => Offset(x, y),
               points: [
@@ -43,7 +44,7 @@ class LineChartLibraryVariant
                 isCurved: true,
                 gradientEnabled: true,
                 gradientColors: [
-                  theme.colors.accent.withOpacityPercentage(1),
+                  theme.colors.accent.withOpacityPercentage(0.3),
                   theme.colors.accent.withOpacityPercentage(0.0),
                 ],
               ),

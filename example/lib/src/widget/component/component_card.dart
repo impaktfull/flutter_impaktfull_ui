@@ -109,17 +109,25 @@ class _ComponentPreview extends StatelessWidget {
                   child: ExcludeFocus(
                     child: TickerMode(
                       enabled: false,
-                      // A preview taller than the card is cut off, not
-                      // reported as an overflow.
-                      child: Center(
-                        child: UnconstrainedBox(
-                          constrainedAxis: Axis.horizontal,
-                          clipBehavior: Clip.hardEdge,
-                          child: Padding(
-                            padding: const EdgeInsets.all(24),
-                            child: isScrollable
-                                ? SingleChildScrollView(child: child)
-                                : child,
+                      // Without tickers an entrance animation (the bars of a
+                      // chart) would stay at its start: with reduce motion
+                      // components show their end state at once.
+                      child: MediaQuery(
+                        data: MediaQuery.of(context).copyWith(
+                          disableAnimations: true,
+                        ),
+                        // A preview taller than the card is cut off, not
+                        // reported as an overflow.
+                        child: Center(
+                          child: UnconstrainedBox(
+                            constrainedAxis: Axis.horizontal,
+                            clipBehavior: Clip.hardEdge,
+                            child: Padding(
+                              padding: const EdgeInsets.all(24),
+                              child: isScrollable
+                                  ? SingleChildScrollView(child: child)
+                                  : child,
+                            ),
                           ),
                         ),
                       ),

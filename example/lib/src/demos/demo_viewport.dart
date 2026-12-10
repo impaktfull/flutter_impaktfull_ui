@@ -28,6 +28,10 @@ class DemoViewport extends StatelessWidget {
 /// [child] laid out at [size] and scaled down to the space it is given: a
 /// live thumbnail. It can not be tapped or focused, is hidden from screen
 /// readers and does not animate.
+///
+/// Without tickers an entrance animation (the bars of a chart) would stay at
+/// its start, so the thumbnail also asks to reduce motion: components then
+/// show their end state at once.
 class DemoThumbnail extends StatelessWidget {
   final Size size;
   final Widget child;
@@ -52,7 +56,10 @@ class DemoThumbnail extends StatelessWidget {
                 child: SizedBox.fromSize(
                   size: size,
                   child: MediaQuery(
-                    data: MediaQuery.of(context).copyWith(size: size),
+                    data: MediaQuery.of(context).copyWith(
+                      size: size,
+                      disableAnimations: true,
+                    ),
                     child: child,
                   ),
                 ),
