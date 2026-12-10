@@ -295,6 +295,11 @@ abstract final class ImpaktfullUiShadcnTheme {
       customTheme: customTheme,
     );
     final components = base.components;
+    final touchFeedbackColors = ImpaktfullUiTouchFeedbackColorTheme(
+      hover: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.04),
+      highlight: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.08),
+      splash: Colors.transparent,
+    );
     return base.copyWith(
       components: components.copyWith(
         button: components.button.copyWith(
@@ -368,6 +373,14 @@ abstract final class ImpaktfullUiShadcnTheme {
             destructiveHover: ImpaktfullUiButtonStateColorTheme(
               background: destructiveColor.withValues(alpha: 0.9),
             ),
+            // shadcn/ui has no `active:` color: a pressed button keeps its
+            // hover color.
+            primaryPressed: ImpaktfullUiButtonStateColorTheme(
+              background: primaryColor.withValues(alpha: 0.9),
+            ),
+            destructivePressed: ImpaktfullUiButtonStateColorTheme(
+              background: destructiveColor.withValues(alpha: 0.9),
+            ),
             secondaryHover: ImpaktfullUiButtonStateColorTheme(
               background: accentColor,
               text: textColor,
@@ -414,12 +427,14 @@ abstract final class ImpaktfullUiShadcnTheme {
           // `hover:bg-accent` is a solid surface, not an overlay, so the
           // overlay stays subtle and the components that own a hover color
           // use theirs.
-          colors: ImpaktfullUiTouchFeedbackColorTheme(
-            hover:
-                (isDark ? Colors.white : Colors.black).withValues(alpha: 0.04),
-            highlight:
-                (isDark ? Colors.white : Colors.black).withValues(alpha: 0.08),
-            splash: Colors.transparent,
+          colors: touchFeedbackColors,
+          // The same overlay on a solid primary: shadcn/ui only has
+          // `hover:bg-primary/90`, which the button theme draws.
+          solidColors: touchFeedbackColors,
+          // shadcn/ui does not scale a pressed element.
+          motion: components.touchFeedback.motion.copyWith(
+            scale: 1,
+            surfaceScale: 1,
           ),
         ),
         // `rounded-xl border py-6 shadow-sm`, with `px-6` on its content.

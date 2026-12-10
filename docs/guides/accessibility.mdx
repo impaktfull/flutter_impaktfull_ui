@@ -36,7 +36,7 @@ Every interactive component can be focused with tab, shows a focus ring while na
 
 ## Reduce motion
 
-When the user turns on "Remove animations" (Android), "Reduce motion" (iOS, macOS) or turns off "Show animations" (Windows), `MediaQuery.disableAnimations` is true and the components do not animate: skeletons do not shimmer, confetti is not shown, carousels do not autoplay, and accordions, the sidebar, dropdowns, popovers, menus, modals, bottom sheets, switches, the segmented control and progress indicators change without a transition. Use the same helper in your own widgets:
+When the user turns on "Remove animations" (Android), "Reduce motion" (iOS, macOS) or turns off "Show animations" (Windows), `MediaQuery.disableAnimations` is true and the components do not animate: skeletons do not shimmer, confetti is not shown, carousels do not autoplay, and accordions, the sidebar, dropdowns, popovers, menus, tooltips, modals, the command menu, bottom sheets, switches, the segmented control and progress indicators change without a transition. A pressed component does not scale down. Use the same helper in your own widgets:
 
 ```dart
 AnimatedContainer(

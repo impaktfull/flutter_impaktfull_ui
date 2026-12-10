@@ -379,7 +379,7 @@ void main() {
       // A tap on the second tooltip closes the first one: open both
       // without a pointer.
       for (final state
-          in tester.stateList<TooltipState>(find.byType(Tooltip))) {
+          in tester.stateList<RawTooltipState>(find.byType(RawTooltip))) {
         state.ensureTooltipVisible();
       }
       await tester.pump();

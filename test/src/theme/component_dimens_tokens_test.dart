@@ -35,6 +35,22 @@ Future<void> _pumpLoose(
       theme: theme,
     );
 
+/// Shows the tooltip of an `ImpaktfullUiTooltip` without a pointer.
+Future<void> _showTooltip(WidgetTester tester) async {
+  tester.state<RawTooltipState>(find.byType(RawTooltip)).ensureTooltipVisible();
+  await tester.pumpAndSettle();
+}
+
+/// The box around the text of the tooltip that is shown.
+Container _tooltipBox(WidgetTester tester) => tester.widget<Container>(
+      find
+          .ancestor(
+            of: find.text('A tooltip'),
+            matching: find.byType(Container),
+          )
+          .first,
+    );
+
 /// Puts [child] in a list, like an `ImpaktfullUiTable` puts its rows in one.
 ///
 /// A table row and a table row item fill the height they are given, so only
@@ -961,12 +977,12 @@ void main() {
           child: const Text('Child'),
         ),
       );
-      final tooltip = tester.widget<Tooltip>(find.byType(Tooltip));
+      await _showTooltip(tester);
       expect(
-        tooltip.padding,
+        _tooltipBox(tester).padding,
         const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       );
-      expect(tooltip.textStyle?.fontSize, 12);
+      expect(tester.widget<Text>(find.text('A tooltip')).style?.fontSize, 12);
     });
 
     testWidgets(
@@ -979,13 +995,17 @@ void main() {
           child: Text('Child'),
         ),
       );
-      final tooltip = tester.widget<Tooltip>(find.byType(Tooltip));
+      await _showTooltip(tester);
       final theme = ImpaktfullUiTheme.of(
-        tester.element(find.byType(Tooltip)),
+        tester.element(find.byType(ImpaktfullUiTooltip)),
       );
-      expect(tooltip.padding, isNull);
+      // The padding of a Flutter tooltip on a phone.
       expect(
-        tooltip.textStyle?.color,
+        _tooltipBox(tester).padding,
+        const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      );
+      expect(
+        tester.widget<Text>(find.text('A tooltip')).style?.color,
         theme.textStyles.onPrimary.text.small.color,
       );
     });

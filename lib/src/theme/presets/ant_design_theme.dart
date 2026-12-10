@@ -456,6 +456,19 @@ abstract final class ImpaktfullUiAntDesignTheme {
             highlight: fillSecondary,
             splash: Colors.transparent,
           ),
+          // The solid buttons have their own `colorPrimaryHover` and
+          // `colorPrimaryActive`; the other solid elements keep the overlay
+          // of every other element.
+          solidColors: ImpaktfullUiTouchFeedbackColorTheme(
+            hover: fillSecondary,
+            highlight: fillSecondary,
+            splash: Colors.transparent,
+          ),
+          // Ant Design does not scale a pressed element.
+          motion: components.touchFeedback.motion.copyWith(
+            scale: 1,
+            surfaceScale: 1,
+          ),
         ),
         // `borderRadiusLG` with `padding: 24` and `boxShadowTertiary`, over a
         // `colorBorderSecondary` border.

@@ -39,7 +39,7 @@ void main() {
 
   testWidgets('without a message there is no tooltip', (tester) async {
     await _pump(tester, message: null);
-    expect(find.byType(Tooltip), findsNothing);
+    expect(find.byType(RawTooltip), findsNothing);
     expect(find.text('Target'), findsOneWidget);
   });
 
@@ -48,10 +48,19 @@ void main() {
     final theme = ImpaktfullUiTooltipTheme.of(
       tester.element(find.byType(ImpaktfullUiTooltip)),
     );
-    final tooltip = tester.widget<Tooltip>(find.byType(Tooltip));
-    expect(tooltip.waitDuration, theme.durations.wait);
+    final tooltip = tester.widget<RawTooltip>(find.byType(RawTooltip));
+    expect(tooltip.hoverDelay, theme.durations.wait);
+    tester
+        .state<RawTooltipState>(find.byType(RawTooltip))
+        .ensureTooltipVisible();
+    await tester.pumpAndSettle();
+    final box = tester.widget<Container>(
+      find
+          .ancestor(of: find.text('Message'), matching: find.byType(Container))
+          .first,
+    );
     expect(
-      (tooltip.decoration as BoxDecoration?)?.color,
+      (box.decoration as BoxDecoration?)?.color,
       theme.colors.background,
     );
   });

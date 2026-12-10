@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:impaktfull_ui/src/components/overlay_transition/overlay_transition_style.dart';
 import 'package:impaktfull_ui/src/models/asset.dart';
 import 'package:impaktfull_ui/src/theme/theme.dart';
 import 'package:impaktfull_ui/src/util/extension/text_style_extension.dart';
@@ -10,12 +11,19 @@ class ImpaktfullUiModalTheme extends ImpaktfullUiComponentTheme {
   final ImpaktfullUiModalDurationsTheme durations;
   final ImpaktfullUiModalAssetsTheme assets;
 
+  /// How the modal enters and leaves: it fades in while it grows and moves
+  /// up a little. The durations are [durations], the barrier fades with it.
+  final ImpaktfullUiOverlayTransitionTheme transition;
+
   const ImpaktfullUiModalTheme({
     required this.colors,
     required this.textStyles,
     required this.dimens,
     this.durations = const ImpaktfullUiModalDurationsTheme(),
     required this.assets,
+    this.transition = const ImpaktfullUiOverlayTransitionTheme(
+      offset: Offset(0, 8),
+    ),
   });
 
   ImpaktfullUiModalTheme copyWith({
@@ -24,6 +32,7 @@ class ImpaktfullUiModalTheme extends ImpaktfullUiComponentTheme {
     ImpaktfullUiModalDimensTheme? dimens,
     ImpaktfullUiModalDurationsTheme? durations,
     ImpaktfullUiModalTextStyleTheme? textStyles,
+    ImpaktfullUiOverlayTransitionTheme? transition,
   }) =>
       ImpaktfullUiModalTheme(
         assets: assets ?? this.assets,
@@ -31,6 +40,7 @@ class ImpaktfullUiModalTheme extends ImpaktfullUiComponentTheme {
         dimens: dimens ?? this.dimens,
         durations: durations ?? this.durations,
         textStyles: textStyles ?? this.textStyles,
+        transition: transition ?? this.transition,
       );
 
   static ImpaktfullUiModalTheme of(BuildContext context) =>
@@ -66,6 +76,9 @@ class ImpaktfullUiModalTheme extends ImpaktfullUiComponentTheme {
         assets: ImpaktfullUiModalAssetsTheme(
           close: assets.icons.close,
         ),
+        transition: const ImpaktfullUiOverlayTransitionTheme(
+          offset: Offset(0, 8),
+        ),
       );
 
   @override
@@ -76,11 +89,12 @@ class ImpaktfullUiModalTheme extends ImpaktfullUiComponentTheme {
           textStyles == other.textStyles &&
           dimens == other.dimens &&
           durations == other.durations &&
-          assets == other.assets;
+          assets == other.assets &&
+          transition == other.transition;
 
   @override
   int get hashCode =>
-      Object.hash(colors, textStyles, dimens, durations, assets);
+      Object.hash(colors, textStyles, dimens, durations, assets, transition);
 }
 
 class ImpaktfullUiModalColorTheme {
@@ -127,28 +141,36 @@ class ImpaktfullUiModalColorTheme {
 }
 
 class ImpaktfullUiModalDurationsTheme {
-  /// How long the modal takes to appear and to disappear.
+  /// How long the modal takes to appear.
   final Duration transition;
 
+  /// How long the modal takes to disappear: shorter than [transition], so a
+  /// closed modal is out of the way quickly.
+  final Duration transitionReverse;
+
   const ImpaktfullUiModalDurationsTheme({
-    this.transition = const Duration(milliseconds: 150),
+    this.transition = const Duration(milliseconds: 200),
+    this.transitionReverse = const Duration(milliseconds: 120),
   });
 
   ImpaktfullUiModalDurationsTheme copyWith({
     Duration? transition,
+    Duration? transitionReverse,
   }) =>
       ImpaktfullUiModalDurationsTheme(
         transition: transition ?? this.transition,
+        transitionReverse: transitionReverse ?? this.transitionReverse,
       );
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is ImpaktfullUiModalDurationsTheme &&
-          transition == other.transition;
+          transition == other.transition &&
+          transitionReverse == other.transitionReverse;
 
   @override
-  int get hashCode => transition.hashCode;
+  int get hashCode => Object.hash(transition, transitionReverse);
 }
 
 class ImpaktfullUiModalTextStyleTheme {

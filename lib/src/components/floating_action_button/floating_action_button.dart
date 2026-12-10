@@ -88,56 +88,64 @@ class _ImpaktfullUiFloatingActionButtonState
     return ImpaktfullUiOverridableComponentBuilder(
       component: widget,
       overrideComponentTheme: widget.theme,
-      builder: (context, componentTheme) => ImpaktfullUiTouchFeedback(
-        onTap: widget.onTap,
-        tooltip: widget.title,
-        color: widget.onTap == null
-            ? componentTheme.colors.backgroundDisabled
-            : componentTheme.colors.background,
-        borderRadius: componentTheme.dimens.borderRadius,
-        child: Padding(
-          padding: componentTheme.dimens.padding,
-          child: ImpaktfullUiAutoLayout.horizontal(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ImpaktfullUiAssetWidget(
-                asset: widget.asset,
-                color: componentTheme.colors.icon,
-                size: componentTheme.dimens.iconSize,
-              ),
-              if (widget.title != null) ...[
-                AnimatedBuilder(
-                  animation: _animation,
-                  builder: (context, child) {
-                    return ClipRect(
-                      child: SizedBox(
-                        width: _animation.value *
-                            getSize(
-                              widget.title!,
-                              componentTheme.textStyles.label,
+      builder: (context, componentTheme) {
+        final touchFeedbackTheme = ImpaktfullUiTouchFeedbackTheme.of(context);
+        return ImpaktfullUiTouchFeedback(
+          onTap: widget.onTap,
+          tooltip: widget.title,
+          // A solid accent background: the overlay is a tint of its content.
+          theme: touchFeedbackTheme.copyWith(
+            colors: touchFeedbackTheme.solidColors,
+          ),
+          pressScale: touchFeedbackTheme.motion.scale,
+          color: widget.onTap == null
+              ? componentTheme.colors.backgroundDisabled
+              : componentTheme.colors.background,
+          borderRadius: componentTheme.dimens.borderRadius,
+          child: Padding(
+            padding: componentTheme.dimens.padding,
+            child: ImpaktfullUiAutoLayout.horizontal(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ImpaktfullUiAssetWidget(
+                  asset: widget.asset,
+                  color: componentTheme.colors.icon,
+                  size: componentTheme.dimens.iconSize,
+                ),
+                if (widget.title != null) ...[
+                  AnimatedBuilder(
+                    animation: _animation,
+                    builder: (context, child) {
+                      return ClipRect(
+                        child: SizedBox(
+                          width: _animation.value *
+                              getSize(
+                                widget.title!,
+                                componentTheme.textStyles.label,
+                              ),
+                          child: Padding(
+                            padding: const EdgeInsetsDirectional.only(
+                              start: 12,
+                              end: 8,
                             ),
-                        child: Padding(
-                          padding: const EdgeInsetsDirectional.only(
-                            start: 12,
-                            end: 8,
-                          ),
-                          child: Text(
-                            widget.title!,
-                            style: componentTheme.textStyles.label,
-                            overflow: TextOverflow.clip,
-                            softWrap: false,
+                            child: Text(
+                              widget.title!,
+                              style: componentTheme.textStyles.label,
+                              overflow: TextOverflow.clip,
+                              softWrap: false,
+                            ),
                           ),
                         ),
-                      ),
-                    );
-                  },
-                ),
+                      );
+                    },
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 

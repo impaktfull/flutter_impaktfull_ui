@@ -67,12 +67,15 @@ A card with a search field, a third of the height from the top, at most 800 wide
 | Group | Tokens |
 | ----- | ------ |
 | `dimens` | `windowBorderRadius`, `spacing`, `maxHeight` (of the results) |
+| `durations` | `transition` (200ms), how long the window takes to appear. It disappears at once |
+| `transition` | `scale` (where it grows from), `offset` (where it moves from), `curve` (entering), `reverseCurve` (leaving), an `ImpaktfullUiOverlayTransitionTheme` |
 
 See [Component tokens](/theming/component-tokens) to change it for the whole app.
 
 ## Accessibility
 
 - The window is announced as a new screen named "Command menu" (`commandMenu` of `ImpaktfullUiAccessibilityLocalizations`). The app behind it is hidden from screen readers, and their dismiss action closes it.
+- With "reduce motion", the window appears without a transition.
 - The search field takes the focus when the window opens. Tab and shift+tab stay in the window, the arrow keys move between the search field and the results, and escape closes it.
 
 ## Related

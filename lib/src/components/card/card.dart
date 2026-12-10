@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:impaktfull_ui/src/components/card/card_style.dart';
 import 'package:impaktfull_ui/src/components/container/container.dart';
+import 'package:impaktfull_ui/src/components/interaction_feedback/press_scale/press_scale.dart';
 import 'package:impaktfull_ui/src/components/interaction_feedback/touch_feedback/touch_feedback.dart';
 import 'package:impaktfull_ui/src/widget/override_components/overridable_component_builder.dart';
 
@@ -55,41 +56,51 @@ class _ImpaktfullUiCardState extends State<ImpaktfullUiCard> {
     return ImpaktfullUiOverridableComponentBuilder(
       component: widget,
       overrideComponentTheme: widget.theme,
-      builder: (context, componentTheme) => ImpaktfullUiContainer(
-        width: widget.width,
-        height: widget.height,
-        borderRadius: widget.borderRadius ?? componentTheme.dimens.borderRadius,
-        color: componentTheme.colors.background,
-        border: _getBorder(componentTheme),
-        shadow: widget.shadow ?? componentTheme.shadows.card,
-        child: ImpaktfullUiTouchFeedback(
-          canRequestFocus: onTapEnabled,
-          useFocusColor: onTapEnabled && widget.useFocusRing,
-          cursor: onTapEnabled && widget.cursor == MouseCursor.defer
-              ? SystemMouseCursors.click
-              : widget.cursor,
-          onTap: widget.onTap,
-          onFocus: widget.onFocus,
-          borderRadius:
-              widget.borderRadius ?? componentTheme.dimens.borderRadius,
-          child: ClipRRect(
+      builder: (context, componentTheme) {
+        final touchFeedbackTheme = ImpaktfullUiTouchFeedbackTheme.of(context);
+        // The whole card scales, with its border and its shadow.
+        return ImpaktfullUiPressScale(
+          scale: touchFeedbackTheme.motion.surfaceScale,
+          theme: touchFeedbackTheme.motion,
+          builder: (context, onPressedChanged) => ImpaktfullUiContainer(
+            width: widget.width,
+            height: widget.height,
             borderRadius:
                 widget.borderRadius ?? componentTheme.dimens.borderRadius,
-            child: Padding(
-              padding: widget.padding ?? componentTheme.dimens.padding,
-              child: Builder(builder: (context) {
-                if (widget.alignment == null) {
-                  return widget.child;
-                }
-                return Align(
-                  alignment: widget.alignment!,
-                  child: widget.child,
-                );
-              }),
+            color: componentTheme.colors.background,
+            border: _getBorder(componentTheme),
+            shadow: widget.shadow ?? componentTheme.shadows.card,
+            child: ImpaktfullUiTouchFeedback(
+              canRequestFocus: onTapEnabled,
+              useFocusColor: onTapEnabled && widget.useFocusRing,
+              cursor: onTapEnabled && widget.cursor == MouseCursor.defer
+                  ? SystemMouseCursors.click
+                  : widget.cursor,
+              onTap: widget.onTap,
+              onFocus: widget.onFocus,
+              onHighlightChanged: onPressedChanged,
+              borderRadius:
+                  widget.borderRadius ?? componentTheme.dimens.borderRadius,
+              child: ClipRRect(
+                borderRadius:
+                    widget.borderRadius ?? componentTheme.dimens.borderRadius,
+                child: Padding(
+                  padding: widget.padding ?? componentTheme.dimens.padding,
+                  child: Builder(builder: (context) {
+                    if (widget.alignment == null) {
+                      return widget.child;
+                    }
+                    return Align(
+                      alignment: widget.alignment!,
+                      child: widget.child,
+                    );
+                  }),
+                ),
+              ),
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 
