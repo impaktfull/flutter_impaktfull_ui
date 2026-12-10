@@ -82,7 +82,7 @@ The default theme draws a wash in the `text` colour: 3% while hovered and 5% mor
 
 ### Press feedback
 
-A widget with a `pressScale` scales down while it is pressed and back up when it is released; a quick tap first finishes scaling down, so every press is visible. The button, the icon button, the chip and the floating action button scale to `motion.scale` (0.97), the card and the list items to `motion.surfaceScale` (0.99). It scales down in `pressDuration` (90ms) and back up in `releaseDuration` (150ms) with `curve`, `cubic-bezier(.22, 1, .36, 1)` (`ImpaktfullUiTouchFeedbackMotionTheme.easeOutSoft`). `hoverDuration` (150ms) is how fast the hover overlay fades.
+A widget with a `pressScale` scales down while it is pressed and back up when it is released; a quick tap first finishes scaling down, so every press is visible. The button, the icon button, the chip and the floating action button scale to `motion.scale` (0.97), the card and the list items to `motion.surfaceScale`, 1 by default: a whole card does not scale, its overlay is the feedback. It scales down in `pressDuration` (90ms) and back up in `releaseDuration` (150ms) with `curve`, `cubic-bezier(.22, 1, .36, 1)` (`ImpaktfullUiTouchFeedbackMotionTheme.easeOutSoft`). `hoverDuration` (150ms) is how fast the hover overlay fades.
 
 A scale of 1 turns it off:
 

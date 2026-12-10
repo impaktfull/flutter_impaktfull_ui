@@ -104,8 +104,9 @@ class ImpaktfullUiTouchFeedbackTheme extends ImpaktfullUiComponentTheme {
 ///
 /// A pressed control (a button, an icon button, a chip, a floating action
 /// button) scales to [scale], a pressed surface (a card, a list item) to
-/// [surfaceScale]: the same scale would move the edges of a big surface too
-/// far. A scale of 1 turns the press feedback off. With "reduce motion" on
+/// [surfaceScale]. A surface does not scale by default (1): scaling a whole
+/// card moves its edges against its neighbours, its hover and pressed overlay
+/// is the feedback. A scale of 1 turns the press feedback off. With "reduce motion" on
 /// (`MediaQuery.disableAnimations`) nothing scales and the overlays change at
 /// once.
 class ImpaktfullUiTouchFeedbackMotionTheme {
@@ -117,7 +118,8 @@ class ImpaktfullUiTouchFeedbackMotionTheme {
   /// floating action button.
   final double scale;
 
-  /// The scale of a pressed surface: a card, a list item.
+  /// The scale of a pressed surface: a card, a list item. 1 (no scale) by
+  /// default.
   final double surfaceScale;
 
   /// How long a component takes to scale down when it is pressed. Press
@@ -137,7 +139,7 @@ class ImpaktfullUiTouchFeedbackMotionTheme {
 
   const ImpaktfullUiTouchFeedbackMotionTheme({
     this.scale = 0.97,
-    this.surfaceScale = 0.99,
+    this.surfaceScale = 1,
     this.pressDuration = const Duration(milliseconds: 90),
     this.releaseDuration = const Duration(milliseconds: 150),
     this.hoverDuration = const Duration(milliseconds: 150),

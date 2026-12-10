@@ -74,7 +74,7 @@ void main() {
       expect(teal[1], isNot(purple[1]));
     });
 
-    test('a grey accent still gets coloured series', () {
+    test('a grey accent gives greys', () {
       final palette = ImpaktfullUiChartPalette.categorical(
         ImpaktfullUiTheme.getDefault()
             .colors
@@ -82,8 +82,31 @@ void main() {
       );
       expect(palette.first, const Color(0xFF171717));
       for (final color in palette.skip(1)) {
-        final hsl = HSLColor.fromColor(color);
-        expect(hsl.saturation, greaterThan(0.3));
+        expect(HSLColor.fromColor(color).saturation, lessThan(0.05));
+      }
+    });
+
+    test('the other colours share the hue of the accent', () {
+      final colors = ImpaktfullUiTheme.getDefault().colors;
+      final accentHue = HSLColor.fromColor(colors.accent).hue;
+      for (final color
+          in ImpaktfullUiChartPalette.categorical(colors).skip(1)) {
+        expect(HSLColor.fromColor(color).hue, closeTo(accentHue, 12));
+      }
+    });
+
+    test('neighbouring colours are far apart in lightness', () {
+      for (final theme in [
+        ImpaktfullUiTheme.getDefault(),
+        ImpaktfullUiTheme.getDefaultDark(),
+      ]) {
+        final palette = ImpaktfullUiChartPalette.categorical(theme.colors);
+        for (var i = 1; i < palette.length; i++) {
+          final difference = (palette[i].computeLuminance() -
+                  palette[i - 1].computeLuminance())
+              .abs();
+          expect(difference, greaterThan(0.08));
+        }
       }
     });
 

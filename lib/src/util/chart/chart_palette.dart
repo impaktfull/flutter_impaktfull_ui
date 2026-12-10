@@ -6,41 +6,49 @@ import 'package:impaktfull_ui/src/theme/color_theme.dart';
 /// The default colours of the series of a chart, derived from the colours of
 /// a theme.
 ///
-/// The first colour is the accent of the theme. The others keep one lightness
-/// and one chroma (in OKLCH, so they look equally bright) and turn the hue of
-/// the accent by fixed steps. The order of the steps keeps every two
-/// neighbouring colours apart, also for colour blind readers (protanopia and
-/// deuteranopia). The colours are lighter on a dark canvas than on a light one,
-/// so they keep their contrast in both.
+/// One hero colour: the first series is the accent of the theme, the others
+/// are tints and shades of the same hue (in OKLCH). Neighbouring colours are
+/// far apart in lightness, so they stay apart without relying on hue, also
+/// for colour blind readers. The steps are lighter on a dark canvas than on
+/// a light one, so they keep their contrast in both.
 ///
-/// An accent without a hue (black, white or grey) keeps its place as the first
-/// colour; the other colours then start from a calm blue.
+/// An accent without a hue (black, white or grey) gives greys.
 class ImpaktfullUiChartPalette {
   const ImpaktfullUiChartPalette._();
-
-  /// The steps (in degrees) the hue of the accent turns for the next colours.
-  static const _hueSteps = <double>[120, 320, 160, 40, 200];
-
-  /// The hue the colours start from when the accent has none.
-  static const _neutralHue = 255.0;
 
   /// Below this chroma an accent reads as grey.
   static const _neutralChroma = 0.04;
 
-  static const _lightnessOnLight = 0.58;
-  static const _lightnessOnDark = 0.68;
-  static const _chroma = 0.14;
+  /// The lightness and chroma of the colours after the accent, on a light
+  /// canvas.
+  static const _stepsOnLight = <(double, double)>[
+    (0.80, 0.10),
+    (0.40, 0.12),
+    (0.90, 0.05),
+    (0.30, 0.08),
+    (0.68, 0.14),
+  ];
 
-  /// The categorical palette of [colors]: the accent, then 5 other colours.
+  /// The lightness and chroma of the colours after the accent, on a dark
+  /// canvas.
+  static const _stepsOnDark = <(double, double)>[
+    (0.84, 0.09),
+    (0.46, 0.13),
+    (0.93, 0.04),
+    (0.36, 0.09),
+    (0.72, 0.13),
+  ];
+
+  /// The categorical palette of [colors]: the accent, then 5 tints and
+  /// shades of it.
   static List<Color> categorical(ImpaktfullUiColorTheme colors) {
     final isDark = colors.canvas.computeLuminance() < 0.5;
     final accent = _Oklch.fromColor(colors.accent);
-    final hue = accent.chroma < _neutralChroma ? _neutralHue : accent.hue;
-    final lightness = isDark ? _lightnessOnDark : _lightnessOnLight;
+    final isNeutral = accent.chroma < _neutralChroma;
     return [
       colors.accent,
-      for (final step in _hueSteps)
-        _Oklch(lightness, _chroma, (hue + step) % 360).toColor(),
+      for (final (lightness, chroma) in isDark ? _stepsOnDark : _stepsOnLight)
+        _Oklch(lightness, isNeutral ? 0 : chroma, accent.hue).toColor(),
     ];
   }
 }

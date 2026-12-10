@@ -154,7 +154,7 @@ void main() {
       expect(_pressScale(tester, find.text('Save')), 1);
     });
 
-    testWidgets('a pressed card scales less than a button', (tester) async {
+    testWidgets('a pressed card does not scale by default', (tester) async {
       await pumpAccessibilityApp(
         tester,
         Center(
@@ -169,8 +169,8 @@ void main() {
       await tester.pumpAndSettle();
       final motion =
           ImpaktfullUiTheme.getDefault().components.touchFeedback.motion;
-      expect(_pressScale(tester, find.text('Card')), motion.surfaceScale);
-      expect(motion.surfaceScale, greaterThan(motion.scale));
+      expect(motion.surfaceScale, 1);
+      expect(_pressScale(tester, find.text('Card')), 1);
       await gesture.up();
       await tester.pumpAndSettle();
     });
