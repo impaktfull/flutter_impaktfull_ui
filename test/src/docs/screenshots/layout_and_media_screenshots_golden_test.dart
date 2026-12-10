@@ -796,15 +796,15 @@ void main() {
 void _noop() {}
 
 const _supportingImages = [
-  ('Components', 'example/assets/images/supporting/components.png'),
-  ('Building blocks', 'example/assets/images/supporting/building_blocks.png'),
-  ('Examples', 'example/assets/images/supporting/examples.png'),
-  ('Styles', 'example/assets/images/supporting/styles.png'),
+  ('Components', 'test/assets/images/sample/components.png'),
+  ('Building blocks', 'test/assets/images/sample/building_blocks.png'),
+  ('Examples', 'test/assets/images/sample/examples.png'),
+  ('Styles', 'test/assets/images/sample/styles.png'),
 ];
 
 /// The images served to [NetworkImage], by the last segment of their url.
 const _networkImages = {
-  'components.png': 'example/assets/images/supporting/components.png',
+  'components.png': 'test/assets/images/sample/components.png',
   'profile_picture.png': '.github/assets/profile_picture.png',
 };
 

@@ -113,3 +113,33 @@ for entry in button: input-field: date-picker: notification: metric: \
     +append -resize 960x -strip +dither -colors 256 "PNG8:$OUT/tour/$name.png"
 done
 echo "Wrote $OUT/tour/"
+
+# The demos of the example app (example/lib/src/demos): every demo rendered
+# on its own at 1440 by 900 by example/tool/readme_screenshots.dart (it loads
+# the photos of the demos from the network), light on the top left and dark
+# on the bottom right, as a rounded tile.
+DEMOS="$TMP/demos"
+(cd example && flutter test tool/readme_screenshots.dart \
+  --dart-define=SHOT_DIR="$DEMOS" >/dev/null)
+mkdir -p "$OUT/demos"
+DW=1440
+DH=900
+DR=24
+for slug in brewline fernbank tandem harbor; do
+  magick "$DEMOS/$slug.png" \
+    \( "$DEMOS/${slug}_dark.png" \
+    \( -size "${DW}x${DH}" xc:black -fill white \
+    -draw "polygon $((DW * 62 / 100)),0 ${DW},0 ${DW},${DH} $((DW * 38 / 100)),${DH}" \) \
+    -alpha off -compose CopyOpacity -composite \) \
+    -compose Over -composite \
+    \( +clone -alpha extract -fill black -colorize 100 -fill white \
+    -draw "roundrectangle 0,0 $((DW - 1)),$((DH - 1)) $DR,$DR" \) \
+    -alpha off -compose CopyOpacity -composite \
+    \( +clone -alpha transparent -fill none -stroke "#DEDEE2" -strokewidth 2 \
+    -draw "roundrectangle 1,1 $((DW - 2)),$((DH - 2)) $DR,$DR" \) \
+    -compose Over -composite "$TMP/demo_$slug.png"
+  magick -size "$((DW + P * 2))x$((DH + P * 2))" "xc:#ECECEF" \
+    "$TMP/demo_$slug.png" -geometry "+${P}+${P}" -composite \
+    -resize 1200x -strip +dither -colors 256 "PNG8:$OUT/demos/$slug.png"
+done
+echo "Wrote $OUT/demos/"

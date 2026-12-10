@@ -29,6 +29,16 @@
 - 🔁 **Safe upgrades.** Public API is never removed in one step: a rename ships as a deprecation, and `dart fix --apply` migrates your code.
 - 🤖 **Docs for people and agents.** A docs page with a screenshot for every component, and an [agent skill](https://docs.page/impaktfull/flutter_impaktfull_ui/guides/coding-agents) that teaches coding agents to build with impaktfull_ui.
 
+## Built with impaktfull_ui
+
+Four made-up products, built with nothing but impaktfull_ui components. Every one is responsive and comes in light and dark. Open them in the live demo:
+
+| [![Brewline: subscription commerce, built with impaktfull_ui](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/readme/demos/brewline.png)](https://example.impaktfull-ui.opensource.impaktfull.com/#/demos/brewline)<br>**[Brewline](https://example.impaktfull-ui.opensource.impaktfull.com/#/demos/brewline)** · Subscription commerce<br>The back office of a coffee subscription: revenue, orders, settings and the sign-up of a new roaster. | [![Fernbank: banking, built with impaktfull_ui](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/readme/demos/fernbank.png)](https://example.impaktfull-ui.opensource.impaktfull.com/#/demos/fernbank)<br>**[Fernbank](https://example.impaktfull-ui.opensource.impaktfull.com/#/demos/fernbank)** · Banking<br>A personal bank: balances, cards, spending by category and every transaction, searchable and filterable. |
+|:-:|:-:|
+| [![Tandem: project management, built with impaktfull_ui](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/readme/demos/tandem.png)](https://example.impaktfull-ui.opensource.impaktfull.com/#/demos/tandem)<br>**[Tandem](https://example.impaktfull-ui.opensource.impaktfull.com/#/demos/tandem)** · Project management<br>A team workspace: projects, a task board, filters, context menus and a command menu for everything. | [![Harbor & Pine: travel booking, built with impaktfull_ui](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/readme/demos/harbor.png)](https://example.impaktfull-ui.opensource.impaktfull.com/#/demos/harbor)<br>**[Harbor & Pine](https://example.impaktfull-ui.opensource.impaktfull.com/#/demos/harbor)** · Travel booking<br>Book a cabin by the water: dates, guests, reviews and a chat with your host. |
+
+The [live demo](https://example.impaktfull-ui.opensource.impaktfull.com) also has a searchable catalog of every component, with a playground and its code, and a theme builder that gives you the code of your own theme. Its source is in [`example/`](https://github.com/impaktfull/flutter_impaktfull_ui/tree/main/example).
+
 ## Quick start
 
 ```bash
