@@ -1,5 +1,3 @@
-import 'package:flutter/foundation.dart';
-import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:impaktfull_ui_example/src/catalog/catalog.dart';
 import 'package:impaktfull_ui_example/src/catalog/catalog_detail_screen.dart';
@@ -45,19 +43,14 @@ void main() {
   });
 
   for (final entry in Catalog.entries) {
+    // A test has no network: every network image fails to load. A component
+    // shows its error state for that, an error reported for an image fails
+    // the test.
     testWidgets('/catalog/${entry.slug}', (tester) async {
-      // A test has no network: the images of the gallery fail to load, which
-      // is not what this test is about.
-      final onError = FlutterError.onError;
-      FlutterError.onError = (details) {
-        if (details.exception is NetworkImageLoadException) return;
-        onError?.call(details);
-      };
       await pumpApp(tester, route: '/catalog/${entry.slug}');
       expect(find.byType(CatalogDetailScreen), findsOneWidget);
       expect(find.text(entry.title), findsOneWidget);
       await disposeApp(tester);
-      FlutterError.onError = onError;
     });
   }
 }
