@@ -1,3 +1,21 @@
+// Docs screenshots: Interaction and building blocks.
+//
+// Every `docsScreenshot('<name>', ...)` below renders one component (or
+// building block) in the default theme, light and dark side by side, to
+// `docs/assets/screenshots/<name>.png`. The comment above each scene says
+// where that image is used:
+// - Docs: the page of the documentation (docs.page) that shows it.
+// - README: the README image that `tool/readme/build_readme_images.sh` cuts
+//   from it (the hero image, the component tour or the building blocks).
+// - Classic theme: `test/src/theme/classic_theme_golden_test.dart` renders
+//   the same scene with `getClassic()` and compares it with the screenshot of
+//   0.80.1, so change a scene of 0.80.1 only together with its golden there.
+//
+// Regenerate the images with `flutter test --update-goldens
+// test/src/docs/screenshots/` on macOS (after `flutter pub upgrade`), look at
+// them, and run `tool/readme/build_readme_images.sh` when a README image
+// comes from a scene you changed.
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -14,6 +32,11 @@ const _phoneSize = Size(390, 760);
 void main() {
   setUp(() => setupComponentTest());
 
+  // --------------------------------------------------------------------------
+  // touch-feedback
+  // Docs: docs/components/touch-feedback.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'touch-feedback',
     size: const Size(340, 210),
@@ -32,6 +55,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // hover-feedback
+  // Docs: docs/components/hover-feedback.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'hover-feedback',
     size: const Size(340, 120),
@@ -48,6 +76,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // focus-feedback
+  // Docs: docs/components/focus-feedback.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'focus-feedback',
     size: const Size(340, 120),
@@ -61,6 +94,12 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // login
+  // Docs: docs/building-blocks/login.mdx
+  // README: the hero image, the building blocks image
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'login',
     size: _phoneSize,
@@ -79,6 +118,12 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // register
+  // Docs: docs/building-blocks/register.mdx
+  // README: the building blocks image
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'register',
     size: _phoneSize,
@@ -97,6 +142,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // forget-password
+  // Docs: docs/building-blocks/forget-password.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'forget-password',
     size: _phoneSize,
@@ -113,6 +163,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // verify-register-code
+  // Docs: docs/building-blocks/verify-register-code.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'verify-register-code',
     size: _phoneSize,
@@ -129,6 +184,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // not-found
+  // Docs: docs/building-blocks/not-found.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'not-found',
     size: _phoneSize,
@@ -153,6 +213,12 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // licenses
+  // Docs: docs/building-blocks/licenses.mdx
+  // README: the building blocks image
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   group('licenses', () {
     setUp(() {
       LicenseRegistry.reset();

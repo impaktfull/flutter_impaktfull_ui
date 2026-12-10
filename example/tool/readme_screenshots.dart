@@ -19,6 +19,11 @@ import '../test/util/test_app.dart';
 /// Renders every demo of the example app on its own, light and dark, to
 /// `<SHOT_DIR>/<slug>.png` and `<SHOT_DIR>/<slug>_dark.png`, for the README.
 ///
+/// Used in: README.md, "Built with impaktfull_ui". The script composes each
+/// pair into `docs/assets/readme/demos/<slug>.png`, light on the top left and
+/// dark on the bottom right, and the README links it to the demo in the live
+/// demo (`/#/demos/<slug>`).
+///
 /// A tool, not a test: `tool/readme/build_readme_images.sh` runs it with
 /// `flutter test tool/readme_screenshots.dart --dart-define=SHOT_DIR=<dir>`.
 /// It loads the photos of the demos from the network.

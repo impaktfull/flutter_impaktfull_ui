@@ -1,3 +1,21 @@
+// Docs screenshots: App and navigation.
+//
+// Every `docsScreenshot('<name>', ...)` below renders one component (or
+// building block) in the default theme, light and dark side by side, to
+// `docs/assets/screenshots/<name>.png`. The comment above each scene says
+// where that image is used:
+// - Docs: the page of the documentation (docs.page) that shows it.
+// - README: the README image that `tool/readme/build_readme_images.sh` cuts
+//   from it (the hero image, the component tour or the building blocks).
+// - Classic theme: `test/src/theme/classic_theme_golden_test.dart` renders
+//   the same scene with `getClassic()` and compares it with the screenshot of
+//   0.80.1, so change a scene of 0.80.1 only together with its golden there.
+//
+// Regenerate the images with `flutter test --update-goldens
+// test/src/docs/screenshots/` on macOS (after `flutter pub upgrade`), look at
+// them, and run `tool/readme/build_readme_images.sh` when a README image
+// comes from a scene you changed.
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:impaktfull_ui/impaktfull_ui.dart';
 import 'package:material_ui/material_ui.dart';
@@ -97,6 +115,11 @@ Widget _messageList() => ImpaktfullUiSeparatedColumn(
 void main() {
   setUp(() => setupComponentTest());
 
+  // --------------------------------------------------------------------------
+  // app
+  // Docs: docs/components/app.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'app',
     size: _phone,
@@ -117,6 +140,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // screen
+  // Docs: docs/components/screen.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'screen',
     size: _phone,
@@ -176,6 +204,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // adaptive-screen
+  // Docs: docs/components/adaptive-screen.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'adaptive-screen',
     size: _phone,
@@ -223,6 +256,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // unified-screen-layout
+  // Docs: docs/components/unified-screen-layout.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'unified-screen-layout',
     size: _phone,
@@ -274,6 +312,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // master-detail
+  // Docs: docs/components/master-detail.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'master-detail',
     size: _phone,
@@ -315,6 +358,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // introduction
+  // Docs: docs/components/introduction.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'introduction',
     size: _phone,
@@ -346,6 +394,11 @@ void main() {
   );
 
   final snackyControllers = <SnackyController>[];
+  // --------------------------------------------------------------------------
+  // snacky-configurator
+  // Docs: docs/components/snacky-configurator.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'snacky-configurator',
     size: const Size(390, 130),
@@ -384,6 +437,11 @@ void main() {
     },
   );
 
+  // --------------------------------------------------------------------------
+  // theme
+  // Docs: docs/components/theme.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'theme',
     size: const Size(380, 260),
@@ -436,6 +494,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // nav-bar
+  // Docs: docs/components/nav-bar.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'nav-bar',
     size: const Size(390, 156),
@@ -462,6 +525,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // adaptive-nav-bar
+  // Docs: docs/components/adaptive-nav-bar.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'adaptive-nav-bar',
     size: const Size(390, 120),
@@ -497,6 +565,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // bottom-navigation
+  // Docs: docs/components/bottom-navigation.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'bottom-navigation',
     size: const Size(390, 96),
@@ -506,6 +579,12 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // sidebar-navigation
+  // Docs: docs/components/sidebar-navigation.mdx
+  // README: the component tour
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'sidebar-navigation',
     size: const Size(280, 480),
@@ -561,6 +640,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // tab-bar
+  // Docs: docs/components/tab-bar.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'tab-bar',
     size: const Size(390, 100),
@@ -589,6 +673,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // horizontal-tab
+  // Docs: docs/components/horizontal-tab.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'horizontal-tab',
     size: const Size(390, 100),
@@ -608,6 +697,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // pagination
+  // Docs: docs/components/pagination.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'pagination',
     size: const Size(390, 100),
@@ -619,6 +713,10 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // breadcrumbs
+  // Docs: docs/components/breadcrumbs.mdx
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'breadcrumbs',
     size: const Size(390, 130),
@@ -650,6 +748,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // stepper
+  // Docs: docs/components/stepper.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'stepper',
     size: const Size(420, 150),
@@ -681,6 +784,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // bottom-actions
+  // Docs: docs/components/bottom-actions.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'bottom-actions',
     size: const Size(390, 136),
@@ -704,6 +812,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // command-menu
+  // Docs: docs/components/command-menu.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'command-menu',
     size: const Size(520, 460),

@@ -1,3 +1,21 @@
+// Docs screenshots: Layout and media.
+//
+// Every `docsScreenshot('<name>', ...)` below renders one component (or
+// building block) in the default theme, light and dark side by side, to
+// `docs/assets/screenshots/<name>.png`. The comment above each scene says
+// where that image is used:
+// - Docs: the page of the documentation (docs.page) that shows it.
+// - README: the README image that `tool/readme/build_readme_images.sh` cuts
+//   from it (the hero image, the component tour or the building blocks).
+// - Classic theme: `test/src/theme/classic_theme_golden_test.dart` renders
+//   the same scene with `getClassic()` and compares it with the screenshot of
+//   0.80.1, so change a scene of 0.80.1 only together with its golden there.
+//
+// Regenerate the images with `flutter test --update-goldens
+// test/src/docs/screenshots/` on macOS (after `flutter pub upgrade`), look at
+// them, and run `tool/readme/build_readme_images.sh` when a README image
+// comes from a scene you changed.
+
 @TestOn('vm')
 library;
 
@@ -22,6 +40,11 @@ import '../../components/_data_display_golden_helpers.dart';
 void main() {
   setUp(() => setupComponentTest());
 
+  // --------------------------------------------------------------------------
+  // auto-layout
+  // Docs: docs/components/auto-layout.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'auto-layout',
     size: const Size(420, 200),
@@ -54,6 +77,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // container
+  // Docs: docs/components/container.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'container',
     size: const Size(400, 150),
@@ -93,6 +121,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // card
+  // Docs: docs/components/card.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'card',
     size: const Size(400, 170),
@@ -127,6 +160,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // divider
+  // Docs: docs/components/divider.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'divider',
     size: const Size(360, 190),
@@ -173,6 +211,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // separated-column
+  // Docs: docs/components/separated-column.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'separated-column',
     size: const Size(380, 270),
@@ -201,6 +244,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // wrap
+  // Docs: docs/components/wrap.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'wrap',
     size: const Size(360, 130),
@@ -229,6 +277,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // grid-view
+  // Docs: docs/components/grid-view.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'grid-view',
     size: const Size(400, 240),
@@ -275,6 +328,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // list-view
+  // Docs: docs/components/list-view.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'list-view',
     size: const Size(380, 350),
@@ -302,6 +360,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // fluid-padding
+  // Docs: docs/components/fluid-padding.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'fluid-padding',
     size: const Size(420, 320),
@@ -345,6 +408,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // clamped-fractionally-sized-box
+  // Docs: docs/components/clamped-fractionally-sized-box.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'clamped-fractionally-sized-box',
     size: const Size(400, 240),
@@ -366,6 +434,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // responsive-layout
+  // Docs: docs/components/responsive-layout.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'responsive-layout',
     size: const Size(440, 310),
@@ -445,6 +518,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // responsive-row
+  // Docs: docs/components/responsive-row.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'responsive-row',
     size: const Size(400, 370),
@@ -490,6 +568,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // section-title
+  // Docs: docs/components/section-title.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'section-title',
     size: const Size(400, 200),
@@ -529,6 +612,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // cms-header
+  // Docs: docs/components/cms-header.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'cms-header',
     size: const Size(680, 150),
@@ -566,6 +654,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // asset-widget
+  // Docs: docs/components/asset-widget.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'asset-widget',
     size: const Size(400, 130),
@@ -623,6 +716,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // network-image
+  // Docs: docs/components/network-image.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'network-image',
     size: const Size(400, 200),
@@ -655,6 +753,11 @@ void main() {
     },
   );
 
+  // --------------------------------------------------------------------------
+  // gallery
+  // Docs: docs/components/gallery.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'gallery',
     size: const Size(440, 250),
@@ -680,6 +783,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // carousel
+  // Docs: docs/components/carousel.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'carousel',
     size: const Size(400, 240),
@@ -699,6 +807,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // image-crop
+  // Docs: docs/components/image-crop.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'image-crop',
     size: const Size(320, 340),
@@ -713,6 +826,11 @@ void main() {
     },
   );
 
+  // --------------------------------------------------------------------------
+  // confetti
+  // Docs: docs/components/confetti.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'confetti',
     size: const Size(400, 220),

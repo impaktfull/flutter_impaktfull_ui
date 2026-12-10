@@ -1,7 +1,14 @@
-// The first code example of every page in docs/components, generated from
-// the docs. Shown for a component that has no playground.
+// The code examples of the catalog of the example app.
+//
+// Each entry is the first ```dart example of the docs page of its component,
+// `docs/components/<key>.mdx`, copied as it is. The catalog shows it on the
+// page of a component that has no playground (`/catalog/<slug>`), next to the
+// variants and a link to the docs. Change the example on the docs page and
+// here together: example/test/catalog/catalog_snippets_docs_test.dart fails
+// when they differ.
 
 const catalogSnippets = <String, String>{
+  // docs/components/accordion.mdx
   'accordion': r'''
 ImpaktfullUiAccordion(
   title: 'How do I reset my password?',
@@ -12,6 +19,7 @@ ImpaktfullUiAccordion(
     child: Text('Tap "Forgot password" on the login screen.'),
   ),
 )''',
+  // docs/components/action-menu.mdx
   'action-menu': r'''
 ImpaktfullUiActionMenu(
   items: [
@@ -25,6 +33,7 @@ ImpaktfullUiActionMenu(
     ),
   ],
 )''',
+  // docs/components/adaptive-nav-bar.mdx
   'adaptive-nav-bar': r'''
 ImpaktfullUiAdaptiveNavBar(
   title: 'Projects',
@@ -45,6 +54,7 @@ ImpaktfullUiAdaptiveNavBar(
     ),
   ],
 )''',
+  // docs/components/adaptive-page-route.mdx
   'adaptive-page-route': r'''
 Navigator.of(context).push(
   ImpaktfullUiAdaptivePageRoute.create<void>(
@@ -52,11 +62,13 @@ Navigator.of(context).push(
     settings: const RouteSettings(name: '/settings'),
   ),
 );''',
+  // docs/components/adaptive-safe-area.mdx
   'adaptive-safe-area': r'''
 ImpaktfullUiAdaptiveSafeArea(
   bottom: false,
   child: const MyHeader(),
 )''',
+  // docs/components/adaptive-screen.mdx
   'adaptive-screen': r'''
 ImpaktfullUiAdaptiveScreen(
   title: 'Projects',
@@ -72,6 +84,7 @@ ImpaktfullUiAdaptiveScreen(
   builder: (context) => const ProjectList(),
   largeBuilder: (context) => const ProjectGrid(),
 )''',
+  // docs/components/app.mdx
   'app': r'''
 void main() => runApp(const MyApp());
 
@@ -88,6 +101,7 @@ class MyApp extends StatelessWidget {
     );
   }
 }''',
+  // docs/components/asset-widget.mdx
   'asset-widget': r'''
 ImpaktfullUiAssetWidget(
   asset: theme.assets.icons.warning,
@@ -95,6 +109,7 @@ ImpaktfullUiAssetWidget(
   size: 24,
   semanticLabel: 'Warning',
 )''',
+  // docs/components/auto-complete.mdx
   'auto-complete': r'''
 ImpaktfullUiAutoComplete<Country>(
   placeholder: 'Search a country',
@@ -112,6 +127,7 @@ ImpaktfullUiAutoComplete<Country>(
     controller.close(clear: true);
   },
 )''',
+  // docs/components/auto-layout.mdx
   'auto-layout': r'''
 ImpaktfullUiAutoLayout.vertical(
   spacing: 8,
@@ -120,17 +136,20 @@ ImpaktfullUiAutoLayout.vertical(
     ImpaktfullUiInputField(label: 'Password', value: _password, onChanged: _onPasswordChanged),
   ],
 )''',
+  // docs/components/avatar.mdx
   'avatar': r'''
 ImpaktfullUiAvatar(
   url: user.pictureUrl,
   semanticLabel: user.name,
   onTap: _onProfileTapped,
 )''',
+  // docs/components/badge.mdx
   'badge': r'''
 const ImpaktfullUiBadge(
   type: ImpaktfullUiBadgeType.success,
   title: 'Active',
 )''',
+  // docs/components/bar-chart.mdx
   'bar-chart': r'''
 ImpaktfullUiBarChart(
   semanticLabel: 'Visitors per month on desktop and mobile',
@@ -146,6 +165,7 @@ ImpaktfullUiBarChart(
     ),
   ],
 )''',
+  // docs/components/bottom-actions.mdx
   'bottom-actions': r'''
 ImpaktfullUiScreen(
   title: 'Checkout',
@@ -167,6 +187,7 @@ ImpaktfullUiScreen(
   ),
   child: const CheckoutContent(),
 )''',
+  // docs/components/bottom-navigation.mdx
   'bottom-navigation': r'''
 ImpaktfullUiScreen(
   bottomChild: ImpaktfullUiBottomNavigation(
@@ -188,6 +209,7 @@ ImpaktfullUiScreen(
   ),
   child: _pages[_index],
 )''',
+  // docs/components/bottom-sheet.mdx
   'bottom-sheet': r'''
 ImpaktfullUiBottomSheet.showSimple(
   context: context,
@@ -195,6 +217,7 @@ ImpaktfullUiBottomSheet.showSimple(
   subtitle: 'Choose how you want to share',
   child: const ShareOptions(),
 );''',
+  // docs/components/breadcrumbs.mdx
   'breadcrumbs': r'''
 ImpaktfullUiBreadcrumbs(
   items: [
@@ -207,12 +230,14 @@ ImpaktfullUiBreadcrumbs(
     const ImpaktfullUiBreadcrumbItem(title: 'Profile'),
   ],
 )''',
+  // docs/components/button.mdx
   'button': r'''
 ImpaktfullUiButton(
   type: ImpaktfullUiButtonType.primary,
   title: 'Save',
   onTap: _onSaveTapped,
 )''',
+  // docs/components/button-group.mdx
   'button-group': r'''
 ImpaktfullUiButtonGroup(
   children: [
@@ -233,6 +258,7 @@ ImpaktfullUiButtonGroup(
     ),
   ],
 )''',
+  // docs/components/calendar.mdx
   'calendar': r'''
 ImpaktfullUiCalendar(
   type: ImpaktfullUiCalendarType.week,
@@ -246,6 +272,7 @@ ImpaktfullUiCalendar(
   ],
   onEventTapped: _onEventTapped,
 )''',
+  // docs/components/card.mdx
   'card': r'''
 ImpaktfullUiCard(
   child: ImpaktfullUiAutoLayout.vertical(
@@ -256,6 +283,7 @@ ImpaktfullUiCard(
     ],
   ),
 )''',
+  // docs/components/carousel.mdx
   'carousel': r'''
 SizedBox(
   height: 240,
@@ -268,6 +296,7 @@ SizedBox(
     ],
   ),
 )''',
+  // docs/components/chat.mdx
   'chat': r'''
 ImpaktfullUiChat(
   senderConfig: const ImpaktfullUiChatSenderConfig.oneToOne(
@@ -288,12 +317,14 @@ ImpaktfullUiChat(
     ),
   ],
 )''',
+  // docs/components/checkbox.mdx
   'checkbox': r'''
 ImpaktfullUiCheckbox(
   value: _acceptedTerms,
   onChanged: (value) => setState(() => _acceptedTerms = value),
   semanticLabel: 'Accept the terms',
 )''',
+  // docs/components/checkbox-list-item.mdx
   'checkbox-list-item': r'''
 ImpaktfullUiCheckboxListItem(
   title: 'Email notifications',
@@ -302,6 +333,7 @@ ImpaktfullUiCheckboxListItem(
   value: _emailNotifications,
   onChanged: (value) => setState(() => _emailNotifications = value),
 )''',
+  // docs/components/chip.mdx
   'chip': r'''
 ImpaktfullUiWrap(
   spacing: 8,
@@ -315,6 +347,7 @@ ImpaktfullUiWrap(
       ),
   ],
 )''',
+  // docs/components/clamped-fractionally-sized-box.mdx
   'clamped-fractionally-sized-box': r'''
 ImpaktfullUiClampedFractionallySizedBox(
   widthFactor: 0.5,
@@ -322,6 +355,7 @@ ImpaktfullUiClampedFractionallySizedBox(
   maxWidth: 600,
   child: _LoginForm(),
 )''',
+  // docs/components/cms-header.mdx
   'cms-header': r'''
 ImpaktfullUiCmsHeader(
   title: 'Products',
@@ -336,6 +370,7 @@ ImpaktfullUiCmsHeader(
     ),
   ],
 )''',
+  // docs/components/color-input-field.mdx
   'color-input-field': r'''
 ImpaktfullUiColorInputField(
   label: 'Primary color',
@@ -343,12 +378,14 @@ ImpaktfullUiColorInputField(
   colorPickerType: ImpaktfullUiColorPickerType.simple,
   onChanged: (color) => setState(() => _color = color),
 )''',
+  // docs/components/color-picker.mdx
   'color-picker': r'''
 ImpaktfullUiColorPicker(
   selectedColor: _color,
   showActiveColor: true,
   onChanged: (color) => setState(() => _color = color),
 )''',
+  // docs/components/command-menu.mdx
   'command-menu': r'''
 ImpaktfullUiApp(
   title: 'My App',
@@ -367,6 +404,7 @@ ImpaktfullUiApp(
     child: app,
   ),
 )''',
+  // docs/components/confetti.mdx
   'confetti': r'''
 Stack(
   children: [
@@ -380,6 +418,7 @@ Stack(
     ),
   ],
 )''',
+  // docs/components/container.mdx
   'container': r'''
 ImpaktfullUiContainer(
   color: theme.colors.card,
@@ -388,6 +427,7 @@ ImpaktfullUiContainer(
   padding: const EdgeInsets.all(16),
   child: const Text('Content'),
 )''',
+  // docs/components/context-menu.mdx
   'context-menu': r'''
 ImpaktfullUiContextMenu(
   items: [
@@ -409,6 +449,7 @@ ImpaktfullUiContextMenu(
   ],
   child: const FileTile(),
 )''',
+  // docs/components/date-input-field.mdx
   'date-input-field': r'''
 ImpaktfullUiDateInputField(
   label: 'Date of birth',
@@ -418,26 +459,31 @@ ImpaktfullUiDateInputField(
   lastDate: DateTime.now(),
   onChanged: (value) => setState(() => _dateOfBirth = value),
 )''',
+  // docs/components/date-picker.mdx
   'date-picker': r'''
 ImpaktfullUiDatePicker(
   selectedDate: _date,
   onDateChanged: (value) => setState(() => _date = value),
 )''',
+  // docs/components/date-time-picker.mdx
   'date-time-picker': r'''
 ImpaktfullUiDateTimePicker(
   value: _startsAt,
   onChanged: (value) => setState(() => _startsAt = value),
 )''',
+  // docs/components/desktop-page-route.mdx
   'desktop-page-route': r'''
 Navigator.of(context).push(
   ImpaktfullUiDesktopPageRoute<void>(
     builder: (context) => const SettingsScreen(),
   ),
 );''',
+  // docs/components/divider.mdx
   'divider': r'''
 ImpaktfullUiDivider(
   margin: const EdgeInsets.symmetric(vertical: 8),
 )''',
+  // docs/components/dropdown.mdx
   'dropdown': r'''
 ImpaktfullUiDropdown<String>.builder(
   buttonTitle: 'Sort by',
@@ -454,6 +500,7 @@ ImpaktfullUiDropdown<String>.builder(
     },
   ),
 )''',
+  // docs/components/file-picker.mdx
   'file-picker': r'''
 ImpaktfullUiFilePicker(
   title: 'Click to upload',
@@ -470,6 +517,7 @@ ImpaktfullUiFilePicker(
   onDeleteTapped: _onDeleteFileTapped,
   onRetryTapped: _uploadFailed ? _onRetryTapped : null,
 )''',
+  // docs/components/floating-action-button.mdx
   'floating-action-button': r'''
 ImpaktfullUiFloatingActionButton(
   asset: theme.assets.icons.add,
@@ -477,18 +525,21 @@ ImpaktfullUiFloatingActionButton(
   expanded: !_isScrolled,
   onTap: _onNewMessageTapped,
 )''',
+  // docs/components/fluid-padding.mdx
   'fluid-padding': r'''
 ImpaktfullUiFluidPadding(
   topPadding: 16,
   bottomPadding: 16,
   child: _Content(),
 )''',
+  // docs/components/focus-feedback.mdx
   'focus-feedback': r'''
 ImpaktfullUiFocusFeedback(
   hasFocus: _focusNode.hasFocus,
   borderRadius: BorderRadius.circular(8),
   child: _MyFocusableField(focusNode: _focusNode),
 )''',
+  // docs/components/gallery.mdx
   'gallery': r'''
 ImpaktfullUiGallery(
   noDataLabel: 'No photos yet',
@@ -501,6 +552,7 @@ ImpaktfullUiGallery(
       ),
   ],
 )''',
+  // docs/components/grid-view.mdx
   'grid-view': r'''
 ImpaktfullUiGridView<Photo>.builder(
   items: photos,
@@ -514,6 +566,7 @@ ImpaktfullUiGridView<Photo>.builder(
   ),
   onRefresh: _onRefresh,
 )''',
+  // docs/components/horizontal-tab.mdx
   'horizontal-tab': r'''
 ImpaktfullUiHorizontalTabs<InboxFilter>(
   value: _filter,
@@ -536,6 +589,7 @@ ImpaktfullUiHorizontalTabs<InboxFilter>(
     ),
   ],
 )''',
+  // docs/components/hover-feedback.mdx
   'hover-feedback': r'''
 final theme = ImpaktfullUiTheme.of(context);
 ImpaktfullUiHoverFeedback(
@@ -545,12 +599,14 @@ ImpaktfullUiHoverFeedback(
     child: const Text('Hover me'),
   ),
 )''',
+  // docs/components/icon-button.mdx
   'icon-button': r'''
 ImpaktfullUiIconButton(
   asset: theme.assets.icons.add,
   tooltip: 'Add',
   onTap: _onAddTapped,
 )''',
+  // docs/components/image-crop.mdx
   'image-crop': r'''
 ImpaktfullUiImageCrop(
   size: 300,
@@ -558,6 +614,7 @@ ImpaktfullUiImageCrop(
   cropOverlay: const ImpaktfullUiImageCropCircleOverlay(),
   onCropped: (pngBytes) => _repository.uploadAvatar(pngBytes),
 )''',
+  // docs/components/input-field.mdx
   'input-field': r'''
 ImpaktfullUiInputField(
   label: 'Email',
@@ -567,6 +624,7 @@ ImpaktfullUiInputField(
   autofill: const [AutofillHints.email],
   onChanged: (value) => setState(() => _email = value),
 )''',
+  // docs/components/introduction.mdx
   'introduction': r'''
 ImpaktfullUiScreen(
   child: ImpaktfullUiIntroduction(
@@ -585,8 +643,10 @@ ImpaktfullUiScreen(
     onDone: _onIntroductionFinished,
   ),
 )''',
+  // docs/components/kbd.mdx
   'kbd': r'''
 const ImpaktfullUiKbd(keys: ['Ctrl', 'K'])''',
+  // docs/components/line-chart.mdx
   'line-chart': r'''
 ImpaktfullUiLineChart<DateTime, double>(
   height: 120,
@@ -608,6 +668,7 @@ ImpaktfullUiLineChart<DateTime, double>(
     ),
   ],
 )''',
+  // docs/components/list-item.mdx
   'list-item': r'''
 ImpaktfullUiListItem(
   title: 'Settings',
@@ -615,6 +676,7 @@ ImpaktfullUiListItem(
   leading: theme.assets.icons.settings,
   onTap: _onSettingsTapped,
 )''',
+  // docs/components/list-view.mdx
   'list-view': r'''
 ImpaktfullUiListView<User>.builder(
   items: users,
@@ -630,6 +692,7 @@ ImpaktfullUiListView<User>.builder(
   ),
   onRefresh: _onRefresh,
 )''',
+  // docs/components/loading-error-data.mdx
   'loading-error-data': r'''
 ImpaktfullUiLoadingErrorData<Project>(
   isLoading: _isLoading,
@@ -647,17 +710,20 @@ ImpaktfullUiLoadingErrorData<Project>(
   noDataMessage: 'Create a project to get started',
   builder: (context) => ProjectList(projects: _projects),
 )''',
+  // docs/components/loading-indicator.mdx
   'loading-indicator': r'''
 const Center(
   child: ImpaktfullUiLoadingIndicator(
     semanticLabel: 'Loading messages',
   ),
 )''',
+  // docs/components/markdown.mdx
   'markdown': r'''
 ImpaktfullUiMarkdown(
   data: '# Release notes\n\nA **new** look for the [settings](https://example.com/settings).',
   onLinkTapped: (url) => launchUrl(Uri.parse(url)),
 )''',
+  // docs/components/master-detail.mdx
   'master-detail': r'''
 ImpaktfullUiMasterDetail(
   title: 'Users',
@@ -682,6 +748,7 @@ ImpaktfullUiMasterDetail(
     );
   },
 )''',
+  // docs/components/metric.mdx
   'metric': r'''
 ImpaktfullUiMetric(
   title: 'Users',
@@ -692,6 +759,7 @@ ImpaktfullUiMetric(
   leadingAsset: theme.assets.icons.user,
   onMoreTapped: _onMoreTapped,
 )''',
+  // docs/components/modal.mdx
   'modal': r'''
 final deleted = await ImpaktfullUiModal.show<bool>(
   context: context,
@@ -705,12 +773,14 @@ final deleted = await ImpaktfullUiModal.show<bool>(
     onPrimaryActionTapped: () => Navigator.of(context).pop(true),
   ),
 );''',
+  // docs/components/morse-code-touch-feedback.mdx
   'morse-code-touch-feedback': r'''
 ImpaktfullUiMorseCodeTouchFeedback(
   text: 'sos',
   onTap: _onOpenDebugScreen,
   child: const Text('impaktfull'),
 )''',
+  // docs/components/nav-bar.mdx
   'nav-bar': r'''
 ImpaktfullUiNavBar(
   title: 'Projects',
@@ -724,6 +794,7 @@ ImpaktfullUiNavBar(
     ),
   ],
 )''',
+  // docs/components/network-image.mdx
   'network-image': r'''
 ImpaktfullUiNetworkImage(
   url: product.imageUrl,
@@ -732,6 +803,7 @@ ImpaktfullUiNetworkImage(
   fit: BoxFit.cover,
   semanticLabel: product.name,
 )''',
+  // docs/components/notification.mdx
   'notification': r'''
 ImpaktfullUiNotification.show(
   title: 'Profile saved',
@@ -739,6 +811,7 @@ ImpaktfullUiNotification.show(
   type: ImpaktfullUiNotificationType.success,
   context: context,
 )''',
+  // docs/components/notification-badge.mdx
   'notification-badge': r'''
 ImpaktfullUiNotificationBadge(
   show: unreadCount > 0,
@@ -748,6 +821,7 @@ ImpaktfullUiNotificationBadge(
     asset: theme.assets.icons.list,
   ),
 )''',
+  // docs/components/number-input.mdx
   'number-input': r'''
 ImpaktfullUiNumberInput<int>(
   label: 'Quantity',
@@ -756,6 +830,7 @@ ImpaktfullUiNumberInput<int>(
   max: 99,
   onChanged: (value) => setState(() => _quantity = value),
 )''',
+  // docs/components/option-selector.mdx
   'option-selector': r'''
 final country = await ImpaktfullUiOptionSelector.show<Country>(
   context: context,
@@ -765,6 +840,7 @@ final country = await ImpaktfullUiOptionSelector.show<Country>(
   titleBuilder: (country) => country.name,
 );
 if (country != null) setState(() => _country = country);''',
+  // docs/components/pagination.mdx
   'pagination': r'''
 ImpaktfullUiPagination(
   page: _page,
@@ -772,6 +848,7 @@ ImpaktfullUiPagination(
   amountOfItems: 200,
   onPageChanged: (page) => setState(() => _page = page),
 )''',
+  // docs/components/password-strength-indicator.mdx
   'password-strength-indicator': r'''
 ImpaktfullUiPasswordStrengthIndicator(
   strengthIndicatorIndex: _strength, // null, or 0 (weak) to 3 (strong)
@@ -786,6 +863,7 @@ ImpaktfullUiPasswordStrengthIndicator(
     ),
   ],
 )''',
+  // docs/components/pie-chart.mdx
   'pie-chart': r'''
 ImpaktfullUiPieChart.donut(
   semanticLabel: 'Storage: 64 GB of 128 GB used',
@@ -799,6 +877,7 @@ ImpaktfullUiPieChart.donut(
     ImpaktfullUiPieChartSegment(title: 'Other', value: 9.6),
   ],
 )''',
+  // docs/components/pin-code.mdx
   'pin-code': r'''
 SizedBox(
   height: 400,
@@ -809,6 +888,7 @@ SizedBox(
     onSubmitted: (code) => _unlock(code),
   ),
 )''',
+  // docs/components/placeholder.mdx
   'placeholder': r'''
 ImpaktfullUiPlaceholder(
   title: 'No projects yet',
@@ -822,6 +902,7 @@ ImpaktfullUiPlaceholder(
     ),
   ],
 )''',
+  // docs/components/popover.mdx
   'popover': r'''
 ImpaktfullUiPopover(
   semanticLabel: 'Help',
@@ -830,12 +911,14 @@ ImpaktfullUiPopover(
     asset: ImpaktfullUiAsset.icon(PhosphorIcons.info),
   ),
 )''',
+  // docs/components/progress-indicator.mdx
   'progress-indicator': r'''
 ImpaktfullUiProgressIndicator(
   value: 0.4,
   showText: true,
   semanticLabel: 'Upload',
 )''',
+  // docs/components/radio-button.mdx
   'radio-button': r'''
 Row(
   children: [
@@ -848,6 +931,7 @@ Row(
       ),
   ],
 )''',
+  // docs/components/radio-button-list-item.mdx
   'radio-button-list-item': r'''
 Column(
   children: [
@@ -860,6 +944,7 @@ Column(
       ),
   ],
 )''',
+  // docs/components/range-slider.mdx
   'range-slider': r'''
 ImpaktfullUiRangeSlider(
   value: _price,
@@ -870,12 +955,14 @@ ImpaktfullUiRangeSlider(
   semanticFormatterCallback: (value) => '${value.round()} euro',
   onChanged: (value) => setState(() => _price = value),
 )''',
+  // docs/components/rating.mdx
   'rating': r'''
 ImpaktfullUiRating(
   value: _rating,
   semanticLabel: 'Your rating',
   onChanged: (value) => setState(() => _rating = value),
 )''',
+  // docs/components/refresh-indicator.mdx
   'refresh-indicator': r'''
 ImpaktfullUiRefreshIndicator(
   onRefresh: () async => _repository.loadMessages(),
@@ -884,11 +971,13 @@ ImpaktfullUiRefreshIndicator(
     itemBuilder: (context, index) => MessageItem(message: _messages[index]),
   ),
 )''',
+  // docs/components/responsive-layout.mdx
   'responsive-layout': r'''
 ImpaktfullUiResponsiveLayout(
   small: (context) => const _PhoneLayout(),
   large: (context) => const _DesktopLayout(),
 )''',
+  // docs/components/responsive-row.mdx
   'responsive-row': r'''
 ImpaktfullUiResponsiveRow(
   maxColumns: 1,
@@ -898,6 +987,7 @@ ImpaktfullUiResponsiveRow(
   verticalSpacing: 16,
   children: metrics.map((metric) => _MetricCard(metric: metric)).toList(),
 )''',
+  // docs/components/screen.mdx
   'screen': r'''
 ImpaktfullUiScreen(
   title: 'Profile',
@@ -925,6 +1015,7 @@ ImpaktfullUiScreen(
   ),
   child: const ProfileContent(),
 )''',
+  // docs/components/section-title.mdx
   'section-title': r'''
 ImpaktfullUiSectionTitle(
   title: 'Team members',
@@ -937,6 +1028,7 @@ ImpaktfullUiSectionTitle(
     ),
   ],
 )''',
+  // docs/components/segmented-control.mdx
   'segmented-control': r'''
 ImpaktfullUiSegmentedControl<Period>(
   value: _period,
@@ -944,12 +1036,14 @@ ImpaktfullUiSegmentedControl<Period>(
   titleBuilder: (context, period) => period.title,
   onChanged: (period) => setState(() => _period = period),
 )''',
+  // docs/components/selectable-list-item.mdx
   'selectable-list-item': r'''
 ImpaktfullUiSelectableListItem(
   title: 'English',
   isSelected: _language == 'en',
   onChanged: (isSelected) => setState(() => _language = 'en'),
 )''',
+  // docs/components/separated-column.mdx
   'separated-column': r'''
 ImpaktfullUiSeparatedColumn(
   title: 'Account',
@@ -959,6 +1053,7 @@ ImpaktfullUiSeparatedColumn(
     ImpaktfullUiSimpleListItem(title: 'Log out', onTap: _onLogOutTapped),
   ],
 )''',
+  // docs/components/sidebar-navigation.mdx
   'sidebar-navigation': r'''
 ImpaktfullUiSidebarNavigation(
   asset: theme.assets.images.logo,
@@ -988,6 +1083,7 @@ ImpaktfullUiSidebarNavigation(
     ),
   ],
 )''',
+  // docs/components/skeleton.mdx
   'skeleton': r'''
 const ImpaktfullUiAutoLayout.horizontal(
   spacing: 12,
@@ -1001,6 +1097,7 @@ const ImpaktfullUiAutoLayout.horizontal(
     ),
   ],
 )''',
+  // docs/components/slider.mdx
   'slider': r'''
 ImpaktfullUiSlider(
   value: _volume,
@@ -1010,6 +1107,7 @@ ImpaktfullUiSlider(
   semanticLabel: 'Volume',
   onChanged: (value) => setState(() => _volume = value),
 )''',
+  // docs/components/snacky-configurator.mdx
   'snacky-configurator': r'''
 SnackyController.instance.showMessage(
   (context) => const Snacky(
@@ -1019,21 +1117,25 @@ SnackyController.instance.showMessage(
     canBeClosed: true,
   ),
 );''',
+  // docs/components/status-bar.mdx
   'status-bar': r'''
 ImpaktfullUiStatusBar.light(
   child: PhotoViewer(photo: photo),
 )''',
+  // docs/components/stepper.mdx
   'stepper': r'''
 ImpaktfullUiStepper.simple(
   currentStep: 1,
   amountOfSteps: 4,
 )''',
+  // docs/components/switch.mdx
   'switch': r'''
 ImpaktfullUiSwitch(
   value: _notifications,
   onChanged: (value) => setState(() => _notifications = value),
   semanticLabel: 'Notifications',
 )''',
+  // docs/components/switch-list-item.mdx
   'switch-list-item': r'''
 ImpaktfullUiSwitchListItem(
   title: 'Dark mode',
@@ -1042,6 +1144,7 @@ ImpaktfullUiSwitchListItem(
   value: _darkMode,
   onChanged: (value) => setState(() => _darkMode = value),
 )''',
+  // docs/components/tab-bar.mdx
   'tab-bar': r'''
 class _InboxScreenState extends State<InboxScreen>
     with SingleTickerProviderStateMixin {
@@ -1071,6 +1174,7 @@ class _InboxScreenState extends State<InboxScreen>
     );
   }
 }''',
+  // docs/components/table.mdx
   'table': r'''
 ImpaktfullUiTable(
   columnConfig: const [
@@ -1112,6 +1216,7 @@ ImpaktfullUiTable(
       ),
   ],
 )''',
+  // docs/components/tag-input-field.mdx
   'tag-input-field': r'''
 ImpaktfullUiTagInputField(
   label: 'Topics',
@@ -1121,15 +1226,18 @@ ImpaktfullUiTagInputField(
   suggestions: const ['flutter', 'dart', 'firebase'],
   onChanged: (value) => setState(() => _topics = value),
 )''',
+  // docs/components/theme.mdx
   'theme': r'''
 final theme = ImpaktfullUiTheme.of(context);
 return Text('Hello', style: theme.textStyles.onCanvas.text.medium);''',
+  // docs/components/time-picker.mdx
   'time-picker': r'''
 ImpaktfullUiTimePicker(
   label: 'Start time',
   value: _startTime,
   onChanged: (value) => setState(() => _startTime = value),
 )''',
+  // docs/components/tooltip.mdx
   'tooltip': r'''
 ImpaktfullUiTooltip(
   message: 'Synced 2 minutes ago',
@@ -1137,6 +1245,7 @@ ImpaktfullUiTooltip(
     asset: theme.assets.icons.checkCircle,
   ),
 )''',
+  // docs/components/touch-feedback.mdx
   'touch-feedback': r'''
 ImpaktfullUiTouchFeedback(
   borderRadius: BorderRadius.circular(8),
@@ -1147,18 +1256,21 @@ ImpaktfullUiTouchFeedback(
     child: Text('Profile'),
   ),
 )''',
+  // docs/components/touch-feedback-sequence.mdx
   'touch-feedback-sequence': r'''
 ImpaktfullUiTouchFeedbackSequence(
   requiredTaps: 7,
   onTap: _onOpenDebugScreen,
   child: Text('Version $version'),
 )''',
+  // docs/components/unified-screen-layout.mdx
   'unified-screen-layout': r'''
 ImpaktfullUiUnifiedScreenLayout(
   topBuilder: (context) => const Center(child: Logo()),
   centerChild: const LoginForm(),
   bottomBuilder: (context) => const TermsAndConditions(),
 )''',
+  // docs/components/virtual-keyboard.mdx
   'virtual-keyboard': r'''
 final controller = ImpaktfullUiVirtualKeyboardTextEditController(
   config: ImpaktfullUiVirtualQwertyKeyboardConfig(),
@@ -1169,12 +1281,14 @@ ImpaktfullUiVirtualKeyboard(
   onChanged: (text) => setState(() => _name = text),
   onSubmitted: _onSubmitted,
 )''',
+  // docs/components/wrap.mdx
   'wrap': r'''
 ImpaktfullUiWrap(
   spacing: 8,
   runSpacing: 8,
   children: tags.map((tag) => ImpaktfullUiBadge(type: ImpaktfullUiBadgeType.secondary, title: tag)).toList(),
 )''',
+  // docs/components/wysiwyg.mdx
   'wysiwyg': r'''
 ImpaktfullUiWysiwyg(
   value: _description,

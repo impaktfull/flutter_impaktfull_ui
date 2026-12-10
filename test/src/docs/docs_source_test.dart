@@ -175,6 +175,55 @@ void main() {
         reason: 'remove the docsScreenshot of a page that no longer exists');
   });
 
+  test('every docs screenshot scene says where its image is used', () {
+    // The README images are cut from the screenshots named in this script.
+    final readmeScript =
+        File('tool/readme/build_readme_images.sh').readAsStringSync();
+    final scene = RegExp(
+      r"((?:  +// .*\n)*)  +docsScreenshot\(\n +'([a-z0-9-]+)'",
+    );
+    final group = RegExp(
+      r"((?:  +// .*\n)*)  +group\('([a-z0-9-]+)', \(\) \{",
+    );
+    final files = Directory('test/src/docs/screenshots')
+        .listSync()
+        .whereType<File>()
+        .where((file) => file.path.endsWith('_golden_test.dart'));
+    final problems = <String>[];
+    var scenes = 0;
+    for (final file in files) {
+      final source = file.readAsStringSync();
+      final comments = {
+        for (final match in group.allMatches(source))
+          match.group(2)!: match.group(1)!,
+        for (final match in scene.allMatches(source))
+          if (match.group(1)!.isNotEmpty) match.group(2)!: match.group(1)!,
+      };
+      for (final match in scene.allMatches(source)) {
+        scenes++;
+        final name = match.group(2)!;
+        final comment = comments[name] ?? '';
+        final docs = RegExp(r'// Docs: (\S+)').firstMatch(comment)?.group(1);
+        if (docs == null) {
+          problems.add('$name: no "// Docs: <page>" comment');
+        } else if (!File(docs).existsSync() ||
+            !File(docs)
+                .readAsStringSync()
+                .contains('docs/assets/screenshots/$name.png')) {
+          problems.add('$name: $docs does not show its screenshot');
+        }
+        final inReadme = RegExp('[\\s"(]$name:').hasMatch(readmeScript);
+        if (inReadme != comment.contains('// README:')) {
+          problems.add(inReadme
+              ? '$name: a README image is made from it, add "// README: ..."'
+              : '$name: no README image is made from it, remove "// README:"');
+        }
+      }
+    }
+    expect(scenes, greaterThan(100));
+    expect(problems, isEmpty);
+  });
+
   for (final page in pages) {
     group(page.path, () {
       final content = page.readAsStringSync();

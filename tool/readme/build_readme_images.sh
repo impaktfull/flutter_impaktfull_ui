@@ -3,6 +3,22 @@
 # the docs (docs/assets/screenshots/, light on the left half, dark on the
 # right half). Run it from the root of the repository after the screenshots
 # changed. Needs ImageMagick 7 (`magick`).
+#
+# Where each image is used in README.md (absolute raw.githubusercontent.com
+# URLs on `main`, so they also show on pub.dev):
+#
+# | Image                                   | README section                  | Made from                                  |
+# |-----------------------------------------|---------------------------------|--------------------------------------------|
+# | docs/assets/readme/hero.png             | under the title, links to the   | 9 docs screenshots (see `hero_mosaic`)     |
+# |                                         | live demo                       |                                            |
+# | docs/assets/readme/demos/<slug>.png     | "Built with impaktfull_ui"      | the demos of the example app, rendered by  |
+# |                                         |                                 | example/tool/readme_screenshots.dart       |
+# | docs/assets/readme/tour/<name>.png      | "Components" (the table)        | 8 docs screenshots (see the tour below)    |
+# | docs/assets/readme/building-blocks.png  | "Building blocks"               | login, register and licenses               |
+#
+# The scene of a docs screenshot that one of these images is cut from says so
+# in a "README:" comment in test/src/docs/screenshots/. Keep the two in step
+# when you change the lists below.
 set -euo pipefail
 
 SRC=docs/assets/screenshots
@@ -43,6 +59,9 @@ tile() {
     -compose Over -composite "$TMP/${name}_${side}.png"
 }
 
+# ---------------------------------------------------------------------------
+# hero.png: README, under the title (links to the live demo)
+# ---------------------------------------------------------------------------
 # hero <l|d> <background>: three staggered columns of tiles.
 CW=$((P * 2 + W * 3 + G * 2))
 CH=1240
@@ -83,6 +102,9 @@ magick "$TMP/hero_l.png" \
   -resize 1600x -strip +dither -colors 256 "PNG8:$OUT/hero.png"
 echo "Wrote $OUT/hero.png"
 
+# ---------------------------------------------------------------------------
+# building-blocks.png: README, "Building blocks"
+# ---------------------------------------------------------------------------
 # The building blocks: tall tiles side by side.
 blocks=("login:l:780x1160+0+300" "register:d:780x1160+0+276" "licenses:l:780x1160+0+0")
 args=()
@@ -98,6 +120,10 @@ magick -size "${CW}x$((h + P * 2))" "xc:#ECECEF" "${args[@]}" \
   -resize 1600x -strip +dither -colors 256 "PNG8:$OUT/building-blocks.png"
 echo "Wrote $OUT/building-blocks.png"
 
+# ---------------------------------------------------------------------------
+# tour/<name>.png: README, "Components" (a table of thumbnails, each linked to
+# the docs page of its component)
+# ---------------------------------------------------------------------------
 # The tour: a thumbnail per highlighted component, its light and its dark
 # tile in cells of the same size, so the table of the README has even rows.
 mkdir -p "$OUT/tour"
@@ -114,6 +140,10 @@ for entry in button: input-field: date-picker: notification: metric: \
 done
 echo "Wrote $OUT/tour/"
 
+# ---------------------------------------------------------------------------
+# demos/<slug>.png: README, "Built with impaktfull_ui" (each linked to the demo
+# in the live demo, /#/demos/<slug>)
+# ---------------------------------------------------------------------------
 # The demos of the example app (example/lib/src/demos): every demo rendered
 # on its own at 1440 by 900 by example/tool/readme_screenshots.dart (it loads
 # the photos of the demos from the network), light on the top left and dark

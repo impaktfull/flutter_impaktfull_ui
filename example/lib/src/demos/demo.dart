@@ -8,6 +8,15 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 /// A made-up product built with nothing but the components of impaktfull_ui.
 ///
+/// Where the demos are used outside the app:
+/// - README.md, "Built with impaktfull_ui": a screenshot of every demo
+///   (`docs/assets/readme/demos/<slug>.png`, rendered by
+///   `example/tool/readme_screenshots.dart` through
+///   `tool/readme/build_readme_images.sh`), linked to `/#/demos/<slug>` of
+///   the live demo. The [slug] is part of those links: do not rename it, and
+///   run the script again when a demo changes how it looks.
+/// - The landing page of the app shows a live thumbnail of each.
+///
 /// Every demo fills the space it is given and is responsive on the size of
 /// that space: `DemoViewport` hands it a `MediaQuery` of its own size, so
 /// `ImpaktfullUiResponsiveLayout` (and `MediaQuery.sizeOf`) inside a demo
