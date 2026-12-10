@@ -620,6 +620,37 @@ void main() {
   );
 
   docsScreenshot(
+    'breadcrumbs',
+    size: const Size(390, 130),
+    builder: () => ImpaktfullUiAutoLayout.vertical(
+      spacing: 16,
+      children: [
+        ImpaktfullUiBreadcrumbs(
+          items: [
+            ImpaktfullUiBreadcrumbItem(
+              title: 'Home',
+              leading: const ImpaktfullUiAsset.icon(PhosphorIconsRegular.house),
+              onTap: _noop,
+            ),
+            const ImpaktfullUiBreadcrumbItem(title: 'Settings', onTap: _noop),
+            const ImpaktfullUiBreadcrumbItem(title: 'Profile'),
+          ],
+        ),
+        const ImpaktfullUiBreadcrumbs(
+          maxItems: 3,
+          items: [
+            ImpaktfullUiBreadcrumbItem(title: 'Home', onTap: _noop),
+            ImpaktfullUiBreadcrumbItem(title: 'Projects', onTap: _noop),
+            ImpaktfullUiBreadcrumbItem(title: 'Website', onTap: _noop),
+            ImpaktfullUiBreadcrumbItem(title: 'Pages', onTap: _noop),
+            ImpaktfullUiBreadcrumbItem(title: 'About'),
+          ],
+        ),
+      ],
+    ),
+  );
+
+  docsScreenshot(
     'stepper',
     size: const Size(420, 150),
     builder: () => ImpaktfullUiAutoLayout.vertical(

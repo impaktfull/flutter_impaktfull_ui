@@ -330,6 +330,57 @@ void main() {
   );
 
   docsScreenshot(
+    'range-slider',
+    size: const Size(360, 150),
+    builder: () => const ImpaktfullUiAutoLayout.vertical(
+      children: [
+        ImpaktfullUiRangeSlider(
+          value: RangeValues(20, 80),
+          min: 0,
+          max: 100,
+          onChanged: _noopValue,
+        ),
+        ImpaktfullUiRangeSlider(
+          value: RangeValues(40, 60),
+          min: 0,
+          max: 100,
+          divisions: 10,
+          onChanged: _noopValue,
+        ),
+      ],
+    ),
+  );
+
+  docsScreenshot(
+    'rating',
+    size: const Size(320, 110),
+    builder: () => const ImpaktfullUiAutoLayout.vertical(
+      spacing: 12,
+      children: [
+        ImpaktfullUiRating(value: 4, onChanged: _noopValue),
+        ImpaktfullUiRating(
+          value: 3.5,
+          allowHalf: true,
+          size: ImpaktfullUiRatingSize.small,
+          onChanged: null,
+        ),
+      ],
+    ),
+  );
+
+  docsScreenshot(
+    'tag-input-field',
+    size: const Size(360, 200),
+    builder: () => ImpaktfullUiTagInputField(
+      label: 'Topics',
+      placeholder: 'Add a topic',
+      hint: 'Press enter or a comma to add a topic',
+      value: const ['flutter', 'dart', 'accessibility'],
+      onChanged: _noopValue,
+    ),
+  );
+
+  docsScreenshot(
     'dropdown',
     size: const Size(300, 250),
     alignment: Alignment.topLeft,

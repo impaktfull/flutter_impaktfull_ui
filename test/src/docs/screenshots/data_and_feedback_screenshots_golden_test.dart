@@ -371,6 +371,35 @@ void main() {
   );
 
   docsScreenshot(
+    'kbd',
+    size: const Size(320, 140),
+    builder: () => ImpaktfullUiAutoLayout.vertical(
+      spacing: 12,
+      children: [
+        ImpaktfullUiAutoLayout.horizontal(
+          spacing: 8,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Builder(
+              builder: (context) => Text(
+                'Search',
+                style: ImpaktfullUiTheme.of(context)
+                    .textStyles
+                    .onCanvas
+                    .text
+                    .small,
+              ),
+            ),
+            const ImpaktfullUiKbd(keys: ['Ctrl', 'K']),
+          ],
+        ),
+        const ImpaktfullUiKbd(keys: ['Shift', 'Enter']),
+        const ImpaktfullUiKbd(keys: ['Esc']),
+      ],
+    ),
+  );
+
+  docsScreenshot(
     'tooltip',
     size: const Size(320, 120),
     alignment: Alignment.topCenter,

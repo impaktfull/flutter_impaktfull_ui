@@ -296,6 +296,10 @@
           "href": "/components/pagination"
         },
         {
+          "title": "Breadcrumbs",
+          "href": "/components/breadcrumbs"
+        },
+        {
           "title": "Stepper",
           "href": "/components/stepper"
         },
@@ -315,6 +319,10 @@
         {
           "title": "Button",
           "href": "/components/button"
+        },
+        {
+          "title": "Button Group",
+          "href": "/components/button-group"
         },
         {
           "title": "Icon Button",
@@ -344,6 +352,10 @@
         {
           "title": "Auto Complete",
           "href": "/components/auto-complete"
+        },
+        {
+          "title": "Tag Input Field",
+          "href": "/components/tag-input-field"
         },
         {
           "title": "Number Input",
@@ -388,6 +400,14 @@
         {
           "title": "Slider",
           "href": "/components/slider"
+        },
+        {
+          "title": "Range Slider",
+          "href": "/components/range-slider"
+        },
+        {
+          "title": "Rating",
+          "href": "/components/rating"
         },
         {
           "title": "Dropdown",
@@ -481,6 +501,10 @@
         {
           "title": "Markdown",
           "href": "/components/markdown"
+        },
+        {
+          "title": "Kbd",
+          "href": "/components/kbd"
         },
         {
           "title": "Tooltip",

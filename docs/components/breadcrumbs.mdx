@@ -1,0 +1,91 @@
+---
+title: Breadcrumbs
+description: ImpaktfullUiBreadcrumbs, the path to the current page, with a link to every page above it.
+---
+
+`ImpaktfullUiBreadcrumbs` shows where the user is: `Home › Settings › Profile`. Every item but the last one is a link to a page above the current one. The last item is the current page: it is never a link.
+
+![ImpaktfullUiBreadcrumbs in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/breadcrumbs.png)
+
+## Usage
+
+```dart
+ImpaktfullUiBreadcrumbs(
+  items: [
+    ImpaktfullUiBreadcrumbItem(
+      title: 'Home',
+      leading: const ImpaktfullUiAsset.icon(PhosphorIconsRegular.house),
+      onTap: _onHomeTapped,
+    ),
+    ImpaktfullUiBreadcrumbItem(title: 'Settings', onTap: _onSettingsTapped),
+    const ImpaktfullUiBreadcrumbItem(title: 'Profile'),
+  ],
+)
+```
+
+A long path collapses with `maxItems`: the first item stays, the items in the middle become a `…`, and the last `maxItems - 1` items stay. Activating the `…` shows the full path.
+
+```dart
+ImpaktfullUiBreadcrumbs(
+  maxItems: 3, // Home › … › Pages › About
+  items: [...],
+)
+```
+
+The breadcrumbs wrap to a next line when they do not fit on one.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `items` | `List<ImpaktfullUiBreadcrumbItem>` | **Required.** The pages of the path, from the root to the current page |
+| `maxItems` | `int?` | The most items to show before the middle ones collapse into a `…`, at least 2. `null` (the default) never collapses |
+| `localizations` | `ImpaktfullUiBreadcrumbsLocalizations?` | Overrides the texts of the app for these breadcrumbs |
+| `theme` | `ImpaktfullUiBreadcrumbsTheme?` | Overrides the theme of the app for these breadcrumbs |
+
+### ImpaktfullUiBreadcrumbItem
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String` | **Required.** The name of the page |
+| `onTap` | `VoidCallback?` | Opens the page. `null` shows the item as text. Ignored for the last item |
+| `leading` | `ImpaktfullUiAsset?` | An icon before the title |
+
+## Theming
+
+`ImpaktfullUiBreadcrumbsTheme` is `theme.components.breadcrumbs`. Read it with `ImpaktfullUiBreadcrumbsTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `assets` | `more` (the `…`), `separator` (mirrored in a right-to-left layout) |
+| `colors` | `current`, `separator`, `text` |
+| `dimens` | `iconSize`, `itemBorderRadius`, `itemPadding`, `leadingSpacing`, `runSpacing`, `separatorSize`, `spacing` |
+| `textStyles` | `current`, `item` |
+
+The links use `colors.text` (the secondary text colour by default), the current page `colors.current`.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+`ImpaktfullUiBreadcrumbsLocalizations` holds the texts of the breadcrumbs:
+
+| Text | Default |
+| ---- | ------- |
+| `breadcrumbs` | "Breadcrumbs", what screen readers announce for the whole path |
+| `currentPage` | "Current page", read after the title of the last item |
+| `showAll` | "Show the full path", the tooltip and label of the `…` |
+
+See [Localization](/guides/localization).
+
+## Accessibility
+
+- The path is one group with "Breadcrumbs" as label. Every item with an `onTap` is announced as a link with its title; the last item as its title with "Current page" as value. The separators are not read.
+- Every link and the `…` are focusable with tab and activated with enter and space.
+- In a [right-to-left](/guides/right-to-left) layout the path starts on the right and the separators point to the left.
+
+## Related
+
+- [Pagination](/components/pagination) to move between the pages of a list.
+- [Nav Bar](/components/nav-bar) for the title and the back button of a screen.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

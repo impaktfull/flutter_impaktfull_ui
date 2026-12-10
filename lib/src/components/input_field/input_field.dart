@@ -312,7 +312,9 @@ class _ImpaktfullUiInputFieldState extends State<ImpaktfullUiInputField> {
                         // A picker field handles its taps and its focus
                         // below, with the focus node of the field.
                         onTap: isDisabled || isPicker ? null : _onTap,
-                        onFocus: isDisabled || isPicker ? null : _onFocus,
+                        // The text field is the focus stop: a focusable card
+                        // around it would send shift+tab back into it.
+                        canRequestFocus: false,
                         padding: EdgeInsets.zero,
                         borderRadius: borderRadius,
                         child: _wrapPicker(
@@ -469,8 +471,6 @@ class _ImpaktfullUiInputFieldState extends State<ImpaktfullUiInputField> {
       );
     });
   }
-
-  void _onFocus() => _focusNode.requestFocus();
 
   /// Makes [child] the tap target of a picker field: tappable, focusable with
   /// the focus node of the field and activatable with enter and space.

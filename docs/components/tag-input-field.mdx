@@ -1,0 +1,82 @@
+---
+title: Tag Input Field
+description: ImpaktfullUiTagInputField, an input field where what the user types becomes tags, with suggestions.
+---
+
+`ImpaktfullUiTagInputField` is an input field where what the user types becomes tags, like topics, email addresses or labels. It does not keep its own state: it shows `value` and calls `onChanged`, and your app changes `value`.
+
+![ImpaktfullUiTagInputField in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/tag-input-field.png)
+
+## Usage
+
+```dart
+ImpaktfullUiTagInputField(
+  label: 'Topics',
+  placeholder: 'Add a topic',
+  hint: 'Press enter or a comma to add a topic',
+  value: _topics,
+  suggestions: const ['flutter', 'dart', 'firebase'],
+  onChanged: (value) => setState(() => _topics = value),
+)
+```
+
+- Enter or a comma turns the text into a tag. A text that is already a tag, or an empty one, is ignored.
+- Backspace in an empty field removes the last tag, and every tag has a remove button.
+- With `suggestions`, the ones that contain the typed text (case insensitive) and are not a tag yet show below the field; a tap adds one.
+
+Pass `null` to `onChanged` to disable the field: it shows the tags without remove buttons.
+
+The field is an [Input Field](/components/input-field) and looks like one: its label, border, hint and error follow the input field theme of the app.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `value` | `List<String>` | **Required.** The tags |
+| `onChanged` | `ValueChanged<List<String>>?` | **Required.** Called with the new tags when the user adds or removes one. `null` disables the field |
+| `label` | `String?` | The text above the field |
+| `placeholder` | `String?` | The text in the field while it has no tags |
+| `hint` | `String?` | A text below the field |
+| `error` | `String?` | An error below the field, instead of the `hint` |
+| `suggestions` | `List<String>` | The texts to suggest while the user types (default: none) |
+| `maxSuggestions` | `int` | The most suggestions to show at once (default: 5) |
+| `focusNode` | `FocusNode?` | The focus node of the text field |
+| `localizations` | `ImpaktfullUiTagInputFieldLocalizations?` | Overrides the texts of the app for this field |
+| `theme` | `ImpaktfullUiTagInputFieldTheme?` | Overrides the theme of the app for the tags and the suggestions |
+
+## Theming
+
+`ImpaktfullUiTagInputFieldTheme` is `theme.components.tagInputField`. Read it with `ImpaktfullUiTagInputFieldTheme.of(context)`. It styles the tags and the suggestions; the field itself follows `ImpaktfullUiInputFieldTheme`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `assets` | `remove` |
+| `colors` | `remove`, `suggestionsBackground`, `suggestionsBorder`, `tagBackground`, `tagBorder`, `tagText` |
+| `dimens` | `removeIconSize`, `removePadding`, `removeSpacing`, `suggestionPadding`, `suggestionsBorderRadius`, `suggestionsBorderWidth`, `suggestionsSpacing`, `tagBorderRadius`, `tagBorderWidth`, `tagPadding`, `tagRunSpacing`, `tagSpacing` |
+| `textStyles` | `suggestion`, `tag` |
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+`ImpaktfullUiTagInputFieldLocalizations` holds the texts of the field:
+
+| Text | Default |
+| ---- | ------- |
+| `removeTag` | "Remove flutter", the label of the remove button of a tag |
+
+See [Localization](/guides/localization).
+
+## Accessibility
+
+- The text field is announced like an [Input Field](/components/input-field), with `label` as label.
+- Every tag is read as its text, and its remove button as a button labelled "Remove" and the tag.
+- The remove buttons and the suggestions are focusable with tab and activated with enter and space.
+- In a [right-to-left](/guides/right-to-left) layout the tags start on the right, with their remove button on their left.
+
+## Related
+
+- [Input Field](/components/input-field) for one text.
+- [Auto Complete](/components/auto-complete) to search and pick from a long list.
+- [Chip](/components/chip) to pick from a fixed set of options.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)
