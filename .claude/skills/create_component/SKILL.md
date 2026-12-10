@@ -324,7 +324,7 @@ String _defaultAmountLabel(int amount) => '$amount items';
 
 ### 3c. Accessibility (REQUIRED for interactive components)
 
-See the README "Accessibility" section for what the components support.
+See the [Accessibility](../../../docs/guides/accessibility.mdx) guide of the docs for what the components support.
 
 - **Semantics:** wrap the component in `Semantics(container: true, ...)` with its role and state: `button`, `checked`/`mixed`, `toggled`, `selected`, `expanded`, `inMutuallyExclusiveGroup`, `enabled`, `slider` with `value`/`onIncrease`/`onDecrease`, `liveRegion` for content that changes. `ImpaktfullUiTouchFeedback` already adds the tap action and makes it focusable. Give an icon-only button a `tooltip`, add an optional `semanticLabel` parameter where only the app knows the meaning (images, charts, standalone controls), and hide decorative content with `ExcludeSemantics`. Texts that are only announced go through `ImpaktfullUiAccessibilityLocalizations` (or the localizations of the component).
 - **Keyboard:** the component is focusable with tab, shows the focus ring (`ImpaktfullUiTouchFeedback` or `ImpaktfullUiFocusFeedback`) and is activated with enter and space. Controls with a value (sliders, steppers) react to the arrow keys (mirrored in right-to-left). Overlays close with escape and give the focus back. Never force the focus back into a widget when it loses it.

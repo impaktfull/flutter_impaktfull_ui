@@ -4,7 +4,8 @@ library;
 // The documentation on docs.page (`docs.json` and `docs/`) is checked here, so
 // it can not fall behind the package: every component and building block of
 // the README has a page, every page is in the sidebar, every link and image
-// points to something that exists, and every page is valid MDX.
+// (of the pages and of the README) points to something that exists, and every
+// page is valid MDX.
 
 import 'dart:convert';
 import 'dart:io';
@@ -48,11 +49,14 @@ File? _pageFile(String href) {
   return null;
 }
 
+/// The top-level entries of the README list under [heading], without
+/// [prefix]. The list ends at the next heading.
 List<String> _readmeList(String readme, String heading, String prefix) {
   final start = readme.indexOf(heading);
-  final end = readme.indexOf('#### Future', start);
+  expect(start, isNot(-1), reason: 'README.md has no "$heading" heading');
+  final end = readme.indexOf('\n#', start + heading.length);
   return readme
-      .substring(start, end)
+      .substring(start, end == -1 ? readme.length : end)
       .split('\n')
       .where((line) => line.startsWith('- $prefix'))
       .map((line) => line.substring('- $prefix'.length).trim())
@@ -118,6 +122,27 @@ void main() {
     expect(missing, isEmpty,
         reason: 'write docs/building-blocks/<name>.mdx and add it to '
             'docs.json');
+  });
+
+  test('the README counts its components and building blocks right', () {
+    final components =
+        _readmeList(readme, '### Component List', 'ImpaktfullUi');
+    final buildingBlocks =
+        _readmeList(readme, '### Building Blocks', 'ImpaktfullUiBB');
+    expect(readme, contains('All ${components.length} components'),
+        reason: 'update the <summary> of the component list');
+    expect(readme, contains('All ${buildingBlocks.length} building blocks'),
+        reason: 'update the <summary> of the building block list');
+  });
+
+  test('the README shows files of the repository that exist', () {
+    final missing = RegExp(RegExp.escape(_rawGitHubPrefix) + r'([^)\s]+)')
+        .allMatches(readme)
+        .map((match) => match.group(1)!)
+        .where((path) => !File(path).existsSync());
+    expect(missing, isEmpty,
+        reason: 'the README shows images by their URL on main: run '
+            'tool/readme/build_readme_images.sh after a renamed screenshot');
   });
 
   test('every component and building block page shows its screenshot', () {
