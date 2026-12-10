@@ -76,6 +76,17 @@ jobs:
       - name: Test
         run: flutter test --coverage
 
+      # A golden that fails writes the image it rendered and the diff next to
+      # the golden, in a `failures` directory. Keep them, so a golden that only
+      # fails on CI can be looked at.
+      - name: Upload golden failures
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-failures
+          path: '**/failures/**'
+          if-no-files-found: ignore
+
       # Prints the line coverage of `lib/` per directory and fails when the
       # total drops below the minimum. The minimum only goes up: raise it when
       # a pull request adds tests (see AGENTS.md).
