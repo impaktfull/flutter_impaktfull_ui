@@ -222,4 +222,44 @@ void main() {
       );
     });
   });
+
+  group('Material theme without materialLightTheme', () {
+    Future<BuildContext> pumpHome(
+      WidgetTester tester,
+      ImpaktfullUiTheme theme,
+    ) async {
+      await pumpApp(tester, theme: theme);
+      return tester.element(find.byKey(const Key('home')));
+    }
+
+    testWidgets('follows the brightness of a dark impaktfull theme',
+        (tester) async {
+      final context = await pumpHome(tester, dark);
+      expect(Theme.of(context).brightness, Brightness.dark);
+    });
+
+    testWidgets('colours an icon without a colour with the text colour',
+        (tester) async {
+      final context = await pumpHome(tester, dark);
+      expect(IconTheme.of(context).color, dark.colors.text);
+    });
+
+    testWidgets('keeps the ambient Material theme of a light theme',
+        (tester) async {
+      final context = await pumpHome(tester, light);
+      expect(Theme.of(context).brightness, Brightness.light);
+      expect(IconTheme.of(context).color, isNot(dark.colors.text));
+    });
+  });
+
+  group('tooltip', () {
+    test('text reads on its primary background by default', () {
+      for (final theme in [light, dark]) {
+        expect(
+          theme.components.tooltip.textStyles.text?.color,
+          theme.textStyles.onPrimary.text.small.color,
+        );
+      }
+    });
+  });
 }
