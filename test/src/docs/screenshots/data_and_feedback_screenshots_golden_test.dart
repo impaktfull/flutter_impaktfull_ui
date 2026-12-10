@@ -1,0 +1,765 @@
+import 'dart:async';
+
+import 'package:alchemist/alchemist.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:impaktfull_ui/impaktfull_ui.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+
+import '../../../util/docs_screenshot_util.dart';
+import '../../../util/golden_test_util.dart';
+
+void main() {
+  setUp(() => setupComponentTest());
+
+  docsScreenshot(
+    'list-item',
+    size: const Size(400, 256),
+    builder: () => const SizedBox(
+      width: 352,
+      child: ImpaktfullUiAutoLayout.vertical(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ImpaktfullUiListItem(
+            title: 'Settings',
+            subtitle: 'Notifications, language and privacy',
+            leading: ImpaktfullUiAsset.icon(PhosphorIcons.gear),
+            onTap: _noop,
+          ),
+          ImpaktfullUiListItem(
+            title: 'Account',
+            subtitle: 'jane@example.com',
+            leading: ImpaktfullUiAsset.icon(PhosphorIcons.user),
+            onTap: _noop,
+          ),
+          ImpaktfullUiListItem(
+            title: 'Log out',
+            type: ImpaktfullUiListItemType.danger,
+            leading: ImpaktfullUiAsset.icon(PhosphorIcons.signOut),
+            onTap: _noop,
+          ),
+        ],
+      ),
+    ),
+  );
+
+  docsScreenshot(
+    'table',
+    size: const Size(800, 250),
+    builder: () => ImpaktfullUiTable(
+      shrinkWrap: true,
+      columnConfig: _tableColumns,
+      titles: [
+        const ImpaktfullUiTableHeaderItem.checkbox(
+          isSelected: null,
+          onChanged: _noopValue,
+        ),
+        const ImpaktfullUiTableHeaderItem(
+          title: 'Name',
+          ascending: true,
+          onTap: _noop,
+        ),
+        const ImpaktfullUiTableHeaderItem(title: 'Status'),
+      ],
+      content: [
+        for (final (index, (name, email, status, badgeType)) in const [
+          (
+            'Jane Doe',
+            'jane@example.com',
+            'Active',
+            ImpaktfullUiBadgeType.success
+          ),
+          (
+            'John Smith',
+            'john@example.com',
+            'Pending',
+            ImpaktfullUiBadgeType.warning
+          ),
+          (
+            'Emma Peeters',
+            'emma@example.com',
+            'Blocked',
+            ImpaktfullUiBadgeType.error
+          ),
+        ].indexed)
+          ImpaktfullUiTableRow(
+            columnConfig: _tableColumns,
+            onTap: _noop,
+            columns: [
+              ImpaktfullUiTableRowItem.checkbox(
+                isSelected: index == 0,
+                onChanged: _noopValue,
+              ),
+              ImpaktfullUiTableRowItem.text(title: name, subtitle: email),
+              ImpaktfullUiTableRowItem.badge(
+                title: status,
+                badgeType: badgeType,
+              ),
+            ],
+          ),
+      ],
+    ),
+  );
+
+  docsScreenshot(
+    'avatar',
+    size: const Size(320, 120),
+    builder: () => const ImpaktfullUiAutoLayout.horizontal(
+      spacing: 16,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        ImpaktfullUiAvatar(url: null, width: 24, height: 24),
+        ImpaktfullUiAvatar(url: null, width: 40, height: 40),
+        ImpaktfullUiAvatar(url: null, width: 64, height: 64),
+        ImpaktfullUiAvatar(
+          url: null,
+          placeholderAsset: ImpaktfullUiAsset.icon(PhosphorIcons.users),
+          width: 64,
+          height: 64,
+        ),
+      ],
+    ),
+  );
+
+  docsScreenshot(
+    'badge',
+    size: const Size(330, 110),
+    builder: () => const ImpaktfullUiAutoLayout.vertical(
+      spacing: 12,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ImpaktfullUiAutoLayout.horizontal(
+          spacing: 8,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            ImpaktfullUiBadge(
+              type: ImpaktfullUiBadgeType.primary,
+              title: 'New',
+            ),
+            ImpaktfullUiBadge(
+              type: ImpaktfullUiBadgeType.success,
+              title: 'Active',
+            ),
+            ImpaktfullUiBadge(
+              type: ImpaktfullUiBadgeType.warning,
+              title: 'Pending',
+            ),
+            ImpaktfullUiBadge(
+              type: ImpaktfullUiBadgeType.error,
+              title: 'Blocked',
+            ),
+          ],
+        ),
+        ImpaktfullUiAutoLayout.horizontal(
+          spacing: 8,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            ImpaktfullUiBadge(
+              type: ImpaktfullUiBadgeType.neutral,
+              title: 'Draft',
+            ),
+            ImpaktfullUiBadge(
+              type: ImpaktfullUiBadgeType.secondary,
+              title: 'Verified',
+              leadingAsset: ImpaktfullUiAsset.icon(PhosphorIcons.check),
+            ),
+            ImpaktfullUiBadge(
+              type: ImpaktfullUiBadgeType.primary,
+              title: 'Flutter',
+              onCloseTapped: _noop,
+            ),
+          ],
+        ),
+      ],
+    ),
+  );
+
+  docsScreenshot(
+    'notification-badge',
+    size: const Size(260, 100),
+    builder: () => const ImpaktfullUiAutoLayout.horizontal(
+      spacing: 32,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        ImpaktfullUiNotificationBadge(
+          show: true,
+          color: null,
+          child: _ThemedIcon(PhosphorIcons.envelope),
+        ),
+        ImpaktfullUiNotificationBadge(
+          show: true,
+          text: '3',
+          color: null,
+          child: _ThemedIcon(PhosphorIcons.bell),
+        ),
+        ImpaktfullUiNotificationBadge(
+          show: true,
+          text: '99+',
+          color: null,
+          child: _ThemedIcon(PhosphorIcons.chatCircle),
+        ),
+      ],
+    ),
+  );
+
+  docsScreenshot(
+    'metric',
+    size: const Size(400, 330),
+    builder: () => const SizedBox(
+      width: 352,
+      child: ImpaktfullUiAutoLayout.vertical(
+        spacing: 16,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ImpaktfullUiMetric(
+            title: 'Users',
+            value: '1.024',
+            extraTextValue: '12%',
+            leadingExtraTextValue:
+                ImpaktfullUiAsset.icon(PhosphorIcons.arrowUp),
+            impactType: ImpaktfullUiMetricImpactType.positive,
+            leadingAsset: ImpaktfullUiAsset.icon(PhosphorIcons.users),
+            onMoreTapped: _noop,
+          ),
+          ImpaktfullUiMetric(
+            title: 'Revenue',
+            value: '€ 12.400',
+            extraTextValue: '4%',
+            leadingExtraTextValue:
+                ImpaktfullUiAsset.icon(PhosphorIcons.arrowDown),
+            impactType: ImpaktfullUiMetricImpactType.negative,
+            actions: [
+              ImpaktfullUiButton(
+                type: ImpaktfullUiButtonType.secondary,
+                title: 'Details',
+                onTap: _noop,
+              ),
+            ],
+          ),
+        ],
+      ),
+    ),
+  );
+
+  docsScreenshot(
+    'line-chart',
+    size: const Size(400, 210),
+    builder: () => ImpaktfullUiLineChart<int, double>(
+      width: 352,
+      height: 160,
+      data: [
+        _chartData(
+          const [12, 18, 15, 22, 30, 26, 34, 41, 38, 45, 50, 48],
+          ImpaktfullUiLineChartItemStyle(
+            isCurved: true,
+            gradientEnabled: true,
+          ),
+        ),
+        _chartData(
+          const [10, 12, 14, 13, 18, 20, 21, 25, 24, 28, 30, 29],
+          ImpaktfullUiLineChartItemStyle(isCurved: true),
+        ),
+      ],
+    ),
+  );
+
+  docsScreenshot(
+    'calendar',
+    size: const Size(900, 560),
+    builder: () => ImpaktfullUiCalendar(
+      type: ImpaktfullUiCalendarType.week,
+      selectedDate: DateTime(2026, 3, 11),
+      events: [
+        ImpaktfullUiCalendarEvent(
+          title: 'Standup',
+          startDate: DateTime(2026, 3, 9, 9),
+          endDate: DateTime(2026, 3, 9, 9, 30),
+        ),
+        ImpaktfullUiCalendarEvent(
+          title: 'Design review',
+          startDate: DateTime(2026, 3, 10, 10),
+          endDate: DateTime(2026, 3, 10, 12),
+        ),
+        ImpaktfullUiCalendarEvent(
+          title: 'Lunch',
+          startDate: DateTime(2026, 3, 11, 12),
+          endDate: DateTime(2026, 3, 11, 13),
+        ),
+        ImpaktfullUiCalendarEvent(
+          title: 'Workshop',
+          startDate: DateTime(2026, 3, 12, 9),
+          endDate: DateTime(2026, 3, 12, 11, 30),
+        ),
+        ImpaktfullUiCalendarEvent(
+          title: 'Conference',
+          startDate: DateTime(2026, 3, 13),
+          endDate: DateTime(2026, 3, 13, 23, 59, 59),
+        ),
+      ],
+      onEventTapped: (_) {},
+    ),
+  );
+
+  docsScreenshot(
+    'markdown',
+    size: const Size(400, 290),
+    builder: () => ImpaktfullUiMarkdown(
+      onLinkTapped: (_) {},
+      data: '## Getting started\n'
+          '\n'
+          'Add **impaktfull_ui** to your app and wrap it in an '
+          '[ImpaktfullUiApp](https://impaktfull.com).\n'
+          '\n'
+          '- Themeable components\n'
+          '- Pre-built building blocks\n'
+          '\n'
+          'Run `flutter pub get` after adding it:\n'
+          '\n'
+          '```\n'
+          'dependencies:\n'
+          '  impaktfull_ui: ^0.80.0\n'
+          '```\n',
+    ),
+  );
+
+  docsScreenshot(
+    'tooltip',
+    size: const Size(320, 120),
+    alignment: Alignment.topCenter,
+    pumpBeforeTest: (tester) async {
+      await tester.pumpAndSettle();
+      // A tap on the second tooltip closes the first one: open both
+      // without a pointer.
+      for (final state
+          in tester.stateList<TooltipState>(find.byType(Tooltip))) {
+        state.ensureTooltipVisible();
+      }
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+    },
+    builder: () => const ImpaktfullUiTooltip(
+      message: 'Synced 2 minutes ago',
+      triggerMode: ImpaktfullUiTooltipTriggerMode.tap,
+      child: ImpaktfullUiBadge(
+        type: ImpaktfullUiBadgeType.success,
+        title: 'Synced',
+        leadingAsset: ImpaktfullUiAsset.icon(PhosphorIcons.cloudCheck),
+      ),
+    ),
+  );
+
+  docsScreenshot(
+    'accordion',
+    size: const Size(400, 300),
+    builder: () => SizedBox(
+      width: 352,
+      child: ImpaktfullUiAutoLayout.vertical(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ImpaktfullUiAccordion(
+            title: 'How do I reset my password?',
+            expanded: true,
+            expandedBuilder: (context) => const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: ImpaktfullUiAutoLayout.vertical(
+                children: [
+                  _BodyText(
+                    'Tap "Forgot password" on the login screen and follow '
+                    'the link in the email we send you.',
+                  ),
+                ],
+              ),
+            ),
+            onExpansionChanged: (_) {},
+          ),
+          ImpaktfullUiAccordion(
+            title: 'Can I change my email address?',
+            subtitle: 'Account settings',
+            expanded: false,
+            expandedBuilder: (context) => const SizedBox(),
+            onExpansionChanged: (_) {},
+          ),
+          ImpaktfullUiAccordion(
+            title: 'How do I delete my account?',
+            expanded: false,
+            expandedBuilder: (context) => const SizedBox(),
+            onExpansionChanged: (_) {},
+          ),
+        ],
+      ),
+    ),
+  );
+
+  docsScreenshot(
+    'chat',
+    size: const Size(400, 396),
+    builder: () => ImpaktfullUiChat(
+      senderConfig: const ImpaktfullUiChatSenderConfig.oneToOne(
+        me: ImpaktfullUiChatSender(id: 'me', name: 'Me'),
+        other: ImpaktfullUiChatSender(
+          id: 'jane',
+          name: 'Jane',
+          isOnline: true,
+        ),
+      ),
+      items: [
+        ImpaktfullUiChatItem(
+          senderId: 'me',
+          message: 'See you tomorrow!',
+          timestamp: DateTime(2026, 3, 15, 9, 34),
+        ),
+        ImpaktfullUiChatItem(
+          senderId: 'jane',
+          message: 'Great, 12:30 at the usual place?',
+          timestamp: DateTime(2026, 3, 15, 9, 32),
+        ),
+        ImpaktfullUiChatItem(
+          senderId: 'me',
+          message: 'Yes, I booked a table',
+          timestamp: DateTime(2026, 3, 15, 9, 30),
+        ),
+        ImpaktfullUiChatItem(
+          senderId: 'jane',
+          message: 'Are we still on for lunch?',
+          timestamp: DateTime(2026, 3, 15, 9, 12),
+        ),
+        ImpaktfullUiChatItem(
+          senderId: 'me',
+          message: 'Thanks, I will read it tonight',
+          timestamp: DateTime(2026, 3, 14, 18, 5),
+        ),
+        ImpaktfullUiChatItem(
+          senderId: 'jane',
+          message: 'Hi! I sent you the report',
+          timestamp: DateTime(2026, 3, 14, 18),
+        ),
+      ],
+    ),
+  );
+
+  docsScreenshot(
+    'placeholder',
+    size: const Size(360, 230),
+    builder: () => const ImpaktfullUiPlaceholder(
+      assetBuilder: _trayIcon,
+      title: 'No messages yet',
+      subtitle: 'Messages from your team will show up here',
+      actions: [
+        ImpaktfullUiButton(
+          type: ImpaktfullUiButtonType.primary,
+          title: 'New message',
+          onTap: _noop,
+        ),
+      ],
+    ),
+  );
+
+  docsScreenshot(
+    'notification',
+    size: const Size(408, 316),
+    builder: () => const ImpaktfullUiAutoLayout.vertical(
+      spacing: 12,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ImpaktfullUiNotification(
+          width: 360,
+          type: ImpaktfullUiNotificationType.success,
+          title: 'Changes saved',
+          subtitle: 'Your profile is up to date',
+          onCloseTapped: _noop,
+        ),
+        ImpaktfullUiNotification(
+          width: 360,
+          type: ImpaktfullUiNotificationType.error,
+          title: 'Upload failed',
+          subtitle: 'Check your connection and try again',
+          onCloseTapped: _noop,
+        ),
+        ImpaktfullUiNotification(
+          width: 360,
+          type: ImpaktfullUiNotificationType.info,
+          title: 'A new version is available',
+        ),
+      ],
+    ),
+  );
+
+  docsScreenshot(
+    'modal',
+    size: const Size(432, 280),
+    padding: EdgeInsets.zero,
+    builder: () => const ImpaktfullUiModal.simple(
+      title: 'Delete project',
+      subtitle: 'This can not be undone',
+      content: 'Are you sure you want to delete "Website redesign"?',
+      headerChildLocation: ImpaktfullUiModalHeaderChildLocation.leading,
+      headerIcon: ImpaktfullUiAsset.icon(PhosphorIcons.trash),
+      type: ImpaktfullUiModalType.danger,
+      secondaryActionTitle: 'Cancel',
+      onSecondaryActionTapped: _noop,
+      primaryActionTitle: 'Delete',
+      onPrimaryActionTapped: _noop,
+    ),
+  );
+
+  docsScreenshot(
+    'bottom-sheet',
+    size: const Size(375, 340),
+    padding: EdgeInsets.zero,
+    alignment: Alignment.bottomCenter,
+    builder: () => const ImpaktfullUiBottomSheet(
+      title: 'Share',
+      subtitle: 'Choose how you want to share',
+      showHandle: true,
+      actions: [
+        ImpaktfullUiButton(
+          type: ImpaktfullUiButtonType.secondaryGrey,
+          title: 'Cancel',
+          onTap: _noop,
+        ),
+        ImpaktfullUiButton(
+          type: ImpaktfullUiButtonType.primary,
+          title: 'Share',
+          onTap: _noop,
+        ),
+      ],
+      child: ImpaktfullUiAutoLayout.vertical(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ImpaktfullUiListItem(
+            title: 'Email',
+            leading: ImpaktfullUiAsset.icon(PhosphorIcons.envelope),
+            onTap: _noop,
+          ),
+          ImpaktfullUiListItem(
+            title: 'Message',
+            leading: ImpaktfullUiAsset.icon(PhosphorIcons.chatCircle),
+            onTap: _noop,
+          ),
+        ],
+      ),
+    ),
+  );
+
+  docsScreenshot(
+    'loading-indicator',
+    size: const Size(200, 100),
+    pumpBeforeTest: pumpNTimes(5, const Duration(milliseconds: 100)),
+    builder: () => const ImpaktfullUiLoadingIndicator(),
+  );
+
+  docsScreenshot(
+    'progress-indicator',
+    size: const Size(440, 170),
+    builder: () => const ImpaktfullUiAutoLayout.horizontal(
+      spacing: 24,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        SizedBox(
+          width: 140,
+          child: ImpaktfullUiProgressIndicator(
+            value: 0.4,
+            showText: true,
+            animate: false,
+          ),
+        ),
+        SizedBox.square(
+          dimension: 96,
+          child: ImpaktfullUiProgressIndicator(
+            type: ImpaktfullUiProgressIndicatorType.circle,
+            value: 0.75,
+            showText: true,
+            animate: false,
+          ),
+        ),
+        SizedBox.square(
+          dimension: 96,
+          child: ImpaktfullUiProgressIndicator(
+            type: ImpaktfullUiProgressIndicatorType.halfCircle,
+            value: 0.6,
+            showText: true,
+            animate: false,
+          ),
+        ),
+      ],
+    ),
+  );
+
+  docsScreenshot(
+    'skeleton',
+    size: const Size(360, 200),
+    pumpBeforeTest: (tester) async {
+      await tester.pump();
+      await tester
+          .pump(const ImpaktfullUiSkeletonDurationsTheme().shimmer ~/ 2);
+    },
+    builder: () => const SizedBox(
+      width: 312,
+      child: ImpaktfullUiAutoLayout.vertical(
+        spacing: 16,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _SkeletonListItem(),
+          _SkeletonListItem(),
+          _SkeletonListItem(),
+        ],
+      ),
+    ),
+  );
+
+  docsScreenshot(
+    'loading-error-data',
+    size: const Size(592, 300),
+    builder: () => ImpaktfullUiAutoLayout.horizontal(
+      spacing: 16,
+      children: [
+        SizedBox(
+          width: 264,
+          height: 252,
+          child: ImpaktfullUiLoadingErrorData<int>(
+            isLoading: false,
+            errorAssetBuilder: (context) =>
+                const _ThemedIcon(PhosphorIcons.wifiSlash, size: 48),
+            errorTitle: 'Could not load orders',
+            errorMessage: 'Check your connection and try again',
+            errorActions: const [
+              ImpaktfullUiButton(
+                type: ImpaktfullUiButtonType.secondary,
+                title: 'Retry',
+                onTap: _noop,
+              ),
+            ],
+            builder: (context) => const SizedBox(),
+          ),
+        ),
+        SizedBox(
+          width: 264,
+          height: 252,
+          child: ImpaktfullUiLoadingErrorData<int>(
+            isLoading: false,
+            items: const [],
+            noDataAssetBuilder: (context) =>
+                const _ThemedIcon(PhosphorIcons.shoppingCart, size: 48),
+            noDataTitle: 'No orders yet',
+            noDataMessage: 'Your orders will show up here',
+            builder: (context) => const SizedBox(),
+          ),
+        ),
+      ],
+    ),
+  );
+
+  docsScreenshot(
+    'refresh-indicator',
+    size: const Size(360, 300),
+    padding: EdgeInsets.zero,
+    pumpBeforeTest: (tester) async {
+      await tester.pumpAndSettle();
+      for (final finder in [
+        find.text('Weekly report').first,
+        find.text('Weekly report').last,
+      ]) {
+        await tester.fling(finder, const Offset(0, 300), 1000);
+      }
+      for (var i = 0; i < 14; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    },
+    builder: () => ImpaktfullUiRefreshIndicator(
+      // Never completes: the screenshot shows the indicator while refreshing.
+      onRefresh: () => Completer<void>().future,
+      child: ListView(
+        children: [
+          for (final (title, subtitle) in const [
+            ('Weekly report', 'Jane Doe'),
+            ('Lunch on Friday?', 'John Smith'),
+            ('Your order has shipped', 'Webshop'),
+            ('Design review notes', 'Emma Peeters'),
+            ('Welcome to the team', 'HR'),
+          ])
+            ImpaktfullUiListItem(
+              title: title,
+              subtitle: subtitle,
+              leading: const ImpaktfullUiAsset.icon(PhosphorIcons.envelope),
+            ),
+        ],
+      ),
+    ),
+  );
+}
+
+const _tableColumns = [
+  ImpaktfullUiTableColumnConfig.fixedSize(size: 64),
+  ImpaktfullUiTableColumnConfig(flex: 2),
+  ImpaktfullUiTableColumnConfig(flex: 1),
+];
+
+ImpaktfullUiLineChartItemData<int, double> _chartData(
+  List<double> values,
+  ImpaktfullUiLineChartItemStyle style,
+) =>
+    ImpaktfullUiLineChartItemData<int, double>(
+      points: [
+        for (final (index, value) in values.indexed)
+          ImpaktfullUiLineChartItemDataItem(x: index, y: value),
+      ],
+      offsetBuilder: (x, y) => Offset(x.toDouble(), y),
+      style: style,
+    );
+
+class _BodyText extends StatelessWidget {
+  final String text;
+
+  const _BodyText(this.text);
+
+  @override
+  Widget build(BuildContext context) => Text(
+        text,
+        style: ImpaktfullUiTheme.of(context).textStyles.onCanvas.text.small,
+      );
+}
+
+class _SkeletonListItem extends StatelessWidget {
+  const _SkeletonListItem();
+
+  @override
+  Widget build(BuildContext context) => const Row(
+        spacing: 12,
+        children: [
+          ImpaktfullUiSkeleton.circle(width: 40, height: 40),
+          Expanded(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 6,
+              children: [
+                ImpaktfullUiSkeleton.factor(height: 12),
+                ImpaktfullUiSkeleton.factor(widthFactor: 0.6, height: 12),
+              ],
+            ),
+          ),
+        ],
+      );
+}
+
+Widget _trayIcon(BuildContext context) =>
+    const _ThemedIcon(PhosphorIcons.tray, size: 48);
+
+/// An icon in the text colour of the theme, so it is visible in dark too.
+class _ThemedIcon extends StatelessWidget {
+  final IconData icon;
+  final double size;
+
+  const _ThemedIcon(this.icon, {this.size = 32});
+
+  @override
+  Widget build(BuildContext context) => ImpaktfullUiAssetWidget(
+        asset: ImpaktfullUiAsset.icon(icon),
+        color: ImpaktfullUiTheme.of(context).colors.text,
+        size: size,
+      );
+}
+
+void _noop() {}
+
+void _noopValue(bool? _) {}
