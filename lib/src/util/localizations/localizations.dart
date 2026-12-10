@@ -44,6 +44,7 @@ class ImpaktfullUiLocalizations {
   final ImpaktfullUiIntroductionLocalizations introduction;
   final ImpaktfullUiListViewLocalizations listView;
   final ImpaktfullUiMasterDetailLocalizations masterDetail;
+  final ImpaktfullUiMenuLocalizations menu;
   final ImpaktfullUiNavBarLocalizations navBar;
   final ImpaktfullUiOptionSelectorLocalizations optionSelector;
   final ImpaktfullUiPaginationLocalizations pagination;
@@ -70,6 +71,7 @@ class ImpaktfullUiLocalizations {
     this.introduction = const ImpaktfullUiIntroductionLocalizations(),
     this.listView = const ImpaktfullUiListViewLocalizations(),
     this.masterDetail = const ImpaktfullUiMasterDetailLocalizations(),
+    this.menu = const ImpaktfullUiMenuLocalizations(),
     this.navBar = const ImpaktfullUiNavBarLocalizations(),
     this.optionSelector = const ImpaktfullUiOptionSelectorLocalizations(),
     this.pagination = const ImpaktfullUiPaginationLocalizations(),
@@ -122,6 +124,8 @@ class ImpaktfullUiLocalizations {
       return localization.introduction as T;
     } else if (T == ImpaktfullUiMasterDetailLocalizations) {
       return localization.masterDetail as T;
+    } else if (T == ImpaktfullUiMenuLocalizations) {
+      return localization.menu as T;
     } else if (T == ImpaktfullUiOptionSelectorLocalizations) {
       return localization.optionSelector as T;
     } else if (T == ImpaktfullUiPaginationLocalizations) {
@@ -155,6 +159,7 @@ class ImpaktfullUiLocalizations {
     ImpaktfullUiIntroductionLocalizations? introduction,
     ImpaktfullUiListViewLocalizations? listView,
     ImpaktfullUiMasterDetailLocalizations? masterDetail,
+    ImpaktfullUiMenuLocalizations? menu,
     ImpaktfullUiNavBarLocalizations? navBar,
     ImpaktfullUiOptionSelectorLocalizations? optionSelector,
     ImpaktfullUiPaginationLocalizations? pagination,
@@ -180,6 +185,7 @@ class ImpaktfullUiLocalizations {
         introduction: introduction ?? this.introduction,
         listView: listView ?? this.listView,
         masterDetail: masterDetail ?? this.masterDetail,
+        menu: menu ?? this.menu,
         navBar: navBar ?? this.navBar,
         optionSelector: optionSelector ?? this.optionSelector,
         pagination: pagination ?? this.pagination,

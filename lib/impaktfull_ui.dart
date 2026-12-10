@@ -8,6 +8,7 @@ export 'src/building_block/verify_register_code/verify_register_code.dart';
 
 // Components
 export 'src/components/accordion/accordion.dart';
+export 'src/components/action_menu/action_menu.dart';
 export 'src/components/adaptive_nav_bar/adaptive_nav_bar.dart';
 export 'src/components/adaptive_safe_area/adaptive_safe_area.dart';
 export 'src/components/adaptive_screen/adaptive_screen.dart';
@@ -37,6 +38,7 @@ export 'src/components/command_menu/command_menu.dart';
 export 'src/components/command_menu/command_menu_window.dart';
 export 'src/components/confetti/confetti.dart';
 export 'src/components/container/container.dart';
+export 'src/components/context_menu/context_menu.dart';
 export 'src/components/date_input_field/date_input_field.dart';
 export 'src/components/date_picker/date_picker.dart';
 export 'src/components/date_time_picker/date_time_picker.dart';
@@ -79,6 +81,7 @@ export 'src/components/pagination/pagination.dart';
 export 'src/components/password_strength_indicator/password_strength_indicator.dart';
 export 'src/components/pin_code/pin_code.dart';
 export 'src/components/placeholder/placeholder.dart';
+export 'src/components/popover/popover.dart';
 export 'src/components/progress_indicator/progress_indicator.dart';
 export 'src/components/radio_button/radio_button.dart';
 export 'src/components/radio_button_list_item/radio_button_list_item.dart';

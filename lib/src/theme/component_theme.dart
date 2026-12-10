@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:impaktfull_ui/src/building_block/licenses/licenses.theme.dart';
 import 'package:impaktfull_ui/src/components/accordion/accordion.dart';
+import 'package:impaktfull_ui/src/components/action_menu/action_menu.dart';
 import 'package:impaktfull_ui/src/components/avatar/avatar.dart';
 import 'package:impaktfull_ui/src/components/badge/badge.dart';
 import 'package:impaktfull_ui/src/components/bottom_actions/bottom_actions.dart';
@@ -85,6 +86,7 @@ import 'package:impaktfull_ui/src/components/auto_complete/auto_complete.dart';
 import 'package:impaktfull_ui/src/components/image_crop/image_crop.dart';
 import 'package:impaktfull_ui/src/components/number_input/number_input.dart';
 import 'package:impaktfull_ui/src/components/placeholder/placeholder.dart';
+import 'package:impaktfull_ui/src/components/popover/popover.dart';
 import 'package:impaktfull_ui/src/components/metric/metric.dart';
 import 'package:impaktfull_ui/src/components/line_chart/line_chart.dart';
 import 'package:impaktfull_ui/src/models/asset.dart';
@@ -98,6 +100,7 @@ abstract class ImpaktfullUiComponentTheme {
 
 class ImpaktfullUiComponentsTheme {
   final ImpaktfullUiAccordionTheme accordion;
+  final ImpaktfullUiActionMenuTheme actionMenu;
   final ImpaktfullUiAvatarTheme avatar;
   final ImpaktfullUiAutoCompleteTheme autoComplete;
   final ImpaktfullUiBadgeTheme badge;
@@ -141,6 +144,7 @@ class ImpaktfullUiComponentsTheme {
   final ImpaktfullUiLoadingErrorDataTheme loadingErrorData;
   final ImpaktfullUiLoadingIndicatorTheme loadingIndicator;
   final ImpaktfullUiMarkdownTheme markdown;
+  final ImpaktfullUiMenuTheme menu;
   final ImpaktfullUiMetricTheme metric;
   final ImpaktfullUiModalTheme modal;
   final ImpaktfullUiNavBarTheme navBar;
@@ -153,6 +157,7 @@ class ImpaktfullUiComponentsTheme {
   final ImpaktfullUiPasswordStrengthIndicatorTheme passwordStrengthIndicator;
   final ImpaktfullUiPinCodeTheme pinCode;
   final ImpaktfullUiPlaceholderTheme placeholder;
+  final ImpaktfullUiPopoverTheme popover;
   final ImpaktfullUiProgressIndicatorTheme progressIndicator;
   final ImpaktfullUiRadioButtonTheme radioButton;
   final ImpaktfullUiRadioButtonListItemTheme radioButtonListItem;
@@ -188,6 +193,7 @@ class ImpaktfullUiComponentsTheme {
 
   ImpaktfullUiComponentsTheme({
     required this.accordion,
+    required this.actionMenu,
     required this.avatar,
     required this.autoComplete,
     required this.badge,
@@ -242,6 +248,7 @@ class ImpaktfullUiComponentsTheme {
     required this.loadingErrorData,
     required this.loadingIndicator,
     required this.markdown,
+    required this.menu,
     required this.metric,
     required this.modal,
     required this.navBar,
@@ -254,6 +261,7 @@ class ImpaktfullUiComponentsTheme {
     required this.passwordStrengthIndicator,
     required this.pinCode,
     required this.placeholder,
+    required this.popover,
     required this.progressIndicator,
     required this.radioButton,
     required this.radioButtonListItem,
@@ -338,6 +346,14 @@ class ImpaktfullUiComponentsTheme {
   }) =>
       ImpaktfullUiComponentsTheme(
         accordion: ImpaktfullUiAccordionTheme.getDefault(
+          assets: assets,
+          colors: colors,
+          textStyles: textStyles,
+          dimens: dimens,
+          durations: durations,
+          shadows: shadows,
+        ),
+        actionMenu: ImpaktfullUiActionMenuTheme.getDefault(
           assets: assets,
           colors: colors,
           textStyles: textStyles,
@@ -689,6 +705,14 @@ class ImpaktfullUiComponentsTheme {
           durations: durations,
           shadows: shadows,
         ),
+        menu: ImpaktfullUiMenuTheme.getDefault(
+          assets: assets,
+          colors: colors,
+          textStyles: textStyles,
+          dimens: dimens,
+          durations: durations,
+          shadows: shadows,
+        ),
         metric: ImpaktfullUiMetricTheme.getDefault(
           assets: assets,
           colors: colors,
@@ -786,6 +810,14 @@ class ImpaktfullUiComponentsTheme {
           textStyles: textStyles,
           dimens: dimens,
           durations: durations,
+        ),
+        popover: ImpaktfullUiPopoverTheme.getDefault(
+          assets: assets,
+          colors: colors,
+          textStyles: textStyles,
+          dimens: dimens,
+          durations: durations,
+          shadows: shadows,
         ),
         progressIndicator: ImpaktfullUiProgressIndicatorTheme.getDefault(
           assets: assets,
@@ -1049,6 +1081,7 @@ class ImpaktfullUiComponentsTheme {
 
   ImpaktfullUiComponentsTheme copyWith({
     ImpaktfullUiAccordionTheme? accordion,
+    ImpaktfullUiActionMenuTheme? actionMenu,
     ImpaktfullUiAvatarTheme? avatar,
     ImpaktfullUiAutoCompleteTheme? autoComplete,
     ImpaktfullUiBadgeTheme? badge,
@@ -1096,6 +1129,7 @@ class ImpaktfullUiComponentsTheme {
     ImpaktfullUiLoadingErrorDataTheme? loadingErrorData,
     ImpaktfullUiLoadingIndicatorTheme? loadingIndicator,
     ImpaktfullUiMarkdownTheme? markdown,
+    ImpaktfullUiMenuTheme? menu,
     ImpaktfullUiMetricTheme? metric,
     ImpaktfullUiModalTheme? modal,
     ImpaktfullUiNavBarTheme? navBar,
@@ -1108,6 +1142,7 @@ class ImpaktfullUiComponentsTheme {
     ImpaktfullUiPasswordStrengthIndicatorTheme? passwordStrengthIndicator,
     ImpaktfullUiPinCodeTheme? pinCode,
     ImpaktfullUiPlaceholderTheme? placeholder,
+    ImpaktfullUiPopoverTheme? popover,
     ImpaktfullUiProgressIndicatorTheme? progressIndicator,
     ImpaktfullUiRadioButtonTheme? radioButton,
     ImpaktfullUiRadioButtonListItemTheme? radioButtonListItem,
@@ -1143,6 +1178,7 @@ class ImpaktfullUiComponentsTheme {
   }) =>
       ImpaktfullUiComponentsTheme(
         accordion: accordion ?? this.accordion,
+        actionMenu: actionMenu ?? this.actionMenu,
         avatar: avatar ?? this.avatar,
         autoComplete: autoComplete ?? this.autoComplete,
         badge: badge ?? this.badge,
@@ -1187,6 +1223,7 @@ class ImpaktfullUiComponentsTheme {
         loadingErrorData: loadingErrorData ?? this.loadingErrorData,
         loadingIndicator: loadingIndicator ?? this.loadingIndicator,
         markdown: markdown ?? this.markdown,
+        menu: menu ?? this.menu,
         metric: metric ?? this.metric,
         modal: modal ?? this.modal,
         navBar: navBar ?? this.navBar,
@@ -1200,6 +1237,7 @@ class ImpaktfullUiComponentsTheme {
             passwordStrengthIndicator ?? this.passwordStrengthIndicator,
         pinCode: pinCode ?? this.pinCode,
         placeholder: placeholder ?? this.placeholder,
+        popover: popover ?? this.popover,
         progressIndicator: progressIndicator ?? this.progressIndicator,
         radioButton: radioButton ?? this.radioButton,
         radioButtonListItem: radioButtonListItem ?? this.radioButtonListItem,
@@ -1242,6 +1280,7 @@ class ImpaktfullUiComponentsTheme {
   /// theme.
   late final Map<Type, ImpaktfullUiComponentTheme> _componentThemesByType = {
     ImpaktfullUiAccordionTheme: accordion,
+    ImpaktfullUiActionMenuTheme: actionMenu,
     ImpaktfullUiAvatarTheme: avatar,
     ImpaktfullUiAutoCompleteTheme: autoComplete,
     ImpaktfullUiBadgeTheme: badge,
@@ -1285,6 +1324,7 @@ class ImpaktfullUiComponentsTheme {
     ImpaktfullUiLoadingErrorDataTheme: loadingErrorData,
     ImpaktfullUiLoadingIndicatorTheme: loadingIndicator,
     ImpaktfullUiMarkdownTheme: markdown,
+    ImpaktfullUiMenuTheme: menu,
     ImpaktfullUiMetricTheme: metric,
     ImpaktfullUiModalTheme: modal,
     ImpaktfullUiNavBarTheme: navBar,
@@ -1297,6 +1337,7 @@ class ImpaktfullUiComponentsTheme {
     ImpaktfullUiPasswordStrengthIndicatorTheme: passwordStrengthIndicator,
     ImpaktfullUiPinCodeTheme: pinCode,
     ImpaktfullUiPlaceholderTheme: placeholder,
+    ImpaktfullUiPopoverTheme: popover,
     ImpaktfullUiProgressIndicatorTheme: progressIndicator,
     ImpaktfullUiRadioButtonTheme: radioButton,
     ImpaktfullUiRadioButtonListItemTheme: radioButtonListItem,
@@ -1356,6 +1397,7 @@ class ImpaktfullUiComponentsTheme {
       identical(this, other) ||
       other is ImpaktfullUiComponentsTheme &&
           accordion == other.accordion &&
+          actionMenu == other.actionMenu &&
           avatar == other.avatar &&
           autoComplete == other.autoComplete &&
           badge == other.badge &&
@@ -1399,6 +1441,7 @@ class ImpaktfullUiComponentsTheme {
           loadingErrorData == other.loadingErrorData &&
           loadingIndicator == other.loadingIndicator &&
           markdown == other.markdown &&
+          menu == other.menu &&
           metric == other.metric &&
           modal == other.modal &&
           navBar == other.navBar &&
@@ -1411,6 +1454,7 @@ class ImpaktfullUiComponentsTheme {
           passwordStrengthIndicator == other.passwordStrengthIndicator &&
           pinCode == other.pinCode &&
           placeholder == other.placeholder &&
+          popover == other.popover &&
           progressIndicator == other.progressIndicator &&
           radioButton == other.radioButton &&
           radioButtonListItem == other.radioButtonListItem &&
@@ -1447,6 +1491,7 @@ class ImpaktfullUiComponentsTheme {
   @override
   int get hashCode => Object.hashAll([
         accordion,
+        actionMenu,
         avatar,
         autoComplete,
         badge,
@@ -1490,6 +1535,7 @@ class ImpaktfullUiComponentsTheme {
         loadingErrorData,
         loadingIndicator,
         markdown,
+        menu,
         metric,
         modal,
         navBar,
@@ -1502,6 +1548,7 @@ class ImpaktfullUiComponentsTheme {
         passwordStrengthIndicator,
         pinCode,
         placeholder,
+        popover,
         progressIndicator,
         radioButton,
         radioButtonListItem,

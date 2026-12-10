@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:impaktfull_ui/impaktfull_ui.dart';
@@ -328,6 +329,40 @@ void main() {
         ),
       );
       expect(find.text('Pagina 2 van 5'), findsOneWidget);
+    });
+
+    testWidgets('Menu: action menu tooltip from the app', (tester) async {
+      final handle = tester.ensureSemantics();
+      await _pumpWithAppLocalizations(
+        tester,
+        const ImpaktfullUiLocalizations(
+          menu: ImpaktfullUiMenuLocalizations(moreOptions: 'Meer opties'),
+        ),
+        const ImpaktfullUiActionMenu(
+          items: [ImpaktfullUiMenuItem(title: 'Bewerken')],
+        ),
+      );
+      expect(find.byTooltip('Meer opties'), findsOneWidget);
+      handle.dispose();
+    });
+
+    testWidgets('Menu: context menu action from the widget', (tester) async {
+      final handle = tester.ensureSemantics();
+      await pumpAndSettleComponent(
+        tester,
+        const ImpaktfullUiContextMenu(
+          localizations: ImpaktfullUiMenuLocalizations(showMenu: 'Toon menu'),
+          items: [ImpaktfullUiMenuItem(title: 'Bewerken')],
+          child: Text('File'),
+        ),
+      );
+      expect(
+        tester.getSemantics(find.text('File')),
+        isSemantics(
+          customActions: [const CustomSemanticsAction(label: 'Toon menu')],
+        ),
+      );
+      handle.dispose();
     });
 
     testWidgets('CmsHeader: tooltips', (tester) async {

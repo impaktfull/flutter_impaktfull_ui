@@ -1,4 +1,5 @@
 import 'package:impaktfull_ui_example/src/component_library/items/accordion/accordion_library_item.dart';
+import 'package:impaktfull_ui_example/src/component_library/items/action_menu/action_menu_library_item.dart';
 import 'package:impaktfull_ui_example/src/component_library/items/adaptive_nav_bar/adaptive_nav_bar_library_item.dart';
 import 'package:impaktfull_ui_example/src/component_library/items/adaptive_screen/adaptive_screen_library_item.dart';
 import 'package:impaktfull_ui_example/src/component_library/items/asset/asset_library_item.dart';
@@ -24,6 +25,7 @@ import 'package:impaktfull_ui_example/src/component_library/items/color_input_fi
 import 'package:impaktfull_ui_example/src/component_library/items/color_picker/color_picker_library_item.dart';
 import 'package:impaktfull_ui_example/src/component_library/items/command_menu/command_menu_library_item.dart';
 import 'package:impaktfull_ui_example/src/component_library/items/confetti/confetti_library_item.dart';
+import 'package:impaktfull_ui_example/src/component_library/items/context_menu/context_menu_library_item.dart';
 import 'package:impaktfull_ui_example/src/component_library/items/date_input_field/date_input_field_library_item.dart';
 import 'package:impaktfull_ui_example/src/component_library/items/date_picker/date_picker_library_item.dart';
 import 'package:impaktfull_ui_example/src/component_library/items/date_time_picker/date_time_picker_library_item.dart';
@@ -59,6 +61,7 @@ import 'package:impaktfull_ui_example/src/component_library/items/pagination/pag
 import 'package:impaktfull_ui_example/src/component_library/items/password_strength_indicator/password_strength_indicator_library_item.dart';
 import 'package:impaktfull_ui_example/src/component_library/items/pin_code/pin_code_library_item.dart';
 import 'package:impaktfull_ui_example/src/component_library/items/placeholder_state/placeholder_state_library_item.dart';
+import 'package:impaktfull_ui_example/src/component_library/items/popover/popover_library_item.dart';
 import 'package:impaktfull_ui_example/src/component_library/items/progress_indicator/progress_indicator_library_item.dart';
 import 'package:impaktfull_ui_example/src/component_library/items/radio_button/radio_button_library_item.dart';
 import 'package:impaktfull_ui_example/src/component_library/items/radio_button_list_item/radio_button_list_item_library_item.dart';
@@ -98,6 +101,7 @@ class ComponentLibrary {
 
   final List<ComponentLibraryItem> items = [
     const AccordionLibraryItem(),
+    const ActionMenuLibraryItem(),
     const AdaptiveNavBarLibraryItem(),
     const AdaptiveScreenLibraryItem(),
     const AssetLibraryItem(),
@@ -123,6 +127,7 @@ class ComponentLibrary {
     const ColorInputFieldLibraryItem(),
     const CommandMenuLibraryItem(),
     const ConfettiLibraryItem(),
+    const ContextMenuLibraryItem(),
     const DateInputFieldLibraryItem(),
     const DatePickerLibraryItem(),
     const DateTimePickerLibraryItem(),
@@ -158,6 +163,7 @@ class ComponentLibrary {
     const PasswordStrengthIndicatorLibraryItem(),
     const PinCodeLibraryItem(),
     const PlaceholderLibraryItem(),
+    const PopoverLibraryItem(),
     const ProgressIndicatorLibraryItem(),
     const RadioButtonLibraryItem(),
     const RadioButtonListItemLibraryItem(),

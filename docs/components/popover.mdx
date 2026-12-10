@@ -1,0 +1,106 @@
+---
+title: Popover
+description: ImpaktfullUiPopover, a floating card with your own content next to the widget it belongs to.
+---
+
+`ImpaktfullUiPopover` shows your own content in a floating card next to a target widget: a short form behind a "Filters" button, the details of an avatar, an explanation next to an info icon. It opens below its target, or above it when there is no room below it, and it stays inside the window.
+
+![ImpaktfullUiPopover in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/popover.png)
+
+## Usage
+
+A tap on `child` opens and closes the popover:
+
+```dart
+ImpaktfullUiPopover(
+  semanticLabel: 'Help',
+  builder: (context) => const Text('Synced every 5 minutes.'),
+  child: const ImpaktfullUiAssetWidget(
+    asset: ImpaktfullUiAsset.icon(PhosphorIcons.info),
+  ),
+)
+```
+
+A target that handles taps itself, like a button, is built with `targetBuilder`, which gets the controller of the popover:
+
+```dart
+ImpaktfullUiPopover(
+  alignment: ImpaktfullUiPopoverAlignment.end,
+  semanticLabel: 'Filters',
+  targetBuilder: (context, controller) => ImpaktfullUiButton(
+    type: ImpaktfullUiButtonType.secondaryGrey,
+    title: 'Filters',
+    onTap: controller.toggle,
+  ),
+  builder: (context) => _FilterForm(),
+)
+```
+
+Open and close it from code with an `ImpaktfullUiPopoverController`:
+
+```dart
+final controller = ImpaktfullUiPopoverController();
+
+ImpaktfullUiPopover(
+  controller: controller,
+  builder: (context) => _FilterForm(onApplied: controller.close),
+  child: const Text('Filters'),
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `builder` | `WidgetBuilder` | **Required.** Builds the content of the popover |
+| `child` | `Widget?` | The target. A tap on it (or enter and space) opens and closes the popover. Pass `child` or `targetBuilder` |
+| `targetBuilder` | `Widget Function(BuildContext, ImpaktfullUiPopoverController)?` | Builds a target that handles taps itself: call `controller.toggle` |
+| `controller` | `ImpaktfullUiPopoverController?` | Opens and closes the popover from code |
+| `alignment` | `ImpaktfullUiPopoverAlignment` | The edge of the target the popover is aligned to (default: `start`) |
+| `semanticLabel` | `String?` | What a screen reader announces for the popover |
+| `theme` | `ImpaktfullUiPopoverTheme?` | Overrides the theme of the app for this popover |
+
+### ImpaktfullUiPopoverController
+
+A `ChangeNotifier`: it notifies its listeners when the popover opens or closes. Dispose a controller you created yourself.
+
+| Member | Description |
+| ------ | ----------- |
+| `open()` | Opens the popover |
+| `close()` | Closes the popover |
+| `toggle()` | Opens a closed popover and closes an open one |
+| `isOpen` | Whether the popover is open |
+
+### Alignment
+
+`ImpaktfullUiPopoverAlignment.start` (the default), `center` and `end`. Start and end follow the reading direction: in a [right-to-left](/guides/right-to-left) layout `start` aligns the popover to the right edge of the target. A popover that does not fit below the target opens above it, and slides along the edge of the window to stay visible.
+
+## Theming
+
+`ImpaktfullUiPopoverTheme` is `theme.components.popover`. Read it with `ImpaktfullUiPopoverTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `background`, `border` |
+| `dimens` | `borderRadius`, `borderWidth`, `maxWidth`, `padding`, `spacing`, `windowMargin` |
+| `durations` | `overlay` |
+| `shadows` | `popover` |
+
+`spacing` is the space between the target and the popover, `windowMargin` the space the popover keeps from the edge of the window. The content is laid out in at most `maxWidth` (360). Without a `border` color the popover has no border.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- A `child` target is a button that is focusable and opens the popover with enter and space. The target announces whether the popover is open (expanded).
+- The popover is a dialog for screen readers, with `semanticLabel` as its label. Screen readers close it with their dismiss action.
+- When it opens, the keyboard focus moves to the first focusable widget in it; tab stays inside the popover. Escape, the back button and a tap outside close it, and the focus goes back to the widget that had it before (the target).
+- The fade and scale of the popover respect "reduce motion": it appears at once.
+
+## Related
+
+- [Action Menu](/components/action-menu) for a list of actions behind a button.
+- [Context Menu](/components/context-menu) for a menu on a right click or a long press.
+- [Tooltip](/components/tooltip) for a short text on hover or long press.
+- [Dropdown](/components/dropdown) for a list of choices below a button.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

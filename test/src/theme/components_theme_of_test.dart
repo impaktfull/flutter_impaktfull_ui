@@ -30,6 +30,7 @@ class _UnknownTheme extends ImpaktfullUiComponentTheme {
 /// it here.
 final _entries = <_ThemeEntry>[
   _ThemeEntry<ImpaktfullUiAccordionTheme>('accordion', (t) => t.accordion),
+  _ThemeEntry<ImpaktfullUiActionMenuTheme>('actionMenu', (t) => t.actionMenu),
   _ThemeEntry<ImpaktfullUiAvatarTheme>('avatar', (t) => t.avatar),
   _ThemeEntry<ImpaktfullUiAutoCompleteTheme>(
       'autoComplete', (t) => t.autoComplete),
@@ -91,6 +92,7 @@ final _entries = <_ThemeEntry>[
   _ThemeEntry<ImpaktfullUiLoadingIndicatorTheme>(
       'loadingIndicator', (t) => t.loadingIndicator),
   _ThemeEntry<ImpaktfullUiMarkdownTheme>('markdown', (t) => t.markdown),
+  _ThemeEntry<ImpaktfullUiMenuTheme>('menu', (t) => t.menu),
   _ThemeEntry<ImpaktfullUiMetricTheme>('metric', (t) => t.metric),
   _ThemeEntry<ImpaktfullUiModalTheme>('modal', (t) => t.modal),
   _ThemeEntry<ImpaktfullUiNavBarTheme>('navBar', (t) => t.navBar),
@@ -110,6 +112,7 @@ final _entries = <_ThemeEntry>[
   _ThemeEntry<ImpaktfullUiPinCodeTheme>('pinCode', (t) => t.pinCode),
   _ThemeEntry<ImpaktfullUiPlaceholderTheme>(
       'placeholder', (t) => t.placeholder),
+  _ThemeEntry<ImpaktfullUiPopoverTheme>('popover', (t) => t.popover),
   _ThemeEntry<ImpaktfullUiProgressIndicatorTheme>(
       'progressIndicator', (t) => t.progressIndicator),
   _ThemeEntry<ImpaktfullUiRadioButtonTheme>(
