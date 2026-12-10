@@ -11,8 +11,10 @@ void main() {
   test('every component of the README is in the catalog', () {
     final readme = File('../README.md').readAsStringSync();
     final start = readme.indexOf('### Component List');
-    final end = readme.indexOf('#### Future', start);
     expect(start, isNot(-1), reason: 'No "### Component List" in the README');
+    // The list sits in a collapsed block of the README.
+    final end = readme.indexOf('</details>', start);
+    expect(end, isNot(-1), reason: 'No </details> after the component list');
     final components = [
       for (final line in readme.substring(start, end).split('\n'))
         if (line.startsWith('- ImpaktfullUi')) line.substring(2).trim(),

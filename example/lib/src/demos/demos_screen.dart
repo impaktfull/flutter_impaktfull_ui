@@ -1,5 +1,4 @@
 import 'package:impaktfull_ui/impaktfull_ui.dart';
-import 'package:impaktfull_ui_example/src/catalog/catalog.dart';
 import 'package:impaktfull_ui_example/src/demos/demo.dart';
 import 'package:impaktfull_ui_example/src/demos/demo_viewport.dart';
 import 'package:impaktfull_ui_example/src/navigator/navigator.dart';
@@ -53,7 +52,6 @@ class _DemosHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = ImpaktfullUiTheme.of(context);
-    final componentCount = Catalog.entries.length;
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 760),
       child: ImpaktfullUiAutoLayout.vertical(
@@ -74,7 +72,7 @@ class _DemosHero extends StatelessWidget {
             ),
           ),
           Text(
-            '$componentCount themeable components for Android, iOS, the web '
+            '100+ themeable components for Android, iOS, the web '
             'and the desktop, accessible by default. The four products below '
             'are built with impaktfull_ui and nothing else.',
             style: theme.textStyles.onCanvasTertiary.text.large,
