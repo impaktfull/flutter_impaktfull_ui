@@ -33,7 +33,34 @@ ImpaktfullUiButtonGroup(
 
 The children are usually [buttons](/components/button) and [icon buttons](/components/icon-button). The group gives them a corner radius per position (the first one its start corners, the last one its end corners) and removes their own border, shadow and raised effect, so they look like one bar. Pass `onTap: null` to a button to disable only that one.
 
-To pick one of a few options, use a [Segmented Control](/components/segmented-control): it keeps the selection and is announced as a group of radio buttons.
+### A selection
+
+To show which of a few options is selected, make the selected button `secondaryGrey` and the others `secondary`. The group fills the selected one, in every shipped theme, and the others stay without a background. Tell screen readers which one is selected with `Semantics`:
+
+```dart
+ImpaktfullUiButtonGroup(
+  children: [
+    for (final period in Period.values)
+      MergeSemantics(
+        child: Semantics(
+          selected: period == _period,
+          inMutuallyExclusiveGroup: true,
+          child: ImpaktfullUiButton(
+            type: period == _period
+                ? ImpaktfullUiButtonType.secondaryGrey
+                : ImpaktfullUiButtonType.secondary,
+            title: period.title,
+            onTap: () => setState(() => _period = period),
+          ),
+        ),
+      ),
+  ],
+)
+```
+
+A group of actions (no selection) uses one type for all of its buttons: a single filled button between outlined ones reads as selected.
+
+A [Segmented Control](/components/segmented-control) also picks one of a few options: it keeps the selection itself, animates it and is announced as a group of radio buttons.
 
 ## Parameters
 
@@ -48,16 +75,19 @@ To pick one of a few options, use a [Segmented Control](/components/segmented-co
 
 | Group | Tokens |
 | ----- | ------ |
-| `colors` | `background`, `border`, `divider` |
+| `colors` | `background`, `border`, `divider`, `selected` (optional) |
 | `dimens` | `borderRadius`, `borderWidth`, `dividerWidth` |
 
 `assets` and `textStyles` have no tokens: the buttons follow the button and icon button themes of the app.
+
+`colors.selected` (since 0.81.0) is the background of the selected button: the secondary grey one. It keeps it while it is hovered or pressed. `null` keeps the `secondaryGrey` colours of the [button theme](/components/button), the filled neutral button of the default theme. The shadcn/ui theme sets it to `bg-input` (the border colour in light, white at 15% in dark) and the Ant Design theme to `colorFill`, as their secondary grey buttons (`bg-secondary` and `colorFillTertiary`) are too quiet to show a selection.
 
 See [Component tokens](/theming/component-tokens) to change it for the whole app.
 
 ## Accessibility
 
 - Every child stays its own button for screen readers, with its own label and enabled state.
+- The group does not know which button is selected: wrap the buttons in `Semantics(selected: ...)`, as in [A selection](#a-selection).
 - Every enabled child is focusable with tab and activated with enter and space.
 - In a [right-to-left](/guides/right-to-left) layout the first child is on the right, with the right corners rounded.
 

@@ -385,6 +385,17 @@ abstract final class ImpaktfullUiShadcnTheme {
               background: accentColor,
               text: textColor,
             ),
+            // The `secondary` variant of `button.tsx` is the grey secondary
+            // button: `bg-secondary hover:bg-secondary/80` without a border.
+            // The `secondary` type of this package is shadcn/ui's `outline`.
+            secondaryGrey: colors.secondary,
+            secondaryGreyBorder: Colors.transparent,
+            secondaryGreyHover: ImpaktfullUiButtonStateColorTheme(
+              background: colors.secondary.withValues(alpha: 0.8),
+            ),
+            secondaryGreyPressed: ImpaktfullUiButtonStateColorTheme(
+              background: colors.secondary.withValues(alpha: 0.8),
+            ),
             tertiaryHover: ImpaktfullUiButtonStateColorTheme(
               background: accentColor,
               text: textColor,
@@ -396,6 +407,14 @@ abstract final class ImpaktfullUiShadcnTheme {
             primary: [],
             secondary: shadowExtraSmall,
             destructive: [],
+          ),
+        ),
+        // The selected button of a group is a step stronger than
+        // `bg-secondary`, which is also the hover of an `outline` button:
+        // `bg-input`, the border colour in light and white at 15 % in dark.
+        buttonGroup: components.buttonGroup.copyWith(
+          colors: components.buttonGroup.colors.copyWith(
+            selected: isDark ? textColor.withValues(alpha: 0.15) : borderColor,
           ),
         ),
         // `input.tsx`: `h-9 rounded-md border bg-transparent px-3 py-1

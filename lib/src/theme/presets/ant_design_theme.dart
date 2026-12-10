@@ -90,6 +90,13 @@ abstract final class ImpaktfullUiAntDesignTheme {
   /// `colorFillSecondary`, the hover of a text button: `rgba(0, 0, 0, 0.06)`.
   static const colorFillSecondary = Color(0x0F000000);
 
+  /// `colorFillTertiary`, the background of a filled button:
+  /// `rgba(0, 0, 0, 0.04)`.
+  static const colorFillTertiary = Color(0x0A000000);
+
+  /// `colorFill`, a pressed filled button: `rgba(0, 0, 0, 0.15)`.
+  static const colorFill = Color(0x26000000);
+
   /// `colorSplit`, the line between two things: `rgba(5, 5, 5, 0.06)`.
   static const colorSplit = Color(0x0F050505);
 
@@ -161,6 +168,12 @@ abstract final class ImpaktfullUiAntDesignTheme {
   /// `colorFillSecondary` of the dark algorithm:
   /// `rgba(255, 255, 255, 0.08)`.
   static const colorFillSecondaryDark = Color(0x14FFFFFF);
+
+  /// `colorFillTertiary` of the dark algorithm: `rgba(255, 255, 255, 0.08)`.
+  static const colorFillTertiaryDark = Color(0x14FFFFFF);
+
+  /// `colorFill` of the dark algorithm: `rgba(255, 255, 255, 0.18)`.
+  static const colorFillDark = Color(0x2EFFFFFF);
 
   /// `colorBgContainerDisabled` of the dark algorithm:
   /// `rgba(255, 255, 255, 0.08)`.
@@ -262,6 +275,11 @@ abstract final class ImpaktfullUiAntDesignTheme {
     final fillAlter = isDark ? colorFillAlterDark : colorFillAlter;
     final error = isDark ? colorErrorDark : colorError;
     final fillSecondary = isDark ? colorFillSecondaryDark : colorFillSecondary;
+    final fillTertiary = isDark ? colorFillTertiaryDark : colorFillTertiary;
+    final fill = isDark ? colorFillDark : colorFill;
+    // The hover of a filled button is `colorFillSecondary`, white at 12 % in
+    // the dark algorithm: a step between `fillTertiary` and `fill`.
+    final fillHover = isDark ? const Color(0x1FFFFFFF) : colorFillSecondary;
     final bgDisabled =
         isDark ? colorBgContainerDisabledDark : colorBgContainerDisabled;
     final errorHover = isDark ? colorErrorHoverDark : colorErrorHover;
@@ -397,6 +415,16 @@ abstract final class ImpaktfullUiAntDesignTheme {
               border: border,
               text: textDisabled,
             ),
+            // The grey secondary button is a `variant="filled"` one:
+            // `colorFillTertiary` without a border, `colorFillSecondary` on
+            // hover and `colorFill` while pressed. Disabled it looks like
+            // every disabled button of Ant (the `secondaryDisabled` above).
+            secondaryGrey: fillTertiary,
+            secondaryGreyBorder: Colors.transparent,
+            secondaryGreyHover:
+                ImpaktfullUiButtonStateColorTheme(background: fillHover),
+            secondaryGreyPressed:
+                ImpaktfullUiButtonStateColorTheme(background: fill),
             tertiaryHover:
                 ImpaktfullUiButtonStateColorTheme(background: fillSecondary),
             tertiaryPressed: ImpaktfullUiButtonStateColorTheme(
@@ -423,6 +451,11 @@ abstract final class ImpaktfullUiAntDesignTheme {
             secondary: [],
             destructive: [],
           ),
+        ),
+        // The selected button of a group: `colorFill`, the fill of a pressed
+        // filled button, as `colorFillTertiary` is too faint for a selection.
+        buttonGroup: components.buttonGroup.copyWith(
+          colors: components.buttonGroup.colors.copyWith(selected: fill),
         ),
         // `controlHeight: 32`, `paddingInline: 11`, `paddingBlock: 4`, a
         // `colorPrimaryHover` border on hover and on focus, and

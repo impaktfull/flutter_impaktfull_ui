@@ -360,9 +360,10 @@ class _ImpaktfullUiButtonState extends State<ImpaktfullUiButton> {
       case ImpaktfullUiButtonType.primary:
         return colors.primaryHover;
       case ImpaktfullUiButtonType.secondary:
-      case ImpaktfullUiButtonType.secondaryGrey:
       case ImpaktfullUiButtonType.destructiveSecondary:
         return colors.secondaryHover;
+      case ImpaktfullUiButtonType.secondaryGrey:
+        return colors.secondaryGreyHover ?? colors.secondaryHover;
       case ImpaktfullUiButtonType.destructivePrimary:
         return colors.destructiveHover;
       case ImpaktfullUiButtonType.tertiary:
@@ -382,9 +383,10 @@ class _ImpaktfullUiButtonState extends State<ImpaktfullUiButton> {
       case ImpaktfullUiButtonType.primary:
         return colors.primaryPressed;
       case ImpaktfullUiButtonType.secondary:
-      case ImpaktfullUiButtonType.secondaryGrey:
       case ImpaktfullUiButtonType.destructiveSecondary:
         return colors.secondaryPressed;
+      case ImpaktfullUiButtonType.secondaryGrey:
+        return colors.secondaryGreyPressed ?? colors.secondaryPressed;
       case ImpaktfullUiButtonType.destructivePrimary:
         return colors.destructivePressed;
       case ImpaktfullUiButtonType.tertiary:
@@ -404,9 +406,10 @@ class _ImpaktfullUiButtonState extends State<ImpaktfullUiButton> {
       case ImpaktfullUiButtonType.primary:
         return colors.primaryDisabled;
       case ImpaktfullUiButtonType.secondary:
-      case ImpaktfullUiButtonType.secondaryGrey:
       case ImpaktfullUiButtonType.destructiveSecondary:
         return colors.secondaryDisabled;
+      case ImpaktfullUiButtonType.secondaryGrey:
+        return colors.secondaryGreyDisabled ?? colors.secondaryDisabled;
       case ImpaktfullUiButtonType.destructivePrimary:
         return colors.destructiveDisabled;
       case ImpaktfullUiButtonType.tertiary:
@@ -427,7 +430,7 @@ class _ImpaktfullUiButtonState extends State<ImpaktfullUiButton> {
       case ImpaktfullUiButtonType.secondary:
         return colors.secondary;
       case ImpaktfullUiButtonType.secondaryGrey:
-        return colors.secondary;
+        return colors.secondaryGrey ?? colors.secondary;
       case ImpaktfullUiButtonType.destructivePrimary:
         return colors.destructive;
       case ImpaktfullUiButtonType.destructiveSecondary:
@@ -450,7 +453,7 @@ class _ImpaktfullUiButtonState extends State<ImpaktfullUiButton> {
       case ImpaktfullUiButtonType.secondary:
         return colors.secondaryBorder;
       case ImpaktfullUiButtonType.secondaryGrey:
-        return colors.secondaryBorder;
+        return colors.secondaryGreyBorder ?? colors.secondaryBorder;
       case ImpaktfullUiButtonType.destructivePrimary:
       case ImpaktfullUiButtonType.destructiveSecondary:
         return colors.destructiveBorder;
