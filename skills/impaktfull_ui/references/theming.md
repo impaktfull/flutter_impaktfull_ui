@@ -69,7 +69,7 @@ The dark defaults move the neutral tokens (`canvas`, `card`, `card2`, `border`, 
 
 ### Fonts and logo
 
-The package ships no fonts and no logo. The default theme asks for the font families Ubuntu (display) and Geologica (text): bundle them in the `pubspec.yaml` of the app, pass your own families, or pass `null` for the font of the platform.
+The package ships no fonts and no logo. The default theme asks for the font families Geist (display and text) and Geist Mono (declared as `GeistMono`, `fontFamilyMono`, for badges, chips and code); `withMinimalChanges` asks for Ubuntu (display) and Geologica (text). Bundle them in the `pubspec.yaml` of the app, pass your own families, or pass `null` for the font of the platform.
 
 ```dart
 final theme = ImpaktfullUiTheme.getDefault(

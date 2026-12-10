@@ -1,11 +1,22 @@
 ---
 title: Upgrading
-description: How impaktfull_ui renames public API through deprecations, why you upgrade to 0.80.0 first, and how dart fix migrates your code.
+description: How impaktfull_ui renames public API through deprecations, why you upgrade to 0.80.0 first, how dart fix migrates your code, and how to keep the look of 0.80 on 0.81.0.
 ---
 
 Public APIs are never renamed or removed in one step. A renamed API keeps its old name as a deprecated alias, and `dart fix` migrates your code. 1.0.0 removes every alias at once.
 
 The full list of deprecated APIs and their replacements is the [1.0.0 migration guide](/migrations/1-0-0). The [CHANGELOG](https://github.com/impaktfull/flutter_impaktfull_ui/blob/main/CHANGELOG.md) lists the release of every deprecation under **Deprecations**.
+
+<Warning>
+**0.81.0 changes the default look.** `ImpaktfullUiTheme.getDefault()` and `getDefaultDark()` follow the impaktfull.com branding (Geist and Geist Mono, new colours, sizes and radii), and every theme gets new hover, pressed and press feedback and animated overlays. Your app looks different after the upgrade without a change to its code. To keep the look and the interactions of 0.80 while you migrate, change one line:
+
+```dart
+impaktfullUiTheme: ImpaktfullUiTheme.getClassic(),
+impaktfullUiDarkTheme: ImpaktfullUiTheme.getClassicDark(),
+```
+
+They are deprecated from the start and removed in 1.0.0. What changed, why, the other ways to migrate and the two changes that need a change to your code (`ImpaktfullUiComponentsTheme(...)` and `find.byType(Tooltip)` in a widget test) are in [Upgrading to 0.81.0](/migrations/1-0-0#upgrading-to-0810-the-new-default-look).
+</Warning>
 
 ## Coming from 0.79.x or older: upgrade to 0.80.0 first
 
