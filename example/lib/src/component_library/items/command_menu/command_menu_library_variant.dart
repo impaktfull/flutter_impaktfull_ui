@@ -15,12 +15,10 @@ class CommandMenuLibraryVariant
   List<Widget> build(
       BuildContext context, CommandMenuLibraryPrimaryInputs inputs) {
     final theme = ImpaktfullUiTheme.of(context);
+    const shortcut = SingleActivator(LogicalKeyboardKey.keyK, meta: true);
     return [
       ImpaktfullUiCommandMenu(
-        shortcutActivator: const SingleActivator(
-          LogicalKeyboardKey.keyK,
-          meta: true,
-        ),
+        shortcutActivator: shortcut,
         builder: (context, theme, controller) => ImpaktfullUiCommandMenuWindow(
           onCloseWindow: () => controller.hide(),
           onChanged: (value) => inputs.input.updateState(value),
@@ -54,13 +52,28 @@ class CommandMenuLibraryVariant
             height: 500,
             padding: const EdgeInsets.all(16),
             alignment: Alignment.center,
-            child: Center(
-              child: ImpaktfullUiInputField(
-                value: '',
-                placeholder:
-                    'If you are inside this input field, you can use the keyboard shortcut to open the command menu (cmd +k or win +)',
-                onChanged: (value) {},
-              ),
+            child: ImpaktfullUiAutoLayout.vertical(
+              spacing: 16,
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                // A button below the menu opens it with its controller.
+                Builder(
+                  builder: (context) => ImpaktfullUiButton(
+                    type: ImpaktfullUiButtonType.secondaryGrey,
+                    title: 'Search',
+                    leadingAsset: theme.assets.icons.search,
+                    trailingChild: ImpaktfullUiKbd.shortcut(shortcut),
+                    onTap: () => ImpaktfullUiCommandMenu.of(context).show(),
+                  ),
+                ),
+                ImpaktfullUiInputField(
+                  value: '',
+                  placeholder:
+                      'If you are inside this input field, you can use the keyboard shortcut to open the command menu (cmd +k or win +)',
+                  onChanged: (value) {},
+                ),
+              ],
             ),
           ),
         ),

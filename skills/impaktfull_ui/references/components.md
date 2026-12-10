@@ -575,11 +575,11 @@ ImpaktfullUiColorPicker(
 
 ## ImpaktfullUiCommandMenu
 
-A search window that opens with a keyboard shortcut above the whole app. Wrap the app with it (in `ImpaktfullUiApp.builder`) and build an `ImpaktfullUiCommandMenuWindow` in its `builder`. [Docs](https://docs.page/impaktfull/flutter_impaktfull_ui/components/command-menu)
+A search window that opens with a keyboard shortcut or a "Search" button above the whole app. Wrap the app with it (in `ImpaktfullUiApp.builder`) and build an `ImpaktfullUiCommandMenuWindow` in its `builder`. A button below the menu opens it with `ImpaktfullUiCommandMenu.of(context).show()`. [Docs](https://docs.page/impaktfull/flutter_impaktfull_ui/components/command-menu)
 
-- `ImpaktfullUiCommandMenu(...)`: `child`*, `builder`* (`(context, theme, controller)`), `shortcutActivator`, `autofocus`.
+- `ImpaktfullUiCommandMenu(...)`: `child`*, `builder`* (`(context, theme, controller)`), `shortcutActivator`, `controller`, `autofocus`. `ImpaktfullUiCommandMenu.of(context)` / `maybeOf(context)` return the controller of the closest menu.
 - `ImpaktfullUiCommandMenuWindow(...)`: `onCloseWindow`*, `onChanged`* (`ValueChanged<String>`), `value`, `bottomBuilder` (the results), `padding`, `marginInputField`, `hasBlurredBackground`.
-- `ImpaktfullUiCommandMenuController`: `show()`, `hide()`.
+- `ImpaktfullUiCommandMenuController()` (a `ChangeNotifier`, dispose the one you create): `show()`, `hide()`, `toggle()`, `isOpen`.
 
 ```dart
 ImpaktfullUiApp(
@@ -594,6 +594,13 @@ ImpaktfullUiApp(
     ),
     child: app,
   ),
+)
+
+// A "Search" button on any screen of the app.
+ImpaktfullUiButton(
+  type: ImpaktfullUiButtonType.secondaryGrey,
+  title: 'Search',
+  onTap: () => ImpaktfullUiCommandMenu.of(context).show(),
 )
 ```
 

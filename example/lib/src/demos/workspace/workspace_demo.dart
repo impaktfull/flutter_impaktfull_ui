@@ -59,7 +59,10 @@ class _WorkspaceDemoState extends State<WorkspaceDemo> {
   var _tasks = [...WorkspaceData.tasks];
   var _unread = 2;
   var _nextId = 140;
-  OverlayEntry? _searchEntry;
+
+  /// Opens the command menu from the search button and the search item of
+  /// the bottom navigation, ⌘K opens the same menu.
+  final _searchController = ImpaktfullUiCommandMenuController();
 
   late final _actions = WorkspaceTaskActions(
     onOpen: _onTaskOpened,
@@ -77,7 +80,7 @@ class _WorkspaceDemoState extends State<WorkspaceDemo> {
 
   @override
   void dispose() {
-    _searchEntry?.remove();
+    _searchController.dispose();
     super.dispose();
   }
 
@@ -91,6 +94,7 @@ class _WorkspaceDemoState extends State<WorkspaceDemo> {
       child: _buildSection(context, isWide: isWide),
     );
     return ImpaktfullUiCommandMenu(
+      controller: _searchController,
       shortcutActivator: workspaceSearchShortcut(),
       autofocus: true,
       builder: (context, theme, controller) => _buildSearchWindow(
@@ -129,7 +133,7 @@ class _WorkspaceDemoState extends State<WorkspaceDemo> {
                       ),
                       title: 'Search',
                       isSelected: false,
-                      onTap: _openSearch,
+                      onTap: _searchController.show,
                     ),
                   ],
                 ),
@@ -185,7 +189,7 @@ class _WorkspaceDemoState extends State<WorkspaceDemo> {
           ),
           SizedBox(
             width: double.infinity,
-            child: WorkspaceSearchButton(onTap: _openSearch),
+            child: WorkspaceSearchButton(onTap: _searchController.show),
           ),
         ],
       ),
@@ -457,21 +461,6 @@ class _WorkspaceDemoState extends State<WorkspaceDemo> {
           _onProjectSelected(project);
         },
       );
-
-  /// The search of the button: the same window as the one of ⌘K.
-  void _openSearch() {
-    if (_searchEntry != null) return;
-    final entry = OverlayEntry(
-      builder: (context) => _buildSearchWindow(onCloseWindow: _closeSearch),
-    );
-    Overlay.of(context).insert(entry);
-    _searchEntry = entry;
-  }
-
-  void _closeSearch() {
-    _searchEntry?.remove();
-    _searchEntry = null;
-  }
 
   void _onSectionTapped(WorkspaceSection section) =>
       setState(() => _section = section);

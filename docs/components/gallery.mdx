@@ -59,6 +59,8 @@ One image of the gallery. Every constructor takes an optional `id`, `title` and 
 
 `imageFit` overrides the `itemFit` of the gallery for this item. See [Files](/guides/files) for reading files on every platform.
 
+An image that can not be loaded (a broken url, no network, bytes that are not an image) does not throw, in the grid and in the full screen view: like a [Network Image](/components/network-image), it shows a red placeholder with the error in debug mode, and an empty cell in profile and release mode. The title and description stay in the full screen view, and the user can still swipe past it.
+
 ### ImpaktfullUiGalleryFullScreen
 
 The full screen view the gallery opens. Open it yourself with the static `show`:

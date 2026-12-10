@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:impaktfull_ui/impaktfull_ui.dart';
-import 'package:impaktfull_ui/src/components/command_menu/commander/commander.dart';
 
 import '../../../util/font_loader.dart';
 import '../_overlays_test_helpers.dart';
@@ -54,13 +53,19 @@ Finder get _window => find.byType(ImpaktfullUiCommandMenuWindow);
 void main() {
   setUpAll(() async => loadImpaktfullUiFonts());
 
-  testWidgets('without a shortcut only the child is shown', (tester) async {
+  testWidgets('without a shortcut the shortcut does nothing', (tester) async {
     await _pumpMenu(tester, shortcutActivator: null);
     expect(find.text('Page'), findsOneWidget);
-    expect(find.byType(CommanderConfiguratorWidget), findsNothing);
 
     await _pressShortcut(tester);
     expect(_window, findsNothing);
+
+    // The controller still opens it.
+    final controller =
+        ImpaktfullUiCommandMenu.of(tester.element(find.text('Page')));
+    controller.show();
+    await tester.pumpAndSettle();
+    expect(_window, findsOneWidget);
   });
 
   testWidgets('the shortcut shows the menu and hides it again', (tester) async {
@@ -70,11 +75,13 @@ void main() {
     await _pressShortcut(tester);
     expect(_window, findsOneWidget);
     expect(menu.controller.isShowingCommandMenu, isTrue);
+    expect(menu.controller.isOpen, isTrue);
     expect(find.text('Results'), findsOneWidget);
 
     await _pressShortcut(tester);
     expect(_window, findsNothing);
     expect(menu.controller.isShowingCommandMenu, isFalse);
+    expect(menu.controller.isOpen, isFalse);
   });
 
   testWidgets('the input field has the focus and reports the input',

@@ -1,9 +1,9 @@
 ---
 title: Command Menu
-description: ImpaktfullUiCommandMenu and ImpaktfullUiCommandMenuWindow, a search window that opens with a keyboard shortcut above the whole app.
+description: ImpaktfullUiCommandMenu and ImpaktfullUiCommandMenuWindow, a search window that opens with a keyboard shortcut or a button above the whole app.
 ---
 
-`ImpaktfullUiCommandMenu` opens a window above the app when the user presses a keyboard shortcut, like the command palette of a code editor. The window is usually an `ImpaktfullUiCommandMenuWindow`: a search field with the results of your own below it.
+`ImpaktfullUiCommandMenu` opens a window above the app when the user presses a keyboard shortcut or a "Search" button, like the command palette of a code editor. The window is usually an `ImpaktfullUiCommandMenuWindow`: a search field with the results of your own below it.
 
 ![ImpaktfullUiCommandMenu in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/command-menu.png)
 
@@ -31,7 +31,54 @@ ImpaktfullUiApp(
 )
 ```
 
-The shortcut opens the menu, and closes it again when it is open. Without a `shortcutActivator` the menu does nothing and only shows its `child`.
+The shortcut opens the menu, and closes it again when it is open. It works where the keyboard focus is below the menu.
+
+## Open it from a button
+
+A button below the menu opens it with `ImpaktfullUiCommandMenu.of(context)`, the controller of the closest menu above it. Show the shortcut in it with an [`ImpaktfullUiKbd`](/components/kbd):
+
+```dart
+ImpaktfullUiButton(
+  type: ImpaktfullUiButtonType.secondaryGrey,
+  title: 'Search',
+  leadingAsset: theme.assets.icons.search,
+  trailingChild: ImpaktfullUiKbd.shortcut(
+    const SingleActivator(LogicalKeyboardKey.keyK, meta: true),
+  ),
+  onTap: () => ImpaktfullUiCommandMenu.of(context).show(),
+)
+```
+
+A screen that holds the menu creates an `ImpaktfullUiCommandMenuController` and passes it to the `controller` of the menu, so its own buttons and code can open and close it. Dispose it with the screen:
+
+```dart
+class _InboxScreenState extends State<InboxScreen> {
+  final _searchController = ImpaktfullUiCommandMenuController();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ImpaktfullUiCommandMenu(
+      controller: _searchController,
+      shortcutActivator: const SingleActivator(
+        LogicalKeyboardKey.keyK,
+        meta: true,
+      ),
+      builder: (context, theme, controller) => ImpaktfullUiCommandMenuWindow(
+        onChanged: _onSearchChanged,
+        onCloseWindow: controller.hide,
+        bottomBuilder: (context) => SearchResults(query: _query),
+      ),
+      child: InboxContent(onSearchTapped: _searchController.show),
+    );
+  }
+}
+```
 
 ## Parameters
 
@@ -39,11 +86,28 @@ The shortcut opens the menu, and closes it again when it is open. Without a `sho
 | --------- | ---- | ----------- |
 | `child` | `Widget` | **Required.** The app or the part of it where the shortcut works |
 | `builder` | `Widget Function(BuildContext context, ImpaktfullUiCommandMenuTheme theme, ImpaktfullUiCommandMenuController controller)` | **Required.** Builds the window. Call `controller.hide()` to close it |
-| `shortcutActivator` | `ShortcutActivator?` | The keyboard shortcut that opens and closes the menu |
+| `shortcutActivator` | `ShortcutActivator?` | The keyboard shortcut that opens and closes the menu. Without one, only the controller opens it |
+| `controller` | `ImpaktfullUiCommandMenuController?` | Opens and closes the menu from code. Without one, the menu creates its own |
 | `autofocus` | `bool` | Focuses the `child`, so the shortcut works before the user focused anything (default: `false`) |
 | `theme` | `ImpaktfullUiCommandMenuTheme?` | Overrides the theme of the app for this menu |
 
-The window is shown in the overlay of the navigator below the menu. `ImpaktfullUiCommandMenuController` has `show()`, `hide()` and `isShowingCommandMenu`. Only one window is shown at a time.
+The window is shown in the overlay of the navigator above or below the menu. Only one window is shown at a time. The window is built again when the menu is built again, so it shows new results while it is open.
+
+`ImpaktfullUiCommandMenu.of(context)` returns the controller of the closest menu above `context`, `ImpaktfullUiCommandMenu.maybeOf(context)` returns `null` when there is none.
+
+### ImpaktfullUiCommandMenuController
+
+Opens and closes the menu it is passed to. It is a `ChangeNotifier`: it notifies its listeners when the menu opens and closes, so a button can show whether the menu is open with a `ListenableBuilder`.
+
+| Member | Description |
+| ------ | ----------- |
+| `show()` | Opens the menu when it is closed. Does nothing before a menu is built with the controller |
+| `hide()` | Closes the menu when it is open |
+| `toggle()` | Opens the menu when it is closed, and closes it when it is open |
+| `isOpen` | Whether the menu is open (`isShowingCommandMenu` is the same) |
+| `dispose()` | Dispose a controller you created. The menu disposes the controller it created itself |
+
+A controller can be created before the menu is built. When the menu gets another controller, the window of the old controller closes.
 
 ### ImpaktfullUiCommandMenuWindow
 
@@ -76,10 +140,12 @@ See [Component tokens](/theming/component-tokens) to change it for the whole app
 
 - The window is announced as a new screen named "Command menu" (`commandMenu` of `ImpaktfullUiAccessibilityLocalizations`). The app behind it is hidden from screen readers, and their dismiss action closes it.
 - With "reduce motion", the window appears without a transition.
-- The search field takes the focus when the window opens. Tab and shift+tab stay in the window, the arrow keys move between the search field and the results, and escape closes it.
+- The search field takes the focus when the window opens (a window without a search field: its first focusable widget). Tab and shift+tab stay in the window, the arrow keys move between the search field and the results, and escape closes it.
+- When the window closes, the focus returns to the widget that had it before the window opened, e.g. the "Search" button, unless the user moved it out of the window (a result that opened a screen).
 
 ## Related
 
 - [Input Field](/components/input-field), the search field of the window.
+- [Kbd](/components/kbd) to show the shortcut next to a "Search" button.
 - [App](/components/app)
 - [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

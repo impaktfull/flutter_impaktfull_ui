@@ -12,4 +12,9 @@ String? ioFilePath(File file) => file.path;
 Future<Uint8List> readIoFileBytes(File file) => file.readAsBytes();
 
 /// Shows the image in [file].
-Widget ioFileImage(File file, {BoxFit? fit}) => Image.file(file, fit: fit);
+Widget ioFileImage(
+  File file, {
+  BoxFit? fit,
+  ImageErrorWidgetBuilder? errorBuilder,
+}) =>
+    Image.file(file, fit: fit, errorBuilder: errorBuilder);
