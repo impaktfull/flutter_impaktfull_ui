@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.80.1](https://github.com/impaktfull/flutter_impaktfull_ui/compare/v0.80.0...v0.80.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* icons and touch feedback follow a dark theme without materialDarkTheme ([#122](https://github.com/impaktfull/flutter_impaktfull_ui/issues/122)) ([4ec80fb](https://github.com/impaktfull/flutter_impaktfull_ui/commit/4ec80fb394b618a62a020937a0a32e58c3b2ddfd))
+* ImpaktfullUiApp gives the MaterialApp a dark ThemeData for a dark ImpaktfullUiTheme without materialLightTheme or materialDarkTheme, so an icon without a colour and the hover and focus overlays are no longer drawn for a light canvas ([4ec80fb](https://github.com/impaktfull/flutter_impaktfull_ui/commit/4ec80fb394b618a62a020937a0a32e58c3b2ddfd))
+* the default ImpaktfullUiTooltip text uses the text style of the theme on its primary background instead of Flutter's default ([4ec80fb](https://github.com/impaktfull/flutter_impaktfull_ui/commit/4ec80fb394b618a62a020937a0a32e58c3b2ddfd))
+* the iconTheme of the Material theme reaches the pages, also below the package:flutter/material.dart compatibility bridge ([4ec80fb](https://github.com/impaktfull/flutter_impaktfull_ui/commit/4ec80fb394b618a62a020937a0a32e58c3b2ddfd))
+
 ## [0.80.0](https://github.com/impaktfull/flutter_impaktfull_ui/compare/v0.79.0...v0.80.0) (2026-11-13)
 
 
