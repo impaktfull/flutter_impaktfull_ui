@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:impaktfull_ui/impaktfull_ui.dart';
 import 'package:impaktfull_ui_example/src/demos/workspace/workspace_data.dart';
 import 'package:impaktfull_ui_example/src/demos/workspace/workspace_demo.dart';
+import 'package:impaktfull_ui_example/src/demos/workspace/workspace_search.dart';
 import 'package:impaktfull_ui_example/src/demos/workspace/workspace_widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -126,6 +127,62 @@ void main() {
     await _dispose(tester);
   });
 
+  testWidgets('the search button opens the command menu, escape closes it',
+      (tester) async {
+    await _pumpDemo(tester);
+    final button = find.bySemanticsLabel('Search tasks and projects');
+    await tester.tap(button);
+    await _settle(tester);
+    expect(find.byType(ImpaktfullUiCommandMenuWindow), findsOneWidget);
+    // The search field of the menu has the focus.
+    expect(
+      tester
+          .widget<EditableText>(find.byType(EditableText).last)
+          .focusNode
+          .hasFocus,
+      isTrue,
+    );
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await _settle(tester);
+    expect(find.byType(ImpaktfullUiCommandMenuWindow), findsNothing);
+
+    // A second tap opens it again.
+    await tester.tap(button);
+    await _settle(tester);
+    expect(find.byType(ImpaktfullUiCommandMenuWindow), findsOneWidget);
+    await _dispose(tester);
+  });
+
+  testWidgets('the shortcut opens the same command menu as the button',
+      (tester) async {
+    await _pumpDemo(tester);
+    await _pressSearchShortcut(tester);
+    expect(find.byType(ImpaktfullUiCommandMenuWindow), findsOneWidget);
+    expect(find.text('Recent'), findsOneWidget);
+
+    await _pressSearchShortcut(tester);
+    expect(find.byType(ImpaktfullUiCommandMenuWindow), findsNothing);
+    await _dispose(tester);
+  });
+
+  testWidgets('the search of the bottom navigation opens the command menu',
+      (tester) async {
+    await _pumpDemo(tester, size: const Size(390, 780));
+    await tester.tap(find.text('Search'));
+    await _settle(tester);
+    expect(find.byType(ImpaktfullUiCommandMenuWindow), findsOneWidget);
+
+    await tester.enterText(find.byType(EditableText).last, 'spring');
+    await _settle(tester);
+    await tester.tap(find.text('Spring campaign').last);
+    await _settle(tester);
+    // A project of another team: the menu closed and says so.
+    expect(find.byType(ImpaktfullUiCommandMenuWindow), findsNothing);
+    expect(_notification('Spring campaign is private'), findsOneWidget);
+    await _dispose(tester);
+  });
+
   testWidgets('checking a subtask in the detail updates the card',
       (tester) async {
     await _pumpDemo(tester);
@@ -148,6 +205,18 @@ void main() {
     expect(progress('3/4'), findsOneWidget);
     await _dispose(tester);
   });
+}
+
+/// ⌘K on Apple platforms, Ctrl+K elsewhere (the platform of a test).
+Future<void> _pressSearchShortcut(WidgetTester tester) async {
+  final shortcut = workspaceSearchShortcut();
+  final modifier = shortcut.meta
+      ? LogicalKeyboardKey.metaLeft
+      : LogicalKeyboardKey.controlLeft;
+  await tester.sendKeyDownEvent(modifier);
+  await tester.sendKeyEvent(LogicalKeyboardKey.keyK);
+  await tester.sendKeyUpEvent(modifier);
+  await _settle(tester);
 }
 
 /// A notification: it is shown in an overlay that the finders of the test
