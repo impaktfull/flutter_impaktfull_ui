@@ -66,6 +66,53 @@ void main() {
     await disposeDemo(tester);
   });
 
+  testWidgets('the period is a button group with the selected period filled',
+      (tester) async {
+    final handle = tester.ensureSemantics();
+    await pumpDemo(tester, size: const Size(1130, 740));
+    await tester.tap(find.text('Transactions').first);
+    await tester.pumpAndSettle();
+
+    ImpaktfullUiButtonType typeOf(String title) => tester
+        .widget<ImpaktfullUiButton>(
+          find.widgetWithText(ImpaktfullUiButton, title),
+        )
+        .type;
+    void expectSelected(String title, {required bool selected}) => expect(
+          tester.getSemantics(find.widgetWithText(ImpaktfullUiButton, title)),
+          isSemantics(
+            label: title,
+            isButton: true,
+            hasSelectedState: true,
+            isSelected: selected,
+            isInMutuallyExclusiveGroup: true,
+          ),
+        );
+
+    expect(
+      find.ancestor(
+        of: find.widgetWithText(ImpaktfullUiButton, 'Week'),
+        matching: find.byType(ImpaktfullUiButtonGroup),
+      ),
+      findsOneWidget,
+    );
+    expect(typeOf('Month'), ImpaktfullUiButtonType.secondaryGrey);
+    expect(typeOf('Week'), ImpaktfullUiButtonType.secondary);
+    expectSelected('Month', selected: true);
+    expectSelected('Week', selected: false);
+    expect(find.text('15 transactions · +€2,013.36'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(ImpaktfullUiButton, 'Week'));
+    await tester.pumpAndSettle();
+    expect(typeOf('Week'), ImpaktfullUiButtonType.secondaryGrey);
+    expect(typeOf('Month'), ImpaktfullUiButtonType.secondary);
+    expectSelected('Week', selected: true);
+    expectSelected('Month', selected: false);
+    expect(find.textContaining(RegExp(r'^8 transactions')), findsOneWidget);
+    await disposeDemo(tester);
+    handle.dispose();
+  });
+
   testWidgets('the filter popover filters on a category', (tester) async {
     await pumpDemo(tester, size: const Size(390, 780));
     await tester.tap(find.text('Transactions').last);

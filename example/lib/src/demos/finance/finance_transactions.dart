@@ -105,12 +105,16 @@ class _FinanceTransactionsState extends State<FinanceTransactions> {
               ),
             ] else ...[
               _buildSearch(),
-              ImpaktfullUiAutoLayout.horizontal(
+              // The period moves to a line of its own when the filter button
+              // and the period do not fit next to each other.
+              Wrap(
                 spacing: 12,
-                crossAxisAlignment: CrossAxisAlignment.center,
+                runSpacing: 12,
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   _buildFilterButton(),
-                  Expanded(child: _buildPeriod(width: null)),
+                  _buildPeriod(),
                 ],
               ),
             ],
@@ -181,7 +185,7 @@ class _FinanceTransactionsState extends State<FinanceTransactions> {
       controller: _filterController,
       semanticLabel: 'Filters',
       targetBuilder: (context, controller) => ImpaktfullUiButton(
-        type: ImpaktfullUiButtonType.secondaryGrey,
+        type: ImpaktfullUiButtonType.secondary,
         title: count == 0 ? 'Filters' : 'Filters · $count',
         leadingAsset: ImpaktfullUiAsset.icon(PhosphorIcons.funnelSimple),
         onTap: controller.toggle,
@@ -196,14 +200,25 @@ class _FinanceTransactionsState extends State<FinanceTransactions> {
     );
   }
 
-  Widget _buildPeriod({double? width = 240}) => SizedBox(
-        width: width,
-        child: ImpaktfullUiSegmentedControl<FinancePeriod>(
-          value: _period,
-          items: FinancePeriod.values,
-          titleBuilder: (context, period) => period.title,
-          onChanged: (period) => setState(() => _period = period),
-        ),
+  /// A button group: the selected period is the secondary grey button, the
+  /// others are secondary ones.
+  Widget _buildPeriod() => ImpaktfullUiButtonGroup(
+        children: [
+          for (final period in FinancePeriod.values)
+            MergeSemantics(
+              child: Semantics(
+                selected: period == _period,
+                inMutuallyExclusiveGroup: true,
+                child: ImpaktfullUiButton(
+                  type: period == _period
+                      ? ImpaktfullUiButtonType.secondaryGrey
+                      : ImpaktfullUiButtonType.secondary,
+                  title: period.title,
+                  onTap: () => setState(() => _period = period),
+                ),
+              ),
+            ),
+        ],
       );
 
   void _onClearTapped() => setState(() {

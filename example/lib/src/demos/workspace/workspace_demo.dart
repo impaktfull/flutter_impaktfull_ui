@@ -366,8 +366,10 @@ class _WorkspaceDemoState extends State<WorkspaceDemo> {
               WorkspaceAvatarStack(members: members),
               ImpaktfullUiButtonGroup(
                 children: [
+                  // Secondary, like the icon button next to it: a filled
+                  // (secondary grey) button in a group reads as selected.
                   ImpaktfullUiButton(
-                    type: ImpaktfullUiButtonType.secondaryGrey,
+                    type: ImpaktfullUiButtonType.secondary,
                     size: ImpaktfullUiButtonSize.small,
                     title: 'Share',
                     leadingAsset: ImpaktfullUiAsset.icon(PhosphorIcons.users),
