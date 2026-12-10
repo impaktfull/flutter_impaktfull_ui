@@ -32,6 +32,7 @@ class ImpaktfullUiLocalizations {
 
   // Components
   final ImpaktfullUiAccessibilityLocalizations accessibility;
+  final ImpaktfullUiBarChartLocalizations barChart;
   final ImpaktfullUiCalendarLocalizations calendar;
   final ImpaktfullUiChatLocalizations chat;
   final ImpaktfullUiCmsHeaderLocalizations cmsHeader;
@@ -47,6 +48,7 @@ class ImpaktfullUiLocalizations {
   final ImpaktfullUiNavBarLocalizations navBar;
   final ImpaktfullUiOptionSelectorLocalizations optionSelector;
   final ImpaktfullUiPaginationLocalizations pagination;
+  final ImpaktfullUiPieChartLocalizations pieChart;
   final ImpaktfullUiWysiwygLocalizations wysiwyg;
 
   const ImpaktfullUiLocalizations({
@@ -58,6 +60,7 @@ class ImpaktfullUiLocalizations {
     this.bbVerifyRegisterCode =
         const ImpaktfullUiBBVerifyRegisterCodeLocalizations(),
     this.accessibility = const ImpaktfullUiAccessibilityLocalizations(),
+    this.barChart = const ImpaktfullUiBarChartLocalizations(),
     this.calendar = const ImpaktfullUiCalendarLocalizations(),
     this.chat = const ImpaktfullUiChatLocalizations(),
     this.cmsHeader = const ImpaktfullUiCmsHeaderLocalizations(),
@@ -73,6 +76,7 @@ class ImpaktfullUiLocalizations {
     this.navBar = const ImpaktfullUiNavBarLocalizations(),
     this.optionSelector = const ImpaktfullUiOptionSelectorLocalizations(),
     this.pagination = const ImpaktfullUiPaginationLocalizations(),
+    this.pieChart = const ImpaktfullUiPieChartLocalizations(),
     this.wysiwyg = const ImpaktfullUiWysiwygLocalizations(),
   });
 
@@ -126,6 +130,10 @@ class ImpaktfullUiLocalizations {
       return localization.optionSelector as T;
     } else if (T == ImpaktfullUiPaginationLocalizations) {
       return localization.pagination as T;
+    } else if (T == ImpaktfullUiBarChartLocalizations) {
+      return localization.barChart as T;
+    } else if (T == ImpaktfullUiPieChartLocalizations) {
+      return localization.pieChart as T;
     } else if (T == ImpaktfullUiAccessibilityLocalizations) {
       return localization.accessibility as T;
     } else if (T == ImpaktfullUiWysiwygLocalizations) {
@@ -137,6 +145,7 @@ class ImpaktfullUiLocalizations {
 
   ImpaktfullUiLocalizations copyWith({
     ImpaktfullUiAccessibilityLocalizations? accessibility,
+    ImpaktfullUiBarChartLocalizations? barChart,
     ImpaktfullUiBBForgetPasswordLocalizations? bbForgetPassword,
     ImpaktfullUiBBLicensesLocalizations? bbLicenses,
     ImpaktfullUiBBLoginLocalizations? bbLogin,
@@ -158,10 +167,12 @@ class ImpaktfullUiLocalizations {
     ImpaktfullUiNavBarLocalizations? navBar,
     ImpaktfullUiOptionSelectorLocalizations? optionSelector,
     ImpaktfullUiPaginationLocalizations? pagination,
+    ImpaktfullUiPieChartLocalizations? pieChart,
     ImpaktfullUiWysiwygLocalizations? wysiwyg,
   }) =>
       ImpaktfullUiLocalizations(
         accessibility: accessibility ?? this.accessibility,
+        barChart: barChart ?? this.barChart,
         bbForgetPassword: bbForgetPassword ?? this.bbForgetPassword,
         bbLicenses: bbLicenses ?? this.bbLicenses,
         bbLogin: bbLogin ?? this.bbLogin,
@@ -183,6 +194,7 @@ class ImpaktfullUiLocalizations {
         navBar: navBar ?? this.navBar,
         optionSelector: optionSelector ?? this.optionSelector,
         pagination: pagination ?? this.pagination,
+        pieChart: pieChart ?? this.pieChart,
         wysiwyg: wysiwyg ?? this.wysiwyg,
       );
 }

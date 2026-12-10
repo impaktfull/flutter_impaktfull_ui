@@ -1,0 +1,117 @@
+---
+title: Bar Chart
+description: ImpaktfullUiBarChart, vertical bars for categories with one or more series, grouped or stacked, with a legend, a tooltip and an announcement per bar.
+---
+
+`ImpaktfullUiBarChart` compares values across categories: visitors per month, sales per region. Every category gets a bar per series, next to each other or stacked. The axis, the grid lines and the titles of the categories come with it, and a tooltip shows the values of the category under the pointer.
+
+![ImpaktfullUiBarChart in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/bar-chart.png)
+
+## Usage
+
+```dart
+ImpaktfullUiBarChart(
+  semanticLabel: 'Visitors per month on desktop and mobile',
+  categories: const ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+  series: const [
+    ImpaktfullUiBarChartSeries(
+      title: 'Desktop',
+      values: [186, 305, 237, 73, 209, 214],
+    ),
+    ImpaktfullUiBarChartSeries(
+      title: 'Mobile',
+      values: [80, 200, 120, 190, 130, 140],
+    ),
+  ],
+)
+```
+
+Every series has a value per category, in the order of `categories`. With more than one series the chart shows a legend above the bars. Pass `stacked: true` to put the bars of a category on top of each other, and `showValues: true` to show the value above every bar (or every stack).
+
+The bars always start at 0, so negative values go down. The axis ends at the first round number above the highest value; pass `maxValue` to keep the same axis for charts next to each other.
+
+```dart
+ImpaktfullUiBarChart(
+  categories: months,
+  series: [profit],
+  showValues: true,
+  valueFormatter: (value) => '€${value.round()}K',
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `categories` | `List<String>` | **Required.** The titles of the categories, from start to end |
+| `series` | `List<ImpaktfullUiBarChartSeries>` | **Required.** The series, each with a value per category |
+| `stacked` | `bool` | Puts the bars of a category on top of each other (default: `false`) |
+| `showValues` | `bool` | Shows the value above every bar, or above every stack (default: `false`) |
+| `showLegend` | `bool?` | Shows the legend. `null` (the default) shows it for more than one series |
+| `maxValue` | `double?` | The highest value of the axis. Without it the axis ends at the first round number above the highest value |
+| `valueFormatter` | `String Function(double value)?` | Formats the values of the axis, the labels, the tooltip and what screen readers announce. Defaults to a short number in the locale of the app (`1.2K`) |
+| `width` | `double?` | The width of the chart. Without it, the chart takes the width of its parent |
+| `height` | `double?` | The height of the chart, legend included. Defaults to `dimens.height` of the theme |
+| `semanticLabel` | `String?` | What screen readers announce for the chart. Defaults to a summary with the amount of series and categories |
+| `localizations` | `ImpaktfullUiBarChartLocalizations?` | Overrides the texts of the app for this chart |
+| `theme` | `ImpaktfullUiBarChartTheme?` | Overrides the theme of the app for this chart |
+
+### ImpaktfullUiBarChartSeries
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String` | **Required.** The name of the series, in the legend, the tooltip and what screen readers announce |
+| `values` | `List<double>` | **Required.** A value per category. A missing value is 0 |
+| `color` | `Color?` | The colour of the bars. `null` takes the colour at the index of the series in `colors.series` of the theme |
+
+## Interaction
+
+Hovering a category (or tapping it on a touch screen) highlights its bars, fades the others and shows a tooltip with the value of every series. A second tap hides it again.
+
+## Theming
+
+`ImpaktfullUiBarChartTheme` is `theme.components.barChart`. Read it with `ImpaktfullUiBarChartTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `series`, `gridLine`, `baseline`, `background`, `tooltipBackground`, `tooltipBorder` |
+| `dimens` | `height`, `barRadius`, `barSpacing`, `maxBarWidth`, `categoryGapRatio`, `stackSpacing`, `gridLineWidth`, `baselineWidth`, `axisLabelSpacing`, `valueLabelSpacing`, `fadedOpacity`, `legendDotSize`, `legendDotSpacing`, `legendItemSpacing`, `legendSpacing`, `tooltipBorderRadius`, `tooltipDotSize`, `tooltipPadding`, `tooltipSpacing` |
+| `textStyles` | `axisLabel`, `valueLabel`, `legend`, `tooltipTitle`, `tooltipLabel`, `tooltipValue` |
+| `durations` | `entrance` |
+| `shadows` | `tooltip` |
+
+`colors.series` is a categorical palette derived from the theme: the accent first, then five colours with the same lightness whose hues are turned away from the accent, so they stay apart for colour blind readers. They are lighter in a dark theme. A grey accent keeps its place as the first colour, the others then start from a calm blue. `dimens.barRadius` follows `borderRadiusExtraSmall` of the theme.
+
+```dart
+final barChartTheme = ImpaktfullUiBarChartTheme.of(context);
+ImpaktfullUiBarChart(
+  categories: months,
+  series: series,
+  theme: barChartTheme.copyWith(
+    colors: barChartTheme.colors.copyWith(
+      series: [brandBlue, brandOrange],
+    ),
+  ),
+)
+```
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+`ImpaktfullUiBarChartLocalizations` (`ImpaktfullUiLocalizations(barChart: ...)`) holds what screen readers announce: `summary` for the chart without a `semanticLabel` ("Bar chart with 2 series and 6 categories") and `barLabel` for every bar ("March, Desktop: 300"). See [Localization](/guides/localization).
+
+## Accessibility
+
+- The chart is announced with its `semanticLabel`, or with the summary above. Describe what the chart shows.
+- Every bar is a separate element for screen readers, in the order of the data: "March, Desktop: 300". The legend and the tooltip are only for the eye.
+- Focusable with tab. The arrow keys move the highlight from category to category (mirrored in right-to-left), escape hides it.
+- The bars grow in `durations.entrance` when the chart is shown, and are there at once with "reduce motion".
+- In a right-to-left layout the first category is on the right and the axis on the end side.
+
+## Related
+
+- [Line Chart](/components/line-chart) for a trend over time.
+- [Pie Chart](/components/pie-chart) for the parts of a whole.
+- [Metric](/components/metric) for a single value with a chart next to it.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

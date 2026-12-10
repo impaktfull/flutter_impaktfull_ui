@@ -9,7 +9,7 @@ The components work with screen readers (TalkBack, VoiceOver, NVDA, ...), keyboa
 
 - Checkboxes, radio buttons and switches announce their state (`checked`, `mixed`, `toggled`, in a mutually exclusive group), whether they are enabled, and can be activated. In `ImpaktfullUiCheckboxListItem`, `ImpaktfullUiRadioButtonListItem`, `ImpaktfullUiSwitchListItem` and `ImpaktfullUiSelectableListItem` the whole row is one element with the title as label.
 - Buttons, navigation items (bottom navigation, tab bar, horizontal tabs, sidebar), segmented control segments, chips and tappable badges and avatars are buttons with a `selected` state where it applies. Tabs have the tab role. Accordions, sidebar groups and the dropdown button announce whether they are expanded.
-- A stepper announces every step (`Step 2 of 4`) and which step is completed or current, pagination announces the page when it changes, a carousel the current slide, a progress indicator its value as a percentage, a slider its value with increase and decrease actions, a notification badge the amount (`3 notifications`).
+- A stepper announces every step (`Step 2 of 4`) and which step is completed or current, pagination announces the page when it changes, a carousel the current slide, a progress indicator its value as a percentage, a slider its value with increase and decrease actions, a notification badge the amount (`3 notifications`). A bar chart announces every bar (`March, Desktop: 300`) and a pie chart every segment (`Photos: 40%`).
 - Loading indicators announce `Loading`, skeletons and illustrations of placeholders are hidden. The error of `ImpaktfullUiLoadingErrorData` is announced when it appears.
 - Modals, bottom sheets and the command menu hide the screen behind them. The command menu and the dropdown can be dismissed by screen readers.
 - Icon-only buttons of the library have a tooltip, which screen readers announce.
@@ -23,6 +23,7 @@ ImpaktfullUiAvatar(url: user.avatarUrl, semanticLabel: user.name); // decorative
 ImpaktfullUiNetworkImage(url: url, semanticLabel: 'A red bicycle'); // or excludeFromSemantics: true
 ImpaktfullUiAssetWidget(asset: asset, semanticLabel: 'Warning'); // or excludeFromSemantics: true
 ImpaktfullUiLineChart(data: data, semanticLabel: 'Revenue rose from 10k to 25k this year');
+ImpaktfullUiBarChart(categories: months, series: series, semanticLabel: 'Visitors per month'); // every bar is announced too
 ImpaktfullUiProgressIndicator(value: 0.4, semanticLabel: 'Upload');
 ImpaktfullUiIconButton(asset: asset, onTap: _onTap, tooltip: 'Add'); // always pass a tooltip
 ```

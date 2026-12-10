@@ -6,6 +6,7 @@ import 'package:impaktfull_ui_example/src/component_library/items/auto_complete/
 import 'package:impaktfull_ui_example/src/component_library/items/autolayout/autolayout_library_item.dart';
 import 'package:impaktfull_ui_example/src/component_library/items/avatar/avatar_library_item.dart';
 import 'package:impaktfull_ui_example/src/component_library/items/badge/badge_library_item.dart';
+import 'package:impaktfull_ui_example/src/component_library/items/bar_chart/bar_chart_library_item.dart';
 import 'package:impaktfull_ui_example/src/component_library/items/bottom_actions/bottom_actions_library_item.dart';
 import 'package:impaktfull_ui_example/src/component_library/items/bottom_navigation/bottom_navigation_library_item.dart';
 import 'package:impaktfull_ui_example/src/component_library/items/bottom_navigation_item/bottom_navigation_item_library_item.dart';
@@ -57,6 +58,7 @@ import 'package:impaktfull_ui_example/src/component_library/items/option_selecto
 import 'package:impaktfull_ui_example/src/component_library/items/overridable_component/overridable_component_library_item.dart';
 import 'package:impaktfull_ui_example/src/component_library/items/pagination/pagination_library_item.dart';
 import 'package:impaktfull_ui_example/src/component_library/items/password_strength_indicator/password_strength_indicator_library_item.dart';
+import 'package:impaktfull_ui_example/src/component_library/items/pie_chart/pie_chart_library_item.dart';
 import 'package:impaktfull_ui_example/src/component_library/items/pin_code/pin_code_library_item.dart';
 import 'package:impaktfull_ui_example/src/component_library/items/placeholder_state/placeholder_state_library_item.dart';
 import 'package:impaktfull_ui_example/src/component_library/items/progress_indicator/progress_indicator_library_item.dart';
@@ -105,6 +107,7 @@ class ComponentLibrary {
     const AutoLayoutLibraryItem(),
     const AvatarLibraryItem(),
     const BadgeLibraryItem(),
+    const BarChartLibraryItem(),
     const BottomActionsLibraryItem(),
     const BottomNavigationItemLibraryItem(),
     const BottomNavigationLibraryItem(),
@@ -156,6 +159,7 @@ class ComponentLibrary {
     const OverridableComponentConfiguratorLibraryItem(),
     const PaginationLibraryItem(),
     const PasswordStrengthIndicatorLibraryItem(),
+    const PieChartLibraryItem(),
     const PinCodeLibraryItem(),
     const PlaceholderLibraryItem(),
     const ProgressIndicatorLibraryItem(),

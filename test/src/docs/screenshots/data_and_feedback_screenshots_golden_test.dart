@@ -264,6 +264,54 @@ void main() {
   );
 
   docsScreenshot(
+    'bar-chart',
+    size: const Size(420, 300),
+    builder: () => const ImpaktfullUiBarChart(
+      width: 372,
+      height: 252,
+      categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+      series: [
+        ImpaktfullUiBarChartSeries(
+          title: 'Desktop',
+          values: [186, 305, 237, 73, 209, 214],
+        ),
+        ImpaktfullUiBarChartSeries(
+          title: 'Mobile',
+          values: [80, 200, 120, 190, 130, 140],
+        ),
+      ],
+    ),
+  );
+
+  docsScreenshot(
+    'pie-chart',
+    size: const Size(512, 310),
+    builder: () => const Row(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          width: 220,
+          child: ImpaktfullUiPieChart(
+            size: 160,
+            segments: _storageSegments,
+          ),
+        ),
+        SizedBox(width: 24),
+        SizedBox(
+          width: 220,
+          child: ImpaktfullUiPieChart.donut(
+            size: 160,
+            centerTitle: '64 GB',
+            centerSubtitle: 'of 128 GB',
+            segments: _storageSegments,
+          ),
+        ),
+      ],
+    ),
+  );
+
+  docsScreenshot(
     'calendar',
     size: const Size(900, 560),
     builder: () => ImpaktfullUiCalendar(
@@ -692,6 +740,13 @@ const _tableColumns = [
   ImpaktfullUiTableColumnConfig.fixedSize(size: 64),
   ImpaktfullUiTableColumnConfig(flex: 2),
   ImpaktfullUiTableColumnConfig(flex: 1),
+];
+
+const _storageSegments = [
+  ImpaktfullUiPieChartSegment(title: 'Photos', value: 25.6),
+  ImpaktfullUiPieChartSegment(title: 'Videos', value: 16),
+  ImpaktfullUiPieChartSegment(title: 'Apps', value: 12.8),
+  ImpaktfullUiPieChartSegment(title: 'Other', value: 9.6),
 ];
 
 ImpaktfullUiLineChartItemData<int, double> _chartData(
