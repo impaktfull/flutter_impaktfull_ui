@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:impaktfull_ui/impaktfull_ui.dart';
 import 'package:impaktfull_ui_example/src/app.dart';
 import 'package:impaktfull_ui_example/src/theme_builder/theme_builder_screen.dart';
 import 'package:impaktfull_ui_example/src/theme_builder/theme_recipe.dart';
@@ -30,7 +29,8 @@ void main() {
           (tester) async {
         await pumpApp(
           tester,
-          route: '/theme-builder?base=shadcn&accent=e11d48&radius=20&font=geist',
+          route:
+              '/theme-builder?base=shadcn&accent=e11d48&radius=20&font=geist',
           size: size,
           mode: mode,
         );
@@ -52,10 +52,10 @@ void main() {
     await pumpApp(tester, route: '/theme-builder');
     await tester.tap(find.bySemanticsLabel('Teal'));
     await tester.pumpAndSettle();
-    expect(ThemeBuilderController.instance.recipe.accent,
-        const Color(0xFF0D9488));
-    expect(find.textContaining('accent: const Color(0xFF0D9488)'),
-        findsOneWidget);
+    expect(
+        ThemeBuilderController.instance.recipe.accent, const Color(0xFF0D9488));
+    expect(
+        find.textContaining('accent: const Color(0xFF0D9488)'), findsOneWidget);
     await disposeApp(tester);
   });
 
@@ -70,8 +70,8 @@ void main() {
     await tester.pumpAndSettle();
 
     final app = tester.state<MyAppState>(find.byType(MyApp));
-    expect(app.lightTheme, ThemeBuilderController.instance.recipe
-        .buildTheme(Brightness.light));
+    expect(app.lightTheme,
+        ThemeBuilderController.instance.recipe.buildTheme(Brightness.light));
     expect(app.lightTheme.colors.accent, const Color(0xFFE11D48));
 
     await tester.ensureVisible(find.text('Apply to the whole app'));
