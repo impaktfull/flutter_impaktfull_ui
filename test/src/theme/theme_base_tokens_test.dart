@@ -510,13 +510,19 @@ void main() {
       // Documented on purpose: the component themes keep the old tokens, so a
       // customisation that was layered on them survives a copyWith.
       expect(copy.components, same(base.components));
-      expect(copy.components.button.colors.primary, base.colors.primary);
+      expect(
+        copy.components.button.colors.primary,
+        base.components.button.colors.primary,
+      );
+      expect(copy.components.button.colors.primary,
+          isNot(const Color(0xFF00FF00)));
     });
 
     test('copyWithBaseTokens builds the component themes again', () {
       final base = ImpaktfullUiTheme.getDefault();
-      // The primary button of the default theme is `primary`.
-      final colors = base.colors.copyWith(primary: const Color(0xFF00FF00));
+      // The primary button of the default theme is the accent (a dark one,
+      // so white text on it needs no darker shade).
+      final colors = base.colors.copyWith(accent: const Color(0xFF005500));
       final copy = base.copyWithBaseTokens(
         colors: colors,
         dimens: base.dimens.copyWith(borderRadius: BorderRadius.circular(21)),
@@ -525,7 +531,7 @@ void main() {
       );
 
       expect(copy.colors, colors);
-      expect(copy.components.button.colors.primary, const Color(0xFF00FF00));
+      expect(copy.components.button.colors.primary, const Color(0xFF005500));
       expect(copy.components.button.dimens.borderRadius,
           BorderRadius.circular(21));
       expect(copy.components.button.durations.loading,
@@ -592,7 +598,12 @@ void main() {
       );
       final copy = base.copyWithBaseTokens(durations: fastDurations);
       expect(copy.components.button.dimens.sizes.medium.height, isNull);
-      expect(copy.components.button.colors.primary, base.colors.accent);
+      expect(
+        copy.components.button.colors.primary,
+        base.components.button.colors.primary,
+      );
+      expect(copy.components.button.colors.primary,
+          isNot(const Color(0xFF00FF00)));
     });
 
     testWidgets('a rebuilt token reaches a rendered widget', (tester) async {
@@ -655,6 +666,42 @@ void main() {
 
       expect(radiusOf('square'), BorderRadius.zero);
       expect(radiusOf('round'), BorderRadius.circular(20));
+    });
+  });
+
+  group('primary button of the impaktfull theme', () {
+    double contrast(Color a, Color b) {
+      final la = a.computeLuminance();
+      final lb = b.computeLuminance();
+      return ((la > lb ? la : lb) + 0.05) / ((la > lb ? lb : la) + 0.05);
+    }
+
+    test('carries the accent with readable text in light and dark', () {
+      for (final theme in [
+        ImpaktfullUiTheme.getDefault(),
+        ImpaktfullUiTheme.getDefaultDark(),
+      ]) {
+        final button = theme.components.button.colors.primary!;
+        expect(
+          HSLColor.fromColor(button).hue,
+          closeTo(HSLColor.fromColor(theme.colors.accent).hue, 2),
+        );
+        expect(
+          contrast(button, theme.colors.textOnAccent),
+          greaterThanOrEqualTo(4.5),
+        );
+      }
+    });
+
+    test('a light accent gets a darker shade for its white text', () {
+      final base = ImpaktfullUiTheme.getDefault();
+      final copy = base.copyWithBaseTokens(
+        colors: base.colors.copyWith(accent: const Color(0xFF7DD3FC)),
+      );
+      final button = copy.components.button.colors.primary!;
+      expect(button, isNot(const Color(0xFF7DD3FC)));
+      expect(contrast(button, copy.colors.textOnAccent),
+          greaterThanOrEqualTo(4.5));
     });
   });
 }

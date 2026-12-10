@@ -299,8 +299,14 @@ abstract final class _ImpaktfullTheme {
         color.withValues(alpha: isDark ? 0.12 : 0.08);
     Color statusEdge(Color color) =>
         color.withValues(alpha: isDark ? 0.32 : 0.24);
-    final primaryHover =
-        isDark ? const Color(0xFFFFFFFF) : const Color(0xFF1D1D22);
+    // The primary button carries the accent, like `bg-primary` of a coloured
+    // shadcn/ui theme. Its text must stay readable: the accent is darkened
+    // until `textOnAccent` meets WCAG AA (4.5) on it, a shade the eye still
+    // reads as the accent (`0xFF7156F1` for the impaktfull purple, 4.9).
+    // Hover and press are a step darker.
+    final buttonAccent = _readableShade(colors.accent, colors.textOnAccent);
+    final primaryHover = _darker(buttonAccent, 0.03);
+    final primaryPressed = _darker(buttonAccent, 0.05);
     return components.copyWith(
       badge: components.badge.copyWith(
         colors: ImpaktfullUiBadgeColorTheme(
@@ -366,18 +372,22 @@ abstract final class _ImpaktfullTheme {
         ),
       ),
       button: components.button.copyWith(
-        // The primary button of the brand is ink: near-black with white text
-        // in light, near-white with ink text in dark. The secondary one is a
-        // ghost with a strong hairline. The accent stays for focus and
-        // selection.
+        // The primary button carries the accent of the brand with white text,
+        // in light and in dark: the one place a screen asks for an action.
+        // The secondary one is a ghost with a strong hairline, the tertiary
+        // one is text: both stay neutral.
         colors: components.button.colors.copyWith(
-          primary: colors.primary,
-          primaryBorder: colors.primary,
+          primary: buttonAccent,
+          primaryBorder: buttonAccent,
           secondary: Colors.transparent,
           secondaryBorder: borderStrong,
           primaryHover: ImpaktfullUiButtonStateColorTheme(
             background: primaryHover,
             border: primaryHover,
+          ),
+          primaryPressed: ImpaktfullUiButtonStateColorTheme(
+            background: primaryPressed,
+            border: primaryPressed,
           ),
           secondaryHover: ImpaktfullUiButtonStateColorTheme(
             border: colors.text,
@@ -388,7 +398,7 @@ abstract final class _ImpaktfullTheme {
         ),
         // 14 at 500 on every button: a button is a control, not a heading.
         textStyles: ImpaktfullUiButtonTextStyleTheme(
-          primary: weight(textStyles.onPrimary.text.medium, FontWeight.w500),
+          primary: weight(textStyles.onAccent.text.medium, FontWeight.w500),
           alternative: weight(textStyles.onCard.text.medium, FontWeight.w500),
           grey: weight(textStyles.onCard.text.medium, FontWeight.w500),
           destructivePrimary:
@@ -509,8 +519,8 @@ abstract final class _ImpaktfullTheme {
         textStyles: components.datePicker.textStyles.copyWith(
           weekday: weight(
               textStyles.onCardTertiary.text.extraSmall, FontWeight.w500),
-          cellSelected:
-              weight(textStyles.onPrimary.text.small, FontWeight.w500),
+          // A selected day is on the accent.
+          cellSelected: weight(textStyles.onAccent.text.small, FontWeight.w500),
         ),
       ),
       divider: components.divider.copyWith(
@@ -809,4 +819,31 @@ class _ImpaktfullComponents {
 
   @override
   int get hashCode => fontFamilyMono.hashCode;
+}
+
+/// [color] with [amount] less HSL lightness.
+Color _darker(Color color, double amount) {
+  final hsl = HSLColor.fromColor(color);
+  return hsl.withLightness((hsl.lightness - amount).clamp(0.0, 1.0)).toColor();
+}
+
+/// The contrast ratio of [a] and [b], as WCAG defines it.
+double _contrast(Color a, Color b) {
+  final la = a.computeLuminance();
+  final lb = b.computeLuminance();
+  final lighter = la > lb ? la : lb;
+  final darker = la > lb ? lb : la;
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+/// [color], darkened in small steps until [text] on it meets WCAG AA for
+/// normal text (4.5), or [color] itself when it already does or [text] is
+/// darker than [color].
+Color _readableShade(Color color, Color text) {
+  if (text.computeLuminance() < color.computeLuminance()) return color;
+  var shade = color;
+  for (var i = 0; i < 40 && _contrast(shade, text) < 4.5; i++) {
+    shade = _darker(shade, 0.01);
+  }
+  return shade;
 }
