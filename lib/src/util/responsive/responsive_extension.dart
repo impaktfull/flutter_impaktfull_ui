@@ -3,7 +3,7 @@ import 'package:impaktfull_ui/src/components/responsive_layout/responsive_layout
 
 // Deprecated: an unprefixed extension on BuildContext of every app that
 // imports this package. Use the static helpers of ImpaktfullUiResponsiveLayout
-// instead. The library itself does not use it. See doc/migrations/1.0.0.md.
+// instead. The library itself does not use it. See docs/migrations/1-0-0.mdx.
 @Deprecated(
     'Use the static helpers of ImpaktfullUiResponsiveLayout instead. This extension will no longer be exported in 1.0.0.')
 extension ResponsiveExtension on BuildContext {

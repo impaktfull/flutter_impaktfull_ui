@@ -2,7 +2,7 @@
 // 1.0.0: this file uses each one the way an app written against the old name
 // does. When an API is removed, remove its test here.
 //
-// See doc/migrations/1.0.0.md.
+// See docs/migrations/1-0-0.mdx.
 // ignore_for_file: deprecated_member_use_from_same_package
 
 import 'package:cupertino_ui/cupertino_ui.dart';

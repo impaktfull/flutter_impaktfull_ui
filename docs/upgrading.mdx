@@ -5,7 +5,7 @@ description: How impaktfull_ui renames public API through deprecations, why you 
 
 Public APIs are never renamed or removed in one step. A renamed API keeps its old name as a deprecated alias, and `dart fix` migrates your code. 1.0.0 removes every alias at once.
 
-The full list of deprecated APIs and their replacements is the [1.0.0 migration guide](https://github.com/impaktfull/flutter_impaktfull_ui/blob/main/doc/migrations/1.0.0.md). The [CHANGELOG](https://github.com/impaktfull/flutter_impaktfull_ui/blob/main/CHANGELOG.md) lists the release of every deprecation under **Deprecations**.
+The full list of deprecated APIs and their replacements is the [1.0.0 migration guide](/migrations/1-0-0). The [CHANGELOG](https://github.com/impaktfull/flutter_impaktfull_ui/blob/main/CHANGELOG.md) lists the release of every deprecation under **Deprecations**.
 
 ## Coming from 0.79.x or older: upgrade to 0.80.0 first
 
@@ -33,7 +33,7 @@ dart fix --apply
 flutter analyze
 ```
 
-`dart fix` cannot migrate the global `theme` getter and the unprefixed extensions on its own: they need a `BuildContext` or a copy in your own code. The [migration guide](https://github.com/impaktfull/flutter_impaktfull_ui/blob/main/doc/migrations/1.0.0.md) shows how.
+`dart fix` cannot migrate the global `theme` getter and the unprefixed extensions on its own: they need a `BuildContext` or a copy in your own code. The [migration guide](/migrations/1-0-0) shows how.
 
 4. Only then move to the latest version:
 

@@ -48,6 +48,10 @@
         {
           "title": "⬆️ Upgrading",
           "href": "/upgrading"
+        },
+        {
+          "title": "🧭 Migrating to 1.0.0",
+          "href": "/migrations/1-0-0"
         }
       ]
     },

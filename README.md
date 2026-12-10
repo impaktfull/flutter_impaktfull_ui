@@ -67,7 +67,7 @@ dart fix --apply
 flutter analyze
 ```
 
-Anything `dart fix` cannot migrate on its own (the global `theme` getter and the unprefixed extensions, which need a `BuildContext` or a copy in your own code) is listed in the [1.0.0 migration guide](doc/migrations/1.0.0.md).
+Anything `dart fix` cannot migrate on its own (the global `theme` getter and the unprefixed extensions, which need a `BuildContext` or a copy in your own code) is listed in the [1.0.0 migration guide](https://docs.page/impaktfull/flutter_impaktfull_ui/migrations/1-0-0).
 
 ```yaml
 # 4. only then move to the latest version
@@ -94,7 +94,7 @@ dart fix --apply --code=migrate_design_widgets
 
 Run `dart fix --apply` whenever the analyzer reports a deprecation, and you stay ready for 1.0.0.
 
-Every deprecation and its replacement is listed in the [1.0.0 migration guide](doc/migrations/1.0.0.md), and under **Deprecations** in the [CHANGELOG](CHANGELOG.md).
+Every deprecation and its replacement is listed in the [1.0.0 migration guide](https://docs.page/impaktfull/flutter_impaktfull_ui/migrations/1-0-0), and under **Deprecations** in the [CHANGELOG](CHANGELOG.md).
 
 ## Usage
 

@@ -5,7 +5,7 @@ import 'package:impaktfull_ui/src/theme/theme.dart';
 // Deprecated global theme and locale. A global can not follow a theme
 // override lower in the tree, and widgets that read it do not rebuild when the
 // theme changes. Read the theme from the widget tree instead:
-// `ImpaktfullUiTheme.of(context)`. See doc/migrations/1.0.0.md.
+// `ImpaktfullUiTheme.of(context)`. See docs/migrations/1-0-0.mdx.
 
 @Deprecated(
     'Use ImpaktfullUiTheme.of(context) instead. Will be removed in 1.0.0.')

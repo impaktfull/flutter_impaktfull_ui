@@ -1,0 +1,962 @@
+---
+title: Migrating to 1.0.0
+description: Every public API that 1.0.0 removes, its replacement, and how dart fix migrates your code on 0.80.0.
+---
+
+impaktfull_ui renames public APIs through deprecation, not by breaking them:
+
+1. A release adds the new name and keeps the old one as a `@Deprecated` alias. Your code keeps compiling; the analyzer shows a deprecation warning that names the replacement.
+2. The old names keep working for every 0.x release.
+3. 1.0.0 removes all of them at once.
+
+This guide lists every deprecated API that 1.0.0 removes. The [CHANGELOG](https://github.com/impaktfull/flutter_impaktfull_ui/blob/main/CHANGELOG.md) lists the release each deprecation shipped in, under **Deprecations**.
+
+## Coming from 0.79.x or older: upgrade to 0.80.0 first
+
+**Every rename in this guide shipped in 0.80.0**, which is the only release where the old and the new names both exist. That is what makes the automatic migration below possible.
+
+1. Set `impaktfull_ui: 0.80.0` in `pubspec.yaml` (the exact version, not a range) and run `flutter pub get`.
+2. Run `dart fix --dry-run`, then `dart fix --apply`.
+3. Run `flutter analyze` and handle what is left by hand: every remaining deprecation warning names its replacement, and the ones `dart fix` cannot do are listed below.
+4. Only then move to a newer version.
+
+Skipping 0.80.0 means upgrading straight into a release where the old names are gone, so your code stops compiling and `dart fix` has nothing to match.
+
+## Migrate automatically
+
+Every rename below ships with a data-driven fix (`lib/fix_data.yaml`), so `dart fix` rewrites your code for you:
+
+```bash
+dart fix --dry-run   # show what would change
+dart fix --apply     # change it
+```
+
+Do this on any 0.x release before upgrading to 1.0.0. After 1.0.0 the old names no longer exist, so there is nothing left for `dart fix` to match.
+
+## Misspelled and unprefixed names
+
+Every public API of this package starts with `ImpaktfullUi` and is spelled correctly. The names below did not.
+
+### Classes, enums and typedefs
+
+| Deprecated | Replacement | Why |
+| --- | --- | --- |
+| `ImpaktfullUiCarrousel` | `ImpaktfullUiCarousel` | Misspelled |
+| `ImpaktfullUiCarrouselTheme` | `ImpaktfullUiCarouselTheme` | Misspelled |
+| `ImpaktfullUiCarrouselAssetsTheme` | `ImpaktfullUiCarouselAssetsTheme` | Misspelled |
+| `ImpaktfullUiCarrouselColorTheme` | `ImpaktfullUiCarouselColorTheme` | Misspelled |
+| `ImpaktfullUiCarrouselDimensTheme` | `ImpaktfullUiCarouselDimensTheme` | Misspelled |
+| `ImpaktfullUiCarrouselTextStyleTheme` | `ImpaktfullUiCarouselTextStyleTheme` | Misspelled |
+| `ImpaktfullUiCheckBox` | `ImpaktfullUiCheckbox` | Matches its theme, `ImpaktfullUiCheckboxTheme` |
+| `ImpaktfullUiCheckBoxListItem` | `ImpaktfullUiCheckboxListItem` | Same |
+| `ImpaktfullUiCheckBoxListItemType` | `ImpaktfullUiCheckboxListItemType` | Same |
+| `ImpaktfullUiCheckBoxListItemTheme` | `ImpaktfullUiCheckboxListItemTheme` | Same |
+| `ImpaktfullUiCheckBoxListItemAssetsTheme` | `ImpaktfullUiCheckboxListItemAssetsTheme` | Same |
+| `ImpaktfullUiCheckBoxListItemColorTheme` | `ImpaktfullUiCheckboxListItemColorTheme` | Same |
+| `ImpaktfullUiCheckBoxListItemDimensTheme` | `ImpaktfullUiCheckboxListItemDimensTheme` | Same |
+| `ImpaktfullUiCheckBoxListItemTextStyleTheme` | `ImpaktfullUiCheckboxListItemTextStyleTheme` | Same |
+| `ImpaktfullUIAdaptivePageRoute` | `ImpaktfullUiAdaptivePageRoute` | Wrong casing (`UI`) |
+| `ImpaktfullUiThemeBuidler` | `ImpaktfullUiThemeBuilder` | Misspelled |
+| `ImpaktfullUiAlignment` | `ImpaktfullUiDropdownAlignment` | Only used by the dropdown; the old name read like a general alignment |
+| `DefaultTheme` | `ImpaktfullUiDefaultTheme` | Missing prefix |
+| `TableColumnConfig` | `ImpaktfullUiTableColumnConfig` | Missing prefix |
+| `CustomBadgeWidget` | `ImpaktfullUiCustomBadgeWidget` | Missing prefix |
+| `CommandMenuWindow` | `ImpaktfullUiCommandMenuWindow` | Missing prefix |
+| `InputFieldValidator` | `ImpaktfullUiInputFieldValidator` | Missing prefix |
+| `PasswordStrengthIndicatorRequirement` | `ImpaktfullUiPasswordStrengthIndicatorRequirement` | Missing prefix |
+| `CircleProgressPainter` | `ImpaktfullUiCircleProgressPainter` | Missing prefix |
+| `HalfCircleProgressPainter` | `ImpaktfullUiHalfCircleProgressPainter` | Missing prefix |
+| `VirtualKeyboardConfig` | `ImpaktfullUiVirtualKeyboardConfig` | Missing prefix |
+| `ImpaktfullUiBBLicenseLocalizations` | `ImpaktfullUiBBLicensesLocalizations` | Matches its building block, `ImpaktfullUiBBLicenses` |
+
+The deprecated names are type aliases of their replacement, so `is` checks, generics and theme overrides behave exactly the same with either name.
+
+### Constructors
+
+| Deprecated | Replacement |
+| --- | --- |
+| `ImpaktfullUiCheckBox.indermediate(...)` | `ImpaktfullUiCheckbox.indeterminate(...)` |
+| `ImpaktfullUiCheckBoxListItem.indermediate(...)` | `ImpaktfullUiCheckboxListItem.indeterminate(...)` |
+
+### Parameters, fields and getters
+
+| Class | Deprecated | Replacement |
+| --- | --- | --- |
+| `ImpaktfullUiCheckbox` | `onChangedInterpediate` | `onChangedIndeterminate` |
+| `ImpaktfullUiCheckboxListItem` | `onChangedInterpediate` | `onChangedIndeterminate` |
+| `ImpaktfullUiCheckboxAssetsTheme` | `indermediate` (constructor, `copyWith`, getter) | `indeterminate` |
+| `ImpaktfullUiPasswordStrengthIndicatorAssetsTheme` | `leadingRequerement` (constructor, getter) | `leadingRequirement` |
+| `ImpaktfullUiPasswordStrengthIndicatorAssetsTheme` | `leadingRequerementIsMet` (constructor, getter) | `leadingRequirementIsMet` |
+| `ImpaktfullUiComponentsTheme` | `carrousel` (constructor, `copyWith`, getter) | `carousel` |
+| `ImpaktfullUiTouchFeedback` | `toolTip` (constructor, getter) | `tooltip` |
+| `ImpaktfullUiListItemType` | `simpleLisItemType` | `simpleListItemType` |
+
+### Enum values
+
+| Deprecated | Replacement |
+| --- | --- |
+| `ImpaktfullUiWysiwygAction.orderdList` | `ImpaktfullUiWysiwygAction.orderedList` |
+
+`orderdList` is a constant that refers to `orderedList`: a `switch` over `ImpaktfullUiWysiwygAction` must handle `orderedList`, and `ImpaktfullUiWysiwygAction.values` contains it only once.
+
+### Parameters without a replacement
+
+| Class | Deprecated | Migration |
+| --- | --- | --- |
+| `ImpaktfullUiListView.separated` | `required` | Remove the argument. It was added by mistake and never had an effect. |
+| `ImpaktfullUiListView.child` | `required` | Remove the argument. It was added by mistake and never had an effect. |
+| `ImpaktfullUiAutoComplete` | `replaceWithOverlay` (constructor, getter) | Remove the argument. It was never implemented: the overlay is always shown below (or above) the input field. `dart fix` removes it for you. |
+
+`dart fix` cannot remove the `required` arguments for you.
+
+### Required again in 1.0.0
+
+To accept both the old and the new name, these constructor parameters are optional during 0.x, with an `assert` that one of the two names is passed. In 1.0.0 the new name is `required` again:
+
+- `ImpaktfullUiCheckboxAssetsTheme(indeterminate:)`
+- `ImpaktfullUiComponentsTheme(carousel:)`
+
+`ImpaktfullUiPasswordStrengthIndicatorAssetsTheme(leadingRequirement:, leadingRequirementIsMet:)` were `required` but nullable. In 1.0.0 they are `required` again.
+
+## Consistent component theme names
+
+Every component theme names its parts the same way: `assets` (`*AssetsTheme`), `colors` (`*ColorTheme`), `dimens` (`*DimensTheme`), `durations` (`*DurationsTheme`), `shadows` (`*ShadowsTheme`) and `textStyles` (`*TextStyleTheme`). The classes and fields below did not. `dart fix` migrates all of them.
+
+### Classes
+
+| Deprecated | Replacement |
+| --- | --- |
+| `ImpaktfullUiTableHeaderItemTextStylesTheme` | `ImpaktfullUiTableHeaderItemTextStyleTheme` |
+| `ImpaktfullUiSnackyConfiguratorTextStylesTheme` | `ImpaktfullUiSnackyConfiguratorTextStyleTheme` |
+| `ImpaktfullUiTableRowItemTextStylesTheme` | `ImpaktfullUiTableRowItemTextStyleTheme` |
+| `ImpaktfullUiHorizontalTabTextStylesTheme` | `ImpaktfullUiHorizontalTabTextStyleTheme` |
+| `ImpaktfullUiCmsHeaderTextStylesTheme` | `ImpaktfullUiCmsHeaderTextStyleTheme` |
+| `ImpaktfullUiButtonTextStylesTheme` | `ImpaktfullUiButtonTextStyleTheme` |
+| `ImpaktfullUiListViewTextStylesTheme` | `ImpaktfullUiListViewTextStyleTheme` |
+| `ImpaktfullUiInputFieldTextStylesTheme` | `ImpaktfullUiInputFieldTextStyleTheme` |
+| `ImpaktfullUiTableRowTextStylesTheme` | `ImpaktfullUiTableRowTextStyleTheme` |
+| `ImpaktfullUiBadgeTextStylesTheme` | `ImpaktfullUiBadgeTextStyleTheme` |
+| `ImpaktfullUiLoadingIndicatorAssetTheme` | `ImpaktfullUiLoadingIndicatorAssetsTheme` |
+| `ImpaktfullUiTooltipDurationTheme` | `ImpaktfullUiTooltipDurationsTheme` |
+| `ImpaktfullUiNotificationBadgeDurationTheme` | `ImpaktfullUiNotificationBadgeDurationsTheme` |
+| `ImpaktfullUiSidebarNavigationItemDurationTheme` | `ImpaktfullUiSidebarNavigationItemDurationsTheme` |
+| `ImpaktfullUiDropdownShadowTheme` | `ImpaktfullUiDropdownShadowsTheme` |
+| `ImpaktfullUiButtonShadowTheme` | `ImpaktfullUiButtonShadowsTheme` |
+| `ImpaktfullUiAutoCompleteShadowTheme` | `ImpaktfullUiAutoCompleteShadowsTheme` |
+
+The deprecated names are type aliases of their replacement.
+
+`ImpaktfullUiTextStylesTheme` (the `textStyles` of `ImpaktfullUiTheme`, with `onCanvas`, `onCard`, ...) keeps its name: it holds a set of text style themes, and `ImpaktfullUiTextStyleTheme` is already the name of one of them (`display` and `text`).
+
+### Parameters, fields and getters
+
+| Class | Deprecated | Replacement |
+| --- | --- | --- |
+| `ImpaktfullUiButtonTheme` | `shadow` (constructor, `copyWith`, getter) | `shadows` |
+| `ImpaktfullUiComponentsTheme` | `checkBoxListItem` (constructor, `copyWith`, getter) | `checkboxListItem` |
+
+`ImpaktfullUiComponentsTheme(checkboxListItem:)` is optional during 0.x, with an `assert` that `checkboxListItem` or `checkBoxListItem` is passed. In 1.0.0 it is `required` again.
+
+## Consistent parameter names
+
+Parameters, callbacks and fields follow the same naming everywhere, in line with Flutter where Flutter has the same concept. `dart fix` migrates all of them, including reads of the deprecated getters. The rules are listed in `AGENTS.md` ("Naming public parameters").
+
+### In line with Flutter
+
+| Class | Deprecated | Replacement | Reference |
+| --- | --- | --- | --- |
+| `ImpaktfullUiTouchFeedback` | `onLongTap` (constructor, getter) | `onLongPress` | `InkWell.onLongPress`, `GestureDetector.onLongPress` |
+| `ImpaktfullUiInputField` | `onSubmit` (constructor, getter) | `onSubmitted` | `TextField.onSubmitted` |
+| `ImpaktfullUiInputField` | `onFocusChanged` (constructor, getter) | `onFocusChange` | `Focus.onFocusChange`, `InkWell.onFocusChange` |
+| `ImpaktfullUiPinCode` | `onSubmit` (constructor, getter) | `onSubmitted` | `TextField.onSubmitted` |
+| `ImpaktfullUiVirtualKeyboard` | `onSubmit` (constructor, `show()`, getter) | `onSubmitted` | `TextField.onSubmitted` |
+| `ImpaktfullUiVirtualKeyboardTextEditController` | `onSubmit` (`openKeyboard()`) | `onSubmitted` | `TextField.onSubmitted` |
+| `ImpaktfullUiAccordion` | `onExpandedChanged` (constructor, getter) | `onExpansionChanged` | `ExpansionTile.onExpansionChanged` |
+| `ImpaktfullUiScreen` | `fab` (constructor, getter) | `floatingActionButton` | `Scaffold.floatingActionButton` (next to the existing `floatingActionButtonAlignment`) |
+| `ImpaktfullUiAdaptiveScreen` | `fab` (constructor, getter) | `floatingActionButton` | `Scaffold.floatingActionButton` (next to the existing `floatingActionButtonAlignment`) |
+| `ImpaktfullUiHorizontalTabs` | `selectedValue` (constructor, getter) | `value` | `value` of `DropdownButton`, `Radio`; `ImpaktfullUiSegmentedControl.value` |
+| `ImpaktfullUiHorizontalTabs` | `onTabSelected` (constructor, getter) | `onChanged` | `DropdownButton.onChanged`; `ImpaktfullUiSegmentedControl.onChanged` |
+| `ImpaktfullUiOptionSelector` | `selectedValue` (constructor, `show()`, getter) | `value` | `value` of `DropdownButton`, `Radio` |
+| `ImpaktfullUiCommandMenuWindow` | `onInputChanged` (constructor, getter) | `onChanged` | `TextField.onChanged`; pairs with its `value` |
+| `ImpaktfullUiPagination` | `onLoadPage` (constructor, `.withAmountOfPages()`, getter) | `onPageChanged` | `PageView.onPageChanged`; `ImpaktfullUiIntroduction.onPageChanged` |
+| `ImpaktfullUiBBForgetPassword` | `onChangedEmail` (constructor, getter) | `onEmailChanged` | Flutter names change callbacks `on<Thing>Changed` (`onPageChanged`, `onExpansionChanged`) |
+| `ImpaktfullUiBBLogin` | `onChangedEmail` (constructor, getter) | `onEmailChanged` | Same |
+| `ImpaktfullUiBBLogin` | `onChangedPassword` (constructor, getter) | `onPasswordChanged` | Same |
+| `ImpaktfullUiBBRegister` | `onChangedEmail` (constructor, getter) | `onEmailChanged` | Same |
+| `ImpaktfullUiBBRegister` | `onChangedPassword` (constructor, getter) | `onPasswordChanged` | Same |
+| `ImpaktfullUiBBVerifyRegisterCode` | `onChangedVerificationCode` (constructor, getter) | `onCodeChanged` | Same, and matches its `code` parameter |
+
+### Tap callbacks are `on<Thing>Tapped`
+
+`onTap` stays: it is the name Flutter uses. A callback for a tap on one part of a component is named `on<Thing>Tapped`, like the existing `onBackTapped`, `onDeleteTapped` and `onDrawerTapped`.
+
+| Class | Deprecated | Replacement |
+| --- | --- | --- |
+| `ImpaktfullUiBadge` | `onCloseTap` (constructor, getter) | `onCloseTapped` |
+| `ImpaktfullUiModal` | `primaryActionOnTap` (constructor, `.simple()`, getter) | `onPrimaryActionTapped` |
+| `ImpaktfullUiModal` | `secondaryActionOnTap` (constructor, `.simple()`, getter) | `onSecondaryActionTapped` |
+| `ImpaktfullUiCalendar` | `onEventTap` (constructor, getter) | `onEventTapped` |
+| `ImpaktfullUiCalendarList` | `onEventTap` (constructor, getter) | `onEventTapped` |
+| `ImpaktfullUiCalendarWeek` | `onEventTap` (constructor, getter) | `onEventTapped` |
+| `ImpaktfullUiMarkdown` | `onOpenLink` (constructor, getter) | `onLinkTapped` |
+
+### Display components use `title`
+
+The main text of a display component (buttons, badges, tabs, list items, navigation items, ...) is its `title`, like `ImpaktfullUiButton.title` and `ImpaktfullUiListItem.title`. Input fields keep `label`, like Flutter's `InputDecoration.labelText`.
+
+| Class | Deprecated | Replacement |
+| --- | --- | --- |
+| `ImpaktfullUiBadge` | `label` (constructor, getter) | `title` |
+| `ImpaktfullUiFloatingActionButton` | `label` (constructor, getter) | `title` |
+| `ImpaktfullUiDropdown` | `buttonText` (constructor, `.builder()`, getter) | `buttonTitle` |
+| `ImpaktfullUiDropdownItem` | `label` (constructor, getter) | `title` |
+| `ImpaktfullUiBottomNavigationItem` | `label` (constructor, getter) | `title` |
+| `ImpaktfullUiBottomNavigationItem` | `showLabel` (constructor, getter) | `showTitle` |
+| `ImpaktfullUiHorizontalTab` | `label` (constructor, getter) | `title` |
+| `ImpaktfullUiHorizontalTabConfig` | `label` (constructor, getter) | `title` |
+| `ImpaktfullUiTabBarItem` | `label` (constructor, getter) | `title` |
+| `ImpaktfullUiInputFieldAction` | `label` (constructor, getter) | `title` |
+| `ImpaktfullUiSegmentedControl` | `labelBuilder` (constructor, getter) | `titleBuilder` |
+| `ImpaktfullUiModal` | `primaryActionLabel` (constructor, `.simple()`, getter) | `primaryActionTitle` |
+| `ImpaktfullUiModal` | `secondaryActionLabel` (constructor, `.simple()`, getter) | `secondaryActionTitle` |
+
+### Value parameters
+
+| Class | Deprecated | Replacement | Reference |
+| --- | --- | --- | --- |
+| `ImpaktfullUiDateInputField` | `date` (constructor, getter) | `value` | `ImpaktfullUiDateTimePicker.value`, `ImpaktfullUiTimePicker.value`, `ImpaktfullUiInputField.value` |
+| `ImpaktfullUiDateInputField` | `onDateSelected` (constructor, getter) | `onChanged` | Same components (`onChanged`); Flutter `InputDatePickerFormField` has no `onDateSelected` |
+| `ImpaktfullUiColorPicker` | `onColorChanged` (constructor, getter) | `onChanged` | `Slider.onChanged` |
+| `ImpaktfullUiColorPicker` | `onColorChangeEnd` (constructor, getter) | `onChangeEnd` | `Slider.onChangeEnd` |
+| `ImpaktfullUiWysiwyg` | `text` (constructor, getter) | `value` | `ImpaktfullUiInputField.value` (same job: editable text with `onChanged`) |
+
+### Required again in 1.0.0
+
+To accept both names, these constructor parameters are optional during 0.x, with an `assert` that one of the two names is passed. In 1.0.0 the new name is `required` again:
+
+- `ImpaktfullUiCalendar(onEventTapped:)`, `ImpaktfullUiCalendarList(onEventTapped:)`, `ImpaktfullUiCalendarWeek(onEventTapped:)`
+- `ImpaktfullUiColorPicker(onChanged:)`
+- `ImpaktfullUiCommandMenuWindow(onChanged:)`
+- `ImpaktfullUiDateInputField(onChanged:)`
+- `ImpaktfullUiDropdownItem(title:)`
+- `ImpaktfullUiHorizontalTab(title:)`, `ImpaktfullUiHorizontalTabConfig(title:)`
+- `ImpaktfullUiHorizontalTabs(onChanged:)`
+- `ImpaktfullUiPagination(onPageChanged:)`, `ImpaktfullUiPagination.withAmountOfPages(onPageChanged:)`
+- `ImpaktfullUiTabBarItem(title:)`
+- `ImpaktfullUiWysiwyg(value:)`
+- `ImpaktfullUiBBForgetPassword(onEmailChanged:)`, `ImpaktfullUiBBLogin(onEmailChanged:, onPasswordChanged:)`, `ImpaktfullUiBBRegister(onEmailChanged:, onPasswordChanged:)`, `ImpaktfullUiBBVerifyRegisterCode(onCodeChanged:)`
+
+These were `required` but nullable, so there is no `assert` (`null` is a valid value). In 1.0.0 they are `required` again:
+
+- `ImpaktfullUiBadge(title:)`
+- `ImpaktfullUiDateInputField(value:)`
+- `ImpaktfullUiHorizontalTabs(value:)` (its type is the type argument `T`, which can be nullable)
+
+### Types of the new fields
+
+The new fields of the building blocks (`onEmailChanged`, `onPasswordChanged`, `onCodeChanged`) are a `ValueChanged<String>` instead of a `Function(String)`. Every function you passed before is still accepted. The deprecated getters keep returning a `Function(String)`.
+
+## Global theme and locale
+
+The top-level `theme` and `locale` getters were global variables, set by `ImpaktfullUiApp`. A global can not follow a theme override lower in the tree, and a widget that reads it does not rebuild when the theme changes. They are deprecated: read the theme and the locale from the widget tree instead.
+
+| Deprecated | Replacement |
+| --- | --- |
+| `theme` | `ImpaktfullUiTheme.of(context)` |
+| `locale` | `Localizations.localeOf(context)` |
+| `setImpaktfullUiTheme(theme)` | `ImpaktfullUiApp(impaktfullUiTheme: theme)` |
+| `setImpaktfullUiLocale(locale)` | `ImpaktfullUiApp(locale: locale)` |
+| `setImpaktfullUiTestTheme(theme)` | Pump the widget under test in an `ImpaktfullUiApp(impaktfullUiTheme: theme)` |
+
+`dart fix` can not migrate these: the replacement needs a `BuildContext`. Replace them by hand:
+
+```dart
+// Before
+@override
+Widget build(BuildContext context) {
+  return Text('Hello', style: theme.textStyles.onCanvas.text.small);
+}
+
+// After
+@override
+Widget build(BuildContext context) {
+  final theme = ImpaktfullUiTheme.of(context);
+  return Text('Hello', style: theme.textStyles.onCanvas.text.small);
+}
+```
+
+To find every use, remove `theme` from the import and let the analyzer list the places that no longer compile:
+
+```dart
+import 'package:impaktfull_ui/impaktfull_ui.dart' hide theme, locale;
+```
+
+In code without a `BuildContext` (a service, a static helper), pass the theme (or the value you need from it) as a parameter, or use `ImpaktfullUiTheme.getDefault()` if you never change the theme.
+
+Until 1.0.0 `ImpaktfullUiApp` keeps setting the global theme and locale, so the deprecated getters keep returning what they returned before. The components and building blocks of this package no longer read them.
+
+## Extensions no longer exported
+
+The package exported extensions without the `ImpaktfullUi` prefix on types of Flutter and Dart. They added members such as `format`, `isSameDay`, `tomorrow`, `bold` and `start` to every `DateTime`, `TextStyle` and `EdgeInsetsGeometry` of your app, where they clash with extensions of your own or of other packages. 1.0.0 no longer exports them.
+
+| Deprecated | Migration |
+| --- | --- |
+| `ResponsiveExtension` on `BuildContext` (`context.isSmallScreenOrBigger`, ...) | The static helpers of `ImpaktfullUiResponsiveLayout`: `context.isSmallScreenOrBigger` becomes `ImpaktfullUiResponsiveLayout.isSmallOrBigger(context)`, `context.isMediumScreenOrSmaller` becomes `ImpaktfullUiResponsiveLayout.isMediumOrSmaller(context)`, and so on |
+| `TextStyleExtension` (`light`, `medium`, `semiBold`, `bold`, `withOpacity`) | `style.copyWith(fontWeight: FontWeight.w300)` (`w500`, `w600`, `w700`), `style.copyWith(color: style.color?.withValues(alpha: opacity))` |
+| `DateTimeExtensions` (`format`, `isSameDay`, `tomorrow`, `startOfTheDay`, ...) | Copy it into your app |
+| `getDayForMonthWithFallback` | Copy it into your app |
+| `BorderRadiusGeometryExtension` (`topStart`, ..., `value`, `copyWith`) | Copy it into your app, or use `BorderRadiusGeometry.resolve(textDirection)` |
+| `EdgeInsetsGeometryExtension` (`start`, `end`, `top`, `bottom`) | Copy it into your app, or use `EdgeInsetsGeometry.resolve(textDirection)` |
+| `ThemeDataExtension` (`removeUnwantedBehavior`) | Copy it into your app. `ImpaktfullUiApp` keeps applying it to the `ThemeData` you pass |
+
+The extensions and each of their members are deprecated, so the analyzer points at every use (an extension member is only reported when the member itself is deprecated). They keep working until 1.0.0.
+
+`dart fix` can not migrate these: there is no replacement with the same shape. To copy an extension into your app, take its source from `lib/src/deprecated/deprecated_extensions.dart` of the version you use (the implementations are in `lib/src/util/extension/`). Until 1.0.0 the deprecated extension is still exported, and two extensions with the same members on the same type make every use ambiguous. Either give your copy's members other names, or hide the deprecated one in the files that use your copy:
+
+```dart
+import 'package:impaktfull_ui/impaktfull_ui.dart' hide DateTimeExtensions;
+import 'package:my_app/util/date_time_extensions.dart';
+```
+
+After upgrading to 1.0.0, remove the `hide`.
+
+## Right-to-left layouts
+
+Parameters that only accepted a physical `Alignment` are replaced by an `AlignmentGeometry` parameter, so you can pass an `AlignmentDirectional` that follows the reading direction.
+
+| Class | Deprecated | Replacement |
+| --- | --- | --- |
+| `ImpaktfullUiScreen` | `fabAlignment` (constructor, getter) | `floatingActionButtonAlignment` |
+| `ImpaktfullUiAdaptiveScreen` | `fabAlignment` (constructor, getter) | `floatingActionButtonAlignment` |
+
+`dart fix` renames the constructor argument and keeps its value, so a physical `Alignment` you passed stays where it was. Without an argument the fab is now placed at `AlignmentDirectional.bottomEnd`: the bottom right corner in a left-to-right layout (as before) and the bottom left corner in a right-to-left layout. The deprecated `fabAlignment` getter returns the left-to-right value of `floatingActionButtonAlignment`; replace reads of it by hand, since the new getter is an `AlignmentGeometry`.
+
+## `dart:io` File APIs
+
+A `File` of `dart:io` can not be read on the web, so the APIs that take one are deprecated. Their replacements take bytes (`Uint8List`) or an `XFile` of [`cross_file`](https://pub.dev/packages/cross_file) (which `image_picker` and `file_selector` return) and work on every platform, including the web with JS and Wasm.
+
+| Deprecated | Replacement |
+| --- | --- |
+| `ImpaktfullUiGalleryItem.file(file: file)` | `ImpaktfullUiGalleryItem.xFile(xFile: XFile(file.path))` or `ImpaktfullUiGalleryItem.bytes(bytes: bytes)` |
+| `ImpaktfullUiGalleryItem.file` (field) | `ImpaktfullUiGalleryItem.xFile` or `ImpaktfullUiGalleryItem.bytes` |
+| `ImpaktfullUiImageCropController.cropImageFile(cropInfo:, file: file)` | `cropXFile(cropInfo:, xFile: XFile(file.path))` or `cropImageBytes(cropInfo:, bytes: bytes)` |
+| `ImpaktfullUiImageCropCropper.cropImage(imageFile: file)` | `cropImage(xFile: XFile(file.path))` or `cropImage(imageBytes: bytes)` |
+
+`dart fix` can not migrate these for you: the replacement takes a different type. Add `cross_file` to your `pubspec.yaml` to create an `XFile` yourself.
+
+Until 1.0.0 the deprecated APIs keep working on Android, iOS, macOS, Windows and Linux. `cropImageFile` now crops the file instead of throwing `imageFile is not supported yet`. On the web they still compile (the parameter accepts any object there), but reading the file throws an `UnsupportedError`.
+
+## Changed behavior
+
+These releases change how a component behaves without changing its API in a breaking way. Check them when you upgrade.
+
+| Component | Before | Now |
+| --- | --- | --- |
+| `ImpaktfullUiTable` | A row or header without a `columnConfig` used equal columns, even when the table had a `columnConfig`. | A row or header without a `columnConfig` (or with an empty one) uses the `columnConfig` of the table. A `columnConfig` on the row or header still wins. |
+| `ImpaktfullUiAutoComplete` | The overlay only closed with escape or the controller. | The overlay also closes on a tap outside the input field and the overlay, and when the focus leaves both (e.g. with tab). |
+| `ImpaktfullUiIconButton` | `onTap` could not be `null`. | The `onTap` constructor parameter accepts `null` to disable the button. The `onTap` getter stays a non-nullable `VoidCallback` (a function that does nothing when disabled); use `isEnabled` / `isDisabled` to check. Without a `size` the icon uses `ImpaktfullUiIconButtonTheme.dimens.iconSize` (16 by default, as before). |
+| `ImpaktfullUiComponentsTheme` | Had no `iconButton`. | Has an `iconButton` theme. The constructor parameter is optional and defaults to `ImpaktfullUiIconButtonTheme.fallback` (the look from before); it becomes `required` in 1.0.0. |
+| `ImpaktfullUiIntroduction` | Rendered an empty `Container`. | Renders its `pages`. Without pages it renders nothing (`SizedBox.shrink`). It is still a `StatelessWidget`. |
+| `ImpaktfullUiCarousel` | Changing `index` always animated to it. | Changing `index` to the page that is already shown (e.g. the index of `onItemChanged` passed back) no longer animates, so it does not interrupt the swipe of the user. |
+| `ImpaktfullUiNotification.show` | Always used `SnackyController.instance`. | Uses `controller`, else the `snackyController` of the `ImpaktfullUiApp` above `context`, else `SnackyController.instance`. Without `context` and `controller` nothing changes. |
+| `ImpaktfullUiSkeleton` | The shimmer was a gradient of the background colour at 20% opacity, drawn on top of that same background, so it was not visible. | The shimmer uses `ImpaktfullUiSkeletonColorTheme.highlight` (`colors.card`, white by default), so it is visible on the background. Set `highlight` to the background colour to get the old look back. |
+| `ImpaktfullUiTabBar` with a `height` | The tabs kept the top of the bar, so the space under them stayed empty: the box of the selected tab did not sit in the middle of the bar. | The tabs fill the height of the bar and their title is centred in them. A bar without a `height` is as tall as its tallest tab and does not change. |
+| `ImpaktfullUiCmsHeader` | The actions hung from the top of the tallest one (an icon next to a button). | The actions are centred on each other and on the title. |
+| `ImpaktfullUiSectionTitle` | The actions sat on the bottom of the row, so they lined up with the last line of a title that wraps. | The actions are centred on each other and on the title. |
+| `ImpaktfullUiButton` with a raised theme | The press animation always ran. | The press animation goes through `ImpaktfullUiAnimationUtil.duration`, so it is immediate when the user asked to reduce motion. |
+| `ImpaktfullUiInputField` and `ImpaktfullUiWysiwyg` | Every `value` that differed from the last one was written into the field, and `onChanged` was reported one turn of the event loop later. | A `value` the field reported itself is not written back, and `onChanged` is called while the keystroke is handled. Typing faster than the app rebuilds no longer loses characters or moves the cursor into the middle of the text. A `value` the app changes itself still reaches the field, as before. |
+| `ImpaktfullUiDefaultTheme.withMinimalChanges`, `ImpaktfullUiTheme.custom` | `fontFamilyDisplay` and `fontFamilyText` were `String` and could not be unset. | They are `String?` with the same defaults (`'Ubuntu'` and `'Geologica'`), so you can now pass `null` for the font of the platform. The package does not ship those fonts: bundle them in your own `pubspec.yaml` (like the example app) or pass your own families. |
+| `ImpaktfullUiAssetTheme.getDefault` | `images.logo` and `images.splashLogo` pointed at `assets/images/logo.svg` and `assets/images/splash_logo.svg` of the `impaktfull_ui` package, which ships neither, so rendering them failed. | With the bundled package they are `ImpaktfullUiAsset.none()`, which renders nothing. With `package: null` (or another package name) they still point at `assets/images/logo.svg` and `assets/images/splash_logo.svg` of that package, as before. |
+| `ImpaktfullUiApp` | Always used `impaktfullUiTheme`. | Uses `impaktfullUiDarkTheme` when it is given and `themeMode` resolves to `Brightness.dark`, like `MaterialApp` with a `darkTheme`. Without `impaktfullUiDarkTheme` nothing changes. `themeMode` is also passed to the `MaterialApp`. |
+| `ImpaktfullUiApp` without a theme | Called `ImpaktfullUiTheme.getDefault()` on every build, so every widget that reads the theme rebuilt with it. | Uses one shared default theme, so a rebuild of the app does not change the theme. |
+
+The focus ring of a component inside a scroller is drawn against the inside
+edge of the component instead of around it: a tab of
+`ImpaktfullUiHorizontalTabs`, an item of `ImpaktfullUiSidebarNavigation` and a
+row of `ImpaktfullUiTable`. The viewport of the scroller clipped the ring that
+was drawn around them, so only the parts along the sides were visible. The
+color and the thickness are the ones of
+`ImpaktfullUiTouchFeedbackTheme.focusRing`, and nothing about the size or the
+layout of those components changed. `ImpaktfullUiFocusRingTheme.inset` gives
+the same ring for a component of your own inside a scroller.
+
+`ImpaktfullUiDropdown` opens its menu inside the window. It used to open under
+its button whatever was there, which cut the menu off at the bottom of the
+window, and it gave the menu exactly the width of its button, which left the
+items of a narrow button almost no room. The menu now:
+
+- opens **above** the button when there is no room under it;
+- **slides** along the edge of the window instead of hanging out of it;
+- is **never taller** than the space it has, and its content scrolls;
+- is at least `ImpaktfullUiDropdownDimensTheme.minWidth` (176) wide when it
+  takes the width of its button. **This is a visible change**: a dropdown with
+  a narrow button gets a wider menu than before. `childWidth` still gives the
+  menu exactly that width, and `overlayWidth` is still the width of a menu
+  whose button has not been measured yet.
+
+`ImpaktfullUiDropdownAlignment` is the corner the menu prefers, not the corner
+it is nailed to.
+
+The focus ring of an `ImpaktfullUiInputField` is thinner by the width of its
+border, and a field that draws its own ring no longer gets a second one from
+its card. The ring is a shadow that spreads out of the box of the card, and
+the border of a card is painted inside that box, so adding the border to the
+spread made the ring thicker than `focusRingWidth` asked for. A field with a
+`focusRing` in its theme (both design system presets have one) showed that
+ring *and* the ring of the card around it.
+
+`ImpaktfullUiFocusRingTheme.enabled` turns every focus ring off at once, for
+an app that shows the focus in its own way:
+
+```dart
+final base = ImpaktfullUiTheme.getDefault();
+final theme = base.copyWith(
+  components: base.components.copyWith(
+    touchFeedback: base.components.touchFeedback.copyWith(
+      focusRing: base.components.touchFeedback.focusRing.copyWith(
+        enabled: false,
+      ),
+    ),
+  ),
+);
+```
+
+It takes the focus away from the people who navigate with a keyboard or a
+switch, so it is a decision to make on purpose. `ImpaktfullUiCard.useFocusRing`
+does the same for one card.
+
+## Theme tokens for the table, the modal barrier and the focus ring
+
+Everything that was hardcoded in the table, in the barrier of a modal and in
+the focus ring moved to the theme of its component. **The defaults did not
+change**: every new field is an optional constructor parameter with the old
+value as its default, so a hand written theme keeps compiling and every
+component renders exactly as before. Like the other new tokens, these
+parameters become `required` in 1.0.0 where the value has no sensible default.
+
+### New colors
+
+| Theme | Token | Default | What it colors |
+| --- | --- | --- | --- |
+| `ImpaktfullUiTableColorTheme` | `divider` | `null` | The divider below the header and between two rows. `null` keeps the `ImpaktfullUiDividerTheme` of the theme. |
+| `ImpaktfullUiTableHeaderColorTheme` | `border` | `null` | A border below the header. `null` draws none, as before. |
+| `ImpaktfullUiTableRowColorTheme` | `background` | `null` | The background of a row (the class had no fields at all). `null` is transparent, as before. |
+| `ImpaktfullUiTableRowColorTheme` | `backgroundAlternate` | `null` | The background of every second row of an `ImpaktfullUiTable` (striped rows). `null` uses `background` for every row. |
+| `ImpaktfullUiTableRowColorTheme` | `backgroundHover` | `null` | The background of a row while a pointer hovers over it (shadcn's `hover:bg-muted/50`, Ant's `rowHoverBg`). |
+| `ImpaktfullUiTableRowColorTheme` | `backgroundSelected` | `null` | The background of a row with `isSelected` (Ant's `rowSelectedBg`). |
+| `ImpaktfullUiTableRowColorTheme` | `border` | `null` | A border below the row. `null` draws none, as before. |
+| `ImpaktfullUiTableHeaderItemColorTheme` | `sortIcon` | `null` | The caret that shows the sort direction (the class had no fields at all). `null` keeps the color of the surrounding icon theme. |
+| `ImpaktfullUiModalColorTheme` | `barrier` | `Colors.black54` | Everything below the modal. It was hardcoded in `ImpaktfullUiDefaultModalRoute`. |
+
+### New dimens tokens
+
+| Theme | Token | Default |
+| --- | --- | --- |
+| `ImpaktfullUiModalDimensTheme` | `barrierBlurSigma` | 8 |
+| `ImpaktfullUiTableDimensTheme` | `borderWidth` | 1 |
+| `ImpaktfullUiTableHeaderDimensTheme` | `borderWidth` | 1 |
+| `ImpaktfullUiTableHeaderItemDimensTheme` | `padding` | `EdgeInsets.symmetric(horizontal: 16)` |
+| `ImpaktfullUiTableHeaderItemDimensTheme` | `sortIconSize` | 16 |
+| `ImpaktfullUiTableHeaderItemDimensTheme` | `sortIconSpacing` | 8 |
+| `ImpaktfullUiTableHeaderItemDimensTheme` | `spacing` | 8 |
+| `ImpaktfullUiTableRowDimensTheme` | `borderWidth` | 1 |
+| `ImpaktfullUiTableRowItemDimensTheme` | `customPadding` | `EdgeInsetsDirectional.only(end: 8)` |
+| `ImpaktfullUiTableRowItemDimensTheme` | `padding` | `EdgeInsets.symmetric(horizontal: 16)` |
+| `ImpaktfullUiTableRowItemDimensTheme` | `spacing` | 8 |
+
+### The focus ring
+
+`ImpaktfullUiFocusRingTheme` is new: the ring that `ImpaktfullUiFocusFeedback`
+draws around a focused element. It is a token of the touch feedback theme
+(`ImpaktfullUiTouchFeedbackTheme.focusRing`), which is what shows the ring, and
+`ImpaktfullUiFocusFeedback` takes one as its `theme` to override it for a
+single element.
+
+| Token | Default | What it does |
+| --- | --- | --- |
+| `color` | `null` | The color of the ring. `null` is `colors.accent` at 66%, the hardcoded color from before. |
+| `width` | 2 | Its thickness. |
+| `offset` | 1 | The space between the edge of the component and the inner edge of the ring. The ring is always drawn outside of that edge, so a bigger offset moves it away from the component (CSS `outline-offset` / shadcn's `ring-offset`), and a negative offset draws it over the border of the component itself. |
+
+### Changed behavior
+
+| Component | Before | Now |
+| --- | --- | --- |
+| `ImpaktfullUiTableRowItem`, `ImpaktfullUiTableHeaderItem` | The `padding` constructor parameter defaulted to `EdgeInsets.symmetric(horizontal: 16)` (`ImpaktfullUiTableRowItem.custom` to 8 at the end), so a theme could not change it. | The parameter is `EdgeInsets?` and defaults to `null`: the cell then uses `padding` (or `customPadding`) of its theme, which has the same value. A `padding` on the cell still wins. The `padding` getter keeps the type it had (`EdgeInsets` on `ImpaktfullUiTableRowItem`, `EdgeInsets?` on `ImpaktfullUiTableHeaderItem`) and returns `EdgeInsets.symmetric(horizontal: 16)` when none was passed, so code that reads it is unchanged. Passing `padding: null` to a header cell now means "use the theme" instead of "no padding"; pass `EdgeInsets.zero` for no padding. |
+| `ImpaktfullUiTableRow` | Did not know whether it was hovered or selected. | Observes hover (`ImpaktfullUiHoverFeedback`) when the theme has a `backgroundHover`, and takes an `isSelected` (false by default), so it can use `backgroundHover` and `backgroundSelected`. A selected row is announced as selected by a screen reader. Without a `backgroundHover` the row does not observe the pointer at all and keeps the widget tree it had. |
+| `ImpaktfullUiTable` | Its rows did not know their index. | Passes the index of every row to it (`ImpaktfullUiTableRowIndexScope`, internal), so `backgroundAlternate` works. A row outside of a table has no index and uses `background`. |
+| `ImpaktfullUiDefaultModalRoute` | `barrierColor` defaulted to `Colors.black54` and the blur was a hardcoded sigma of 8. | Has a `blurSigma` parameter (8 by default). `ImpaktfullUiModal.show` and `showSimple` resolve both from `ImpaktfullUiModalTheme` and pass them to the route: a route has no context of its own to read a theme from. Pushing the route yourself still uses the defaults unless you pass them. |
+
+## Theme tokens for hardcoded values
+
+Sizes, paddings and animation durations that were hardcoded in the widgets moved
+to the theme of their component, so an app can change them. **The defaults did
+not change**, and every new field is an optional constructor parameter with the
+old value as its default, so a hand written theme keeps compiling. Like
+`ImpaktfullUiComponentsTheme.iconButton`, these parameters become `required` in
+1.0.0; pass them explicitly when you build a theme from its constructor.
+
+### New `durations` sub themes
+
+| Theme | Token | Default | What it times |
+| --- | --- | --- | --- |
+| `ImpaktfullUiAccordionDurationsTheme` | `expand` | 200ms | Expanding, collapsing and the turn of the chevron |
+| `ImpaktfullUiButtonDurationsTheme` | `raisedPress` | 25ms | A raised button moving down on a press |
+| `ImpaktfullUiButtonDurationsTheme` | `raisedRelease` | 30ms | The wait before a raised button moves back up |
+| `ImpaktfullUiCarouselDurationsTheme` | `pageTransition` | 300ms | Sliding to another item |
+| `ImpaktfullUiChatDurationsTheme` | `typingDot` | 800ms | One bounce of a dot of the typing indicator |
+| `ImpaktfullUiChatDurationsTheme` | `typingDotDelay` | 200ms | The delay between the dots of the typing indicator |
+| `ImpaktfullUiConfettiDurationsTheme` | `resizeDebounce` | 100ms | The wait after a resize before the particles are laid out again |
+| `ImpaktfullUiDropdownDurationsTheme` | `overlay` | 200ms | Opening and closing the overlay |
+| `ImpaktfullUiFloatingActionButtonDurationsTheme` | `expand` | 200ms | Expanding to the title and back |
+| `ImpaktfullUiGalleryDurationsTheme` | `zoom` | 300ms | The double tap zoom in the full screen |
+| `ImpaktfullUiImageCropDurationsTheme` | `cropDebounce` | 300ms | The wait after a change before the preview crops again |
+| `ImpaktfullUiModalDurationsTheme` | `transition` | 150ms | The modal appearing and disappearing |
+| `ImpaktfullUiSegmentedControlDurationsTheme` | `selected` | 200ms | The indicator sliding to the selected item |
+| `ImpaktfullUiSkeletonDurationsTheme` | `shimmer` | 1500ms | One sweep of the shimmer |
+| `ImpaktfullUiVirtualKeyboardDurationsTheme` | `cursorBlink` | 200ms | One blink of the cursor |
+| `ImpaktfullUiVirtualKeyboardDurationsTheme` | `keySlide` | 200ms | A key sliding down to its secondary key |
+| `ImpaktfullUiVirtualKeyboardDurationsTheme` | `repeatDelay` | 500ms | How long a key is held before it repeats |
+| `ImpaktfullUiVirtualKeyboardDurationsTheme` | `repeatInterval` | 100ms | The time between two repeats of a held key |
+
+`ImpaktfullUiGalleryDurationsTheme.zoom` is new next to the existing
+`pageTransition`. `ImpaktfullUiSidebarNavigationItemDurationsTheme.dropdownRotation`
+already existed but the widget ignored it and always animated in 200ms; it now
+uses the token (200ms by default, so nothing changes without an override).
+
+Four component themes built their own durations instead of taking one from
+`ImpaktfullUiDurationTheme`, so a theme with faster animations left them at
+200ms: `ImpaktfullUiAccordionDurationsTheme.expand`,
+`ImpaktfullUiDropdownDurationsTheme.overlay`,
+`ImpaktfullUiFloatingActionButtonDurationsTheme.expand` and
+`ImpaktfullUiSegmentedControlDurationsTheme.selected` are `durations.short`
+now. `short` is 200ms in the default theme, so nothing changes without an
+override.
+
+### New `dimens` tokens
+
+| Theme | Token | Default |
+| --- | --- | --- |
+| `ImpaktfullUiBadgeDimensTheme` | `closeIconSize` | 16 |
+| `ImpaktfullUiBadgeDimensTheme` | `closePadding` | `EdgeInsets.all(2)` |
+| `ImpaktfullUiBadgeDimensTheme` | `closeSpacing` | 2 |
+| `ImpaktfullUiBottomNavigationItemDimensTheme` | `paddingWithoutTitle` | `EdgeInsets.symmetric(vertical: 12)` |
+| `ImpaktfullUiBottomNavigationItemDimensTheme` | `padding` | `EdgeInsets.symmetric(vertical: 8)` |
+| `ImpaktfullUiCheckboxDimensTheme` | `activeBorderWidth` | 2 |
+| `ImpaktfullUiCheckboxDimensTheme` | `borderWidth` | 1 |
+| `ImpaktfullUiCheckboxDimensTheme` | `iconSize` | 20 |
+| `ImpaktfullUiCheckboxDimensTheme` | `size` | 24 |
+| `ImpaktfullUiColorInputFieldDimensTheme` | `borderWidth` | 1 |
+| `ImpaktfullUiColorInputFieldDimensTheme` | `spacing` | 8 |
+| `ImpaktfullUiColorInputFieldDimensTheme` | `swatchSize` | 40 |
+| `ImpaktfullUiDateInputFieldDimensTheme` | `borderWidth` | `null` (the `borderWidth` of the card) |
+| `ImpaktfullUiDateInputFieldDimensTheme` | `contentPadding` | `EdgeInsets.symmetric(vertical: 8)` |
+| `ImpaktfullUiDateInputFieldDimensTheme` | `iconSize` | 20 |
+| `ImpaktfullUiDateInputFieldDimensTheme` | `minHeight` | 40 |
+| `ImpaktfullUiDateInputFieldDimensTheme` | `padding` | `EdgeInsets.symmetric(horizontal: 16)` |
+| `ImpaktfullUiDateInputFieldDimensTheme` | `spacing` | 8 |
+| `ImpaktfullUiDropdownDimensTheme` | `overlayWidth` | 200 |
+| `ImpaktfullUiDropdownDimensTheme` | `padding` | `EdgeInsets.zero` |
+| `ImpaktfullUiDropdownDimensTheme` | `spacing` | 4 |
+| `ImpaktfullUiHorizontalTabsDimensTheme` | `height` | 48 |
+| `ImpaktfullUiHorizontalTabsDimensTheme` | `spacing` | 8 |
+| `ImpaktfullUiInputFieldDimensTheme` | `borderWidth` | `null` (the `borderWidth` of the card) |
+| `ImpaktfullUiInputFieldDimensTheme` | `contentPadding` | `EdgeInsets.symmetric(vertical: 12)` |
+| `ImpaktfullUiInputFieldDimensTheme` | `focusRingWidth` | 2 |
+| `ImpaktfullUiInputFieldDimensTheme` | `iconSize` | 20 |
+| `ImpaktfullUiInputFieldDimensTheme` | `minHeight` | 40 |
+| `ImpaktfullUiInputFieldDimensTheme` | `multilineMinHeight` | 88 |
+| `ImpaktfullUiInputFieldDimensTheme` | `paddingWithActions` | `EdgeInsetsDirectional.only(start: 16, end: 4)` |
+| `ImpaktfullUiInputFieldDimensTheme` | `padding` | `EdgeInsetsDirectional.only(start: 16, end: 16)` |
+| `ImpaktfullUiInputFieldDimensTheme` | `readOnlyContentPadding` | `EdgeInsets.symmetric(vertical: 8)` |
+| `ImpaktfullUiInputFieldDimensTheme` | `spacing` | 8 |
+| `ImpaktfullUiNavBarDimensTheme` | `actionSize` | 44 |
+| `ImpaktfullUiNavBarDimensTheme` | `minHeight` | 56 |
+| `ImpaktfullUiNavBarDimensTheme` | `sidePaddingWithActions` | 6 |
+| `ImpaktfullUiNavBarDimensTheme` | `sidePadding` | 16 |
+| `ImpaktfullUiNavBarDimensTheme` | `verticalPadding` | 4 |
+| `ImpaktfullUiNotificationDimensTheme` | `actionSpacing` | 8 |
+| `ImpaktfullUiNotificationDimensTheme` | `borderWidth` | 1 |
+| `ImpaktfullUiNotificationDimensTheme` | `contentPadding` | `EdgeInsets.symmetric(vertical: 16)` |
+| `ImpaktfullUiNotificationDimensTheme` | `leadingPadding` | `EdgeInsets.all(16)` |
+| `ImpaktfullUiNotificationDimensTheme` | `spacing` | 16 |
+| `ImpaktfullUiNotificationDimensTheme` | `titleSpacing` | 4 |
+| `ImpaktfullUiNumberInputDimensTheme` | `spacing` | 8 |
+| `ImpaktfullUiRadioButtonDimensTheme` | `borderWidth` | 1 |
+| `ImpaktfullUiRadioButtonDimensTheme` | `dotInset` | 6 |
+| `ImpaktfullUiRadioButtonDimensTheme` | `size` | 20 |
+| `ImpaktfullUiScreenDimensTheme` | `floatingActionButtonPadding` | `EdgeInsets.all(16)` |
+| `ImpaktfullUiSegmentedControlDimensTheme` | `height` | 56 |
+| `ImpaktfullUiSidebarNavigationDimensTheme` | `assetConstraints` | `BoxConstraints(maxWidth: 150, maxHeight: 40)` |
+| `ImpaktfullUiSidebarNavigationDimensTheme` | `secondaryWidth` | 300 |
+| `ImpaktfullUiSliderDimensTheme` | `height` | 48 |
+| `ImpaktfullUiSliderDimensTheme` | `legendHeight` | 24 |
+| `ImpaktfullUiSliderDimensTheme` | `thumbBorderWidth` | 1 |
+| `ImpaktfullUiSliderDimensTheme` | `thumbSize` | 16 |
+| `ImpaktfullUiSliderDimensTheme` | `trackBorderWidth` | 1 |
+| `ImpaktfullUiSliderDimensTheme` | `trackHeight` | 4 |
+| `ImpaktfullUiStepperDimensTheme` | `padding` | `EdgeInsets.all(8)` |
+| `ImpaktfullUiSwitchDimensTheme` | `iconSize` | 12 |
+| `ImpaktfullUiSwitchDimensTheme` | `thumbSize` | 16 |
+| `ImpaktfullUiTableDimensTheme` | `minColumnWidth` | 250 |
+| `ImpaktfullUiTableHeaderDimensTheme` | `minHeight` | 48 |
+| `ImpaktfullUiTableHeaderItemDimensTheme` | `minHeight` | 48 |
+| `ImpaktfullUiTableRowDimensTheme` | `minHeight` | 48 |
+| `ImpaktfullUiTableRowItemDimensTheme` | `minHeight` | 48 |
+| `ImpaktfullUiTooltipDimensTheme` | `margin` | `null` (Flutter's) |
+| `ImpaktfullUiTooltipDimensTheme` | `padding` | `null` (Flutter's) |
+| `ImpaktfullUiTooltipTextStyleTheme` | `text` | `null` (Flutter's) |
+
+### New colours
+
+| Theme | Token | Default |
+| --- | --- | --- |
+| `ImpaktfullUiInputFieldColorTheme` | `borderFocused` | `null` (the field keeps `border` while it has focus) |
+| `ImpaktfullUiInputFieldColorTheme` | `borderHover` | `null` (the field keeps `border` while it is hovered) |
+| `ImpaktfullUiInputFieldColorTheme` | `focusRing` | `null` (a focused field draws no ring of its own) |
+| `ImpaktfullUiSkeletonColorTheme` | `highlight` | `colors.card` |
+
+The three colours of `ImpaktfullUiInputFieldColorTheme` are new states, not new
+looks: `null` keeps the field exactly as it was. With them, an
+`ImpaktfullUiInputField` changes its border on focus and on hover (Ant Design's
+`activeBorderColor` and `hoverBorderColor`, shadcn/ui's `focus-visible:border-ring`)
+and draws a ring around itself while it has focus (Ant Design's `activeShadow`,
+shadcn/ui's `ring/50`), `focusRingWidth` wide and outside its border. A field
+with an `error` keeps `borderError` while it has focus.
+
+The field draws its background, border and radius with an `ImpaktfullUiCard`,
+so these tokens (and `borderWidth`) are applied to the theme of that card. A
+theme override on the card of the app keeps working: the field starts from
+`ImpaktfullUiCardTheme.of(context)` and only replaces the tokens it owns.
+
+## Internal changes
+
+These are not part of the public API and need no migration, as long as you import `package:impaktfull_ui/impaktfull_ui.dart` and never a file under `lib/src/` (which is unsupported and not covered by these deprecations).
+
+**Files renamed under `lib/src/`:**
+
+| Before | After |
+| --- | --- |
+| `components/carrousel/carrousel.dart` | `components/carousel/carousel.dart` |
+| `components/carrousel/carrousel_style.dart` | `components/carousel/carousel_style.dart` |
+| `components/check_box_list_item/check_box_list_item.dart` | `components/checkbox_list_item/checkbox_list_item.dart` |
+| `components/check_box_list_item/check_box_list_item_style.dart` | `components/checkbox_list_item/checkbox_list_item_style.dart` |
+| `components/calendar/widget/calender_types/` | `components/calendar/widget/calendar_types/` |
+| `components/progress_indicator/widget/cirlce_progress_indicator.dart` | `components/progress_indicator/widget/circle_progress_indicator.dart` |
+| `components/progress_indicator/widget/half_cirlce_progress_indicator.dart` | `components/progress_indicator/widget/half_circle_progress_indicator.dart` |
+| `components/segmented_control/widget/segment_control_item.dart` | `components/segmented_control/widget/segmented_control_item.dart` |
+| `components/wysiwyg/widget/actions/wysiwig_actions.dart` | `components/wysiwyg/widget/actions/wysiwyg_actions.dart` |
+
+**Classes renamed that were never exported:**
+
+| Before | After |
+| --- | --- |
+| `CheckboxType` | `ImpaktfullUiCheckboxType` (now exported: the type of `ImpaktfullUiCheckbox.type`) |
+| `CommanderController` | `ImpaktfullUiCommandMenuController` (now exported: passed to the `ImpaktfullUiCommandMenu.builder` callback) |
+| `CommanderListener` | `ImpaktfullUiCommandMenuListener` (now exported: used by `ImpaktfullUiCommandMenuController.attach`) |
+| `ImpaktfulluiCalendarListItem` | `ImpaktfullUiCalendarListItemModel` (`ImpaktfullUiCalendarListItem` is already the widget that renders it) |
+| `ImpaktfullSnackyBuilder` | `ImpaktfullUiSnackyBuilder` |
+| `ImpaktfullSnackyTextType` | `ImpaktfullUiSnackyTextType` |
+| `ImpaktfullUiSegmentControlItem` | `ImpaktfullUiSegmentedControlItem` |
+| `ImpaktfullUiNavBarSmallLoadingWrapper.toolTip` | `ImpaktfullUiNavBarSmallLoadingWrapper.tooltip` |
+
+**Example app:** the carousel showcase moved from `items/carrousel/` to `items/carousel/`.
+
+**Extensions under `lib/src/util/extension/`:** they are the library's own, not exported, copies. `DateTimeExtensions`, `TextStyleExtension`, `BorderRadiusGeometryExtension` and `EdgeInsetsGeometryExtension` in those files are renamed to `InternalDateTimeExtension`, `InternalTextStyleExtension`, `InternalBorderRadiusGeometryExtension` and `InternalEdgeInsetsGeometryExtension`, and `getDayForMonthWithFallback` to `dayForMonthWithFallback`. The deprecated, exported ones moved to `lib/src/deprecated/deprecated_extensions.dart`.
+
+**Global theme:** the global theme and locale are stored in `lib/src/theme/global_theme.dart`. `lib/src/theme/theme_configurator.dart` only holds the deprecated getters and setters.
+
+**Behavior changes:**
+
+- The building blocks (`ImpaktfullUiBBForgetPassword`, `ImpaktfullUiBBLicenses`, `ImpaktfullUiBBLogin`, `ImpaktfullUiBBNotFound`, `ImpaktfullUiBBRegister`, `ImpaktfullUiBBVerifyRegisterCode`) and the preview of `ImpaktfullUiImageCrop` read their theme with `ImpaktfullUiTheme.of(context)` instead of the global `theme`. They now follow a theme override around them and rebuild when the theme changes. Before, they used the theme of the `ImpaktfullUiApp` (or of the last theme override that was built).
+- `ImpaktfullUiFocusFeedback` without an `ImpaktfullUiApp` above it draws its focus ring with `ImpaktfullUiTheme.getDefault()` instead of the global theme.
+- The test theme set with the deprecated `setImpaktfullUiTestTheme` is only returned by the deprecated `theme` getter: components always use the theme of the widget tree.
+
+## Base theme tokens reach every component theme
+
+Everything here is additive: a theme that is built the way it was built before
+comes out with exactly the same tokens, and no golden changed.
+
+### `ImpaktfullUiComponentsTheme.getDefault`
+
+The block that builds the 87 component themes moved out of
+`ImpaktfullUiDefaultTheme.withMinimalChanges` into
+`ImpaktfullUiComponentsTheme.getDefault({assets, colors, textStyles, dimens, durations, shadows})`.
+`withMinimalChanges` calls it, so nothing changes for a caller; an app can now
+build the component themes again itself from changed base tokens.
+
+### `ImpaktfullUiTheme.copyWithBaseTokens`
+
+`ImpaktfullUiTheme.copyWith` keeps its behavior: it replaces exactly the values
+it is given, so `copyWith(colors: ...)` leaves `components` alone. The new
+`copyWithBaseTokens({label, brightness, assets, colors, textStyles, dimens, durations, shadows, customTheme})`
+replaces the base token groups **and** builds every component theme again from
+them, so the new token reaches every component. It builds the component themes
+from scratch, so it discards a customisation that was applied to a component
+theme of that theme: apply those with `copyWith` afterwards.
+
+### New parameters on `withMinimalChanges` and `ImpaktfullUiTheme.custom`
+
+| Parameter | Default | What it does |
+| --- | --- | --- |
+| `colors`, `textStyles`, `dimens`, `durations`, `shadows`, `assets` | `null` | Replaces that base token group; the component themes are built from the result. `durations` and `shadows` had no parameter at all before, so the animation speed and the shadow scale of the package were unreachable. |
+| `radius` | `8` | The seed of the border radius scale (see below). |
+| `borderRadiusCircle` | `null` | Was not overridable before. |
+| `spacingUnit` | `4` | The unit of the new `ImpaktfullUiSpacingTheme`. |
+| `heightDisplay`, `heightText` | `null` | `TextStyle.height` (the line height) of every style of the display / text scale. |
+| `letterSpacingDisplay`, `letterSpacingText` | `null` | `TextStyle.letterSpacing` of the same. |
+| `fontWeightDisplay`, `fontWeightText` | `null` | `TextStyle.fontWeight` of the same. |
+
+`primary`, `accent` and `secondary` of `withMinimalChanges` and of
+`ImpaktfullUiTheme.custom` are optional now, so a theme can be built from a
+`colors` group instead. An `assert` keeps them required without one, and they
+become `required` again in 1.0.0 when `colors` stays the alternative.
+
+### `ImpaktfullUiTextStylesTheme.getDefault` and the text style builders
+
+`ImpaktfullUiTextStylesTheme.getDefault({colors, fontFamilyDisplay, fontFamilyText, heightDisplay, heightText, letterSpacingDisplay, letterSpacingText, fontWeightDisplay, fontWeightText})`
+builds the 13 text style groups from a color theme;
+`ImpaktfullUiTextStyleTheme.getByColor` takes the same typography parameters,
+and `ImpaktfullUiTextStyleDisplayTheme.getByColor` /
+`ImpaktfullUiTextStyleTextTheme.getByColor` take `height`, `letterSpacing` and
+`fontWeight`. All of them default to `null`, which is the `TextStyle` without
+them: today's typography, unchanged.
+
+### `ImpaktfullUiDimensTheme.getDefault` and the radius seed
+
+`ImpaktfullUiDimensTheme.getDefault({radius, borderRadiusExtraSmall, borderRadiusSmall, borderRadius, borderRadiusLarge, borderRadiusExtraLarge, borderRadiusCircle, spacingUnit, spacing})`
+grows the radius scale from one `radius` seed, clamped at 0:
+`radius - 4` / `radius - 2` / `radius` / `radius + 4` / `radius + 8`. With the
+default seed of 8 that is the 4 / 6 / 8 / 12 / 16 of today. A step that is
+passed wins over the seed. The constructor of `ImpaktfullUiDimensTheme` is
+unchanged, apart from the new `spacing`.
+
+### `ImpaktfullUiDimensTheme.spacing`
+
+A new `ImpaktfullUiSpacingTheme` (`extraSmall` 4, `small` 8, `medium` 12,
+`large` 16, `extraLarge` 24, `extraLarge2` 32, all multiples of one `unit`).
+The field is optional with that scale as its default and becomes `required` in
+1.0.0. No component reads it yet: their paddings and gaps stay in their own
+`*DimensTheme`.
+
+### `ImpaktfullUiDimensTheme.borderRadiusCircle` is `999`, not `99999999`
+
+**Changed default.** The pill radius of the default theme was
+`BorderRadius.circular(99999999)`. Flutter clamps a border radius to half the
+shortest side when it paints, so both render the same half circle on anything
+this package draws, but an `InkWell` with the absurd radius made a software
+rendered frame take minutes. It is `BorderRadius.circular(999)` now
+(`ImpaktfullUiDimensTheme.borderRadiusCircleMax`). A widget wider than 1998
+logical pixels that used `borderRadiusCircle` is the only case that looks
+different; pass `borderRadiusCircle` to keep the old value.
+
+### `ImpaktfullUiThemeConfigurator` is exported
+
+The `InheritedWidget` that provides an `ImpaktfullUiTheme` to a subtree is
+public, so a theme can be scoped to part of the tree (a preview pane, a
+side-by-side comparison, a test) instead of only through
+`ImpaktfullUiApp(impaktfullUiTheme:)`.
+
+## Size and state tokens for the button, badge and tab bar
+
+New optional tokens that make a control height, a hover, pressed and disabled
+ramp and the tab bar reachable from the theme. **Nothing changes without an
+override**: every default is the value the widget hardcoded before, and the
+golden images of the components did not move. Like the other new theme fields,
+these constructor parameters become `required` in 1.0.0; pass them explicitly
+when you build a theme from its constructor instead of with `copyWith`.
+
+### `ImpaktfullUiButtonDimensTheme`
+
+| Token | Type | Default |
+| --- | --- | --- |
+| `sizes` | `ImpaktfullUiButtonSizesDimensTheme` | The geometry of the five `ImpaktfullUiButtonSize` values |
+| `linkPadding` | `EdgeInsetsGeometry` | `EdgeInsets.symmetric(horizontal: 4)` |
+
+`sizes.bySize(size)` is an `ImpaktfullUiButtonSizeDimensTheme` per size:
+
+| Token | Default (extraSmall / small / medium / large / extraLarge) |
+| --- | --- |
+| `height` | `null` for every size: the height follows from the padding and the line box of the title, like before |
+| `padding` | `12/8`, `14/10`, `16/12`, `18/14`, `20/16` (horizontal / vertical) |
+| `spacing` | 4 |
+| `iconSize` | 20, 20, 20, 20, 24 |
+| `loadingSize` | 24, 32, 32, 40, 48 |
+
+A non null `height` makes the button exactly that tall: the content is centred
+in it and the **vertical part of `padding` is ignored**. A title that wraps to
+more than one line still grows the button instead of overflowing, so `height`
+is exact for content that fits and a minimum for content that does not.
+
+`ImpaktfullUiButtonSize.horizontalPadding` and `.verticalPadding` are not
+removed, but the button no longer reads them: it reads `padding` of the size,
+whose default is the same value. Change the theme, not the enum.
+
+### `ImpaktfullUiButtonColorTheme`
+
+Twelve new tokens of type `ImpaktfullUiButtonStateColorTheme?` (`background`,
+`border`, `text`, each `null` = the colour of the normal state), all `null` by
+default: `primaryHover`, `primaryPressed`, `primaryDisabled`,
+`secondaryHover`, `secondaryPressed`, `secondaryDisabled`, `tertiaryHover`,
+`tertiaryPressed`, `tertiaryDisabled`, `destructiveHover`,
+`destructivePressed` and `destructiveDisabled`. The button picks them per
+`type`, the way it already picks its background: the secondary ones are used by
+the secondary, the secondary grey and the destructive secondary button, the
+tertiary ones by every button without a background.
+
+With `null` (the default) nothing changes: hover and pressed are the overlay of
+`ImpaktfullUiTouchFeedbackTheme` and a disabled button is faded with
+`Opacity(0.5)`. A button only tracks the pointer when a hovered or a pressed
+colour is set, and a disabled colour replaces the `Opacity`, so the border and
+the shadow of a disabled button stay crisp. A raised button
+(`config.isRaised`) keeps showing its press with the raised animation and
+ignores the pressed colour.
+
+### `ImpaktfullUiBadgeDimensTheme`
+
+| Token | Type | Default |
+| --- | --- | --- |
+| `sizes` | `ImpaktfullUiBadgeSizesDimensTheme` | The geometry of the three `ImpaktfullUiBadgeSize` values |
+
+`sizes.bySize(size)` is an `ImpaktfullUiBadgeSizeDimensTheme` with
+`horizontalPadding` (8 / 10 / 12), `verticalPadding` (2 / 2 / 4),
+`paddingOffset` (0 / 1 / 2), `spacing` (4 / 6 / 6) and `widgetSize`
+(16 / 18 / 24) for the small, the medium and the large badge: the values that
+lived on the `ImpaktfullUiBadgeSize` enum, which an app can not change. The
+enum keeps its fields, the badge no longer reads them.
+
+### `ImpaktfullUiTabBarColorTheme` and `ImpaktfullUiTabBarDimensTheme`
+
+Both classes had no fields at all.
+
+| Theme | Token | Default |
+| --- | --- | --- |
+| `ImpaktfullUiTabBarColorTheme` | `background` | `null` (no background behind the items) |
+| `ImpaktfullUiTabBarColorTheme` | `divider` | `null` (no line under the bar) |
+| `ImpaktfullUiTabBarDimensTheme` | `padding` | `EdgeInsets.zero` |
+| `ImpaktfullUiTabBarDimensTheme` | `height` | `null` (the height follows from the items) |
+| `ImpaktfullUiTabBarDimensTheme` | `spacing` | 0 |
+| `ImpaktfullUiTabBarDimensTheme` | `dividerHeight` | 1 |
+| `ImpaktfullUiTabBarDimensTheme` | `expandItems` | `true` (every tab takes the same part of the width, as before) |
+| `ImpaktfullUiTabBarDimensTheme` | `borderRadius` | `null` |
+
+`ImpaktfullUiTabBarTextStyleTheme` stays empty: the bar paints no text of its
+own, the item does.
+
+### `ImpaktfullUiTabBarItemTheme`
+
+| Theme | Token | Default |
+| --- | --- | --- |
+| `ImpaktfullUiTabBarItemColorTheme` | `selectedBackground` | `null` (`background`) |
+| `ImpaktfullUiTabBarItemColorTheme` | `selectedMarker` | `null` (the colour of the text style of the item) |
+| `ImpaktfullUiTabBarItemDimensTheme` | `padding` | `EdgeInsets.symmetric(horizontal: 16, vertical: 12)` |
+| `ImpaktfullUiTabBarItemDimensTheme` | `spacing` | 4 |
+| `ImpaktfullUiTabBarItemDimensTheme` | `selectedMarkerHeight` | 4 |
+| `ImpaktfullUiTabBarItemDimensTheme` | `selectedMarkerWidth` | 4 (`null` stretches the marker over the item, like an ink bar) |
+| `ImpaktfullUiTabBarItemDimensTheme` | `borderRadius` | `null` |
+| `ImpaktfullUiTabBarItemTextStyleTheme` | `selectedLabel` | `null` (`label` for every item) |
+
+### `ImpaktfullUiHorizontalTab` and `ImpaktfullUiHorizontalTabs`
+
+| Theme | Token | Default |
+| --- | --- | --- |
+| `ImpaktfullUiHorizontalTabDimensTheme` | `padding` | `EdgeInsets.symmetric(horizontal: 12, vertical: 8)` |
+| `ImpaktfullUiHorizontalTabDimensTheme` | `badgeSpacing` | 8 |
+| `ImpaktfullUiHorizontalTabsColorTheme` | `background` | `null` (no background behind the tabs) |
+
+## Design system themes
+
+Two themes in the style of a well known design system ship with the package:
+`ImpaktfullUiShadcnTheme.light()` / `.dark()` and
+`ImpaktfullUiAntDesignTheme.light()` / `.dark()`. They are additive: nothing
+changes for a theme that does not use them. See
+[doc/design-system-themes.md](design-system-themes.md) for what they cover and
+what a theme cannot reach.
+
+### Tokens the design system themes needed
+
+Aligning both presets with their design system took a few more tokens. Every
+one of them defaults to what the component did before, so no existing theme
+changes.
+
+| Theme | Token | Default |
+| --- | --- | --- |
+| `ImpaktfullUiNotificationDimensTheme` | `alignment` | `ImpaktfullUiNotificationAlignment.center` (the icon and the actions in the middle, as before). It is the default of the `alignment` parameter of `ImpaktfullUiNotification`, which still wins. Both design systems line the icon up with the first line of the title, which is `top`. |
+| `ImpaktfullUiNotificationDimensTheme` | `iconSize` | `null` (the size of the asset, as before). A shadcn/ui alert draws it at `size-4` (16), an Ant Design notification with a description at 24. |
+| `ImpaktfullUiRadioButtonColorTheme` | `borderSelected` | `null` (the `border` colour, as before) |
+| `ImpaktfullUiNotificationDimensTheme` | `closePadding` / `closeIconSize` | `null` / `null` (the close button is an `ImpaktfullUiIconButton` with the theme of the app, as before). A `size-9` icon button is as tall as a one line alert of a design system, so both presets give the notification a smaller close button. |
+| `ImpaktfullUiSegmentedControlDimensTheme` | `activeBorderRadius` | `null` (the `borderRadius` of the track, as before). Both design systems draw the box of the selected item one step smaller than the track (`rounded-md` in a `rounded-lg` list, `borderRadiusSM` in `borderRadius`). |
+| `ImpaktfullUiSegmentedControlDimensTheme` | `activeSpacing` / `spacing` | 2 / 4, the values the control hardcoded. Both design systems put the items next to each other (0). |
+| `ImpaktfullUiVirtualKeyboardTextStyleTheme` | `text` | The text of the input above the keys. It was taken from the tree around the keyboard, so a `DefaultTextStyle` of the app decided how tall the line was and could push it out of the input. The default theme sets `textStyles.onCard.text.medium`. |
+| `ImpaktfullUiVirtualKeyboardDimensTheme` | `inputPadding` | `EdgeInsets.symmetric(horizontal: 16)`. The input used the padding of an `ImpaktfullUiCard` on every side, which left 24 of the 56 for the line of text. |
+| `ImpaktfullUiHorizontalTabColorTheme` | `backgroundHoveredTab` | `null` (the overlay of `ImpaktfullUiTouchFeedbackTheme`, as before). `Colors.transparent` shows none: a tab of Ant Design only changes the colour of its title on hover. |
+| `ImpaktfullUiHorizontalTabTextStyleTheme` | `hovered` | `null` (`unselected`, as before). The title of an unselected tab while the pointer is over it (`itemHoverColor`). |
+| `ImpaktfullUiHorizontalTabColorTheme` | `selectedMarker` | `null` (no bar under the selected tab, as before). The ink bar of Ant Design. |
+| `ImpaktfullUiHorizontalTabDimensTheme` | `selectedMarkerHeight` / `selectedMarkerWidth` / `selectedMarkerBorderRadius` | 2 / `null` (the width of the tab) / `null` (square). Only drawn when `selectedMarker` is set. |
+| `ImpaktfullUiHorizontalTabsDimensTheme` | `margin` | `EdgeInsets.zero` (the row runs from edge to edge, as before). The space around the row, outside its background, for a design system whose tabs are a track instead of a bar. |
+| `ImpaktfullUiHorizontalTabsDimensTheme` | `borderRadius` | `null` (square corners on the background, as before). A shadcn/ui `TabsList` is `rounded-lg`. |
+| `ImpaktfullUiSnackyConfiguratorDimensTheme` | `margin` | `EdgeInsets.all(16)`, the margin the snack always had |
+
+### A theme renders its own snack
+
+`ImpaktfullUiSnackyConfiguratorTheme.snackyBuilder` renders a snack the way a
+theme wants it:
+
+```dart
+// A top level or a static function: a closure written inline is a new object
+// on every build, which makes the theme unequal to itself and rebuilds
+// everything that reads it.
+SnackyBuilder buildSnacky(ImpaktfullUiSnackyConfiguratorTheme theme) =>
+    MySnackyBuilder(theme: theme);
+
+final theme = base.copyWith(
+  components: base.components.copyWith(
+    snackyConfigurator:
+        base.components.snackyConfigurator.copyWith(snackyBuilder: buildSnacky),
+  ),
+);
+```
+
+`null` (the default) renders the notification with the tokens of the theme, as
+before. A `snackyBuilder` on the `ImpaktfullUiSnackyConfigurator` itself still
+wins over the one of the theme.
+
+### `fontSizeText`, the seed of the text scale
+
+`ImpaktfullUiDefaultTheme.withMinimalChanges`,
+`ImpaktfullUiTextStylesTheme.getDefault`,
+`ImpaktfullUiTextStyleTheme.getByColor` and
+`ImpaktfullUiTextStyleTextTheme.getByColor` take the size of body text, which
+grows the whole text scale in steps of 2:
+
+| step | value | default (`fontSizeText: 16`) |
+|---|---|---|
+| `extraLarge` | `fontSizeText + 4` | 20 |
+| `large` | `fontSizeText + 2` | 18 |
+| `medium` | `fontSizeText` | 16 |
+| `small` | `fontSizeText - 2` | 14 |
+| `extraSmall` | `fontSizeText - 4` | 12 |
+
+`fontSizeText: 14` is both Ant Design's `fontSize` (with `fontSizeSM: 12` and
+`fontSizeLG: 16`) and the `text-sm` of a shadcn/ui control. Without it the
+scale is the one of the default theme, so no existing theme changes. The
+display scale (72 / 60 / 48 / 30 / 24 / 20) has no seed: pass `textStyles:` or
+a `copyWith` per style to change it.
+
+
+## Planned breaking changes
+
+These are not in place yet. They change behavior, so they wait for 1.0.0.
+
+### `ImpaktfullUiResponsiveLayout` size classes
+
+`ImpaktfullUiResponsiveLayout.build()` and its static helpers (and the `context.is*Screen*` extensions) use the breakpoints differently:
+
+| Size | `build()` builder | Helpers |
+|------|-------------------|---------|
+| small | `width <= breakpointMedium` (`breakpointSmall` is not used) | `isSmallOrSmaller`: `width <= breakpointSmall` |
+| medium | `width <= breakpointLarge` | `isMediumOrSmaller`: `width <= breakpointMedium` |
+| large | `width <= breakpointExtraLarge` | `isLargeOrSmaller`: `width <= breakpointLarge` |
+| extraLarge | `width > breakpointExtraLarge` | `isExtraLargeOrBigger`: `width >= breakpointLarge` |
+
+So at 800px (default theme) `build()` uses the `small` builder while `isSmallOrSmaller` is false. `isLargeOrSmaller` and `isExtraLargeOrBigger` are also both true at exactly `breakpointLarge`. 1.0.0 will make `build()` and the helpers use the same size classes. Check the layouts that depend on either of them when you upgrade.
