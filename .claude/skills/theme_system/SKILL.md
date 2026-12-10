@@ -28,7 +28,7 @@ ImpaktfullUiTheme (root)
 | File | Purpose |
 |------|---------|
 | `lib/src/theme/theme.dart` | Main `ImpaktfullUiTheme` class, `copyWith` and `copyWithBaseTokens` |
-| `lib/src/theme/component_theme.dart` | Component themes container, and `ImpaktfullUiComponentsTheme.getDefault` (the 88 component themes) |
+| `lib/src/theme/component_theme.dart` | Component themes container, and `ImpaktfullUiComponentsTheme.getDefault` (the 99 component themes) |
 | `lib/src/theme/theme_default.dart` | `ImpaktfullUiDefaultTheme.withMinimalChanges`: the base tokens |
 | `lib/src/theme/color_theme.dart` | Color definitions |
 | `lib/src/theme/textstyle_theme.dart` | Typography definitions |
@@ -110,11 +110,17 @@ defaults with the neutral tokens (`canvas`, `card`, `card2`, `border`,
 `shadow`, `text`, `tertiary`, `textTertiary`) moved to the other end of the
 same grey scale; the given `primary`, `accent` and `secondary` and the
 semantic colors stay the same. Every token stays overridable, and the table
-with both values is in the doc comment of `withMinimalChanges` and in the
-README.
+with both values is in the doc comment of `withMinimalChanges` and in
+`docs/theming/light-and-dark.mdx`.
 
 `ImpaktfullUiTheme.getDefault()` and `ImpaktfullUiTheme.getDefaultDark()` are
-the impaktfull branding for both. `ImpaktfullUiApp` picks between them:
+the impaktfull branding of impaktfull.com for both. They are built in
+`lib/src/theme/theme_impaktfull.dart` (a `part` of `theme.dart`) like a design
+system preset: `withMinimalChanges` with the base tokens of the brand, plus
+component tokens on top. `withMinimalChanges` and the component `getDefault`s
+keep their own defaults, so the presets do not change with the branding. The
+theme remembers its branding privately, so `copyWithBaseTokens` lays the
+component tokens of the brand over the rebuilt component themes again. `ImpaktfullUiApp` picks between them:
 
 ```dart
 ImpaktfullUiApp(
@@ -134,7 +140,9 @@ provides. `theme.brightness` says which variant a widget renders on.
 
 The package ships no fonts and no images (only `assets/lottie/loading.json`).
 
-- The default theme asks for the `Ubuntu` and `Geologica` families. A family
+- `getDefault` / `getDefaultDark` ask for `Geist` (display and text) and
+  `GeistMono` (badges, chips, overlines, code); `withMinimalChanges` still
+  asks for the `Ubuntu` and `Geologica` families. A family
   name resolves against the fonts of the **app**, so an app bundles them in its
   own `pubspec.yaml` (the example app does, and `test/assets/fonts` holds them
   for the goldens). `fontFamilyDisplay` and `fontFamilyText` are `String?`:
@@ -252,10 +260,12 @@ final theme = base
     .copyWith(components: ...); // the per-component tokens, on top
 ```
 
-It does not derive `textStyles` from `colors` (a copied theme already has its
-text styles, and their colors are not always the ones of `colors`): pass both,
-or build the theme again with `withMinimalChanges`, which derives everything
-from nothing.
+The text styles follow `colors`: every text style in the colour of its token
+(`onCard` in `text`, `onCardSecondary` in `textSecondary`, the mapping of
+`ImpaktfullUiTextStylesTheme.getDefault`) is re-coloured with the new value of
+that token, and nothing else of it changes (fonts, sizes, letter spacing stay).
+A style in a colour of its own keeps it, and a `textStyles` that is passed is
+used as it is.
 
 `test/src/theme/theme_base_tokens_test.dart` guards all of this: every base
 token group reaching the component themes and the widgets, the radius seed, the
@@ -382,7 +392,7 @@ void main() {
 Build the theme once (a `static final`, or `ImpaktfullUiApp` without a theme,
 which shares one default). A theme that is built inside `build()` no longer
 rebuilds the widgets that read it, because an equal theme notifies nobody (see
-"Value equality"), but building the 84 component themes again on every build
+"Value equality"), but building the 99 component themes again on every build
 is still work that nothing needs.
 
 ## Best Practices

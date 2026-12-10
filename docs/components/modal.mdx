@@ -98,7 +98,7 @@ Builds an `ImpaktfullUiModal` and shows it with `show`. It takes `context`, `rou
 
 ### ImpaktfullUiDefaultModalRoute
 
-The route that `show` pushes. It scales the modal in on iOS and macOS, fades it in on other platforms, and can blur the screen behind it. Push it yourself only when you need a route object, for example with your own navigator.
+The route that `show` pushes. It fades the modal in while it grows from 95% and moves up 8 pixels (the `transition` of the theme), and can blur the screen behind it. Without a `transition`, a route you push yourself scales the modal in on iOS and macOS and fades it in on other platforms, as before. Push it yourself only when you need a route object, for example with your own navigator.
 
 ## Theming
 
@@ -109,7 +109,8 @@ The route that `show` pushes. It scales the modal in on iOS and macOS, fades it 
 | `assets` | `close` |
 | `colors` | `background`, `closeIcon`, `leadingHeaderIcon`, `barrier` (the colour that covers the screen behind the modal) |
 | `dimens` | `borderRadius`, `borderWidth`, `closeIconButtonPadding`, `leadingIconPadding`, `padding`, `barrierBlurSigma`, `contentPadding`, `spacing`, `titleSpacing`, `closeIconButtonSize` |
-| `durations` | `transition`, how long the modal takes to appear and disappear |
+| `durations` | `transition` (200ms) and `transitionReverse` (120ms), how long the modal takes to appear and to disappear |
+| `transition` | `scale` (where it grows from), `offset` (where it moves from), `curve` (entering), `reverseCurve` (leaving), an `ImpaktfullUiOverlayTransitionTheme` |
 | `textStyles` | `title`, `subtitle`, `content` |
 
 `barrierBlurSigma` is how much the screen behind the modal is blurred with `hasBlurredBackground`.

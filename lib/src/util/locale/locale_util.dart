@@ -229,6 +229,17 @@ class ImpaktfullUiLocaleUtil {
     }
   }
 
+  /// A short number for a chart, e.g. `12`, `2.5`, `1.2K` or `3M`.
+  static String formatCompactNumber(BuildContext context, num value) {
+    final intlLocale = intlNumberLocale(localeOf(context));
+    try {
+      return NumberFormat.compact(locale: intlLocale).format(value);
+    } catch (_) {
+      if (value == value.roundToDouble()) return value.round().toString();
+      return value.toStringAsFixed(1);
+    }
+  }
+
   /// A decimal number with exactly [fractionDigits] fraction digits,
   /// e.g. `1.50` or `1,50`.
   static String formatDecimal(

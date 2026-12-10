@@ -119,6 +119,11 @@ class _ImpaktfullUiButtonState extends State<ImpaktfullUiButton> {
     // itself: a raised button shows its press with the raised animation.
     final tracksPressed =
         isClickable && !isRaised && _getPressedColors(componentTheme) != null;
+    final touchFeedbackTheme = _getTouchFeedbackTheme(
+      ImpaktfullUiTouchFeedbackTheme.of(context),
+      componentTheme,
+      tracksPressed: tracksPressed,
+    );
     final button = ImpaktfullUiRaisedButton(
       type: widget.type,
       isLoading: _isLoading,
@@ -141,6 +146,9 @@ class _ImpaktfullUiButtonState extends State<ImpaktfullUiButton> {
         onTapDown: tracksPressed ? (_) => _setPressed(true) : null,
         onTapUp: tracksPressed ? (_) => _setPressed(false) : null,
         onTapCancel: tracksPressed ? () => _setPressed(false) : null,
+        theme: touchFeedbackTheme,
+        // A raised button shows its press with the raised animation.
+        pressScale: isRaised ? null : touchFeedbackTheme.motion.scale,
         child: _withHeight(
           sizeDimens.height,
           Stack(
@@ -287,6 +295,47 @@ class _ImpaktfullUiButtonState extends State<ImpaktfullUiButton> {
     );
   }
 
+  /// The touch feedback of the button: a solid button (primary, destructive
+  /// primary) uses the `solidColors` overlay, and a state with colours of its
+  /// own in the button theme shows those without an overlay on top.
+  ImpaktfullUiTouchFeedbackTheme _getTouchFeedbackTheme(
+    ImpaktfullUiTouchFeedbackTheme touchFeedbackTheme,
+    ImpaktfullUiButtonTheme componentTheme, {
+    required bool tracksPressed,
+  }) {
+    final colors = _isSolidType
+        ? touchFeedbackTheme.solidColors
+        : touchFeedbackTheme.colors;
+    final hasHoverColors = _getHoverColors(componentTheme) != null;
+    if (!hasHoverColors && !tracksPressed && !_isSolidType) {
+      return touchFeedbackTheme;
+    }
+    return touchFeedbackTheme.copyWith(
+      colors: colors.copyWith(
+        hover: hasHoverColors ? Colors.transparent : null,
+        highlight: tracksPressed ? Colors.transparent : null,
+      ),
+    );
+  }
+
+  bool get _isSolidType {
+    switch (widget.type) {
+      case ImpaktfullUiButtonType.primary:
+      case ImpaktfullUiButtonType.destructivePrimary:
+        return true;
+      case ImpaktfullUiButtonType.secondary:
+      case ImpaktfullUiButtonType.secondaryGrey:
+      case ImpaktfullUiButtonType.destructiveSecondary:
+      case ImpaktfullUiButtonType.tertiary:
+      case ImpaktfullUiButtonType.tertiaryGrey:
+      case ImpaktfullUiButtonType.link:
+      case ImpaktfullUiButtonType.linkGrey:
+      case ImpaktfullUiButtonType.destructiveTertiary:
+      case ImpaktfullUiButtonType.destructiveLink:
+        return false;
+    }
+  }
+
   /// The colours of the state the button is in, or null when the theme has no
   /// colours for it: the button then renders like it always did (an overlay
   /// for hover and pressed, `Opacity(0.5)` for disabled).
@@ -311,9 +360,10 @@ class _ImpaktfullUiButtonState extends State<ImpaktfullUiButton> {
       case ImpaktfullUiButtonType.primary:
         return colors.primaryHover;
       case ImpaktfullUiButtonType.secondary:
-      case ImpaktfullUiButtonType.secondaryGrey:
       case ImpaktfullUiButtonType.destructiveSecondary:
         return colors.secondaryHover;
+      case ImpaktfullUiButtonType.secondaryGrey:
+        return colors.secondaryGreyHover ?? colors.secondaryHover;
       case ImpaktfullUiButtonType.destructivePrimary:
         return colors.destructiveHover;
       case ImpaktfullUiButtonType.tertiary:
@@ -333,9 +383,10 @@ class _ImpaktfullUiButtonState extends State<ImpaktfullUiButton> {
       case ImpaktfullUiButtonType.primary:
         return colors.primaryPressed;
       case ImpaktfullUiButtonType.secondary:
-      case ImpaktfullUiButtonType.secondaryGrey:
       case ImpaktfullUiButtonType.destructiveSecondary:
         return colors.secondaryPressed;
+      case ImpaktfullUiButtonType.secondaryGrey:
+        return colors.secondaryGreyPressed ?? colors.secondaryPressed;
       case ImpaktfullUiButtonType.destructivePrimary:
         return colors.destructivePressed;
       case ImpaktfullUiButtonType.tertiary:
@@ -355,9 +406,10 @@ class _ImpaktfullUiButtonState extends State<ImpaktfullUiButton> {
       case ImpaktfullUiButtonType.primary:
         return colors.primaryDisabled;
       case ImpaktfullUiButtonType.secondary:
-      case ImpaktfullUiButtonType.secondaryGrey:
       case ImpaktfullUiButtonType.destructiveSecondary:
         return colors.secondaryDisabled;
+      case ImpaktfullUiButtonType.secondaryGrey:
+        return colors.secondaryGreyDisabled ?? colors.secondaryDisabled;
       case ImpaktfullUiButtonType.destructivePrimary:
         return colors.destructiveDisabled;
       case ImpaktfullUiButtonType.tertiary:
@@ -378,7 +430,7 @@ class _ImpaktfullUiButtonState extends State<ImpaktfullUiButton> {
       case ImpaktfullUiButtonType.secondary:
         return colors.secondary;
       case ImpaktfullUiButtonType.secondaryGrey:
-        return colors.secondary;
+        return colors.secondaryGrey ?? colors.secondary;
       case ImpaktfullUiButtonType.destructivePrimary:
         return colors.destructive;
       case ImpaktfullUiButtonType.destructiveSecondary:
@@ -401,7 +453,7 @@ class _ImpaktfullUiButtonState extends State<ImpaktfullUiButton> {
       case ImpaktfullUiButtonType.secondary:
         return colors.secondaryBorder;
       case ImpaktfullUiButtonType.secondaryGrey:
-        return colors.secondaryBorder;
+        return colors.secondaryGreyBorder ?? colors.secondaryBorder;
       case ImpaktfullUiButtonType.destructivePrimary:
       case ImpaktfullUiButtonType.destructiveSecondary:
         return colors.destructiveBorder;

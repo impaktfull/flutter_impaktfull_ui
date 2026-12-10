@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:impaktfull_ui/src/components/container/container.dart';
 import 'package:impaktfull_ui/src/components/interaction_feedback/focus_feedback/focus_feedback.dart';
+import 'package:impaktfull_ui/src/components/interaction_feedback/press_scale/press_scale.dart';
 import 'package:impaktfull_ui/src/components/interaction_feedback/touch_feedback/touch_feedback_style.dart';
 import 'package:impaktfull_ui/src/components/theme/theme_component_builder.dart';
 import 'package:impaktfull_ui/src/components/tooltip/tooltip.dart';
+import 'package:impaktfull_ui/src/util/animation/animation_util.dart';
 import 'package:impaktfull_ui/src/util/device_util/device_util.dart';
 import 'package:impaktfull_ui/src/util/extension/border_radius_geometry_extension.dart';
 
@@ -17,6 +19,18 @@ class ImpaktfullUiTouchFeedback extends StatelessWidget {
   final ValueChanged<TapUpDetails>? onTapUp;
   final VoidCallback? onTapCancel;
   final VoidCallback? onFocus;
+
+  /// Called with true when the element is pressed and with false when the
+  /// press ends (like `InkWell.onHighlightChanged`).
+  final ValueChanged<bool>? onHighlightChanged;
+
+  /// The scale of the element while it is pressed, e.g. the `scale` or the
+  /// `surfaceScale` of `ImpaktfullUiTouchFeedbackMotionTheme`.
+  ///
+  /// `null` (the default) does not scale. The durations and the curve come
+  /// from the `motion` tokens of the [theme]. With "reduce motion" on nothing
+  /// scales.
+  final double? pressScale;
   final Widget child;
   final BorderRadiusGeometry? borderRadius;
   final Color? color;
@@ -41,6 +55,8 @@ class ImpaktfullUiTouchFeedback extends StatelessWidget {
     @Deprecated('Use onLongPress instead. Will be removed in 1.0.0.')
     VoidCallback? onLongTap,
     this.onFocus,
+    this.onHighlightChanged,
+    this.pressScale,
     this.borderRadius,
     this.color,
     this.border,
@@ -66,6 +82,30 @@ class ImpaktfullUiTouchFeedback extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pressScale = this.pressScale;
+    if (pressScale == null) return _build(context, onHighlightChanged);
+    // The scale wraps the element in both states, so an element that becomes
+    // enabled or disabled does not lose the state of its child.
+    return ImpaktfullUiComponentThemeBuilder<ImpaktfullUiTouchFeedbackTheme>(
+      overrideComponentTheme: theme,
+      builder: (context, componentTheme) => ImpaktfullUiPressScale(
+        scale: pressScale,
+        theme: componentTheme.motion,
+        builder: (context, onPressedChanged) => _build(
+          context,
+          (value) {
+            onPressedChanged(value);
+            onHighlightChanged?.call(value);
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _build(
+    BuildContext context,
+    ValueChanged<bool>? onHighlightChanged,
+  ) {
     if (onTap == null && onTapDown == null && onTapUp == null) {
       final container = ImpaktfullUiContainer(
         border: border,
@@ -97,12 +137,14 @@ class ImpaktfullUiTouchFeedback extends StatelessWidget {
             onTapCancel: onTapCancel,
             onDoubleTap: onDoubleTap,
             onLongPress: onLongPress,
+            onHighlightChanged: onHighlightChanged,
             cursor: cursor,
             canRequestFocus: canRequestFocus,
             autofocus: autofocus,
             useFocusColor: useFocusColor,
             colors: componentTheme.colors,
             focusRing: componentTheme.focusRing,
+            motion: componentTheme.motion,
             focusNode: focusNode,
             onFocusChanged: _onFocusChanged,
             child: child,
@@ -128,12 +170,14 @@ class _PlatformTouchFeedback extends StatefulWidget {
   final ValueChanged<TapDownDetails>? onTapDown;
   final ValueChanged<TapUpDetails>? onTapUp;
   final VoidCallback? onTapCancel;
+  final ValueChanged<bool>? onHighlightChanged;
   final MouseCursor cursor;
   final bool canRequestFocus;
   final bool autofocus;
   final bool useFocusColor;
   final ImpaktfullUiTouchFeedbackColorTheme colors;
   final ImpaktfullUiFocusRingTheme focusRing;
+  final ImpaktfullUiTouchFeedbackMotionTheme motion;
   final FocusNode? focusNode;
   final ValueChanged<bool> onFocusChanged;
 
@@ -146,12 +190,14 @@ class _PlatformTouchFeedback extends StatefulWidget {
     required this.onTapCancel,
     required this.onDoubleTap,
     required this.onLongPress,
+    required this.onHighlightChanged,
     required this.cursor,
     required this.canRequestFocus,
     required this.autofocus,
     required this.useFocusColor,
     required this.colors,
     required this.focusRing,
+    required this.motion,
     required this.onFocusChanged,
     required this.focusNode,
   });
@@ -186,9 +232,18 @@ class _PlatformTouchFeedbackState extends State<_PlatformTouchFeedback> {
         cursor: widget.cursor,
         child: GestureDetector(
           onTap: widget.onTap,
-          onTapDown: widget.onTapDown,
-          onTapUp: widget.onTapUp,
-          onTapCancel: widget.onTapCancel,
+          onTapDown: (details) {
+            widget.onHighlightChanged?.call(true);
+            widget.onTapDown?.call(details);
+          },
+          onTapUp: (details) {
+            widget.onHighlightChanged?.call(false);
+            widget.onTapUp?.call(details);
+          },
+          onTapCancel: () {
+            widget.onHighlightChanged?.call(false);
+            widget.onTapCancel?.call();
+          },
           onDoubleTap: widget.onDoubleTap,
           onLongPress: widget.onLongPress,
           // Enter and space activate the focused element, like the InkWell
@@ -233,6 +288,7 @@ class _PlatformTouchFeedbackState extends State<_PlatformTouchFeedback> {
         onTapCancel: widget.onTapCancel,
         onDoubleTap: widget.onDoubleTap,
         onLongPress: widget.onLongPress,
+        onHighlightChanged: widget.onHighlightChanged,
         focusNode: _focusNode,
         mouseCursor: widget.cursor,
         onFocusChange: _onFocusChanged,
@@ -241,11 +297,13 @@ class _PlatformTouchFeedbackState extends State<_PlatformTouchFeedback> {
         // A null color falls back to the color of the Material ThemeData.
         highlightColor: widget.colors.highlight,
         hoverColor: widget.colors.hover,
+        hoverDuration: ImpaktfullUiAnimationUtil.duration(
+            context, widget.motion.hoverDuration),
         splashColor: widget.colors.splash,
         focusColor: widget.useFocusColor
             ? widget.colors.focus ?? Theme.of(context).hoverColor
             : Colors.transparent,
-        splashFactory: _getSplashFactory(isAndroidTarget),
+        splashFactory: _getSplashFactory(isAndroidTarget, widget.colors.splash),
         child: ColoredBox(
           color: Colors.transparent,
           child: widget.child,
@@ -266,8 +324,14 @@ class _PlatformTouchFeedbackState extends State<_PlatformTouchFeedback> {
 
   /// InkSparkle loads a fragment shader, which the web does not support
   /// reliably: like the default of [ThemeData], the web uses InkRipple.
-  InteractiveInkFeatureFactory _getSplashFactory(bool isAndroidTarget) {
+  ///
+  /// A transparent splash (the default theme) is no splash at all.
+  InteractiveInkFeatureFactory _getSplashFactory(
+    bool isAndroidTarget,
+    Color? splash,
+  ) {
     if (!isAndroidTarget) return NoSplash.splashFactory;
+    if (splash != null && splash.a == 0) return NoSplash.splashFactory;
     if (DeviceUtil.isWeb()) return InkRipple.splashFactory;
     return InkSparkle.splashFactory;
   }

@@ -1,0 +1,82 @@
+---
+title: Coding agents
+description: An agent skill that teaches Claude Code and other coding agents to build apps with impaktfull_ui, and how to add it to your app.
+---
+
+The repository ships an agent skill, [`skills/impaktfull_ui`](https://github.com/impaktfull/flutter_impaktfull_ui/tree/main/skills/impaktfull_ui), for coding agents that build or change a Flutter app with impaktfull_ui. With it, an agent picks the component of the package instead of a Material widget, uses the exact parameter names and styles the app with the tokens of the theme.
+
+## What it contains
+
+| File | What is in it |
+| ---- | ------------- |
+| `SKILL.md` | When to use the skill, the setup with `ImpaktfullUiApp` and `package:material_ui`, a workflow and the most important rules |
+| `references/components.md` | An entry per component: what it is for, its constructors with the key parameters (required ones marked), a snippet and a link to its page on these docs |
+| `references/building-blocks.md` | The login, register, forget password, verify register code, licenses and not found building blocks |
+| `references/theming.md` | Building a theme, light and dark, fonts and logo, reading tokens in your own widgets, changing a component everywhere or once |
+| `references/pitfalls.md` | The rules an app must follow: theme tokens instead of hardcoded colours, a `null` callback to disable, the parameter names, localizations, assets, every platform, accessibility and deprecations |
+
+The agent always sees the name and the description of the skill, reads `SKILL.md` when a task matches it, and opens a reference only when the task needs it. A test of the package fails when a component or building block of the README has no entry in the references, so a new component can not be forgotten.
+
+## Install it in your app
+
+### Claude Code
+
+Claude Code loads the skills in `.claude/skills/` of your project. Copy the folder there:
+
+```bash
+mkdir -p .claude/skills
+curl -sL https://github.com/impaktfull/flutter_impaktfull_ui/archive/refs/heads/main.tar.gz \
+  | tar -xzf - -C .claude/skills --strip-components=2 flutter_impaktfull_ui-main/skills/impaktfull_ui
+```
+
+Or with git:
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/impaktfull/flutter_impaktfull_ui.git /tmp/impaktfull_ui
+git -C /tmp/impaktfull_ui sparse-checkout set skills
+mkdir -p .claude/skills
+cp -R /tmp/impaktfull_ui/skills/impaktfull_ui .claude/skills/
+```
+
+The package on pub.dev contains the skill as well, from the first release that has it. Copy it from the pub cache to get the version that matches your `pubspec.lock` (replace `X.Y.Z`; the cache is in `%LOCALAPPDATA%\Pub\Cache` on Windows, or in `$PUB_CACHE` when that is set):
+
+```bash
+mkdir -p .claude/skills
+cp -R ~/.pub-cache/hosted/pub.dev/impaktfull_ui-X.Y.Z/skills/impaktfull_ui .claude/skills/
+```
+
+Commit `.claude/skills/impaktfull_ui` so everyone on the team, and every agent in CI, gets it. Copy it again after you upgrade impaktfull_ui, so the parameters match the version you use. Use `~/.claude/skills/` instead to have it in every project on your machine.
+
+### Other agents
+
+Agents that support the `SKILL.md` format load it from their own skills directory: copy the same folder there. An agent without skill support can read the files directly. Point it at the raw file, for example from the instructions file of the agent:
+
+```text
+https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/skills/impaktfull_ui/SKILL.md
+```
+
+## Point your instructions at it
+
+Add a few lines to the `AGENTS.md` or `CLAUDE.md` of your app, so the agent reads the skill before it touches the UI:
+
+```markdown
+## UI
+
+This app is built with impaktfull_ui. Before you build or change UI, read
+.claude/skills/impaktfull_ui/SKILL.md and follow its rules:
+
+- Use the ImpaktfullUi* components and ImpaktfullUiBB* building blocks, check
+  their parameters in .claude/skills/impaktfull_ui/references/components.md.
+- Read colours, text styles, spacing and icons from ImpaktfullUiTheme.of(context),
+  never hardcode them.
+- Import package:material_ui/material_ui.dart, not package:flutter/material.dart.
+- Run flutter analyze and fix every deprecation of impaktfull_ui with dart fix --apply.
+```
+
+Without a local copy, replace the paths with the raw GitHub URL above.
+
+## Related
+
+- [Quick Start](/getting-started)
+- [How theming works](/theming)
+- [Upgrading](/upgrading)

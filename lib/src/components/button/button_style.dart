@@ -73,6 +73,17 @@ class ImpaktfullUiButtonTheme extends ImpaktfullUiComponentTheme {
             destructiveSecondary:
                 Color.lerp(colors.destructive, Colors.black, 0.05),
           ),
+          // A solid button lifts a little on hover (8% lighter, a near white
+          // one becomes white) and settles back halfway while it is pressed.
+          primaryHover: _solidState(colors.accent, 0.08),
+          primaryPressed: _solidState(colors.accent, 0.04),
+          destructiveHover: _solidState(colors.destructive, 0.08),
+          destructivePressed: _solidState(colors.destructive, 0.04),
+          // An outlined button shows the hover with its border, in the color
+          // of the text.
+          secondaryHover: ImpaktfullUiButtonStateColorTheme(
+            border: colors.text,
+          ),
         ),
         dimens: ImpaktfullUiButtonDimensTheme(
           borderRadius: dimens.borderRadius,
@@ -95,6 +106,22 @@ class ImpaktfullUiButtonTheme extends ImpaktfullUiComponentTheme {
         ),
         config: const ImpaktfullUiButtonConfig(),
       );
+
+  /// [color] with [lightness] more HSL lightness, as the background and the
+  /// border of a hovered or pressed solid button.
+  static ImpaktfullUiButtonStateColorTheme _solidState(
+    Color color,
+    double lightness,
+  ) {
+    final hsl = HSLColor.fromColor(color);
+    final shifted = hsl
+        .withLightness((hsl.lightness + lightness).clamp(0.0, 1.0))
+        .toColor();
+    return ImpaktfullUiButtonStateColorTheme(
+      background: shifted,
+      border: shifted,
+    );
+  }
 
   @override
   bool operator ==(Object other) =>
@@ -125,11 +152,14 @@ class ImpaktfullUiButtonColorTheme {
 
   /// The colours of a hovered primary button.
   ///
-  /// `null` (the default) keeps the overlay of the touch feedback as the only
-  /// hover feedback, like before these tokens existed. A non null value lets
+  /// The default theme lifts the background and the border 8% in lightness
+  /// (computed from the accent when the theme is built: an app that changes
+  /// [primary] with `copyWith` changes this one too). `null` keeps the overlay
+  /// of the touch feedback as the only hover feedback. A non null value lets
   /// the button change its background, its border and its text on hover, which
   /// an overlay can not do: every field of the state falls back to the colour
-  /// of the button in its normal state.
+  /// of the button in its normal state. The overlay is then not drawn on top
+  /// of these colours.
   final ImpaktfullUiButtonStateColorTheme? primaryHover;
 
   /// The colours of a pressed primary button, see [primaryHover].
@@ -146,8 +176,8 @@ class ImpaktfullUiButtonColorTheme {
   final ImpaktfullUiButtonStateColorTheme? primaryDisabled;
 
   /// The colours of a hovered secondary button, see [primaryHover]. Used by
-  /// the secondary, the secondary grey and the destructive secondary button,
-  /// like [secondary] is.
+  /// the secondary, the destructive secondary and (without a
+  /// [secondaryGreyHover]) the secondary grey button, like [secondary] is.
   final ImpaktfullUiButtonStateColorTheme? secondaryHover;
 
   /// The colours of a pressed secondary button, see [primaryPressed].
@@ -155,6 +185,33 @@ class ImpaktfullUiButtonColorTheme {
 
   /// The colours of a disabled secondary button, see [primaryDisabled].
   final ImpaktfullUiButtonStateColorTheme? secondaryDisabled;
+
+  /// The background of a secondary grey button
+  /// (`ImpaktfullUiButtonType.secondaryGrey`), so it can look different from
+  /// a secondary one: e.g. a quiet filled button next to an outlined one, or
+  /// the selected button of an `ImpaktfullUiButtonGroup`.
+  ///
+  /// `null` (the default of `withMinimalChanges`) gives it the [secondary]
+  /// background, like before this token existed. So do [secondaryGreyBorder]
+  /// and the three states below: each falls back to its secondary
+  /// counterpart.
+  final Color? secondaryGrey;
+
+  /// The border of a secondary grey button, see [secondaryGrey]. `null` is
+  /// [secondaryBorder].
+  final Color? secondaryGreyBorder;
+
+  /// The colours of a hovered secondary grey button, see [primaryHover].
+  /// `null` is [secondaryHover].
+  final ImpaktfullUiButtonStateColorTheme? secondaryGreyHover;
+
+  /// The colours of a pressed secondary grey button, see [primaryPressed].
+  /// `null` is [secondaryPressed].
+  final ImpaktfullUiButtonStateColorTheme? secondaryGreyPressed;
+
+  /// The colours of a disabled secondary grey button, see [primaryDisabled].
+  /// `null` is [secondaryDisabled].
+  final ImpaktfullUiButtonStateColorTheme? secondaryGreyDisabled;
 
   /// The colours of a hovered tertiary button, see [primaryHover]. Used by
   /// every button without a background: tertiary, tertiary grey, link, link
@@ -194,6 +251,11 @@ class ImpaktfullUiButtonColorTheme {
     this.secondaryHover,
     this.secondaryPressed,
     this.secondaryDisabled,
+    this.secondaryGrey,
+    this.secondaryGreyBorder,
+    this.secondaryGreyHover,
+    this.secondaryGreyPressed,
+    this.secondaryGreyDisabled,
     this.tertiaryHover,
     this.tertiaryPressed,
     this.tertiaryDisabled,
@@ -217,6 +279,11 @@ class ImpaktfullUiButtonColorTheme {
     Color? secondary,
     Color? secondaryBorder,
     ImpaktfullUiButtonStateColorTheme? secondaryDisabled,
+    Color? secondaryGrey,
+    Color? secondaryGreyBorder,
+    ImpaktfullUiButtonStateColorTheme? secondaryGreyDisabled,
+    ImpaktfullUiButtonStateColorTheme? secondaryGreyHover,
+    ImpaktfullUiButtonStateColorTheme? secondaryGreyPressed,
     ImpaktfullUiButtonStateColorTheme? secondaryHover,
     ImpaktfullUiButtonStateColorTheme? secondaryPressed,
     Color? tertiary,
@@ -240,6 +307,12 @@ class ImpaktfullUiButtonColorTheme {
         secondary: secondary ?? this.secondary,
         secondaryBorder: secondaryBorder ?? this.secondaryBorder,
         secondaryDisabled: secondaryDisabled ?? this.secondaryDisabled,
+        secondaryGrey: secondaryGrey ?? this.secondaryGrey,
+        secondaryGreyBorder: secondaryGreyBorder ?? this.secondaryGreyBorder,
+        secondaryGreyDisabled:
+            secondaryGreyDisabled ?? this.secondaryGreyDisabled,
+        secondaryGreyHover: secondaryGreyHover ?? this.secondaryGreyHover,
+        secondaryGreyPressed: secondaryGreyPressed ?? this.secondaryGreyPressed,
         secondaryHover: secondaryHover ?? this.secondaryHover,
         secondaryPressed: secondaryPressed ?? this.secondaryPressed,
         tertiary: tertiary ?? this.tertiary,
@@ -268,6 +341,11 @@ class ImpaktfullUiButtonColorTheme {
           secondaryHover == other.secondaryHover &&
           secondaryPressed == other.secondaryPressed &&
           secondaryDisabled == other.secondaryDisabled &&
+          secondaryGrey == other.secondaryGrey &&
+          secondaryGreyBorder == other.secondaryGreyBorder &&
+          secondaryGreyHover == other.secondaryGreyHover &&
+          secondaryGreyPressed == other.secondaryGreyPressed &&
+          secondaryGreyDisabled == other.secondaryGreyDisabled &&
           tertiaryHover == other.tertiaryHover &&
           tertiaryPressed == other.tertiaryPressed &&
           tertiaryDisabled == other.tertiaryDisabled &&
@@ -292,6 +370,11 @@ class ImpaktfullUiButtonColorTheme {
         secondaryHover,
         secondaryPressed,
         secondaryDisabled,
+        secondaryGrey,
+        secondaryGreyBorder,
+        secondaryGreyHover,
+        secondaryGreyPressed,
+        secondaryGreyDisabled,
         tertiaryHover,
         tertiaryPressed,
         tertiaryDisabled,

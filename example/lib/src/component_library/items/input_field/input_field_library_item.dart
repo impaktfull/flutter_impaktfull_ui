@@ -10,7 +10,7 @@ class InputFieldLibraryItem extends ComponentLibraryItem {
   const InputFieldLibraryItem();
 
   @override
-  String get title => 'ImpaktfullUiInputFIeld';
+  String get title => 'ImpaktfullUiInputField';
 
   @override
   List<ComponentLibraryVariant> getComponentVariants() {

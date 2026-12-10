@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:impaktfull_ui/impaktfull_ui.dart';
-import 'package:impaktfull_ui/src/util/device_util/device_util.dart';
 
 Future<BuildContext> _pumpApp(WidgetTester tester, {Widget? home}) async {
   late BuildContext appContext;
@@ -102,17 +101,21 @@ void main() {
     testWidgets('applies the curve once and reuses the animation',
         (tester) async {
       final context = await _pumpApp(tester);
+      final modalTheme = ImpaktfullUiModalTheme.of(context);
       unawaited(ImpaktfullUiModal.show<void>(
         context: context,
         builder: (context) => const ImpaktfullUiModal(title: 'Title'),
       ));
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 75));
+      await tester.pump(modalTheme.durations.transition ~/ 2);
 
       final halfway = fadeTransitions(tester);
       expect(halfway, hasLength(1));
-      final curve = DeviceUtil.isApple() ? Curves.easeInOut : Curves.easeOut;
-      expect(halfway.single.opacity.value, closeTo(curve.transform(0.5), 0.01));
+      // The curve of the transition of the theme, on every platform.
+      expect(
+        halfway.single.opacity.value,
+        closeTo(modalTheme.transition!.curve.transform(0.5), 0.01),
+      );
 
       await tester.pump(const Duration(milliseconds: 30));
       final later = fadeTransitions(tester);

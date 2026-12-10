@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:impaktfull_ui/impaktfull_ui.dart';
 import 'package:impaktfull_ui_example/src/app.dart';
+import 'package:impaktfull_ui_example/src/navigator/navigator.dart';
 import 'package:impaktfull_ui_example/src/util/themes.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:url_launcher/url_launcher_string.dart';
@@ -12,6 +13,22 @@ class SettingsScreen extends StatefulWidget {
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
+
+  /// Shows the settings (theme and target platform) in a modal.
+  static void showModal(BuildContext context) => ImpaktfullUiModal.showSimple(
+        context: context,
+        title: 'Settings',
+        showDividers: true,
+        actions: [
+          ImpaktfullUiButton(
+            type: ImpaktfullUiButtonType.primary,
+            title: 'Close',
+            onTap: () => ImpaktfullUiNavigator.instance.goBack(),
+          ),
+        ],
+        childPadding: EdgeInsets.zero,
+        child: const SettingsScreen(),
+      );
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
@@ -19,6 +36,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     final theme = ImpaktfullUiTheme.of(context);
     final myApp = MyApp.of(context);
+    final activeTheme = theme;
     return Container(
       color: theme.colors.canvas,
       child: ImpaktfullUiListView(
@@ -35,7 +53,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ImpaktfullUiRadioButtonListItem(
                   title: theme.label ?? 'N/A',
                   value: theme.label,
-                  groupValue: myApp.theme?.label,
+                  groupValue: activeTheme.label,
                   onChanged: _onThemeChanged,
                 ),
               ],

@@ -2,10 +2,16 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:impaktfull_ui/src/components/app/app.dart';
 import 'package:impaktfull_ui/src/components/container/container.dart';
+import 'package:impaktfull_ui/src/theme/theme.dart';
 
-Future<void> pumpAndSettleComponent(WidgetTester tester, Widget widget) async {
+Future<void> pumpAndSettleComponent(
+  WidgetTester tester,
+  Widget widget, {
+  ImpaktfullUiTheme? theme,
+}) async {
   final app = ImpaktfullUiApp(
     showDebugFlag: false,
+    impaktfullUiTheme: theme,
     title: 'impaktfull app',
     home: ImpaktfullUiContainer(
       color: Colors.transparent,

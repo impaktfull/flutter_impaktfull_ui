@@ -1,3 +1,21 @@
+// Docs screenshots: Data and feedback.
+//
+// Every `docsScreenshot('<name>', ...)` below renders one component (or
+// building block) in the default theme, light and dark side by side, to
+// `docs/assets/screenshots/<name>.png`. The comment above each scene says
+// where that image is used:
+// - Docs: the page of the documentation (docs.page) that shows it.
+// - README: the README image that `tool/readme/build_readme_images.sh` cuts
+//   from it (the hero image, the component tour or the building blocks).
+// - Classic theme: `test/src/theme/classic_theme_golden_test.dart` renders
+//   the same scene with `getClassic()` and compares it with the screenshot of
+//   0.80.1, so change a scene of 0.80.1 only together with its golden there.
+//
+// Regenerate the images with `flutter test --update-goldens
+// test/src/docs/screenshots/` on macOS (after `flutter pub upgrade`), look at
+// them, and run `tool/readme/build_readme_images.sh` when a README image
+// comes from a scene you changed.
+
 import 'dart:async';
 
 import 'package:alchemist/alchemist.dart';
@@ -12,6 +30,11 @@ import '../../../util/golden_test_util.dart';
 void main() {
   setUp(() => setupComponentTest());
 
+  // --------------------------------------------------------------------------
+  // list-item
+  // Docs: docs/components/list-item.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'list-item',
     size: const Size(400, 256),
@@ -43,6 +66,12 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // table
+  // Docs: docs/components/table.mdx
+  // README: the component tour
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'table',
     size: const Size(800, 250),
@@ -101,6 +130,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // avatar
+  // Docs: docs/components/avatar.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'avatar',
     size: const Size(320, 120),
@@ -121,6 +155,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // badge
+  // Docs: docs/components/badge.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'badge',
     size: const Size(330, 110),
@@ -174,6 +213,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // notification-badge
+  // Docs: docs/components/notification-badge.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'notification-badge',
     size: const Size(260, 100),
@@ -202,6 +246,12 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // metric
+  // Docs: docs/components/metric.mdx
+  // README: the hero image and the component tour
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'metric',
     size: const Size(400, 330),
@@ -241,6 +291,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // line-chart
+  // Docs: docs/components/line-chart.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'line-chart',
     size: const Size(400, 210),
@@ -263,6 +318,69 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // bar-chart
+  // Docs: docs/components/bar-chart.mdx
+  // README: the hero image
+  // --------------------------------------------------------------------------
+  docsScreenshot(
+    'bar-chart',
+    size: const Size(420, 300),
+    builder: () => const ImpaktfullUiBarChart(
+      width: 372,
+      height: 252,
+      categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+      series: [
+        ImpaktfullUiBarChartSeries(
+          title: 'Desktop',
+          values: [186, 305, 237, 73, 209, 214],
+        ),
+        ImpaktfullUiBarChartSeries(
+          title: 'Mobile',
+          values: [80, 200, 120, 190, 130, 140],
+        ),
+      ],
+    ),
+  );
+
+  // --------------------------------------------------------------------------
+  // pie-chart
+  // Docs: docs/components/pie-chart.mdx
+  // README: the component tour
+  // --------------------------------------------------------------------------
+  docsScreenshot(
+    'pie-chart',
+    size: const Size(512, 310),
+    builder: () => const Row(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          width: 220,
+          child: ImpaktfullUiPieChart(
+            size: 160,
+            segments: _storageSegments,
+          ),
+        ),
+        SizedBox(width: 24),
+        SizedBox(
+          width: 220,
+          child: ImpaktfullUiPieChart.donut(
+            size: 160,
+            centerTitle: '64 GB',
+            centerSubtitle: 'of 128 GB',
+            segments: _storageSegments,
+          ),
+        ),
+      ],
+    ),
+  );
+
+  // --------------------------------------------------------------------------
+  // calendar
+  // Docs: docs/components/calendar.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'calendar',
     size: const Size(900, 560),
@@ -300,6 +418,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // markdown
+  // Docs: docs/components/markdown.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'markdown',
     size: const Size(400, 290),
@@ -322,6 +445,44 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // kbd
+  // Docs: docs/components/kbd.mdx
+  // --------------------------------------------------------------------------
+  docsScreenshot(
+    'kbd',
+    size: const Size(320, 140),
+    builder: () => ImpaktfullUiAutoLayout.vertical(
+      spacing: 12,
+      children: [
+        ImpaktfullUiAutoLayout.horizontal(
+          spacing: 8,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Builder(
+              builder: (context) => Text(
+                'Search',
+                style: ImpaktfullUiTheme.of(context)
+                    .textStyles
+                    .onCanvas
+                    .text
+                    .small,
+              ),
+            ),
+            const ImpaktfullUiKbd(keys: ['Ctrl', 'K']),
+          ],
+        ),
+        const ImpaktfullUiKbd(keys: ['Shift', 'Enter']),
+        const ImpaktfullUiKbd(keys: ['Esc']),
+      ],
+    ),
+  );
+
+  // --------------------------------------------------------------------------
+  // tooltip
+  // Docs: docs/components/tooltip.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'tooltip',
     size: const Size(320, 120),
@@ -331,7 +492,7 @@ void main() {
       // A tap on the second tooltip closes the first one: open both
       // without a pointer.
       for (final state
-          in tester.stateList<TooltipState>(find.byType(Tooltip))) {
+          in tester.stateList<RawTooltipState>(find.byType(RawTooltip))) {
         state.ensureTooltipVisible();
       }
       await tester.pump();
@@ -348,6 +509,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // accordion
+  // Docs: docs/components/accordion.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'accordion',
     size: const Size(400, 300),
@@ -390,6 +556,12 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // chat
+  // Docs: docs/components/chat.mdx
+  // README: the hero image
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'chat',
     size: const Size(400, 396),
@@ -437,6 +609,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // placeholder
+  // Docs: docs/components/placeholder.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'placeholder',
     size: const Size(360, 230),
@@ -454,6 +631,12 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // notification
+  // Docs: docs/components/notification.mdx
+  // README: the hero image and the component tour
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'notification',
     size: const Size(408, 316),
@@ -484,6 +667,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // modal
+  // Docs: docs/components/modal.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'modal',
     size: const Size(432, 280),
@@ -502,6 +690,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // bottom-sheet
+  // Docs: docs/components/bottom-sheet.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'bottom-sheet',
     size: const Size(375, 340),
@@ -541,6 +734,180 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // popover
+  // Docs: docs/components/popover.mdx
+  // --------------------------------------------------------------------------
+  docsScreenshot(
+    'popover',
+    size: const Size(320, 220),
+    alignment: Alignment.topCenter,
+    pumpBeforeTest: (tester) async {
+      await tester.pumpAndSettle();
+      for (final button
+          in find.byType(ImpaktfullUiButton).evaluate().toList()) {
+        await tester.tap(find.byWidget(button.widget));
+        await tester.pumpAndSettle();
+      }
+    },
+    builder: () => ImpaktfullUiPopover(
+      alignment: ImpaktfullUiPopoverAlignment.center,
+      semanticLabel: 'Filters',
+      targetBuilder: (context, controller) => ImpaktfullUiButton(
+        type: ImpaktfullUiButtonType.secondaryGrey,
+        title: 'Filters',
+        leadingAsset: const ImpaktfullUiAsset.icon(PhosphorIcons.funnel),
+        onTap: controller.toggle,
+      ),
+      builder: (context) {
+        final theme = ImpaktfullUiTheme.of(context);
+        return SizedBox(
+          width: 220,
+          child: ImpaktfullUiAutoLayout.vertical(
+            spacing: 12,
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Only show projects that changed this week.',
+                style: theme.textStyles.onCard.text.small,
+              ),
+              const ImpaktfullUiButton(
+                type: ImpaktfullUiButtonType.primary,
+                title: 'Apply',
+                fullWidth: true,
+                onTap: _noop,
+              ),
+            ],
+          ),
+        );
+      },
+    ),
+  );
+
+  // --------------------------------------------------------------------------
+  // context-menu
+  // Docs: docs/components/context-menu.mdx
+  // --------------------------------------------------------------------------
+  docsScreenshot(
+    'context-menu',
+    size: const Size(320, 272),
+    alignment: Alignment.topCenter,
+    pumpBeforeTest: (tester) async {
+      await tester.pumpAndSettle();
+      // A long press (touch) opens it where the finger is, without the
+      // keyboard focus ring on its first item.
+      for (final menu
+          in find.byType(ImpaktfullUiContextMenu).evaluate().toList()) {
+        await tester.longPressAt(
+          tester.getTopLeft(find.byWidget(menu.widget)) + const Offset(96, 76),
+        );
+        await tester.pumpAndSettle();
+      }
+    },
+    builder: () => ImpaktfullUiContextMenu(
+      items: const [
+        ImpaktfullUiMenuItem(
+          title: 'Copy',
+          leading: ImpaktfullUiAsset.icon(PhosphorIcons.copy),
+          shortcut: 'Ctrl+C',
+          onTap: _noop,
+        ),
+        ImpaktfullUiMenuItem(
+          title: 'Rename',
+          leading: ImpaktfullUiAsset.icon(PhosphorIcons.pencilSimple),
+          shortcut: 'F2',
+          onTap: _noop,
+        ),
+        ImpaktfullUiMenuItem(
+          title: 'Move to',
+          leading: ImpaktfullUiAsset.icon(PhosphorIcons.folder),
+        ),
+        ImpaktfullUiMenuDivider(),
+        ImpaktfullUiMenuItem(
+          title: 'Delete',
+          leading: ImpaktfullUiAsset.icon(PhosphorIcons.trash),
+          shortcut: 'Del',
+          isDestructive: true,
+          onTap: _noop,
+        ),
+      ],
+      child: ImpaktfullUiCard(
+        child: Builder(
+          builder: (context) => SizedBox(
+            width: 272,
+            height: 40,
+            child: Align(
+              alignment: AlignmentDirectional.topStart,
+              child: Text(
+                'Website redesign.fig',
+                style:
+                    ImpaktfullUiTheme.of(context).textStyles.onCard.text.small,
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+
+  // --------------------------------------------------------------------------
+  // action-menu
+  // Docs: docs/components/action-menu.mdx
+  // --------------------------------------------------------------------------
+  docsScreenshot(
+    'action-menu',
+    size: const Size(320, 210),
+    alignment: Alignment.topCenter,
+    pumpBeforeTest: (tester) async {
+      await tester.pumpAndSettle();
+      for (final button
+          in find.byType(ImpaktfullUiIconButton).evaluate().toList()) {
+        await tester.tap(find.byWidget(button.widget));
+        await tester.pumpAndSettle();
+      }
+    },
+    builder: () => Builder(
+      builder: (context) => Row(
+        children: [
+          Expanded(
+            child: Text(
+              'Quarterly report',
+              style:
+                  ImpaktfullUiTheme.of(context).textStyles.onCanvas.text.small,
+            ),
+          ),
+          const ImpaktfullUiActionMenu(
+            items: [
+              ImpaktfullUiMenuItem(
+                title: 'Edit',
+                leading: ImpaktfullUiAsset.icon(PhosphorIcons.pencilSimple),
+                onTap: _noop,
+              ),
+              ImpaktfullUiMenuItem(
+                title: 'Duplicate',
+                leading: ImpaktfullUiAsset.icon(PhosphorIcons.copy),
+                onTap: _noop,
+              ),
+              ImpaktfullUiMenuDivider(),
+              ImpaktfullUiMenuItem(
+                title: 'Delete',
+                leading: ImpaktfullUiAsset.icon(PhosphorIcons.trash),
+                isDestructive: true,
+                onTap: _noop,
+              ),
+            ],
+          ),
+        ],
+      ),
+    ),
+  );
+
+  // --------------------------------------------------------------------------
+  // loading-indicator
+  // Docs: docs/components/loading-indicator.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'loading-indicator',
     size: const Size(200, 100),
@@ -548,6 +915,11 @@ void main() {
     builder: () => const ImpaktfullUiLoadingIndicator(),
   );
 
+  // --------------------------------------------------------------------------
+  // progress-indicator
+  // Docs: docs/components/progress-indicator.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'progress-indicator',
     size: const Size(440, 170),
@@ -585,6 +957,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // skeleton
+  // Docs: docs/components/skeleton.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'skeleton',
     size: const Size(360, 200),
@@ -607,6 +984,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // loading-error-data
+  // Docs: docs/components/loading-error-data.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'loading-error-data',
     size: const Size(592, 300),
@@ -649,6 +1031,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // refresh-indicator
+  // Docs: docs/components/refresh-indicator.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'refresh-indicator',
     size: const Size(360, 300),
@@ -692,6 +1079,13 @@ const _tableColumns = [
   ImpaktfullUiTableColumnConfig.fixedSize(size: 64),
   ImpaktfullUiTableColumnConfig(flex: 2),
   ImpaktfullUiTableColumnConfig(flex: 1),
+];
+
+const _storageSegments = [
+  ImpaktfullUiPieChartSegment(title: 'Photos', value: 25.6),
+  ImpaktfullUiPieChartSegment(title: 'Videos', value: 16),
+  ImpaktfullUiPieChartSegment(title: 'Apps', value: 12.8),
+  ImpaktfullUiPieChartSegment(title: 'Other', value: 9.6),
 ];
 
 ImpaktfullUiLineChartItemData<int, double> _chartData(

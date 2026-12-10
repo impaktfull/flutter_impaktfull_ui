@@ -295,6 +295,11 @@ abstract final class ImpaktfullUiShadcnTheme {
       customTheme: customTheme,
     );
     final components = base.components;
+    final touchFeedbackColors = ImpaktfullUiTouchFeedbackColorTheme(
+      hover: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.04),
+      highlight: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.08),
+      splash: Colors.transparent,
+    );
     return base.copyWith(
       components: components.copyWith(
         button: components.button.copyWith(
@@ -368,9 +373,28 @@ abstract final class ImpaktfullUiShadcnTheme {
             destructiveHover: ImpaktfullUiButtonStateColorTheme(
               background: destructiveColor.withValues(alpha: 0.9),
             ),
+            // shadcn/ui has no `active:` color: a pressed button keeps its
+            // hover color.
+            primaryPressed: ImpaktfullUiButtonStateColorTheme(
+              background: primaryColor.withValues(alpha: 0.9),
+            ),
+            destructivePressed: ImpaktfullUiButtonStateColorTheme(
+              background: destructiveColor.withValues(alpha: 0.9),
+            ),
             secondaryHover: ImpaktfullUiButtonStateColorTheme(
               background: accentColor,
               text: textColor,
+            ),
+            // The `secondary` variant of `button.tsx` is the grey secondary
+            // button: `bg-secondary hover:bg-secondary/80` without a border.
+            // The `secondary` type of this package is shadcn/ui's `outline`.
+            secondaryGrey: colors.secondary,
+            secondaryGreyBorder: Colors.transparent,
+            secondaryGreyHover: ImpaktfullUiButtonStateColorTheme(
+              background: colors.secondary.withValues(alpha: 0.8),
+            ),
+            secondaryGreyPressed: ImpaktfullUiButtonStateColorTheme(
+              background: colors.secondary.withValues(alpha: 0.8),
             ),
             tertiaryHover: ImpaktfullUiButtonStateColorTheme(
               background: accentColor,
@@ -383,6 +407,14 @@ abstract final class ImpaktfullUiShadcnTheme {
             primary: [],
             secondary: shadowExtraSmall,
             destructive: [],
+          ),
+        ),
+        // The selected button of a group is a step stronger than
+        // `bg-secondary`, which is also the hover of an `outline` button:
+        // `bg-input`, the border colour in light and white at 15 % in dark.
+        buttonGroup: components.buttonGroup.copyWith(
+          colors: components.buttonGroup.colors.copyWith(
+            selected: isDark ? textColor.withValues(alpha: 0.15) : borderColor,
           ),
         ),
         // `input.tsx`: `h-9 rounded-md border bg-transparent px-3 py-1
@@ -414,12 +446,14 @@ abstract final class ImpaktfullUiShadcnTheme {
           // `hover:bg-accent` is a solid surface, not an overlay, so the
           // overlay stays subtle and the components that own a hover color
           // use theirs.
-          colors: ImpaktfullUiTouchFeedbackColorTheme(
-            hover:
-                (isDark ? Colors.white : Colors.black).withValues(alpha: 0.04),
-            highlight:
-                (isDark ? Colors.white : Colors.black).withValues(alpha: 0.08),
-            splash: Colors.transparent,
+          colors: touchFeedbackColors,
+          // The same overlay on a solid primary: shadcn/ui only has
+          // `hover:bg-primary/90`, which the button theme draws.
+          solidColors: touchFeedbackColors,
+          // shadcn/ui does not scale a pressed element.
+          motion: components.touchFeedback.motion.copyWith(
+            scale: 1,
+            surfaceScale: 1,
           ),
         ),
         // `rounded-xl border py-6 shadow-sm`, with `px-6` on its content.
@@ -565,6 +599,27 @@ abstract final class ImpaktfullUiShadcnTheme {
             padding: const EdgeInsets.all(4),
             spacing: 4,
             minWidth: 128,
+          ),
+        ),
+        // `popover.tsx`: `w-72 rounded-md border p-4 shadow-md` with
+        // `sideOffset={4}`.
+        popover: components.popover.copyWith(
+          dimens: components.popover.dimens.copyWith(
+            maxWidth: 288,
+            padding: const EdgeInsets.all(16),
+            spacing: 4,
+          ),
+        ),
+        // `dropdown-menu.tsx` and `context-menu.tsx`: the menu of a dropdown,
+        // with items of `rounded-sm px-2 py-1.5 text-sm` and `gap-2`, and a
+        // separator of `-mx-1 my-1 h-px`.
+        menu: components.menu.copyWith(
+          dimens: components.menu.dimens.copyWith(
+            itemBorderRadius: BorderRadius.circular(radiusSmall),
+            itemPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+            itemSpacing: 8,
+            minWidth: 128,
+            padding: const EdgeInsets.all(4),
           ),
         ),
         // An item of that menu: `rounded-sm px-2 py-1.5 text-sm` with

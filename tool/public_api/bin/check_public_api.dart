@@ -78,6 +78,11 @@ Future<void> main(List<String> args) async {
       .toList()
     ..sort();
   for (final file in files) {
+    // A part (`part of`) is checked with the library it belongs to.
+    if (await context.currentSession.getResolvedLibrary(file)
+        is NotLibraryButPartResult) {
+      continue;
+    }
     final library = await _resolve(context, file);
     for (final child in library.children) {
       if (!child.isPublic || child.name == null) continue;

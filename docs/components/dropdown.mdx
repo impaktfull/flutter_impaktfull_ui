@@ -94,7 +94,8 @@ Builds the menu as a list of `ImpaktfullUiDropdownItem`s. It takes the parameter
 | ----- | ------ |
 | `colors` | `menuBackground`, `menuBorder` |
 | `dimens` | `borderRadius`, `overlayWidth`, `padding`, `spacing`, `windowMargin`, `minWidth` |
-| `durations` | `overlay` |
+| `durations` | `overlay` (opening, `durations.short` of the theme) and `overlayReverse` (closing, 120ms) |
+| `transition` | `scale` (where it grows from), `offset` (where it moves from), `curve` (entering), `reverseCurve` (leaving), an `ImpaktfullUiOverlayTransitionTheme` |
 | `shadows` | `overlay` |
 | `assets` | `dropDown`, `dropUp` |
 
@@ -107,7 +108,7 @@ See [Component tokens](/theming/component-tokens) to change it for the whole app
 - The button announces whether the menu is open (expanded).
 - When the menu opens, it takes the keyboard focus: the arrow keys and tab move through the items, escape closes it and gives the focus back to the button.
 - Screen readers close the menu with their dismiss action.
-- The fade of the menu respects "reduce motion".
+- The menu fades in while it grows from the center of its button. With "reduce motion" it appears and disappears without a transition.
 
 ## Related
 

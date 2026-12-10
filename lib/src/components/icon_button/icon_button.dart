@@ -86,6 +86,7 @@ class ImpaktfullUiIconButton extends StatelessWidget {
                   strokeAlign: BorderSide.strokeAlignInside,
                 ),
           canRequestFocus: canRequestFocus && !isDisabled,
+          pressScale: ImpaktfullUiTouchFeedbackTheme.of(context).motion.scale,
           child: Padding(
             padding: componentTheme.dimens.padding,
             child: ImpaktfullUiNotificationBadge(

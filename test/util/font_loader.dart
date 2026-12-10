@@ -27,9 +27,26 @@ Future<void> loadImpaktfullUiFonts({
   }
   final testFontLoader = fontLoader ?? ImpaktfullUiTestFontLoader();
   final testTheme = theme ?? ImpaktfullUiTheme.getDefault();
-  final textStyles = _getTextStyles(testTheme.textStyles.all);
+  final textStyles = _getTextStyles([
+    ...testTheme.textStyles.all,
+    // The fonts of `withMinimalChanges` (Ubuntu and Geologica), which the
+    // tests of the defaults of the tokens and their fixtures use.
+    if (theme == null)
+      ...ImpaktfullUiDefaultTheme.withMinimalChanges(
+        primary: const Color(0xFF1A1A1A),
+        accent: const Color(0xFF7d64f2),
+        secondary: const Color(0xFF7d64f2),
+      ).textStyles.all,
+  ]);
   for (final textStyle in textStyles) {
     await testFontLoader.loadFontForTextStyle(textStyle);
+  }
+  // The mono family of the default theme is only used by component text
+  // styles (a badge, a chip, an overline), which are not in `textStyles`.
+  for (final fontWeight in [FontWeight.w400, FontWeight.w500]) {
+    await testFontLoader.loadFontForTextStyle(
+      TextStyle(fontFamily: 'GeistMono', fontWeight: fontWeight),
+    );
   }
 }
 

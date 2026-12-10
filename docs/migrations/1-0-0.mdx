@@ -1,6 +1,6 @@
 ---
 title: Migrating to 1.0.0
-description: Every public API that 1.0.0 removes, its replacement, and how dart fix migrates your code on 0.80.0.
+description: Every public API that 1.0.0 removes, its replacement, how dart fix migrates your code on 0.80.0, and the new default look of 0.81.0.
 ---
 
 impaktfull_ui renames public APIs through deprecation, not by breaking them:
@@ -21,6 +21,194 @@ This guide lists every deprecated API that 1.0.0 removes. The [CHANGELOG](https:
 4. Only then move to a newer version.
 
 Skipping 0.80.0 means upgrading straight into a release where the old names are gone, so your code stops compiling and `dart fix` has nothing to match.
+
+## Upgrading to 0.81.0: the new default look
+
+0.81.0 gives the default theme a new look and every theme new interaction defaults. An app that uses `ImpaktfullUiTheme.getDefault()` (or no theme at all) looks and moves differently after the upgrade, without a change to its code. Your code keeps compiling: no public API is removed or renamed, and the component themes that are new in 0.81.0 are optional in `ImpaktfullUiComponentsTheme(...)`. One change can fail a widget test of yours.
+
+### What changed
+
+| What | 0.80 | 0.81.0 |
+| --- | --- | --- |
+| Look of `getDefault()` / `getDefaultDark()` | `withMinimalChanges` with the impaktfull colours: grey text, radius 8, one shadow per step | the impaktfull.com branding: ink and paper with the purple accent, hairline borders, radius 10 for controls and 16 for cards, very soft shadows, compact controls (see [The impaktfull branding](#the-impaktfull-branding)) |
+| Fonts of `getDefault()` / `getDefaultDark()` | Ubuntu (display) and Geologica (text) | Geist for display and text, Geist Mono for badges, chips, overlines and code |
+| Interactions of every theme | the hover, pressed and splash colours of the Material `ThemeData`, nothing scales, a fade for the dropdown and the modal (a Cupertino scale on iOS and macOS), no transition for the command menu, Flutter's `Tooltip` | a quiet overlay of the theme, no ink splash, a pressed control scales to 0.97, hover and pressed colours on a solid button, overlays that fade in while they grow (see [Interaction states and motion](#interaction-states-and-motion)) |
+| `ImpaktfullUiTooltip` in a widget test | builds a Material `Tooltip` | builds a `RawTooltip`: `find.byType(Tooltip)` finds nothing (test failure) |
+
+The interactions also change for `ImpaktfullUiDefaultTheme.withMinimalChanges`, `ImpaktfullUiTheme.custom` and the shadcn/ui and Ant Design themes: they build their component themes with the same defaults. Their look (colours, fonts, sizes) does not change.
+
+### Why
+
+The default theme is the first thing you see of the package, so it should look finished on its own: 0.81.0 makes it follow the impaktfull.com branding instead of a few colours on top of the defaults. The interactions were whatever the Material `ThemeData` drew, which differed per platform (an ink splash on Android only) and ignored the theme. Every component now reacts the same way on every platform, with states and motion that come from tokens you can change. The accessibility of 0.80 stays: a medium button and an input field are still 44 high (the tap target of the iOS guidelines), focus rings and semantics do not change, and with "reduce motion" nothing scales and the overlays appear at once.
+
+### Option 1: keep the look and interactions of 0.80, in one line
+
+Replace `getDefault()` and `getDefaultDark()` with `getClassic()` and `getClassicDark()`:
+
+```dart
+ImpaktfullUiApp(
+  title: 'My App',
+  impaktfullUiTheme: ImpaktfullUiTheme.getClassic(),
+  impaktfullUiDarkTheme: ImpaktfullUiTheme.getClassicDark(),
+  home: const MyHomeScreen(),
+);
+```
+
+They return what `getDefault()` and `getDefaultDark()` returned in 0.80.1, with the same parameters (`package`, `assetSuffix`, `fontFamilyDisplay` and `fontFamilyText`, which still ask for Ubuntu and Geologica, and `customTheme`), and put the interactions of 0.80 back on top. A test of the package renders the screenshot of every component of 0.80.1 with them and compares it pixel for pixel. `copyWithBaseTokens` on a classic theme keeps it classic, so your own colours or durations do not bring the new interactions back.
+
+<Warning>
+`getClassic()` and `getClassicDark()` are a temporary way to keep the look of 0.80 while you migrate. They ship deprecated and are removed in 1.0.0, with the other deprecated APIs of this guide. There is no `dart fix` for them: moving to the new look changes how your app looks, so that is your choice. To keep parts of the old look after 1.0.0, use the recipes of option 3.
+</Warning>
+
+An app that builds its theme with `withMinimalChanges`, `custom` or a design system theme keeps its look; use option 3 to get the interactions of 0.80 back there.
+
+### Option 2: adopt the new look
+
+1. Bundle Geist and Geist Mono (declared as `GeistMono`) in your own `pubspec.yaml`, or pass your own fonts: see [Fonts](/theming/fonts-images-and-icons#fonts). Without them the text falls back to the font of the platform.
+2. Review the component themes you changed with `copyWith(components: ...)`: they are now laid over the new defaults. A token you set to match the old look (a radius, a height, a colour) may stand out now.
+3. Look at your screens in light and dark, and update your own golden tests.
+
+### Option 3: keep only parts of the old look
+
+These recipes keep working after 1.0.0.
+
+The fonts of 0.80 on the new look:
+
+```dart
+ImpaktfullUiTheme.getDefault(
+  fontFamilyDisplay: 'Ubuntu',
+  fontFamilyText: 'Geologica',
+  fontFamilyMono: null, // the text font for badges, chips and code
+);
+```
+
+One component as it was, e.g. the button sizes of 0.80:
+
+```dart
+final theme = ImpaktfullUiTheme.getDefault();
+final button = theme.components.button;
+final themeWithOldButtons = theme.copyWith(
+  components: theme.components.copyWith(
+    button: button.copyWith(
+      dimens: button.dimens.copyWith(
+        sizes: const ImpaktfullUiButtonSizesDimensTheme(),
+      ),
+    ),
+  ),
+);
+```
+
+The interactions of 0.80, on any theme (`getDefault()`, `withMinimalChanges`, a design system theme):
+
+```dart
+ImpaktfullUiTheme<T> withInteractionsOf080<T extends Object>(
+  ImpaktfullUiTheme<T> theme,
+) {
+  final components = theme.components;
+  final buttonColors = components.button.colors;
+  final modal = components.modal;
+  return theme.copyWith(
+    components: components.copyWith(
+      // The hover, pressed and splash colours of the Material ThemeData, and
+      // nothing scales while it is pressed.
+      touchFeedback: components.touchFeedback.copyWith(
+        colors: const ImpaktfullUiTouchFeedbackColorTheme(),
+        solidColors: const ImpaktfullUiTouchFeedbackColorTheme(),
+        motion: components.touchFeedback.motion.copyWith(
+          scale: 1,
+          surfaceScale: 1,
+          hoverDuration: const Duration(milliseconds: 50),
+        ),
+      ),
+      // No hover and pressed colours on a button: the overlay above is its
+      // feedback. `copyWith` can not set them to null, the constructor can.
+      button: components.button.copyWith(
+        colors: ImpaktfullUiButtonColorTheme(
+          primary: buttonColors.primary,
+          primaryBorder: buttonColors.primaryBorder,
+          secondary: buttonColors.secondary,
+          secondaryBorder: buttonColors.secondaryBorder,
+          tertiary: buttonColors.tertiary,
+          tertiaryBorder: buttonColors.tertiaryBorder,
+          destructive: buttonColors.destructive,
+          destructiveBorder: buttonColors.destructiveBorder,
+          raisedBackground: buttonColors.raisedBackground,
+        ),
+      ),
+      // A fade for the dropdown menu, as long both ways.
+      dropdown: components.dropdown.copyWith(
+        transition: const ImpaktfullUiOverlayTransitionTheme(
+          scale: 1,
+          curve: Curves.easeOut,
+          reverseCurve: Curves.easeIn,
+        ),
+        durations: components.dropdown.durations.copyWith(
+          overlayReverse: components.dropdown.durations.overlay,
+        ),
+      ),
+      // The modal: a `null` transition is the fade of 0.80 (a Cupertino
+      // scale on iOS and macOS). `copyWith` can not set it to null.
+      modal: ImpaktfullUiModalTheme(
+        colors: modal.colors,
+        textStyles: modal.textStyles,
+        dimens: modal.dimens,
+        assets: modal.assets,
+        durations: const ImpaktfullUiModalDurationsTheme(
+          transition: Duration(milliseconds: 150),
+          transitionReverse: Duration(milliseconds: 150),
+        ),
+        transition: null,
+      ),
+      // The command menu appears at once.
+      commandMenu: components.commandMenu.copyWith(
+        durations: const ImpaktfullUiCommandMenuDurationsTheme(
+          transition: Duration.zero,
+        ),
+      ),
+      // The fade of a Material Tooltip.
+      tooltip: components.tooltip.copyWith(
+        transition: const ImpaktfullUiOverlayTransitionTheme(
+          scale: 1,
+          curve: Curves.fastOutSlowIn,
+          reverseCurve: Curves.fastOutSlowIn,
+        ),
+        durations: components.tooltip.durations.copyWith(
+          transition: const Duration(milliseconds: 150),
+          transitionReverse: const Duration(milliseconds: 75),
+        ),
+      ),
+    ),
+  );
+}
+```
+
+Leave out the parts you want to keep new, e.g. only the `touchFeedback` for the overlay of 0.80 without the press scale. `copyWithBaseTokens` builds the component themes again: call `withInteractionsOf080` after it.
+
+### Fix a widget test that looks for the Material tooltip
+
+**`ImpaktfullUiTooltip` builds a `RawTooltip`, not a Material `Tooltip`.** It looks and behaves the same (the `TooltipThemeData` of your app still sets the vertical offset, `preferBelow`, the show and exit durations of a touch and the constraints), but a widget test that looks for the Material widget finds nothing:
+
+```dart
+// 0.80
+expect(find.byType(Tooltip), findsOneWidget);
+tester.state<TooltipState>(find.byType(Tooltip)).ensureTooltipVisible();
+
+// 0.81.0
+expect(find.byTooltip('Synced 2 minutes ago'), findsOneWidget);
+tester.state<RawTooltipState>(find.byType(RawTooltip)).ensureTooltipVisible();
+```
+
+`find.byTooltip` finds both, so a test that uses it works on 0.80 and 0.81.0. `TooltipThemeData.height` and `TooltipThemeData.showOnFocus` are no longer read: set a minimum height with `TooltipThemeData.constraints`.
+
+### Other changes in behavior
+
+| Component | 0.80 | 0.81.0 |
+| --- | --- | --- |
+| `ImpaktfullUiLineChart` | An explicit `minX`, `maxX`, `minY` or `maxY` of a line was widened to include 0. | An explicit range is used as given, so `minY: 50, maxY: 100` shows 50 to 100. A line without one still includes 0 (`includeZero`, new, `true` by default). |
+| `ImpaktfullUiInputField` | The card around the text field was a stop of the keyboard focus of its own: shift+tab from the text field went to the card and back into the text field. | The text field is the only focus stop. |
+| `ImpaktfullUiModal` | Appeared and disappeared in 150ms. | Appears in 200ms and disappears in 120ms (`ImpaktfullUiModalDurationsTheme`). |
+| `ImpaktfullUiTouchFeedback` on Android | An ink splash (`InkSparkle`, `InkRipple` on the web). | No splash: a transparent `splash` turns it off. Build `touchFeedback.colors` with the constructor of `ImpaktfullUiTouchFeedbackColorTheme` and without a `splash` for the splash of the Material `ThemeData`. |
+| `ImpaktfullUiTheme.copyWithBaseTokens` | `colors` did not reach `textStyles`: after `copyWithBaseTokens(colors: colors.copyWith(text: ...))` every text kept the old colour. | The text styles follow `colors`: a text style in the colour of its token takes the new colour, with its font, size and letter spacing unchanged. Pass `textStyles: theme.textStyles` to keep the old colours. |
 
 ## Migrate automatically
 
@@ -106,8 +294,9 @@ The deprecated names are type aliases of their replacement, so `is` checks, gene
 | `ImpaktfullUiListView.separated` | `required` | Remove the argument. It was added by mistake and never had an effect. |
 | `ImpaktfullUiListView.child` | `required` | Remove the argument. It was added by mistake and never had an effect. |
 | `ImpaktfullUiAutoComplete` | `replaceWithOverlay` (constructor, getter) | Remove the argument. It was never implemented: the overlay is always shown below (or above) the input field. `dart fix` removes it for you. |
+| `ImpaktfullUiTheme` | `getClassic()`, `getClassicDark()` (added and deprecated in 0.81.0) | The look of 0.80, to ease the upgrade to 0.81.0. Move to `getDefault()` / `getDefaultDark()` or a theme of your own, or keep parts of the old look with the recipes in [Upgrading to 0.81.0](#option-3-keep-only-parts-of-the-old-look). There is no `dart fix` for it: the new look is your choice. |
 
-`dart fix` cannot remove the `required` arguments for you.
+`dart fix` cannot remove the `required` arguments or replace the classic theme for you.
 
 ### Required again in 1.0.0
 
@@ -695,6 +884,12 @@ them, so the new token reaches every component. It builds the component themes
 from scratch, so it discards a customisation that was applied to a component
 theme of that theme: apply those with `copyWith` afterwards.
 
+Since 0.81.0 the text styles follow `colors` too: every text style in the
+colour of its token (`onCard` in `text`, `onCardSecondary` in `textSecondary`,
+...) is re-coloured with the new value of that token, and only its colour
+changes. A text style in a colour of its own and a `textStyles` that is passed
+are kept as they are.
+
 ### New parameters on `withMinimalChanges` and `ImpaktfullUiTheme.custom`
 
 | Parameter | Default | What it does |
@@ -802,7 +997,10 @@ default: `primaryHover`, `primaryPressed`, `primaryDisabled`,
 `destructivePressed` and `destructiveDisabled`. The button picks them per
 `type`, the way it already picks its background: the secondary ones are used by
 the secondary, the secondary grey and the destructive secondary button, the
-tertiary ones by every button without a background.
+tertiary ones by every button without a background. Since 0.81.0 a secondary
+grey button can have colours of its own: `secondaryGrey`, `secondaryGreyBorder`
+and its three states fall back to the secondary ones when they are `null` (see
+[New tokens](#new-tokens)).
 
 With `null` (the default) nothing changes: hover and pressed are the overlay of
 `ImpaktfullUiTouchFeedbackTheme` and a disabled button is faded with
@@ -943,6 +1141,98 @@ scale is the one of the default theme, so no existing theme changes. The
 display scale (72 / 60 / 48 / 30 / 24 / 20) has no seed: pass `textStyles:` or
 a `copyWith` per style to change it.
 
+
+## Changed defaults
+
+These defaults change how the components look and move. Nothing is renamed or
+removed: set the tokens back to get the old look. [Upgrading to 0.81.0: the new
+default look](#upgrading-to-0810-the-new-default-look) sums them up, with the
+reasons and every way to migrate.
+
+### The impaktfull branding
+
+`ImpaktfullUiTheme.getDefault()` and `ImpaktfullUiTheme.getDefaultDark()` follow the branding of impaktfull.com. This is the visible change of this release: an app that uses the default theme looks different after the upgrade, without a change to its code.
+
+| Token | Before | Now |
+| --- | --- | --- |
+| Fonts | Ubuntu (display) and Geologica (text) | Geist for display and text, Geist Mono (`fontFamilyMono: 'GeistMono'`, a new parameter) for badges, chips, overlines and code |
+| Text scale | 20 / 18 / 16 / 14 / 12, weights from Flutter | 18 / 16 / 14 / 13 / 12 at 400, body text and controls at 14 |
+| Display scale | 72 / 60 / 48 / 30 / 24 / 20 | 40 / 32 / 24 / 20 / 18 / 16 at 500 with -0.02em letter spacing |
+| Buttons | text at 700, height from the padding (44 for medium) | text at 500, 28 / 36 / 44 / 48 / 56 high: medium still meets the iOS tap target guideline, large the Android one |
+| Input fields, date input fields | 16 text, 48 and 40 high | 14 text, 44 high, as high as a medium button |
+| List items, sidebar items | 24 icons in the text colour | 20 icons (18 in the sidebar) in the muted colour, list items and sidebar items 48 high |
+| Segmented control, horizontal tabs, switch, checkbox | 56, 48, 40 by 24, 24 | 54 (segments of 48), 40, 34 by 20, 18 |
+| Light colours | canvas `0xFFF9FAFB`, text `0xFF344054`, primary `0xFF1A1A1A`, border grey 20% | canvas `0xFFF6F6F7`, text and primary `0xFF060607`, muted text `0xFF060607` at 60%, border `0xFF060607` at 8% |
+| Dark colours | canvas `0xFF0C0E12`, card `0xFF16181D`, border white 20% | canvas `0xFF060607`, card `0xFF0F0F12`, text `0xFFEDEDEF`, muted text `0xFF8A8A93`, border white 8% |
+| Primary button | the accent `0xFF7d64f2` with bold text | still the accent, with white text at 500; hover and pressed are the accent at 90 % and 80 % on the canvas |
+| Secondary button | the card with the accent as its text | transparent with a strong hairline (16%) and the text colour |
+| Secondary grey button | the secondary button with the grey text style | filled with the text colour at 8% without a border, 12% on hover and 16% pressed: a quiet filled button, and the selected button of a [button group](/components/button-group) |
+| Destructive secondary, tertiary and link button | the text in `colors.destructive` | the text in a shade of `colors.destructive` with a contrast of 4.5 on the canvas and the cards (`0xFFD62222` in light, `0xFFE54A4A` in dark) |
+| Radius | 8 for controls, cards and dialogs | 10 for controls, 16 for cards, dialogs and sheets, pills for badges and chips |
+| Shadows | one shadow per step, black 12% | very soft layered shadows in light, none on cards in dark |
+
+`ImpaktfullUiDefaultTheme.withMinimalChanges`, `ImpaktfullUiTheme.custom` and the shadcn/ui and Ant Design themes keep their defaults: only the two default themes change. The one exception is the secondary grey button: the shadcn/ui theme draws it as its `secondary` variant and the Ant Design theme as its `filled` variant, and both give the selected button of a button group a stronger fill (see [New tokens](#new-tokens)). `copyWithBaseTokens` on a default theme keeps its branding and builds it again from the new base tokens.
+
+#### Keep the old look
+
+`ImpaktfullUiTheme.getClassic()` and `getClassicDark()` return the default themes of 0.80, look and interactions, until 1.0.0 removes them: see [Option 1](#option-1-keep-the-look-and-interactions-of-080-in-one-line).
+
+```dart
+ImpaktfullUiApp(
+  title: 'My App',
+  impaktfullUiTheme: ImpaktfullUiTheme.getClassic(),
+  impaktfullUiDarkTheme: ImpaktfullUiTheme.getClassicDark(),
+  home: const MyHomeScreen(),
+);
+```
+
+To keep only the old fonts, pass them to the new theme: `ImpaktfullUiTheme.getDefault(fontFamilyDisplay: 'Ubuntu', fontFamilyText: 'Geologica', fontFamilyMono: null)`. To keep a single component as it was, replace its theme with `copyWith(components: ...)`, e.g. the button sizes of before with `button.dimens.copyWith(sizes: const ImpaktfullUiButtonSizesDimensTheme())`.
+
+#### New tokens
+
+| Theme | New field | Default |
+| --- | --- | --- |
+| `ImpaktfullUiListItemDimensTheme` | `trailingSize`, the size of the chevron or the `trailing` asset | `null`: the size of the asset (24 for an icon), as before |
+| `ImpaktfullUiSidebarNavigationItemDimensTheme` | `iconSize`, the size of the leading icon | `null`: the size of the asset, as before |
+| `ImpaktfullUiSidebarNavigationItemDimensTheme` | `titlePadding`, the padding around the title | `EdgeInsets.symmetric(vertical: 12)`, as before |
+| `ImpaktfullUiButtonColorTheme` | `secondaryGrey`, `secondaryGreyBorder`, `secondaryGreyHover`, `secondaryGreyPressed`, `secondaryGreyDisabled`: the colours of a secondary grey button | `null`: the secondary colours (`secondary`, `secondaryBorder`, `secondaryHover`, ...), so a secondary grey button looks like a secondary one, as before. The default themes, the shadcn/ui theme and the Ant Design theme set them. |
+| `ImpaktfullUiButtonGroupColorTheme` | `selected`, the background of the selected (secondary grey) button of a group, also while it is hovered or pressed | `null`: the `secondaryGrey` colours of the button theme. The shadcn/ui theme sets `bg-input`, the Ant Design theme `colorFill`. |
+
+### Interaction states and motion
+
+Hover, press and overlays have a default instead of the Material look. `getClassic()` and `getClassicDark()` keep the interactions of 0.80, and [Option 3](#option-3-keep-only-parts-of-the-old-look) puts them back on any theme.
+
+| Theme | Token | Before | Now |
+| --- | --- | --- | --- |
+| `ImpaktfullUiTouchFeedbackColorTheme` (`touchFeedback.colors`) | `hover` / `highlight` | `null` (the colours of the Material `ThemeData`) | `text` at 3% / 5% |
+| `ImpaktfullUiTouchFeedbackColorTheme` (`touchFeedback.colors`) | `splash` | `null` (an ink splash on Android) | transparent: no splash on any platform |
+| `ImpaktfullUiTouchFeedbackTheme` | `solidColors` (new) | | white at 8% / 6%, the overlay of the floating action button |
+| `ImpaktfullUiTouchFeedbackTheme` | `motion` (new) | | a pressed button, icon button, chip or floating action button scales to 0.97; a card or list item does not scale (`surfaceScale` 1) |
+| `ImpaktfullUiButtonColorTheme` | `primaryHover` / `primaryPressed`, `destructiveHover` / `destructivePressed` | `null` (the overlay) | the background 8% / 4% lighter (HSL), computed from the base tokens |
+| `ImpaktfullUiButtonColorTheme` | `secondaryHover` | `null` (the overlay) | a border in the `text` colour |
+| `ImpaktfullUiDropdownTheme` | `transition` (new), `durations.overlayReverse` (new) | a fade | a fade while it grows from 95% from its button; closes in 120ms |
+| `ImpaktfullUiTooltipTheme` | `transition` (new), `durations.transition` / `transitionReverse` (new) | Flutter's `Tooltip` | a fade while it grows from 95%, on Flutter's `RawTooltip` |
+| `ImpaktfullUiModalTheme` | `transition` (new), `durations.transitionReverse` (new), `durations.transition` | 150ms, a fade (a Cupertino scale on iOS and macOS) | 200ms in and 120ms out, a fade while it grows from 95% and moves up 8 pixels, on every platform |
+| `ImpaktfullUiCommandMenuTheme` | `transition` (new), `durations` (new) | no transition | a fade while it grows from 97% and moves down 8 pixels, in 200ms |
+
+Every new transition uses `cubic-bezier(.22, 1, .36, 1)` to enter and an ease
+in to leave. With "reduce motion" nothing scales and the overlays appear and
+disappear at once.
+
+- A button with a hover or a pressed colour no longer draws the overlay of the
+  touch feedback on top of it in that state.
+- The button state colours are computed when the theme is built. An app that
+  changes `button.colors.primary` (or `destructive`) with `copyWith` sets
+  `primaryHover` and `primaryPressed` too, or builds the
+  `ImpaktfullUiButtonColorTheme` with its constructor to get the overlay back.
+- `ImpaktfullUiTooltip` no longer builds a Material `Tooltip`: a test that
+  looks for `find.byType(Tooltip)` looks for `RawTooltip` instead
+  (`find.byTooltip` finds both).
+- `ImpaktfullUiDefaultModalRoute` takes a `transition` and a
+  `reverseTransitionDuration`. Without them a route you push yourself keeps
+  the old transition.
+- The shadcn/ui and the Ant Design themes keep their own hover and pressed
+  colours and do not scale a pressed element.
 
 ## Planned breaking changes
 

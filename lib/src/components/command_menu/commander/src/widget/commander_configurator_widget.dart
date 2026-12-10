@@ -6,12 +6,14 @@ class CommanderConfiguratorWidget extends StatefulWidget {
   final Widget child;
   final ImpaktfullUiCommandMenuController? commanderController;
   final WidgetBuilder builder;
-  final ShortcutActivator shortcutActivator;
+
+  /// Opens and closes the menu. Without one, only the controller does.
+  final ShortcutActivator? shortcutActivator;
 
   const CommanderConfiguratorWidget({
     required this.child,
     required this.builder,
-    required this.shortcutActivator,
+    this.shortcutActivator,
     this.commanderController,
     super.key,
   });
@@ -24,26 +26,54 @@ class CommanderConfiguratorWidget extends StatefulWidget {
 class _CommanderConfiguratorWidgetState
     extends State<CommanderConfiguratorWidget>
     implements ImpaktfullUiCommandMenuListener {
+  /// Counts the builds of this widget. The window is in the overlay of the
+  /// navigator, not below this widget: it is built again when this widget
+  /// is (new results, a new theme), see [didUpdateWidget].
+  final _builds = ValueNotifier<int>(0);
+
   ImpaktfullUiCommandMenuController get commanderController =>
       widget.commanderController ?? ImpaktfullUiCommandMenuController.instance;
 
   @override
   void initState() {
-    commanderController.attach(this);
     super.initState();
+    commanderController.attach(this);
+  }
+
+  @override
+  void didUpdateWidget(covariant CommanderConfiguratorWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final oldController = oldWidget.commanderController ??
+        ImpaktfullUiCommandMenuController.instance;
+    if (oldController != commanderController) {
+      // Closes the window of the old controller: it can no longer be closed
+      // through the new one.
+      oldController.detach(this);
+      commanderController.attach(this);
+    }
+    if (commanderController.isOpen) {
+      // The overlay can not be built again while this widget is built.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _builds.value++;
+      }, debugLabel: 'ImpaktfullUiCommandMenu.rebuildWindow');
+    }
   }
 
   @override
   void dispose() {
     commanderController.detach(this);
+    _builds.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final shortcutActivator = widget.shortcutActivator;
+    // Also without a shortcut, so the child keeps its state when one is
+    // added or removed.
     return CallbackShortcuts(
       bindings: <ShortcutActivator, VoidCallback>{
-        widget.shortcutActivator: _onShortcutActivated,
+        if (shortcutActivator != null) shortcutActivator: _onShortcutActivated,
       },
       child: widget.child,
     );
@@ -82,12 +112,11 @@ class _CommanderConfiguratorWidgetState
     setState(() {});
   }
 
-  void _onShortcutActivated() {
-    commanderController.isShowingCommandMenu
-        ? commanderController.hide()
-        : commanderController.show();
-  }
+  void _onShortcutActivated() => commanderController.toggle();
 
   @override
-  Widget buildCommander(BuildContext context) => widget.builder(context);
+  Widget buildCommander(BuildContext context) => ValueListenableBuilder<int>(
+        valueListenable: _builds,
+        builder: (context, _, __) => widget.builder(context),
+      );
 }

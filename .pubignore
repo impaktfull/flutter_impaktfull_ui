@@ -44,5 +44,8 @@ build/
 # The documentation on docs.page, linked from pubspec.yaml `documentation:`
 /docs/
 /docs.json
+# skills/ (the agent skill for apps built with impaktfull_ui) is published on
+# purpose: an app finds the skill of the exact version it depends on in the
+# pub cache. It is a few markdown files.
 /.release-please-manifest.json
 **/failures/

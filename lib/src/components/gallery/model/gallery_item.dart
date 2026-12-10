@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:cross_file/cross_file.dart';
 import 'package:flutter/widgets.dart';
+import 'package:impaktfull_ui/src/components/network_image/widget/network_image_error.dart';
 import 'package:impaktfull_ui/src/util/image/x_file_image.dart';
 import 'package:impaktfull_ui/src/util/io_file/io_file.dart';
 
@@ -39,6 +40,11 @@ class ImpaktfullUiGalleryItem {
     return 'impaktfull_ui_gallery_item_$hashCode';
   }
 
+  /// The image of the item, or [child] of [ImpaktfullUiGalleryItem.new].
+  ///
+  /// An image that fails to load (a broken url, bytes that are not an image)
+  /// shows the error of `ImpaktfullUiNetworkImage` in its place, instead of
+  /// reporting the error.
   Widget child({
     BoxFit? fit,
   }) {
@@ -47,18 +53,21 @@ class ImpaktfullUiGalleryItem {
       return Image.network(
         imageUrl!,
         fit: imageFit ?? fit,
+        errorBuilder: _buildError,
       );
     }
     if (bytes != null) {
       return Image.memory(
         bytes!,
         fit: imageFit ?? fit,
+        errorBuilder: _buildError,
       );
     }
     if (xFile != null) {
       return Image(
         image: ImpaktfullUiXFileImage(xFile!),
         fit: imageFit ?? fit,
+        errorBuilder: _buildError,
       );
     }
     // ignore: deprecated_member_use_from_same_package
@@ -67,10 +76,18 @@ class ImpaktfullUiGalleryItem {
       return ioFileImage(
         ioFile,
         fit: imageFit ?? fit,
+        errorBuilder: _buildError,
       );
     }
     throw Exception('No image or file provided');
   }
+
+  static Widget _buildError(
+    BuildContext context,
+    Object error,
+    StackTrace? stackTrace,
+  ) =>
+      ImpaktfullUiNetworkImageError(error: error);
 
   bool get hasInfo => title != null || description != null;
 

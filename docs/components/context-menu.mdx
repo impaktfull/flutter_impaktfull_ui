@@ -1,0 +1,105 @@
+---
+title: Context Menu
+description: ImpaktfullUiContextMenu, a menu of actions on a right click or a long press, where the pointer is.
+---
+
+`ImpaktfullUiContextMenu` shows a menu of actions for its child: on a right click (a secondary click) with a mouse and on a long press with touch, where the pointer is. Use it for the actions of a file, a row or a card that are not worth a button of their own.
+
+![ImpaktfullUiContextMenu in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/context-menu.png)
+
+## Usage
+
+```dart
+ImpaktfullUiContextMenu(
+  items: [
+    ImpaktfullUiMenuItem(
+      title: 'Copy',
+      leading: const ImpaktfullUiAsset.icon(PhosphorIcons.copy),
+      shortcut: 'Ctrl+C',
+      onTap: _onCopyTapped,
+    ),
+    // Without onTap, the item is disabled.
+    const ImpaktfullUiMenuItem(title: 'Move to'),
+    const ImpaktfullUiMenuDivider(),
+    ImpaktfullUiMenuItem(
+      title: 'Delete',
+      leading: const ImpaktfullUiAsset.icon(PhosphorIcons.trash),
+      isDestructive: true,
+      onTap: _onDeleteTapped,
+    ),
+  ],
+  child: const FileTile(),
+)
+```
+
+On the web, the menu of the browser does not open over the child while the pointer is on it ([`BrowserContextMenu`](https://api.flutter.dev/flutter/services/BrowserContextMenu-class.html) is turned off and on again).
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `child` | `Widget` | **Required.** The widget the menu belongs to |
+| `items` | `List<ImpaktfullUiMenuEntry>` | **Required.** The items and dividers of the menu. The menu does not open without an item |
+| `localizations` | `ImpaktfullUiMenuLocalizations?` | Overrides the texts of the app for this context menu |
+| `theme` | `ImpaktfullUiMenuTheme?` | Overrides the theme of the menu for this context menu |
+
+### ImpaktfullUiMenuItem
+
+The menu of an [action menu](/components/action-menu) takes the same entries.
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String` | **Required.** The text of the item |
+| `leading` | `ImpaktfullUiAsset?` | An icon in front of the title |
+| `shortcut` | `String?` | A text at the end of the item, like the keyboard shortcut of the action (`Ctrl+C`). It is only shown: register the shortcut itself in your app |
+| `isDestructive` | `bool` | Shows the item in the destructive color (default: `false`) |
+| `onTap` | `VoidCallback?` | Called when the item is tapped, after the menu closes. When null, the item is disabled |
+
+### ImpaktfullUiMenuDivider
+
+A line between two groups of items: `const ImpaktfullUiMenuDivider()`.
+
+## Theming
+
+The menu uses `ImpaktfullUiMenuTheme`, `theme.components.menu`, which the menu of an [action menu](/components/action-menu) shares. Read it with `ImpaktfullUiMenuTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `background`, `border`, `divider`, `icon`, `iconDestructive` |
+| `dimens` | `borderRadius`, `borderWidth`, `disabledOpacity`, `dividerMargin`, `dividerThickness`, `itemBorderRadius`, `itemPadding`, `itemSpacing`, `leadingSize`, `maxWidth`, `minWidth`, `padding`, `shortcutSpacing`, `spacing`, `windowMargin` |
+| `durations` | `overlay` |
+| `shadows` | `menu` |
+| `textStyles` | `shortcut`, `title`, `titleDestructive` |
+
+The menu is as wide as its widest item, between `minWidth` (180) and `maxWidth` (320). It opens right next to the pointer; `spacing` is the space between the button of an action menu and its menu. A disabled item is shown at `disabledOpacity`.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+`ImpaktfullUiMenuLocalizations`:
+
+| Text | Default |
+| ---- | ------- |
+| `showMenu` | `Show menu`, the action screen readers offer on the child to open the menu |
+| `moreOptions` | `More options`, the tooltip of the button of an [action menu](/components/action-menu) |
+
+```dart
+ImpaktfullUiMenuLocalizations(showMenu: 'Toon menu')
+```
+
+See [Localization](/guides/localization).
+
+## Accessibility
+
+- With the keyboard, the context menu key and shift + F10 open the menu below the child while the focus is in it. Screen readers offer a long press and a "Show menu" action on the child.
+- The menu has the `menu` role and its items the `menuItem` role, with their enabled state. A disabled item can not be focused.
+- When the menu opens, the focus moves to its first item. The arrow keys move between the items, enter and space activate the focused item, escape closes the menu and gives the focus back.
+- Screen readers close the menu with their dismiss action.
+- The fade and scale of the menu respect "reduce motion".
+
+## Related
+
+- [Action Menu](/components/action-menu) for the same menu behind a button.
+- [Popover](/components/popover) for your own content next to a widget.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

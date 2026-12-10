@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:impaktfull_ui/impaktfull_ui.dart';
 
 import '../../../util/font_loader.dart';
+import '../../_core_test_helpers.dart';
 
 /// Proves that the barrier of a modal is themeable: its color and the blur of
 /// the page below it. The defaults are the hardcoded values from before the
@@ -68,11 +69,17 @@ void main() {
 
   group('barrier', () {
     testWidgets('is Colors.black54 by default', (tester) async {
-      await _showModal(tester);
+      await _showModal(tester, theme: tokenDefaultsTheme);
       expect(_barrierColor(tester), Colors.black54);
       expect(
-        ImpaktfullUiTheme.getDefault().components.modal.colors.barrier,
-        Colors.black54,
+          tokenDefaultsTheme.components.modal.colors.barrier, Colors.black54);
+    });
+
+    testWidgets('is black 40% in the default theme', (tester) async {
+      await _showModal(tester);
+      expect(
+        _barrierColor(tester),
+        Colors.black.withValues(alpha: 0.4),
       );
     });
 

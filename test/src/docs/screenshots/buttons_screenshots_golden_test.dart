@@ -1,3 +1,21 @@
+// Docs screenshots: Buttons.
+//
+// Every `docsScreenshot('<name>', ...)` below renders one component (or
+// building block) in the default theme, light and dark side by side, to
+// `docs/assets/screenshots/<name>.png`. The comment above each scene says
+// where that image is used:
+// - Docs: the page of the documentation (docs.page) that shows it.
+// - README: the README image that `tool/readme/build_readme_images.sh` cuts
+//   from it (the hero image, the component tour or the building blocks).
+// - Classic theme: `test/src/theme/classic_theme_golden_test.dart` renders
+//   the same scene with `getClassic()` and compares it with the screenshot of
+//   0.80.1, so change a scene of 0.80.1 only together with its golden there.
+//
+// Regenerate the images with `flutter test --update-goldens
+// test/src/docs/screenshots/` on macOS (after `flutter pub upgrade`), look at
+// them, and run `tool/readme/build_readme_images.sh` when a README image
+// comes from a scene you changed.
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:impaktfull_ui/impaktfull_ui.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,6 +27,12 @@ import '../../../util/golden_test_util.dart';
 void main() {
   setUp(() => setupComponentTest());
 
+  // --------------------------------------------------------------------------
+  // button
+  // Docs: docs/components/button.mdx
+  // README: the hero image and the component tour
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'button',
     size: const Size(340, 160),
@@ -61,6 +85,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // icon-button
+  // Docs: docs/components/icon-button.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'icon-button',
     size: const Size(360, 110),
@@ -114,6 +143,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // floating-action-button
+  // Docs: docs/components/floating-action-button.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'floating-action-button',
     size: const Size(320, 110),
@@ -138,6 +172,65 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // button-group
+  // Docs: docs/components/button-group.mdx
+  // --------------------------------------------------------------------------
+  docsScreenshot(
+    'button-group',
+    size: const Size(360, 150),
+    builder: () => const ImpaktfullUiAutoLayout.vertical(
+      spacing: 16,
+      children: [
+        ImpaktfullUiButtonGroup(
+          children: [
+            ImpaktfullUiButton(
+              type: ImpaktfullUiButtonType.secondary,
+              title: 'Day',
+              onTap: _noop,
+            ),
+            // The selected one.
+            ImpaktfullUiButton(
+              type: ImpaktfullUiButtonType.secondaryGrey,
+              title: 'Week',
+              onTap: _noop,
+            ),
+            ImpaktfullUiButton(
+              type: ImpaktfullUiButtonType.secondary,
+              title: 'Month',
+              onTap: _noop,
+            ),
+          ],
+        ),
+        ImpaktfullUiButtonGroup(
+          children: [
+            ImpaktfullUiIconButton(
+              asset: ImpaktfullUiAsset.icon(PhosphorIconsRegular.textB),
+              tooltip: 'Bold',
+              onTap: _noop,
+            ),
+            ImpaktfullUiIconButton(
+              asset: ImpaktfullUiAsset.icon(PhosphorIconsRegular.textItalic),
+              tooltip: 'Italic',
+              onTap: _noop,
+            ),
+            ImpaktfullUiIconButton(
+              asset: ImpaktfullUiAsset.icon(PhosphorIconsRegular.textUnderline),
+              tooltip: 'Underline',
+              onTap: _noop,
+            ),
+          ],
+        ),
+      ],
+    ),
+  );
+
+  // --------------------------------------------------------------------------
+  // segmented-control
+  // Docs: docs/components/segmented-control.mdx
+  // README: the hero image
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'segmented-control',
     size: const Size(340, 180),
@@ -175,6 +268,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // chip
+  // Docs: docs/components/chip.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'chip',
     size: const Size(360, 130),

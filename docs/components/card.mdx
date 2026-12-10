@@ -40,6 +40,7 @@ ImpaktfullUiCard(
 | `height` | `double?` | A fixed height |
 | `onTap` | `VoidCallback?` | Called when the card is tapped. `null` makes the card not tappable and not focusable |
 | `onFocus` | `VoidCallback?` | Called when the card gets the keyboard focus |
+| `canRequestFocus` | `bool` | Whether a card with `onTap` is a stop of the keyboard focus. `false` for a card that only forwards its taps to a focusable child, like the card around the text field of an input field (default: `true`) |
 | `cursor` | `MouseCursor` | The mouse cursor (default: `MouseCursor.defer`, which becomes the click cursor when `onTap` is set) |
 | `useFocusRing` | `bool` | Draws a focus ring around the card when it has focus. `false` for content that draws its own ring (default: `true`) |
 | `padding` | `EdgeInsetsGeometry?` | The space around the child (default: `dimens.padding` of the theme) |

@@ -7,7 +7,7 @@ The package ships no fonts and no images, only the loading animation (`assets/lo
 
 ## Fonts
 
-`fontFamilyDisplay` defaults to `'Ubuntu'` and `fontFamilyText` to `'Geologica'`, the impaktfull branding. A font family is resolved against the fonts of your app, so **bundle those fonts in your own `pubspec.yaml`** (the example app does) to get that typography. Pass your own families, or `null` for the font of the platform:
+`ImpaktfullUiTheme.getDefault()` and `getDefaultDark()` ask for Geist (`fontFamilyDisplay` and `fontFamilyText`) and Geist Mono (`fontFamilyMono`, declared as `GeistMono`), the fonts of impaktfull.com. A font family is resolved against the fonts of your app, so **bundle those fonts in your own `pubspec.yaml`** (the example app does, both are licensed under the SIL Open Font License) to get that typography. Pass your own families, or `null` for the font of the platform:
 
 ```dart
 ImpaktfullUiTheme.getDefault(
@@ -20,7 +20,9 @@ ImpaktfullUiTheme.getDefault(
 );
 ```
 
-`withMinimalChanges` takes the same parameters, together with `fontSizeText`, `heightDisplay`, `heightText`, `letterSpacingDisplay`, `letterSpacingText`, `fontWeightDisplay` and `fontWeightText`. See [Base tokens](/theming/base-tokens).
+The fonts of 0.80 were Ubuntu and Geologica: `getClassic()` and `getClassicDark()` (the default themes of 0.80, deprecated) still ask for them, and `getDefault(fontFamilyDisplay: 'Ubuntu', fontFamilyText: 'Geologica', fontFamilyMono: null)` puts them on the new look.
+
+`withMinimalChanges` asks for Ubuntu and Geologica by default and takes the same parameters (without `fontFamilyMono`), together with `fontSizeText`, `heightDisplay`, `heightText`, `letterSpacingDisplay`, `letterSpacingText`, `fontWeightDisplay` and `fontWeightText`. See [Base tokens](/theming/base-tokens).
 
 ## Images
 

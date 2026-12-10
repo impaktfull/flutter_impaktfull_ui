@@ -10,8 +10,9 @@ import '../../_core_test_helpers.dart';
 
 const _testAsset = ImpaktfullUiAsset.icon(Icons.home);
 
-ImpaktfullUiButtonTheme get _base =>
-    ImpaktfullUiTheme.getDefault().components.button;
+/// The tokens are tested on their own defaults: the default theme sets a
+/// height, a spacing and state colours for every size.
+ImpaktfullUiButtonTheme get _base => tokenDefaultsTheme.components.button;
 
 /// The theme with [medium] as the geometry of a medium button.
 ImpaktfullUiButtonTheme _sizeTheme(ImpaktfullUiButtonSizeDimensTheme medium) {
@@ -51,6 +52,7 @@ Future<void> _pumpLoose(WidgetTester tester, Widget child) =>
           child: child,
         ),
       ),
+      theme: tokenDefaultsTheme,
     );
 
 Size _buttonSize(WidgetTester tester) =>
@@ -300,6 +302,7 @@ void main() {
             ),
           ),
         ),
+        theme: tokenDefaultsTheme,
         // The loading indicator animates forever.
         settle: false,
       );
@@ -318,6 +321,7 @@ void main() {
             ),
           ),
         ),
+        theme: tokenDefaultsTheme,
         settle: false,
       );
       expect(loadingHeight(tester), 12);
@@ -390,7 +394,7 @@ void main() {
           theme: theme,
         );
 
-    testWidgets('a button without state colours does not track the pointer',
+    testWidgets('the default button has hover colours and tracks the pointer',
         (tester) async {
       await _pumpLoose(
         tester,
@@ -400,8 +404,34 @@ void main() {
           onTap: () {},
         ),
       );
-      // The hover feedback is only added when the theme has a hovered colour,
-      // so the default button renders exactly like it did before.
+      expect(_base.colors.primaryHover, isNotNull);
+      expect(find.byType(ImpaktfullUiHoverFeedback), findsOneWidget);
+    });
+
+    testWidgets('a button without state colours does not track the pointer',
+        (tester) async {
+      final colors = _base.colors;
+      await _pumpLoose(
+        tester,
+        button(
+          // Built without state colours: the overlay is the only feedback.
+          theme: _base.copyWith(
+            colors: ImpaktfullUiButtonColorTheme(
+              primary: colors.primary,
+              primaryBorder: colors.primaryBorder,
+              secondary: colors.secondary,
+              secondaryBorder: colors.secondaryBorder,
+              tertiary: colors.tertiary,
+              tertiaryBorder: colors.tertiaryBorder,
+              destructive: colors.destructive,
+              destructiveBorder: colors.destructiveBorder,
+              raisedBackground: colors.raisedBackground,
+            ),
+          ),
+          onTap: () {},
+        ),
+      );
+      // The hover feedback is only added when the theme has a hovered colour.
       expect(find.byType(ImpaktfullUiHoverFeedback), findsNothing);
     });
 
@@ -553,4 +583,230 @@ void main() {
       }
     });
   });
+
+  group('the secondary grey tokens', () {
+    const fill = Color(0xFFEEEEEE);
+    const fillBorder = Color(0xFFDDDDDD);
+    const hover = Color(0xFFCCCCCC);
+    const pressed = Color(0xFFBBBBBB);
+    const disabled = Color(0xFFAAAAAA);
+
+    ImpaktfullUiButtonTheme greyTheme() {
+      final base = _base;
+      return base.copyWith(
+        colors: base.colors.copyWith(
+          secondaryGrey: fill,
+          secondaryGreyBorder: fillBorder,
+          secondaryGreyHover:
+              const ImpaktfullUiButtonStateColorTheme(background: hover),
+          secondaryGreyPressed:
+              const ImpaktfullUiButtonStateColorTheme(background: pressed),
+          secondaryGreyDisabled:
+              const ImpaktfullUiButtonStateColorTheme(background: disabled),
+        ),
+      );
+    }
+
+    Widget button(
+      ImpaktfullUiButtonType type,
+      ImpaktfullUiButtonTheme theme, {
+      VoidCallback? onTap,
+    }) =>
+        ImpaktfullUiButton(
+          type: type,
+          title: 'Save',
+          onTap: onTap,
+          theme: theme,
+        );
+
+    testWidgets('without them a secondary grey button looks secondary',
+        (tester) async {
+      final colors = _base.colors;
+      expect(colors.secondaryGrey, isNull);
+      expect(colors.secondaryGreyBorder, isNull);
+      expect(colors.secondaryGreyHover, isNull);
+      expect(colors.secondaryGreyPressed, isNull);
+      expect(colors.secondaryGreyDisabled, isNull);
+      await _pumpLoose(
+        tester,
+        button(ImpaktfullUiButtonType.secondaryGrey, _base, onTap: () {}),
+      );
+      expect(_container(tester).color, colors.secondary);
+      expect(_borderColor(tester), colors.secondaryBorder);
+    });
+
+    testWidgets('they colour the secondary grey button', (tester) async {
+      final theme = greyTheme();
+      await _pumpLoose(
+        tester,
+        button(ImpaktfullUiButtonType.secondaryGrey, theme, onTap: () {}),
+      );
+      expect(_container(tester).color, fill);
+      expect(_borderColor(tester), fillBorder);
+
+      await _withHover(tester, () async {
+        expect(_container(tester).color, hover);
+      });
+
+      final gesture =
+          await tester.startGesture(tester.getCenter(find.text('Save')));
+      await tester.pump();
+      expect(_container(tester).color, pressed);
+      await gesture.up();
+      await tester.pumpAndSettle();
+
+      await _pumpLoose(
+        tester,
+        button(ImpaktfullUiButtonType.secondaryGrey, theme),
+      );
+      expect(_container(tester).color, disabled);
+    });
+
+    testWidgets('they leave the other secondary buttons alone', (tester) async {
+      final theme = greyTheme();
+      for (final type in [
+        ImpaktfullUiButtonType.secondary,
+        ImpaktfullUiButtonType.destructiveSecondary,
+      ]) {
+        await _pumpLoose(tester, button(type, theme, onTap: () {}));
+        expect(_container(tester).color, theme.colors.secondary,
+            reason: '$type');
+        expect(_container(tester).color, isNot(fill), reason: '$type');
+      }
+    });
+
+    test('are part of copyWith, == and hashCode', () {
+      final base = _base.colors;
+      final grey = greyTheme().colors;
+      expect(grey, isNot(base));
+      expect(grey.copyWith(), grey);
+      expect(grey.copyWith().hashCode, grey.hashCode);
+      for (final changed in [
+        grey.copyWith(secondaryGrey: const Color(0xFF000001)),
+        grey.copyWith(secondaryGreyBorder: const Color(0xFF000001)),
+        grey.copyWith(
+          secondaryGreyHover: const ImpaktfullUiButtonStateColorTheme(),
+        ),
+        grey.copyWith(
+          secondaryGreyPressed: const ImpaktfullUiButtonStateColorTheme(),
+        ),
+        grey.copyWith(
+          secondaryGreyDisabled: const ImpaktfullUiButtonStateColorTheme(),
+        ),
+      ]) {
+        expect(changed, isNot(grey));
+      }
+    });
+  });
+
+  group('the secondary and the secondary grey button of a shipped theme', () {
+    final themes = <String, ImpaktfullUiTheme Function()>{
+      'impaktfull': ImpaktfullUiTheme.getDefault,
+      'impaktfull dark': ImpaktfullUiTheme.getDefaultDark,
+      'shadcn/ui': ImpaktfullUiShadcnTheme.light,
+      'shadcn/ui dark': ImpaktfullUiShadcnTheme.dark,
+      'Ant Design': ImpaktfullUiAntDesignTheme.light,
+      'Ant Design dark': ImpaktfullUiAntDesignTheme.dark,
+    };
+    for (final entry in themes.entries) {
+      test('${entry.key}: look different, the grey one is filled', () {
+        final theme = entry.value();
+        final colors = theme.components.button.colors;
+        // The secondary grey button is filled and has no border of its own.
+        expect(colors.secondaryGrey, isNotNull);
+        expect(colors.secondaryGrey!.a, greaterThan(0));
+        expect(colors.secondaryGrey, isNot(colors.secondary));
+        expect(colors.secondaryGreyBorder, Colors.transparent);
+        expect(colors.secondaryBorder, isNot(Colors.transparent));
+        // A hovered and a pressed one are a step stronger.
+        expect(colors.secondaryGreyHover?.background, isNotNull);
+        expect(colors.secondaryGreyPressed?.background, isNotNull);
+      });
+
+      test('${entry.key}: the title of both has a contrast of 4.5', () {
+        final theme = entry.value();
+        final colors = theme.components.button.colors;
+        final textStyles = theme.components.button.textStyles;
+        for (final surface in [theme.colors.canvas, theme.colors.card]) {
+          for (final (name, background, text) in [
+            ('secondary', colors.secondary, textStyles.alternative.color!),
+            ('secondary grey', colors.secondaryGrey!, textStyles.grey.color!),
+            (
+              'hovered secondary grey',
+              colors.secondaryGreyHover!.background!,
+              textStyles.grey.color!,
+            ),
+            (
+              'pressed secondary grey',
+              colors.secondaryGreyPressed!.background!,
+              textStyles.grey.color!,
+            ),
+          ]) {
+            final fill = Color.alphaBlend(background, surface);
+            final ink = Color.alphaBlend(text, fill);
+            expect(
+              _contrast(ink, fill),
+              greaterThanOrEqualTo(4.5),
+              reason: '$name on $surface',
+            );
+          }
+        }
+      });
+    }
+  });
+
+  group('the impaktfull theme', () {
+    for (final (name, build) in [
+      ('light', ImpaktfullUiTheme.getDefault),
+      ('dark', ImpaktfullUiTheme.getDefaultDark),
+    ]) {
+      testWidgets('$name: every button type has a title with a contrast of 4.5',
+          (tester) async {
+        final theme = build();
+        final unreadable = <String>[];
+        for (final surface in [
+          theme.colors.canvas,
+          theme.colors.card,
+          theme.colors.card2,
+        ]) {
+          for (final type in ImpaktfullUiButtonType.values) {
+            await pumpImpaktfullUiApp(
+              tester,
+              Material(
+                color: surface,
+                child: Align(
+                  alignment: Alignment.topLeft,
+                  child: ImpaktfullUiButton(
+                    type: type,
+                    title: 'Save',
+                    onTap: () {},
+                  ),
+                ),
+              ),
+              theme: theme,
+            );
+            final background = Color.alphaBlend(
+              _container(tester).color ?? Colors.transparent,
+              surface,
+            );
+            final title = Color.alphaBlend(_titleColor(tester)!, background);
+            final contrast = _contrast(title, background);
+            if (contrast < 4.5) {
+              unreadable.add('${type.name} on $surface: '
+                  '${contrast.toStringAsFixed(2)}');
+            }
+          }
+        }
+        expect(unreadable, isEmpty);
+      });
+    }
+  });
+}
+
+double _contrast(Color a, Color b) {
+  final la = a.computeLuminance();
+  final lb = b.computeLuminance();
+  final lighter = la > lb ? la : lb;
+  final darker = la > lb ? lb : la;
+  return (lighter + 0.05) / (darker + 0.05);
 }

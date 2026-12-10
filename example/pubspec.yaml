@@ -22,34 +22,27 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/fonts/ubuntu/
-    - assets/fonts/geologica/
     - assets/images/
-    - assets/images/supporting/
     - assets/lottie/
     - assets/rive/
   fonts:
-    - family: Ubuntu
+    # Geist and Geist Mono (SIL Open Font License, see assets/fonts/geist/OFL.txt)
+    # are the fonts of the default theme.
+    - family: Geist
       fonts:
-        - asset: assets/fonts/ubuntu/ubuntu_light.ttf
+        - asset: assets/fonts/geist/geist_light.ttf
           weight: 300
-        - asset: assets/fonts/ubuntu/ubuntu_regular.ttf
-        - asset: assets/fonts/ubuntu/ubuntu_medium.ttf
+        - asset: assets/fonts/geist/geist_regular.ttf
+        - asset: assets/fonts/geist/geist_medium.ttf
           weight: 500
-        - asset: assets/fonts/ubuntu/ubuntu_medium.ttf
+        - asset: assets/fonts/geist/geist_semibold.ttf
           weight: 600
-        - asset: assets/fonts/ubuntu/ubuntu_bold.ttf
+        - asset: assets/fonts/geist/geist_bold.ttf
           weight: 700
-    - family: Geologica
+    - family: GeistMono
       fonts:
-        - asset: assets/fonts/geologica/geologica_light.ttf
-          weight: 300
-        - asset: assets/fonts/geologica/geologica_regular.ttf
-        - asset: assets/fonts/geologica/geologica_medium.ttf
+        - asset: assets/fonts/geistmono/geistmono_regular.ttf
+        - asset: assets/fonts/geistmono/geistmono_medium.ttf
           weight: 500
-        - asset: assets/fonts/geologica/geologica_semibold.ttf
-          weight: 600
-        - asset: assets/fonts/geologica/geologica_bold.ttf
-          weight: 700
 
 impaktfull_ui_figma_sync:

@@ -1,3 +1,21 @@
+// Docs screenshots: Inputs.
+//
+// Every `docsScreenshot('<name>', ...)` below renders one component (or
+// building block) in the default theme, light and dark side by side, to
+// `docs/assets/screenshots/<name>.png`. The comment above each scene says
+// where that image is used:
+// - Docs: the page of the documentation (docs.page) that shows it.
+// - README: the README image that `tool/readme/build_readme_images.sh` cuts
+//   from it (the hero image, the component tour or the building blocks).
+// - Classic theme: `test/src/theme/classic_theme_golden_test.dart` renders
+//   the same scene with `getClassic()` and compares it with the screenshot of
+//   0.80.1, so change a scene of 0.80.1 only together with its golden there.
+//
+// Regenerate the images with `flutter test --update-goldens
+// test/src/docs/screenshots/` on macOS (after `flutter pub upgrade`), look at
+// them, and run `tool/readme/build_readme_images.sh` when a README image
+// comes from a scene you changed.
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:impaktfull_ui/impaktfull_ui.dart';
 import 'package:impaktfull_ui/src/components/auto_complete/widget/auto_complete_overlay.dart';
@@ -12,6 +30,12 @@ void main() {
 
   final icons = ImpaktfullUiTheme.getDefault().assets.icons;
 
+  // --------------------------------------------------------------------------
+  // input-field
+  // Docs: docs/components/input-field.mdx
+  // README: the hero image and the component tour
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'input-field',
     size: const Size(360, 256),
@@ -37,6 +61,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // auto-complete
+  // Docs: docs/components/auto-complete.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'auto-complete',
     size: const Size(360, 316),
@@ -81,6 +110,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // number-input
+  // Docs: docs/components/number-input.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'number-input',
     size: const Size(360, 220),
@@ -104,6 +138,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // pin-code
+  // Docs: docs/components/pin-code.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'pin-code',
     size: const Size(320, 420),
@@ -115,6 +154,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // password-strength-indicator
+  // Docs: docs/components/password-strength-indicator.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'password-strength-indicator',
     size: const Size(360, 140),
@@ -137,6 +181,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // checkbox
+  // Docs: docs/components/checkbox.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'checkbox',
     size: const Size(200, 96),
@@ -151,6 +200,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // checkbox-list-item
+  // Docs: docs/components/checkbox-list-item.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'checkbox-list-item',
     size: const Size(360, 234),
@@ -177,6 +231,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // radio-button
+  // Docs: docs/components/radio-button.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'radio-button',
     size: const Size(160, 96),
@@ -198,6 +257,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // radio-button-list-item
+  // Docs: docs/components/radio-button-list-item.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'radio-button-list-item',
     size: const Size(360, 248),
@@ -227,6 +291,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // switch
+  // Docs: docs/components/switch.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'switch',
     size: const Size(240, 100),
@@ -241,6 +310,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // switch-list-item
+  // Docs: docs/components/switch-list-item.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'switch-list-item',
     size: const Size(360, 256),
@@ -267,6 +341,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // selectable-list-item
+  // Docs: docs/components/selectable-list-item.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'selectable-list-item',
     size: const Size(360, 252),
@@ -293,6 +372,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // slider
+  // Docs: docs/components/slider.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'slider',
     size: const Size(360, 184),
@@ -329,6 +413,74 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // range-slider
+  // Docs: docs/components/range-slider.mdx
+  // --------------------------------------------------------------------------
+  docsScreenshot(
+    'range-slider',
+    size: const Size(360, 150),
+    builder: () => const ImpaktfullUiAutoLayout.vertical(
+      children: [
+        ImpaktfullUiRangeSlider(
+          value: RangeValues(20, 80),
+          min: 0,
+          max: 100,
+          onChanged: _noopValue,
+        ),
+        ImpaktfullUiRangeSlider(
+          value: RangeValues(40, 60),
+          min: 0,
+          max: 100,
+          divisions: 10,
+          onChanged: _noopValue,
+        ),
+      ],
+    ),
+  );
+
+  // --------------------------------------------------------------------------
+  // rating
+  // Docs: docs/components/rating.mdx
+  // --------------------------------------------------------------------------
+  docsScreenshot(
+    'rating',
+    size: const Size(320, 110),
+    builder: () => const ImpaktfullUiAutoLayout.vertical(
+      spacing: 12,
+      children: [
+        ImpaktfullUiRating(value: 4, onChanged: _noopValue),
+        ImpaktfullUiRating(
+          value: 3.5,
+          allowHalf: true,
+          size: ImpaktfullUiRatingSize.small,
+          onChanged: null,
+        ),
+      ],
+    ),
+  );
+
+  // --------------------------------------------------------------------------
+  // tag-input-field
+  // Docs: docs/components/tag-input-field.mdx
+  // --------------------------------------------------------------------------
+  docsScreenshot(
+    'tag-input-field',
+    size: const Size(360, 200),
+    builder: () => ImpaktfullUiTagInputField(
+      label: 'Topics',
+      placeholder: 'Add a topic',
+      hint: 'Press enter or a comma to add a topic',
+      value: const ['flutter', 'dart', 'accessibility'],
+      onChanged: _noopValue,
+    ),
+  );
+
+  // --------------------------------------------------------------------------
+  // dropdown
+  // Docs: docs/components/dropdown.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'dropdown',
     size: const Size(300, 250),
@@ -357,6 +509,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // option-selector
+  // Docs: docs/components/option-selector.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'option-selector',
     size: const Size(320, 220),
@@ -366,6 +523,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // color-input-field
+  // Docs: docs/components/color-input-field.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'color-input-field',
     size: const Size(360, 208),
@@ -387,6 +549,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // color-picker
+  // Docs: docs/components/color-picker.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'color-picker',
     size: const Size(360, 150),
@@ -397,9 +564,14 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // date-input-field
+  // Docs: docs/components/date-input-field.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'date-input-field',
-    size: const Size(360, 216),
+    size: const Size(360, 224),
     builder: () => ImpaktfullUiAutoLayout.vertical(
       spacing: 16,
       children: [
@@ -419,6 +591,12 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // date-picker
+  // Docs: docs/components/date-picker.mdx
+  // README: the hero image and the component tour
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'date-picker',
     size: const Size(360, 380),
@@ -430,6 +608,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // date-time-picker
+  // Docs: docs/components/date-time-picker.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'date-time-picker',
     size: const Size(360, 470),
@@ -439,6 +622,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // time-picker
+  // Docs: docs/components/time-picker.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'time-picker',
     size: const Size(320, 130),
@@ -452,6 +640,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // file-picker
+  // Docs: docs/components/file-picker.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'file-picker',
     size: const Size(400, 318),
@@ -476,6 +669,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // virtual-keyboard
+  // Docs: docs/components/virtual-keyboard.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'virtual-keyboard',
     size: const Size(548, 240),
@@ -491,6 +689,11 @@ void main() {
     ),
   );
 
+  // --------------------------------------------------------------------------
+  // wysiwyg
+  // Docs: docs/components/wysiwyg.mdx
+  // Classic theme: compared with the screenshot of 0.80.1
+  // --------------------------------------------------------------------------
   docsScreenshot(
     'wysiwyg',
     size: const Size(448, 354),

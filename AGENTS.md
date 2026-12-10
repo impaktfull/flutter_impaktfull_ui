@@ -23,6 +23,7 @@ Learn how to work with this codebase:
 The documentation is published with [docs.page](https://docs.page) at **https://docs.page/impaktfull/flutter_impaktfull_ui**, straight from the `main` branch: `docs.json` holds the sidebar and `docs/` the pages (`.mdx`). A branch can be previewed at `https://docs.page/impaktfull/flutter_impaktfull_ui~<branch>`.
 
 - Every component of the README has a page in `docs/components/`, every building block one in `docs/building-blocks/`, both in the sidebar of `docs.json`. `docs/components/button.mdx` is the template of a component page.
+- The docs have tabs at the top (`tabs` in `docs.json`: Get started, Components, Building blocks, Theming, Guides) and the sidebar shows the groups of the selected tab: every group has a `tab`. A component page is also a row of its category in `docs/components/index.mdx`, a building block one in `docs/building-blocks/index.mdx`.
 - A pull request that changes the public API of a component (a parameter, a default, a theme token, a text of its localizations, its semantics) updates its page in the same pull request. A theming, accessibility or localization change updates its page in `docs/theming/` or `docs/guides/`.
 - **Every page shows a screenshot** of the component in the default theme, light and dark side by side: `docsScreenshot('<page>', size:, builder:)` (`test/util/docs_screenshot_util.dart`) in a `test/src/docs/screenshots/*_golden_test.dart` renders it to `docs/assets/screenshots/<page>.png`. Like every golden it fails when the component changes: regenerate it with `flutter test --update-goldens test/src/docs/screenshots/` on macOS and look at it before committing. Show the component with realistic content and its common states, not the edge cases of its golden tests.
 - MDX reads `<` and `{` outside code as markup: put generic types in backticks (`List<T>`). Link to another page with its absolute path (`/components/button`), and show a golden with its `https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/...` URL.
@@ -117,7 +118,7 @@ A theme is a value: an app that builds its theme again with the same tokens gets
 
 ## Accessibility
 
-Every component must work with screen readers, keyboards and the "reduce motion" setting (see the README "Accessibility" section and the Accessibility step in the [Create a Component](.claude/skills/create_component/SKILL.md) skill):
+Every component must work with screen readers, keyboards and the "reduce motion" setting (see the [Accessibility](docs/guides/accessibility.mdx) guide of the docs and the Accessibility step in the [Create a Component](.claude/skills/create_component/SKILL.md) skill):
 
 - A new interactive component has semantics (role, state, label), is focusable and activatable with enter and space, and has a semantics test in `test/src/accessibility/` (or next to its other tests).
 - Every animation duration goes through `ImpaktfullUiAnimationUtil.duration(context, duration)`; endless decorative animations do not run when `ImpaktfullUiAnimationUtil.reduceMotion(context)` is true.
@@ -178,6 +179,7 @@ Every pull request and push to `main` runs `.github/workflows/validate.yml`, whi
 | `test` | macOS | `flutter test --coverage`, including the golden tests (they only run on a macOS host), and the minimum line coverage of `lib/` |
 | `test_web (js)`, `test_web (wasm)` | ubuntu | `tool/test_web.sh` and `tool/test_web.sh --wasm`: the tests in Chrome, compiled to JS and to Wasm |
 | `example` | ubuntu | `flutter build web` and `flutter build web --wasm` of the example app that is deployed to GitHub Pages |
+| `test_example` | ubuntu | `flutter test` in `example/`: the demos, the catalog, the themes and the theme builder on a phone, a tablet and a desktop in light and dark, and the code the theme builder generates |
 | `example (android)`, `example (linux)` | ubuntu | `flutter build apk --debug` and `flutter build linux --debug` of the example app |
 | `example (ios)`, `example (macos)` | macOS | `flutter build ios --debug --no-codesign` and `flutter build macos --debug` of the example app |
 | `example (windows)` | windows | `flutter build windows --debug` of the example app |
@@ -185,7 +187,7 @@ Every pull request and push to `main` runs `.github/workflows/validate.yml`, whi
 
 The `example (<platform>)` jobs catch a plugin or native project setting (deployment target, CMake, Gradle) that breaks the build of one platform. Together with the web builds, the example app is built for every supported platform on each pull request. The native projects live in `example/android`, `example/ios`, `example/macos`, `example/linux` and `example/windows`; regenerate a missing one with `flutter create --platforms=<platform> .` in `example/` (Windows needs `flutter config --enable-windows-desktop` for that).
 
-When a golden test fails because of an intended visual change, regenerate the goldens with `flutter test --update-goldens` on macOS using the pinned Flutter version, and review the image diff before committing.
+When a golden test fails because of an intended visual change, regenerate the goldens with `flutter test --update-goldens` on macOS using the pinned Flutter version, and review the image diff before committing. CI resolves the newest versions of the dependencies on every run (the `pubspec.lock` of the package is not committed), and a newer version of a dependency can move a few pixels: run `flutter pub upgrade` before you regenerate, or a golden made with an old `pubspec.lock` passes locally and fails on CI. A failing golden on CI uploads the image it rendered and the diff as the `golden-failures` artifact of the run.
 
 ### Coverage
 
@@ -193,7 +195,7 @@ CI fails when the line coverage of `lib/` drops below a minimum. Run it locally 
 
 ```bash
 flutter test --coverage
-dart run tool/coverage/bin/coverage_summary.dart --min 89.6
+dart run tool/coverage/bin/coverage_summary.dart --min 90.6
 ```
 
 `tool/coverage/bin/coverage_summary.dart` reads `coverage/lcov.info` (ignored by git), prints the coverage per directory of `lib/src` and exits with an error below `--min`. The minimum is set in the `Coverage` step of `.github/workflows/validate.yml`, about 1% below the measured coverage so small refactors do not fail CI. **The minimum only goes up:** when a pull request raises the coverage, raise the minimum to the new total minus 1% in the same pull request. Never lower it to make CI pass, add tests instead.

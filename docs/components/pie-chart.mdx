@@ -1,0 +1,106 @@
+---
+title: Pie Chart
+description: ImpaktfullUiPieChart, the parts of a whole as segments of a pie or a donut, with a title in the middle, a legend, a tooltip and an announcement per segment.
+---
+
+`ImpaktfullUiPieChart` shows how a whole is divided: storage per file type, budget per department. `ImpaktfullUiPieChart.donut` leaves a hole in the middle for a title like "64 GB". A legend with the percentage of every segment goes below the chart.
+
+![ImpaktfullUiPieChart in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/pie-chart.png)
+
+## Usage
+
+```dart
+ImpaktfullUiPieChart.donut(
+  semanticLabel: 'Storage: 64 GB of 128 GB used',
+  centerTitle: '64 GB',
+  centerSubtitle: 'of 128 GB',
+  valueFormatter: (value) => '${value.toStringAsFixed(1)} GB',
+  segments: const [
+    ImpaktfullUiPieChartSegment(title: 'Photos', value: 25.6),
+    ImpaktfullUiPieChartSegment(title: 'Videos', value: 16),
+    ImpaktfullUiPieChartSegment(title: 'Apps', value: 12.8),
+    ImpaktfullUiPieChartSegment(title: 'Other', value: 9.6),
+  ],
+)
+```
+
+Every segment takes its part of the total: the values do not have to add up to 100. A segment of 0 (or less) is not drawn. The segments go clockwise from the top, with a small gap between them. Keep a pie to a handful of segments and put the rest in an "Other" segment.
+
+Use `ImpaktfullUiPieChart(...)` for a full pie without a hole:
+
+```dart
+ImpaktfullUiPieChart(
+  segments: segments,
+  showLegend: false,
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `segments` | `List<ImpaktfullUiPieChartSegment>` | **Required.** The segments, clockwise from the top |
+| `showLegend` | `bool` | Shows the title and the percentage of every segment below the chart (default: `true`) |
+| `valueFormatter` | `String Function(double value)?` | Formats the value of a segment in the tooltip and for screen readers. Defaults to a short number in the locale of the app (`1.2K`) |
+| `size` | `double?` | The size of the circle. Defaults to `dimens.size` of the theme |
+| `semanticLabel` | `String?` | What screen readers announce for the chart. Defaults to a summary with the amount of segments |
+| `localizations` | `ImpaktfullUiPieChartLocalizations?` | Overrides the texts of the app for this chart |
+| `theme` | `ImpaktfullUiPieChartTheme?` | Overrides the theme of the app for this chart |
+
+`ImpaktfullUiPieChart.donut` takes the same parameters, and:
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `holeRatio` | `double?` | The size of the hole relative to the circle, between 0 and 1. Defaults to `dimens.holeRatio` of the theme |
+| `centerTitle` | `String?` | The text in the middle, e.g. `64 GB` |
+| `centerSubtitle` | `String?` | The text below `centerTitle` |
+| `center` | `Widget?` | A widget in the middle, instead of `centerTitle` and `centerSubtitle` |
+
+The middle scales down to fit in the hole. `type` (`ImpaktfullUiPieChartType.pie` or `donut`) tells which constructor made the chart.
+
+### ImpaktfullUiPieChartSegment
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `title` | `String` | **Required.** The name of the segment, in the legend, the tooltip and what screen readers announce |
+| `value` | `double` | **Required.** The size of the segment |
+| `color` | `Color?` | The colour of the segment. `null` takes the colour at the index of the segment in `colors.series` of the theme |
+
+## Interaction
+
+Hovering a segment (or tapping it on a touch screen) moves it out of the circle, fades the others and shows a tooltip with its value and percentage. A second tap hides it again.
+
+## Theming
+
+`ImpaktfullUiPieChartTheme` is `theme.components.pieChart`. Read it with `ImpaktfullUiPieChartTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `series`, `emptyTrack`, `background`, `tooltipBackground`, `tooltipBorder` |
+| `dimens` | `size`, `holeRatio`, `segmentSpacing`, `highlightOffset`, `fadedOpacity`, `legendDotSize`, `legendDotSpacing`, `legendItemSpacing`, `legendSpacing`, `tooltipBorderRadius`, `tooltipDotSize`, `tooltipPadding`, `tooltipSpacing` |
+| `textStyles` | `centerTitle`, `centerSubtitle`, `legend`, `legendValue`, `tooltipTitle`, `tooltipLabel`, `tooltipValue` |
+| `durations` | `entrance` |
+| `shadows` | `tooltip` |
+
+`colors.series` is the same categorical palette as the [bar chart](/components/bar-chart): the accent first, then five colours with the same lightness that stay apart for colour blind readers, lighter in a dark theme. `colors.emptyTrack` is the circle shown when there is nothing to show.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+`ImpaktfullUiPieChartLocalizations` (`ImpaktfullUiLocalizations(pieChart: ...)`) holds what screen readers announce: `summary` for the chart without a `semanticLabel` ("Pie chart with 4 segments") and `segmentLabel` for every segment ("Photos: 40%", it also gets the formatted value). The percentages follow the locale of the app. See [Localization](/guides/localization).
+
+## Accessibility
+
+- The chart is announced with its `semanticLabel`, or with the summary above. The title in the middle of a donut is read as text.
+- Every segment is a separate element for screen readers: "Photos: 40%". The legend and the tooltip are only for the eye.
+- Focusable with tab. The arrow keys move the highlight from segment to segment (mirrored in right-to-left), escape hides it.
+- The segments sweep in during `durations.entrance` when the chart is shown, and are there at once with "reduce motion".
+- In a right-to-left layout the segments go counterclockwise.
+
+## Related
+
+- [Bar Chart](/components/bar-chart) to compare values across categories.
+- [Line Chart](/components/line-chart) for a trend over time.
+- [Progress Indicator](/components/progress-indicator) for a single part of a whole.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

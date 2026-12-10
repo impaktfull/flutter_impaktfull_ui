@@ -5,6 +5,7 @@ import 'package:impaktfull_ui/impaktfull_ui.dart';
 
 import '../../../util/golden_test_util.dart';
 import '../_layout_test_helpers.dart';
+import '../../_core_test_helpers.dart';
 
 /// Freezes what the size and the state tokens of the button make possible: a
 /// control height like Ant Design's `controlHeight` and a hover, pressed and
@@ -13,8 +14,7 @@ import '../_layout_test_helpers.dart';
 const _hoveredKey = Key('hovered');
 const _pressedKey = Key('pressed');
 
-ImpaktfullUiButtonTheme get _base =>
-    ImpaktfullUiTheme.getDefault().components.button;
+ImpaktfullUiButtonTheme get _base => tokenDefaultsTheme.components.button;
 
 /// The geometry of an Ant Design control: an explicit height, no vertical
 /// padding and a 16 px icon.

@@ -1,13 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:impaktfull_ui/src/building_block/licenses/licenses.theme.dart';
 import 'package:impaktfull_ui/src/components/accordion/accordion.dart';
+import 'package:impaktfull_ui/src/components/action_menu/action_menu.dart';
 import 'package:impaktfull_ui/src/components/avatar/avatar.dart';
 import 'package:impaktfull_ui/src/components/badge/badge.dart';
+import 'package:impaktfull_ui/src/components/bar_chart/bar_chart.dart';
 import 'package:impaktfull_ui/src/components/bottom_actions/bottom_actions.dart';
 import 'package:impaktfull_ui/src/components/bottom_navigation/bottom_navigation.dart';
 import 'package:impaktfull_ui/src/components/bottom_navigation_item/bottom_navigation_item.dart';
 import 'package:impaktfull_ui/src/components/bottom_sheet/bottom_sheet.dart';
+import 'package:impaktfull_ui/src/components/breadcrumbs/breadcrumbs.dart';
 import 'package:impaktfull_ui/src/components/button/button.dart';
+import 'package:impaktfull_ui/src/components/button_group/button_group.dart';
 import 'package:impaktfull_ui/src/components/calendar/calendar.dart';
 import 'package:impaktfull_ui/src/components/card/card.dart';
 import 'package:impaktfull_ui/src/components/carousel/carousel.dart';
@@ -35,6 +39,7 @@ import 'package:impaktfull_ui/src/components/horizontal_tabs/horizontal_tabs.dar
 import 'package:impaktfull_ui/src/components/icon_button/icon_button.dart';
 import 'package:impaktfull_ui/src/components/input_field/input_field.dart';
 import 'package:impaktfull_ui/src/components/introduction/introduction.dart';
+import 'package:impaktfull_ui/src/components/kbd/kbd.dart';
 import 'package:impaktfull_ui/src/components/list_item/list_item.dart';
 import 'package:impaktfull_ui/src/components/list_view/list_view.dart';
 import 'package:impaktfull_ui/src/components/loading_error_data/loading_error_data.dart';
@@ -48,10 +53,13 @@ import 'package:impaktfull_ui/src/components/notification_badge/notification_bad
 import 'package:impaktfull_ui/src/components/option_selector/option_selector.dart';
 import 'package:impaktfull_ui/src/components/pagination/pagination.dart';
 import 'package:impaktfull_ui/src/components/password_strength_indicator/password_strength_indicator.dart';
+import 'package:impaktfull_ui/src/components/pie_chart/pie_chart.dart';
 import 'package:impaktfull_ui/src/components/pin_code/pin_code.dart';
 import 'package:impaktfull_ui/src/components/progress_indicator/progress_indicator_style.dart';
 import 'package:impaktfull_ui/src/components/radio_button/radio_button.dart';
 import 'package:impaktfull_ui/src/components/radio_button_list_item/radio_button_list_item.dart';
+import 'package:impaktfull_ui/src/components/range_slider/range_slider.dart';
+import 'package:impaktfull_ui/src/components/rating/rating.dart';
 import 'package:impaktfull_ui/src/components/refresh_indicator/refresh_indicator.dart';
 import 'package:impaktfull_ui/src/components/responsive_layout/responsive_layout.dart';
 import 'package:impaktfull_ui/src/components/screen/screen.dart';
@@ -75,6 +83,7 @@ import 'package:impaktfull_ui/src/components/table_header/table_header.dart';
 import 'package:impaktfull_ui/src/components/table_header_item/table_header_item.dart';
 import 'package:impaktfull_ui/src/components/table_row/table_row.dart';
 import 'package:impaktfull_ui/src/components/table_row_item/table_row_item.dart';
+import 'package:impaktfull_ui/src/components/tag_input_field/tag_input_field.dart';
 import 'package:impaktfull_ui/src/components/time_picker/time_picker.dart';
 import 'package:impaktfull_ui/src/components/interaction_feedback/touch_feedback/touch_feedback.dart';
 import 'package:impaktfull_ui/src/components/tooltip/tooltip.dart';
@@ -85,6 +94,7 @@ import 'package:impaktfull_ui/src/components/auto_complete/auto_complete.dart';
 import 'package:impaktfull_ui/src/components/image_crop/image_crop.dart';
 import 'package:impaktfull_ui/src/components/number_input/number_input.dart';
 import 'package:impaktfull_ui/src/components/placeholder/placeholder.dart';
+import 'package:impaktfull_ui/src/components/popover/popover.dart';
 import 'package:impaktfull_ui/src/components/metric/metric.dart';
 import 'package:impaktfull_ui/src/components/line_chart/line_chart.dart';
 import 'package:impaktfull_ui/src/models/asset.dart';
@@ -98,15 +108,19 @@ abstract class ImpaktfullUiComponentTheme {
 
 class ImpaktfullUiComponentsTheme {
   final ImpaktfullUiAccordionTheme accordion;
+  final ImpaktfullUiActionMenuTheme actionMenu;
   final ImpaktfullUiAvatarTheme avatar;
   final ImpaktfullUiAutoCompleteTheme autoComplete;
   final ImpaktfullUiBadgeTheme badge;
+  final ImpaktfullUiBarChartTheme barChart;
   final ImpaktfullUiBBLicensesTheme bbLicenses;
   final ImpaktfullUiBottomActionsTheme bottomActions;
   final ImpaktfullUiBottomNavigationTheme bottomNavigation;
   final ImpaktfullUiBottomNavigationItemTheme bottomNavigationItem;
   final ImpaktfullUiBottomSheetTheme bottomSheet;
+  final ImpaktfullUiBreadcrumbsTheme breadcrumbs;
   final ImpaktfullUiButtonTheme button;
+  final ImpaktfullUiButtonGroupTheme buttonGroup;
   final ImpaktfullUiCalendarTheme calendar;
   final ImpaktfullUiCardTheme card;
   final ImpaktfullUiCarouselTheme carousel;
@@ -135,12 +149,14 @@ class ImpaktfullUiComponentsTheme {
   final ImpaktfullUiImageCropTheme imageCrop;
   final ImpaktfullUiInputFieldTheme inputField;
   final ImpaktfullUiIntroductionTheme introduction;
+  final ImpaktfullUiKbdTheme kbd;
   final ImpaktfullUiLineChartTheme lineChart;
   final ImpaktfullUiListItemTheme listItem;
   final ImpaktfullUiListViewTheme listView;
   final ImpaktfullUiLoadingErrorDataTheme loadingErrorData;
   final ImpaktfullUiLoadingIndicatorTheme loadingIndicator;
   final ImpaktfullUiMarkdownTheme markdown;
+  final ImpaktfullUiMenuTheme menu;
   final ImpaktfullUiMetricTheme metric;
   final ImpaktfullUiModalTheme modal;
   final ImpaktfullUiNavBarTheme navBar;
@@ -151,11 +167,15 @@ class ImpaktfullUiComponentsTheme {
   final ImpaktfullUiOptionSelectorTheme optionSelector;
   final ImpaktfullUiPaginationTheme pagination;
   final ImpaktfullUiPasswordStrengthIndicatorTheme passwordStrengthIndicator;
+  final ImpaktfullUiPieChartTheme pieChart;
   final ImpaktfullUiPinCodeTheme pinCode;
   final ImpaktfullUiPlaceholderTheme placeholder;
+  final ImpaktfullUiPopoverTheme popover;
   final ImpaktfullUiProgressIndicatorTheme progressIndicator;
   final ImpaktfullUiRadioButtonTheme radioButton;
   final ImpaktfullUiRadioButtonListItemTheme radioButtonListItem;
+  final ImpaktfullUiRangeSliderTheme rangeSlider;
+  final ImpaktfullUiRatingTheme rating;
   final ImpaktfullUiRefreshIndicatorTheme refreshIndicator;
   final ImpaktfullUiResponsiveLayoutTheme responsiveLayout;
   final ImpaktfullUiScreenTheme screen;
@@ -179,6 +199,7 @@ class ImpaktfullUiComponentsTheme {
   final ImpaktfullUiTableHeaderItemTheme tableHeaderItem;
   final ImpaktfullUiTableRowTheme tableRow;
   final ImpaktfullUiTableRowItemTheme tableRowItem;
+  final ImpaktfullUiTagInputFieldTheme tagInputField;
   final ImpaktfullUiTimePickerTheme timePicker;
   final ImpaktfullUiTooltipTheme tooltip;
   final ImpaktfullUiTouchFeedbackTheme touchFeedback;
@@ -188,15 +209,27 @@ class ImpaktfullUiComponentsTheme {
 
   ImpaktfullUiComponentsTheme({
     required this.accordion,
+    // Optional, so adding it does not break code that creates this class.
+    // Defaults to the actionMenu theme of ImpaktfullUiTheme.getDefault().
+    ImpaktfullUiActionMenuTheme? actionMenu,
     required this.avatar,
     required this.autoComplete,
     required this.badge,
+    // Optional, so adding it does not break code that creates this class.
+    // Defaults to the barChart theme of ImpaktfullUiTheme.getDefault().
+    ImpaktfullUiBarChartTheme? barChart,
     required this.bbLicenses,
     required this.bottomActions,
     required this.bottomNavigation,
     required this.bottomNavigationItem,
     required this.bottomSheet,
+    // Optional, so adding it does not break code that creates this class.
+    // Defaults to ImpaktfullUiBreadcrumbsTheme.fallback.
+    ImpaktfullUiBreadcrumbsTheme? breadcrumbs,
     required this.button,
+    // Optional, so adding it does not break code that creates this class.
+    // Defaults to ImpaktfullUiButtonGroupTheme.fallback.
+    ImpaktfullUiButtonGroupTheme? buttonGroup,
     required this.calendar,
     required this.card,
     // `carousel` becomes `required` again in 1.0.0, when `carrousel` is removed.
@@ -236,12 +269,18 @@ class ImpaktfullUiComponentsTheme {
     required this.imageCrop,
     required this.inputField,
     required this.introduction,
+    // Optional, so adding it does not break code that creates this class.
+    // Defaults to ImpaktfullUiKbdTheme.fallback.
+    ImpaktfullUiKbdTheme? kbd,
     required this.lineChart,
     required this.listItem,
     required this.listView,
     required this.loadingErrorData,
     required this.loadingIndicator,
     required this.markdown,
+    // Optional, so adding it does not break code that creates this class.
+    // Defaults to the menu theme of ImpaktfullUiTheme.getDefault().
+    ImpaktfullUiMenuTheme? menu,
     required this.metric,
     required this.modal,
     required this.navBar,
@@ -252,11 +291,23 @@ class ImpaktfullUiComponentsTheme {
     required this.optionSelector,
     required this.pagination,
     required this.passwordStrengthIndicator,
+    // Optional, so adding it does not break code that creates this class.
+    // Defaults to the pieChart theme of ImpaktfullUiTheme.getDefault().
+    ImpaktfullUiPieChartTheme? pieChart,
     required this.pinCode,
     required this.placeholder,
+    // Optional, so adding it does not break code that creates this class.
+    // Defaults to the popover theme of ImpaktfullUiTheme.getDefault().
+    ImpaktfullUiPopoverTheme? popover,
     required this.progressIndicator,
     required this.radioButton,
     required this.radioButtonListItem,
+    // Optional, so adding it does not break code that creates this class.
+    // Defaults to ImpaktfullUiRangeSliderTheme.fallback.
+    ImpaktfullUiRangeSliderTheme? rangeSlider,
+    // Optional, so adding it does not break code that creates this class.
+    // Defaults to ImpaktfullUiRatingTheme.fallback.
+    ImpaktfullUiRatingTheme? rating,
     required this.refreshIndicator,
     required this.responsiveLayout,
     required this.screen,
@@ -280,6 +331,9 @@ class ImpaktfullUiComponentsTheme {
     required this.tableHeaderItem,
     required this.tableRow,
     required this.tableRowItem,
+    // Optional, so adding it does not break code that creates this class.
+    // Defaults to ImpaktfullUiTagInputFieldTheme.fallback.
+    ImpaktfullUiTagInputFieldTheme? tagInputField,
     required this.timePicker,
     required this.tooltip,
     // Optional, so adding it does not break code that creates this class.
@@ -293,10 +347,30 @@ class ImpaktfullUiComponentsTheme {
         assert(checkboxListItem != null || checkBoxListItem != null,
             'checkboxListItem is required'),
         checkboxListItem = (checkboxListItem ?? checkBoxListItem)!,
+        breadcrumbs = breadcrumbs ?? ImpaktfullUiBreadcrumbsTheme.fallback,
+        actionMenu = actionMenu ?? _defaultComponents.actionMenu,
+        barChart = barChart ?? _defaultComponents.barChart,
+        menu = menu ?? _defaultComponents.menu,
+        pieChart = pieChart ?? _defaultComponents.pieChart,
+        popover = popover ?? _defaultComponents.popover,
+        buttonGroup = buttonGroup ?? ImpaktfullUiButtonGroupTheme.fallback,
         chip = chip ?? ImpaktfullUiChipTheme.fallback,
         iconButton = iconButton ?? ImpaktfullUiIconButtonTheme.fallback,
+        kbd = kbd ?? ImpaktfullUiKbdTheme.fallback,
+        rangeSlider = rangeSlider ?? ImpaktfullUiRangeSliderTheme.fallback,
+        rating = rating ?? ImpaktfullUiRatingTheme.fallback,
+        tagInputField =
+            tagInputField ?? ImpaktfullUiTagInputFieldTheme.fallback,
         touchFeedback =
             touchFeedback ?? ImpaktfullUiTouchFeedbackTheme.fallback;
+
+  /// The component themes of `ImpaktfullUiTheme.getDefault()`: the defaults of
+  /// the component themes that were added after this class was published, for
+  /// code that creates this class without them. Built once, when it is first
+  /// needed: `getDefault()` passes every component theme, so it never reads
+  /// this.
+  static final ImpaktfullUiComponentsTheme _defaultComponents =
+      ImpaktfullUiTheme.getDefault().components;
 
   @Deprecated('Use carousel instead. Will be removed in 1.0.0.')
   ImpaktfullUiCarouselTheme get carrousel => carousel;
@@ -345,6 +419,14 @@ class ImpaktfullUiComponentsTheme {
           durations: durations,
           shadows: shadows,
         ),
+        actionMenu: ImpaktfullUiActionMenuTheme.getDefault(
+          assets: assets,
+          colors: colors,
+          textStyles: textStyles,
+          dimens: dimens,
+          durations: durations,
+          shadows: shadows,
+        ),
         avatar: ImpaktfullUiAvatarTheme.getDefault(
           assets: assets,
           colors: colors,
@@ -362,6 +444,14 @@ class ImpaktfullUiComponentsTheme {
           shadows: shadows,
         ),
         badge: ImpaktfullUiBadgeTheme.getDefault(
+          assets: assets,
+          colors: colors,
+          textStyles: textStyles,
+          dimens: dimens,
+          durations: durations,
+          shadows: shadows,
+        ),
+        barChart: ImpaktfullUiBarChartTheme.getDefault(
           assets: assets,
           colors: colors,
           textStyles: textStyles,
@@ -409,7 +499,23 @@ class ImpaktfullUiComponentsTheme {
           durations: durations,
           shadows: shadows,
         ),
+        breadcrumbs: ImpaktfullUiBreadcrumbsTheme.getDefault(
+          assets: assets,
+          colors: colors,
+          textStyles: textStyles,
+          dimens: dimens,
+          durations: durations,
+          shadows: shadows,
+        ),
         button: ImpaktfullUiButtonTheme.getDefault(
+          assets: assets,
+          colors: colors,
+          textStyles: textStyles,
+          dimens: dimens,
+          durations: durations,
+          shadows: shadows,
+        ),
+        buttonGroup: ImpaktfullUiButtonGroupTheme.getDefault(
           assets: assets,
           colors: colors,
           textStyles: textStyles,
@@ -641,6 +747,14 @@ class ImpaktfullUiComponentsTheme {
           durations: durations,
           shadows: shadows,
         ),
+        kbd: ImpaktfullUiKbdTheme.getDefault(
+          assets: assets,
+          colors: colors,
+          textStyles: textStyles,
+          dimens: dimens,
+          durations: durations,
+          shadows: shadows,
+        ),
         lineChart: ImpaktfullUiLineChartTheme.getDefault(
           assets: assets,
           colors: colors,
@@ -682,6 +796,14 @@ class ImpaktfullUiComponentsTheme {
           shadows: shadows,
         ),
         markdown: ImpaktfullUiMarkdownTheme.getDefault(
+          assets: assets,
+          colors: colors,
+          textStyles: textStyles,
+          dimens: dimens,
+          durations: durations,
+          shadows: shadows,
+        ),
+        menu: ImpaktfullUiMenuTheme.getDefault(
           assets: assets,
           colors: colors,
           textStyles: textStyles,
@@ -772,6 +894,14 @@ class ImpaktfullUiComponentsTheme {
           durations: durations,
           shadows: shadows,
         ),
+        pieChart: ImpaktfullUiPieChartTheme.getDefault(
+          assets: assets,
+          colors: colors,
+          textStyles: textStyles,
+          dimens: dimens,
+          durations: durations,
+          shadows: shadows,
+        ),
         pinCode: ImpaktfullUiPinCodeTheme.getDefault(
           assets: assets,
           colors: colors,
@@ -786,6 +916,14 @@ class ImpaktfullUiComponentsTheme {
           textStyles: textStyles,
           dimens: dimens,
           durations: durations,
+        ),
+        popover: ImpaktfullUiPopoverTheme.getDefault(
+          assets: assets,
+          colors: colors,
+          textStyles: textStyles,
+          dimens: dimens,
+          durations: durations,
+          shadows: shadows,
         ),
         progressIndicator: ImpaktfullUiProgressIndicatorTheme.getDefault(
           assets: assets,
@@ -804,6 +942,22 @@ class ImpaktfullUiComponentsTheme {
           shadows: shadows,
         ),
         radioButtonListItem: ImpaktfullUiRadioButtonListItemTheme.getDefault(
+          assets: assets,
+          colors: colors,
+          textStyles: textStyles,
+          dimens: dimens,
+          durations: durations,
+          shadows: shadows,
+        ),
+        rangeSlider: ImpaktfullUiRangeSliderTheme.getDefault(
+          assets: assets,
+          colors: colors,
+          textStyles: textStyles,
+          dimens: dimens,
+          durations: durations,
+          shadows: shadows,
+        ),
+        rating: ImpaktfullUiRatingTheme.getDefault(
           assets: assets,
           colors: colors,
           textStyles: textStyles,
@@ -997,6 +1151,14 @@ class ImpaktfullUiComponentsTheme {
           durations: durations,
           shadows: shadows,
         ),
+        tagInputField: ImpaktfullUiTagInputFieldTheme.getDefault(
+          assets: assets,
+          colors: colors,
+          textStyles: textStyles,
+          dimens: dimens,
+          durations: durations,
+          shadows: shadows,
+        ),
         timePicker: ImpaktfullUiTimePickerTheme.getDefault(
           assets: assets,
           colors: colors,
@@ -1049,15 +1211,19 @@ class ImpaktfullUiComponentsTheme {
 
   ImpaktfullUiComponentsTheme copyWith({
     ImpaktfullUiAccordionTheme? accordion,
+    ImpaktfullUiActionMenuTheme? actionMenu,
     ImpaktfullUiAvatarTheme? avatar,
     ImpaktfullUiAutoCompleteTheme? autoComplete,
     ImpaktfullUiBadgeTheme? badge,
+    ImpaktfullUiBarChartTheme? barChart,
     ImpaktfullUiBBLicensesTheme? bbLicenses,
     ImpaktfullUiBottomActionsTheme? bottomActions,
     ImpaktfullUiBottomNavigationTheme? bottomNavigation,
     ImpaktfullUiBottomNavigationItemTheme? bottomNavigationItem,
     ImpaktfullUiBottomSheetTheme? bottomSheet,
+    ImpaktfullUiBreadcrumbsTheme? breadcrumbs,
     ImpaktfullUiButtonTheme? button,
+    ImpaktfullUiButtonGroupTheme? buttonGroup,
     ImpaktfullUiCalendarTheme? calendar,
     ImpaktfullUiCardTheme? card,
     ImpaktfullUiCarouselTheme? carousel,
@@ -1090,12 +1256,14 @@ class ImpaktfullUiComponentsTheme {
     ImpaktfullUiImageCropTheme? imageCrop,
     ImpaktfullUiInputFieldTheme? inputField,
     ImpaktfullUiIntroductionTheme? introduction,
+    ImpaktfullUiKbdTheme? kbd,
     ImpaktfullUiLineChartTheme? lineChart,
     ImpaktfullUiListItemTheme? listItem,
     ImpaktfullUiListViewTheme? listView,
     ImpaktfullUiLoadingErrorDataTheme? loadingErrorData,
     ImpaktfullUiLoadingIndicatorTheme? loadingIndicator,
     ImpaktfullUiMarkdownTheme? markdown,
+    ImpaktfullUiMenuTheme? menu,
     ImpaktfullUiMetricTheme? metric,
     ImpaktfullUiModalTheme? modal,
     ImpaktfullUiNavBarTheme? navBar,
@@ -1106,11 +1274,15 @@ class ImpaktfullUiComponentsTheme {
     ImpaktfullUiOptionSelectorTheme? optionSelector,
     ImpaktfullUiPaginationTheme? pagination,
     ImpaktfullUiPasswordStrengthIndicatorTheme? passwordStrengthIndicator,
+    ImpaktfullUiPieChartTheme? pieChart,
     ImpaktfullUiPinCodeTheme? pinCode,
     ImpaktfullUiPlaceholderTheme? placeholder,
+    ImpaktfullUiPopoverTheme? popover,
     ImpaktfullUiProgressIndicatorTheme? progressIndicator,
     ImpaktfullUiRadioButtonTheme? radioButton,
     ImpaktfullUiRadioButtonListItemTheme? radioButtonListItem,
+    ImpaktfullUiRangeSliderTheme? rangeSlider,
+    ImpaktfullUiRatingTheme? rating,
     ImpaktfullUiRefreshIndicatorTheme? refreshIndicator,
     ImpaktfullUiResponsiveLayoutTheme? responsiveLayout,
     ImpaktfullUiScreenTheme? screen,
@@ -1134,6 +1306,7 @@ class ImpaktfullUiComponentsTheme {
     ImpaktfullUiTableHeaderItemTheme? tableHeaderItem,
     ImpaktfullUiTableRowTheme? tableRow,
     ImpaktfullUiTableRowItemTheme? tableRowItem,
+    ImpaktfullUiTagInputFieldTheme? tagInputField,
     ImpaktfullUiTimePickerTheme? timePicker,
     ImpaktfullUiTooltipTheme? tooltip,
     ImpaktfullUiTouchFeedbackTheme? touchFeedback,
@@ -1143,15 +1316,19 @@ class ImpaktfullUiComponentsTheme {
   }) =>
       ImpaktfullUiComponentsTheme(
         accordion: accordion ?? this.accordion,
+        actionMenu: actionMenu ?? this.actionMenu,
         avatar: avatar ?? this.avatar,
         autoComplete: autoComplete ?? this.autoComplete,
         badge: badge ?? this.badge,
+        barChart: barChart ?? this.barChart,
         bbLicenses: bbLicenses ?? this.bbLicenses,
         bottomActions: bottomActions ?? this.bottomActions,
         bottomNavigation: bottomNavigation ?? this.bottomNavigation,
         bottomNavigationItem: bottomNavigationItem ?? this.bottomNavigationItem,
         bottomSheet: bottomSheet ?? this.bottomSheet,
+        breadcrumbs: breadcrumbs ?? this.breadcrumbs,
         button: button ?? this.button,
+        buttonGroup: buttonGroup ?? this.buttonGroup,
         calendar: calendar ?? this.calendar,
         card: card ?? this.card,
         carousel: carousel ?? carrousel ?? this.carousel,
@@ -1181,12 +1358,14 @@ class ImpaktfullUiComponentsTheme {
         imageCrop: imageCrop ?? this.imageCrop,
         inputField: inputField ?? this.inputField,
         introduction: introduction ?? this.introduction,
+        kbd: kbd ?? this.kbd,
         lineChart: lineChart ?? this.lineChart,
         listItem: listItem ?? this.listItem,
         listView: listView ?? this.listView,
         loadingErrorData: loadingErrorData ?? this.loadingErrorData,
         loadingIndicator: loadingIndicator ?? this.loadingIndicator,
         markdown: markdown ?? this.markdown,
+        menu: menu ?? this.menu,
         metric: metric ?? this.metric,
         modal: modal ?? this.modal,
         navBar: navBar ?? this.navBar,
@@ -1198,11 +1377,15 @@ class ImpaktfullUiComponentsTheme {
         pagination: pagination ?? this.pagination,
         passwordStrengthIndicator:
             passwordStrengthIndicator ?? this.passwordStrengthIndicator,
+        pieChart: pieChart ?? this.pieChart,
         pinCode: pinCode ?? this.pinCode,
         placeholder: placeholder ?? this.placeholder,
+        popover: popover ?? this.popover,
         progressIndicator: progressIndicator ?? this.progressIndicator,
         radioButton: radioButton ?? this.radioButton,
         radioButtonListItem: radioButtonListItem ?? this.radioButtonListItem,
+        rangeSlider: rangeSlider ?? this.rangeSlider,
+        rating: rating ?? this.rating,
         refreshIndicator: refreshIndicator ?? this.refreshIndicator,
         responsiveLayout: responsiveLayout ?? this.responsiveLayout,
         screen: screen ?? this.screen,
@@ -1227,6 +1410,7 @@ class ImpaktfullUiComponentsTheme {
         tableHeaderItem: tableHeaderItem ?? this.tableHeaderItem,
         tableRow: tableRow ?? this.tableRow,
         tableRowItem: tableRowItem ?? this.tableRowItem,
+        tagInputField: tagInputField ?? this.tagInputField,
         timePicker: timePicker ?? this.timePicker,
         tooltip: tooltip ?? this.tooltip,
         touchFeedback: touchFeedback ?? this.touchFeedback,
@@ -1242,15 +1426,19 @@ class ImpaktfullUiComponentsTheme {
   /// theme.
   late final Map<Type, ImpaktfullUiComponentTheme> _componentThemesByType = {
     ImpaktfullUiAccordionTheme: accordion,
+    ImpaktfullUiActionMenuTheme: actionMenu,
     ImpaktfullUiAvatarTheme: avatar,
     ImpaktfullUiAutoCompleteTheme: autoComplete,
     ImpaktfullUiBadgeTheme: badge,
+    ImpaktfullUiBarChartTheme: barChart,
     ImpaktfullUiBBLicensesTheme: bbLicenses,
     ImpaktfullUiBottomActionsTheme: bottomActions,
     ImpaktfullUiBottomNavigationTheme: bottomNavigation,
     ImpaktfullUiBottomNavigationItemTheme: bottomNavigationItem,
     ImpaktfullUiBottomSheetTheme: bottomSheet,
+    ImpaktfullUiBreadcrumbsTheme: breadcrumbs,
     ImpaktfullUiButtonTheme: button,
+    ImpaktfullUiButtonGroupTheme: buttonGroup,
     ImpaktfullUiCalendarTheme: calendar,
     ImpaktfullUiCardTheme: card,
     ImpaktfullUiCarouselTheme: carousel,
@@ -1279,12 +1467,14 @@ class ImpaktfullUiComponentsTheme {
     ImpaktfullUiImageCropTheme: imageCrop,
     ImpaktfullUiInputFieldTheme: inputField,
     ImpaktfullUiIntroductionTheme: introduction,
+    ImpaktfullUiKbdTheme: kbd,
     ImpaktfullUiLineChartTheme: lineChart,
     ImpaktfullUiListItemTheme: listItem,
     ImpaktfullUiListViewTheme: listView,
     ImpaktfullUiLoadingErrorDataTheme: loadingErrorData,
     ImpaktfullUiLoadingIndicatorTheme: loadingIndicator,
     ImpaktfullUiMarkdownTheme: markdown,
+    ImpaktfullUiMenuTheme: menu,
     ImpaktfullUiMetricTheme: metric,
     ImpaktfullUiModalTheme: modal,
     ImpaktfullUiNavBarTheme: navBar,
@@ -1295,11 +1485,15 @@ class ImpaktfullUiComponentsTheme {
     ImpaktfullUiOptionSelectorTheme: optionSelector,
     ImpaktfullUiPaginationTheme: pagination,
     ImpaktfullUiPasswordStrengthIndicatorTheme: passwordStrengthIndicator,
+    ImpaktfullUiPieChartTheme: pieChart,
     ImpaktfullUiPinCodeTheme: pinCode,
     ImpaktfullUiPlaceholderTheme: placeholder,
+    ImpaktfullUiPopoverTheme: popover,
     ImpaktfullUiProgressIndicatorTheme: progressIndicator,
     ImpaktfullUiRadioButtonTheme: radioButton,
     ImpaktfullUiRadioButtonListItemTheme: radioButtonListItem,
+    ImpaktfullUiRangeSliderTheme: rangeSlider,
+    ImpaktfullUiRatingTheme: rating,
     ImpaktfullUiRefreshIndicatorTheme: refreshIndicator,
     ImpaktfullUiResponsiveLayoutTheme: responsiveLayout,
     ImpaktfullUiScreenTheme: screen,
@@ -1323,6 +1517,7 @@ class ImpaktfullUiComponentsTheme {
     ImpaktfullUiTableHeaderItemTheme: tableHeaderItem,
     ImpaktfullUiTableRowTheme: tableRow,
     ImpaktfullUiTableRowItemTheme: tableRowItem,
+    ImpaktfullUiTagInputFieldTheme: tagInputField,
     ImpaktfullUiTimePickerTheme: timePicker,
     ImpaktfullUiTooltipTheme: tooltip,
     ImpaktfullUiTouchFeedbackTheme: touchFeedback,
@@ -1356,15 +1551,19 @@ class ImpaktfullUiComponentsTheme {
       identical(this, other) ||
       other is ImpaktfullUiComponentsTheme &&
           accordion == other.accordion &&
+          actionMenu == other.actionMenu &&
           avatar == other.avatar &&
           autoComplete == other.autoComplete &&
           badge == other.badge &&
+          barChart == other.barChart &&
           bbLicenses == other.bbLicenses &&
           bottomActions == other.bottomActions &&
           bottomNavigation == other.bottomNavigation &&
           bottomNavigationItem == other.bottomNavigationItem &&
           bottomSheet == other.bottomSheet &&
+          breadcrumbs == other.breadcrumbs &&
           button == other.button &&
+          buttonGroup == other.buttonGroup &&
           calendar == other.calendar &&
           card == other.card &&
           carousel == other.carousel &&
@@ -1393,12 +1592,14 @@ class ImpaktfullUiComponentsTheme {
           imageCrop == other.imageCrop &&
           inputField == other.inputField &&
           introduction == other.introduction &&
+          kbd == other.kbd &&
           lineChart == other.lineChart &&
           listItem == other.listItem &&
           listView == other.listView &&
           loadingErrorData == other.loadingErrorData &&
           loadingIndicator == other.loadingIndicator &&
           markdown == other.markdown &&
+          menu == other.menu &&
           metric == other.metric &&
           modal == other.modal &&
           navBar == other.navBar &&
@@ -1409,11 +1610,15 @@ class ImpaktfullUiComponentsTheme {
           optionSelector == other.optionSelector &&
           pagination == other.pagination &&
           passwordStrengthIndicator == other.passwordStrengthIndicator &&
+          pieChart == other.pieChart &&
           pinCode == other.pinCode &&
           placeholder == other.placeholder &&
+          popover == other.popover &&
           progressIndicator == other.progressIndicator &&
           radioButton == other.radioButton &&
           radioButtonListItem == other.radioButtonListItem &&
+          rangeSlider == other.rangeSlider &&
+          rating == other.rating &&
           refreshIndicator == other.refreshIndicator &&
           responsiveLayout == other.responsiveLayout &&
           screen == other.screen &&
@@ -1437,6 +1642,7 @@ class ImpaktfullUiComponentsTheme {
           tableHeaderItem == other.tableHeaderItem &&
           tableRow == other.tableRow &&
           tableRowItem == other.tableRowItem &&
+          tagInputField == other.tagInputField &&
           timePicker == other.timePicker &&
           tooltip == other.tooltip &&
           touchFeedback == other.touchFeedback &&
@@ -1447,15 +1653,19 @@ class ImpaktfullUiComponentsTheme {
   @override
   int get hashCode => Object.hashAll([
         accordion,
+        actionMenu,
         avatar,
         autoComplete,
         badge,
+        barChart,
         bbLicenses,
         bottomActions,
         bottomNavigation,
         bottomNavigationItem,
         bottomSheet,
+        breadcrumbs,
         button,
+        buttonGroup,
         calendar,
         card,
         carousel,
@@ -1484,12 +1694,14 @@ class ImpaktfullUiComponentsTheme {
         imageCrop,
         inputField,
         introduction,
+        kbd,
         lineChart,
         listItem,
         listView,
         loadingErrorData,
         loadingIndicator,
         markdown,
+        menu,
         metric,
         modal,
         navBar,
@@ -1500,11 +1712,15 @@ class ImpaktfullUiComponentsTheme {
         optionSelector,
         pagination,
         passwordStrengthIndicator,
+        pieChart,
         pinCode,
         placeholder,
+        popover,
         progressIndicator,
         radioButton,
         radioButtonListItem,
+        rangeSlider,
+        rating,
         refreshIndicator,
         responsiveLayout,
         screen,
@@ -1528,6 +1744,7 @@ class ImpaktfullUiComponentsTheme {
         tableHeaderItem,
         tableRow,
         tableRowItem,
+        tagInputField,
         timePicker,
         tooltip,
         touchFeedback,

@@ -76,11 +76,22 @@ jobs:
       - name: Test
         run: flutter test --coverage
 
+      # A golden that fails writes the image it rendered and the diff next to
+      # the golden, in a `failures` directory. Keep them, so a golden that only
+      # fails on CI can be looked at.
+      - name: Upload golden failures
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-failures
+          path: '**/failures/**'
+          if-no-files-found: ignore
+
       # Prints the line coverage of `lib/` per directory and fails when the
       # total drops below the minimum. The minimum only goes up: raise it when
       # a pull request adds tests (see AGENTS.md).
       - name: Coverage
-        run: dart run tool/coverage/bin/coverage_summary.dart --min 89.6
+        run: dart run tool/coverage/bin/coverage_summary.dart --min 90.6
 
   # The component library is deployed to GitHub Pages from `main`. Building it
   # here means a pull request that breaks the example fails before it is
@@ -107,6 +118,29 @@ jobs:
       # conditional imports on dart.library.html), so Wasm is built separately.
       - name: Build web (Wasm)
         run: flutter build web --wasm
+
+  # The tests of the example app (example/test): every demo, the catalog, the
+  # themes and the theme builder render without an overflow on a phone, a
+  # tablet and a desktop in light and dark, the code of the theme builder
+  # builds the theme it previews, and the catalog shows the examples of the
+  # docs. They load the fonts of the app, so they do not depend on the host.
+  test_example:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: example
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      - name: Test
+        run: flutter test
 
   # The tests in Chrome, compiled to JS and to Wasm, to prove that every
   # component works on the web. Golden tests (alchemist does not compile for

@@ -35,6 +35,22 @@ Future<void> _pumpLoose(
       theme: theme,
     );
 
+/// Shows the tooltip of an `ImpaktfullUiTooltip` without a pointer.
+Future<void> _showTooltip(WidgetTester tester) async {
+  tester.state<RawTooltipState>(find.byType(RawTooltip)).ensureTooltipVisible();
+  await tester.pumpAndSettle();
+}
+
+/// The box around the text of the tooltip that is shown.
+Container _tooltipBox(WidgetTester tester) => tester.widget<Container>(
+      find
+          .ancestor(
+            of: find.text('A tooltip'),
+            matching: find.byType(Container),
+          )
+          .first,
+    );
+
 /// Puts [child] in a list, like an `ImpaktfullUiTable` puts its rows in one.
 ///
 /// A table row and a table row item fill the height they are given, so only
@@ -131,7 +147,7 @@ void main() {
         tester,
         ImpaktfullUiNavBar(title: 'Title', onBackTapped: () {}),
       );
-      expect(tester.getTopLeft(find.byType(ImpaktfullUiIconButton)).dx, 6);
+      expect(tester.getTopLeft(find.byType(ImpaktfullUiIconButton)).dx, 10);
 
       await _pumpLoose(
         tester,
@@ -163,7 +179,7 @@ void main() {
               find.byType(ImpaktfullUiIconButton),
             ))
             .width,
-        44,
+        40,
       );
 
       await _pumpLoose(
@@ -273,7 +289,7 @@ void main() {
       await _pumpLoose(tester, buildTabs());
       expect(
           tester.getSize(find.byType(ImpaktfullUiHorizontalTabs<int>)).height,
-          48);
+          40);
 
       await _pumpLoose(tester, buildTabs(height: 96));
       expect(
@@ -289,7 +305,7 @@ void main() {
       }
 
       await _pumpLoose(tester, buildTabs());
-      expect(gap(tester), 8);
+      expect(gap(tester), 4);
 
       await _pumpLoose(tester, buildTabs(spacing: 40));
       expect(gap(tester), 40);
@@ -643,7 +659,7 @@ void main() {
       await _pumpLoose(tester, buildBadge());
       expect(
         tester.getSize(find.byType(ImpaktfullUiAssetWidget)),
-        const Size(16, 16),
+        const Size(12, 12),
       );
 
       await _pumpLoose(tester, buildBadge(closeIconSize: 40));
@@ -754,16 +770,16 @@ void main() {
       await _pumpLoose(tester, buildOverlay());
       final content = tester.getRect(find.text('Content'));
       final menu = tester.getRect(find.byType(ImpaktfullUiDropdownOverlay));
-      expect(content.left - menu.left, 0, reason: 'zero by default');
+      expect(content.left - menu.left, 4, reason: 'the default theme');
 
       await _pumpLoose(
         tester,
-        buildOverlay(padding: const EdgeInsets.all(4)),
+        buildOverlay(padding: const EdgeInsets.all(12)),
       );
       expect(
         tester.getRect(find.text('Content')).left -
             tester.getRect(find.byType(ImpaktfullUiDropdownOverlay)).left,
-        4,
+        12,
       );
     });
   });
@@ -790,7 +806,7 @@ void main() {
         tester
             .getSize(find.byType(ImpaktfullUiSegmentedControl<String>))
             .height,
-        56,
+        54,
       );
 
       await _pumpLoose(tester, buildControl(height: 120));
@@ -961,31 +977,41 @@ void main() {
           child: const Text('Child'),
         ),
       );
-      final tooltip = tester.widget<Tooltip>(find.byType(Tooltip));
+      await _showTooltip(tester);
       expect(
-        tooltip.padding,
+        _tooltipBox(tester).padding,
         const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       );
-      expect(tooltip.textStyle?.fontSize, 12);
+      expect(tester.widget<Text>(find.text('A tooltip')).style?.fontSize, 12);
     });
 
     testWidgets(
         'a tooltip without them leaves the padding to Flutter and reads its '
         'text on the primary background', (tester) async {
+      // The default theme sets a padding, the defaults of the tokens do not.
       await _pumpLoose(
         tester,
         const ImpaktfullUiTooltip(
           message: 'A tooltip',
           child: Text('Child'),
         ),
+        theme: ImpaktfullUiDefaultTheme.withMinimalChanges(
+          primary: const Color(0xFF1A1A1A),
+          accent: const Color(0xFF7d64f2),
+          secondary: const Color(0xFF7d64f2),
+        ),
       );
-      final tooltip = tester.widget<Tooltip>(find.byType(Tooltip));
+      await _showTooltip(tester);
       final theme = ImpaktfullUiTheme.of(
-        tester.element(find.byType(Tooltip)),
+        tester.element(find.byType(ImpaktfullUiTooltip)),
       );
-      expect(tooltip.padding, isNull);
+      // The padding of a Flutter tooltip on a phone.
       expect(
-        tooltip.textStyle?.color,
+        _tooltipBox(tester).padding,
+        const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      );
+      expect(
+        tester.widget<Text>(find.text('A tooltip')).style?.color,
         theme.textStyles.onPrimary.text.small.color,
       );
     });

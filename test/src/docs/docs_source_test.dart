@@ -4,7 +4,8 @@ library;
 // The documentation on docs.page (`docs.json` and `docs/`) is checked here, so
 // it can not fall behind the package: every component and building block of
 // the README has a page, every page is in the sidebar, every link and image
-// points to something that exists, and every page is valid MDX.
+// (of the pages and of the README) points to something that exists, and every
+// page is valid MDX.
 
 import 'dart:convert';
 import 'dart:io';
@@ -48,11 +49,14 @@ File? _pageFile(String href) {
   return null;
 }
 
+/// The top-level entries of the README list under [heading], without
+/// [prefix]. The list ends at the next heading.
 List<String> _readmeList(String readme, String heading, String prefix) {
   final start = readme.indexOf(heading);
-  final end = readme.indexOf('#### Future', start);
+  expect(start, isNot(-1), reason: 'README.md has no "$heading" heading');
+  final end = readme.indexOf('\n#', start + heading.length);
   return readme
-      .substring(start, end)
+      .substring(start, end == -1 ? readme.length : end)
       .split('\n')
       .where((line) => line.startsWith('- $prefix'))
       .map((line) => line.substring('- $prefix'.length).trim())
@@ -97,6 +101,55 @@ void main() {
         reason: 'add these pages to the sidebar in docs.json');
   });
 
+  // docs.page shows the tabs as a bar at the top and the sidebar of the
+  // selected tab only: a group without a tab would be shown on none.
+  test('every group of the sidebar is in a tab', () {
+    final tabs = {
+      for (final tab in docsJson['tabs'] as List<dynamic>)
+        (tab as Map<String, dynamic>)['id'] as String: tab['href'] as String,
+    };
+    final groups =
+        (docsJson['sidebar'] as List<dynamic>).cast<Map<String, dynamic>>();
+    final withoutTab = groups
+        .where((group) => !tabs.containsKey(group['tab']))
+        .map((group) => group['group']);
+    expect(withoutTab, isEmpty,
+        reason: 'give these groups a "tab" of docs.json: ${tabs.keys}');
+    for (final MapEntry(key: id, value: href) in tabs.entries) {
+      final hrefsOfTab = [
+        for (final group in groups.where((group) => group['tab'] == id))
+          for (final page
+              in (group['pages'] as List).cast<Map<String, dynamic>>())
+            page['href'],
+      ];
+      expect(hrefsOfTab, contains(href),
+          reason: 'the tab "$id" opens $href, a page in one of its groups');
+    }
+  });
+
+  // The first page of the Components and the Building blocks tab lists every
+  // page of its tab.
+  for (final (tab, overview) in [
+    ('components', '/components'),
+    ('building-blocks', '/building-blocks'),
+  ]) {
+    test('$overview links to every page of its tab', () {
+      final content = _pageFile(overview)!.readAsStringSync();
+      final missing = [
+        for (final group in (docsJson['sidebar'] as List<dynamic>)
+            .cast<Map<String, dynamic>>()
+            .where((group) => group['tab'] == tab))
+          for (final page
+              in (group['pages'] as List).cast<Map<String, dynamic>>())
+            if (page['href'] != overview &&
+                !content.contains('](${page['href']})'))
+              page['href'],
+      ];
+      expect(missing, isEmpty,
+          reason: 'add a row for these pages to ${_pageFile(overview)!.path}');
+    });
+  }
+
   test('every component of the README has a page', () {
     final components =
         _readmeList(readme, '### Component List', 'ImpaktfullUi');
@@ -118,6 +171,27 @@ void main() {
     expect(missing, isEmpty,
         reason: 'write docs/building-blocks/<name>.mdx and add it to '
             'docs.json');
+  });
+
+  test('the README counts its components and building blocks right', () {
+    final components =
+        _readmeList(readme, '### Component List', 'ImpaktfullUi');
+    final buildingBlocks =
+        _readmeList(readme, '### Building Blocks', 'ImpaktfullUiBB');
+    expect(readme, contains('All ${components.length} components'),
+        reason: 'update the <summary> of the component list');
+    expect(readme, contains('All ${buildingBlocks.length} building blocks'),
+        reason: 'update the <summary> of the building block list');
+  });
+
+  test('the README shows files of the repository that exist', () {
+    final missing = RegExp(RegExp.escape(_rawGitHubPrefix) + r'([^)\s]+)')
+        .allMatches(readme)
+        .map((match) => match.group(1)!)
+        .where((path) => !File(path).existsSync());
+    expect(missing, isEmpty,
+        reason: 'the README shows images by their URL on main: run '
+            'tool/readme/build_readme_images.sh after a renamed screenshot');
   });
 
   test('every component and building block page shows its screenshot', () {
@@ -148,6 +222,55 @@ void main() {
         .where((name) => !allPages.contains('docs/assets/screenshots/$name'));
     expect(unused, isEmpty,
         reason: 'remove the docsScreenshot of a page that no longer exists');
+  });
+
+  test('every docs screenshot scene says where its image is used', () {
+    // The README images are cut from the screenshots named in this script.
+    final readmeScript =
+        File('tool/readme/build_readme_images.sh').readAsStringSync();
+    final scene = RegExp(
+      r"((?:  +// .*\n)*)  +docsScreenshot\(\n +'([a-z0-9-]+)'",
+    );
+    final group = RegExp(
+      r"((?:  +// .*\n)*)  +group\('([a-z0-9-]+)', \(\) \{",
+    );
+    final files = Directory('test/src/docs/screenshots')
+        .listSync()
+        .whereType<File>()
+        .where((file) => file.path.endsWith('_golden_test.dart'));
+    final problems = <String>[];
+    var scenes = 0;
+    for (final file in files) {
+      final source = file.readAsStringSync();
+      final comments = {
+        for (final match in group.allMatches(source))
+          match.group(2)!: match.group(1)!,
+        for (final match in scene.allMatches(source))
+          if (match.group(1)!.isNotEmpty) match.group(2)!: match.group(1)!,
+      };
+      for (final match in scene.allMatches(source)) {
+        scenes++;
+        final name = match.group(2)!;
+        final comment = comments[name] ?? '';
+        final docs = RegExp(r'// Docs: (\S+)').firstMatch(comment)?.group(1);
+        if (docs == null) {
+          problems.add('$name: no "// Docs: <page>" comment');
+        } else if (!File(docs).existsSync() ||
+            !File(docs)
+                .readAsStringSync()
+                .contains('docs/assets/screenshots/$name.png')) {
+          problems.add('$name: $docs does not show its screenshot');
+        }
+        final inReadme = RegExp('[\\s"(]$name:').hasMatch(readmeScript);
+        if (inReadme != comment.contains('// README:')) {
+          problems.add(inReadme
+              ? '$name: a README image is made from it, add "// README: ..."'
+              : '$name: no README image is made from it, remove "// README:"');
+        }
+      }
+    }
+    expect(scenes, greaterThan(100));
+    expect(problems, isEmpty);
   });
 
   for (final page in pages) {

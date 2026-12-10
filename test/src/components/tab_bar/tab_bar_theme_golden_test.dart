@@ -4,17 +4,17 @@ import 'package:impaktfull_ui/impaktfull_ui.dart';
 
 import '../../../util/golden_test_util.dart';
 import '../_layout_test_helpers.dart';
+import '../../_core_test_helpers.dart';
 
 /// Freezes what the tokens of the tab bar make possible. Before them
 /// `ImpaktfullUiTabBarColorTheme`, `ImpaktfullUiTabBarDimensTheme` and
 /// `ImpaktfullUiTabBarItemColorTheme` could not change anything: the bar was a
 /// row of items with a 4 px dot under the selected one.
 
-ImpaktfullUiTabBarTheme get _baseBar =>
-    ImpaktfullUiTheme.getDefault().components.tabBar;
+ImpaktfullUiTabBarTheme get _baseBar => tokenDefaultsTheme.components.tabBar;
 
 ImpaktfullUiTabBarItemTheme get _baseItem =>
-    ImpaktfullUiTheme.getDefault().components.tabBarItem;
+    tokenDefaultsTheme.components.tabBarItem;
 
 /// A tab bar in the style of Ant Design: a line under the bar and an ink bar
 /// of 2 px in the brand colour under the selected tab.

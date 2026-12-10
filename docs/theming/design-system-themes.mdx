@@ -37,14 +37,15 @@ component that starts hardcoding a size, a radius or a state color fails them.
 
 ## Which components they cover
 
-**62 of the 88 component themes** are set by both presets, which is every
+**64 of the 99 component themes** are set by both presets, which is every
 component the design system has something to say about:
 
 the button, the icon button, the floating action button, the input field, the
 date field, the colour field, the number input, the pin code, the checkbox,
 the chip, the switch, the radio button, the slider, the badge, the
 notification badge, the card, the modal, the bottom sheet, the dropdown menu,
-the command menu, the auto complete, the option selector, the tooltip, the
+the command menu, the popover, the menu of the context menu and the action
+menu, the auto complete, the option selector, the tooltip, the
 tabs (both the fixed and the scrolling ones), the table with its header, rows
 and cells, the list view, the grid view, the list items, the sidebar
 navigation and its items, the nav bar, the section title, the pagination, the
@@ -55,12 +56,13 @@ the placeholder, the metric, the notification, the snacky configurator, the
 segmented control (Ant Design only, shadcn/ui has none) and the touch feedback
 with its focus ring.
 
-Four more are aligned through another component: `ImpaktfullUiAccordion`,
+Five more are aligned through another component: `ImpaktfullUiAccordion`,
 `ImpaktfullUiCheckboxListItem`, `ImpaktfullUiSwitchListItem` and
 `ImpaktfullUiRadioButtonListItem` have no geometry of their own — they render
-an `ImpaktfullUiSimpleListItem`, which both presets set.
+an `ImpaktfullUiSimpleListItem`, which both presets set — and the menu of
+`ImpaktfullUiActionMenu` is the menu theme, which both presets set.
 
-The remaining 22 have no counterpart in either design system, so they keep the
+The remaining 30 have no counterpart in either design system, so they keep the
 geometry of this package:
 
 - the layout primitives: `ImpaktfullUiResponsiveLayout`,
@@ -69,11 +71,17 @@ geometry of this package:
   `ImpaktfullUiBottomActions`;
 - the components of an app rather than of a design system: the chat, the CMS
   header, the virtual keyboard, the WYSIWYG editor, the image cropper, the
-  introduction, the confetti, the markdown, the line chart, the licenses
-  building block, the password strength indicator, the network image, the
-  loading error data and the refresh indicator;
+  introduction, the confetti, the markdown, the line chart, the bar chart
+  and the pie chart (their series colours follow the accent of the theme),
+  the licenses building block, the password strength indicator, the network
+  image, the loading error data and the refresh indicator;
 - the bottom navigation and its items, which is a mobile pattern neither
-  shadcn/ui nor Ant Design (the web library) has.
+  shadcn/ui nor Ant Design (the web library) has;
+- the newest components, which the presets do not set yet:
+  `ImpaktfullUiBreadcrumbs`, `ImpaktfullUiButtonGroup`, `ImpaktfullUiKbd`,
+  `ImpaktfullUiRating`, `ImpaktfullUiTagInputField` and
+  `ImpaktfullUiRangeSlider`. They are built from the base tokens, so they take
+  the colours, the radius and the fonts of the preset.
 
 Where the two systems disagree structurally, the preset follows its own
 system. Tabs are the clearest case: shadcn/ui is a `bg-muted rounded-lg
@@ -95,6 +103,7 @@ and a `padding` inside it, and the tab has a `selectedMarker`.
 | States | `hover:bg-primary/90`, `hover:bg-accent`, `disabled:opacity-50` | the `colorPrimaryHover` / `colorPrimaryActive` ramp per button type, and explicit disabled colors |
 | Focus | `ring-ring/50` at `ring-[3px]`, no offset | `outline: 4px solid colorPrimaryBorder` with `outline-offset: 1px` |
 | Checkbox / switch | `size-4` box, a `h-[1.15rem] w-8` track with a `size-4` thumb | `controlInteractiveSize` 16, a 44 × 22 track with an 18 thumb |
+| Buttons | `secondary` is the `outline` variant, `secondaryGrey` the `secondary` variant (`bg-secondary`); the selected button of a button group is `bg-input` | `secondary` is the `default` button, `secondaryGrey` the `filled` variant (`colorFillTertiary`); the selected button of a button group is `colorFill` |
 | Chip | the outline `Toggle`: `h-9 px-2 rounded-md border`, `bg-accent` when it is on | `Tag.CheckableTag`: 22 high, transparent, `colorPrimary` when it is checked |
 | Surfaces | `shadow-xs` / `shadow-sm` / `shadow-lg`, a `bg-black/50` overlay | `boxShadowTertiary` on a card, a `rgba(0, 0, 0, 0.45)` mask |
 | Table | `hover:bg-muted/50`, `data-[state=selected]:bg-muted` | `headerBg` and `rowHoverBg` of `colorFillAlter`, 16 × 16 cells |

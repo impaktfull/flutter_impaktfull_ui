@@ -324,7 +324,7 @@ String _defaultAmountLabel(int amount) => '$amount items';
 
 ### 3c. Accessibility (REQUIRED for interactive components)
 
-See the README "Accessibility" section for what the components support.
+See the [Accessibility](../../../docs/guides/accessibility.mdx) guide of the docs for what the components support.
 
 - **Semantics:** wrap the component in `Semantics(container: true, ...)` with its role and state: `button`, `checked`/`mixed`, `toggled`, `selected`, `expanded`, `inMutuallyExclusiveGroup`, `enabled`, `slider` with `value`/`onIncrease`/`onDecrease`, `liveRegion` for content that changes. `ImpaktfullUiTouchFeedback` already adds the tap action and makes it focusable. Give an icon-only button a `tooltip`, add an optional `semanticLabel` parameter where only the app knows the meaning (images, charts, standalone controls), and hide decorative content with `ExcludeSemantics`. Texts that are only announced go through `ImpaktfullUiAccessibilityLocalizations` (or the localizations of the component).
 - **Keyboard:** the component is focusable with tab, shows the focus ring (`ImpaktfullUiTouchFeedback` or `ImpaktfullUiFocusFeedback`) and is activated with enter and space. Controls with a value (sliders, steppers) react to the arrow keys (mirrored in right-to-left). Overlays close with escape and give the focus back. Never force the focus back into a widget when it loses it.
@@ -491,7 +491,7 @@ If the component has sub-components, indent them:
 
 ### 8. Write the docs page
 
-Write `docs/components/<kebab-name>.mdx` (`ImpaktfullUiCheckboxListItem` → `checkbox-list-item.mdx`) and add it to the right group of the sidebar in `docs.json`. Follow `docs/components/button.mdx`: what it is, a golden as preview, usage, a table of every constructor parameter, the theme tokens, localization, accessibility and related components. Sub-components get a section on the page of their parent. The page is published on [docs.page](https://docs.page/impaktfull/flutter_impaktfull_ui) when it is merged.
+Write `docs/components/<kebab-name>.mdx` (`ImpaktfullUiCheckboxListItem` → `checkbox-list-item.mdx`) and add it to the right group of the Components tab of the sidebar in `docs.json` (every group has a `"tab"`) and as a row of its category to `docs/components/index.mdx`. Follow `docs/components/button.mdx`: what it is, a golden as preview, usage, a table of every constructor parameter, the theme tokens, localization, accessibility and related components. Sub-components get a section on the page of their parent. The page is published on [docs.page](https://docs.page/impaktfull/flutter_impaktfull_ui) when it is merged.
 
 MDX reads `<` and `{` outside code as markup: put generic types in backticks (`ValueChanged<bool>`). Add its screenshot: a `docsScreenshot('<kebab-name>', size:, builder:)` in `test/src/docs/screenshots/` (see `buttons_screenshots_golden_test.dart`), rendered with `flutter test --update-goldens test/src/docs/screenshots/`, shown on the page as `![ImpaktfullUi<Name> in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/<kebab-name>.png)`.
 
@@ -510,6 +510,6 @@ MDX reads `<` and `{` outside code as markup: put generic types in backticks (`V
 - [ ] Create library item and variant
 - [ ] Register in component library
 - [ ] Add to README.md Component List
-- [ ] Write `docs/components/<kebab-name>.mdx` and add it to `docs.json`, with a screenshot in `test/src/docs/screenshots/`
+- [ ] Write `docs/components/<kebab-name>.mdx` and add it to `docs.json` and `docs/components/index.mdx`, with a screenshot in `test/src/docs/screenshots/`
 - [ ] Run `./tool/format.sh && ./tool/analyze.sh`
 - [ ] Run `dart run tool/public_api/bin/check_public_api.dart`

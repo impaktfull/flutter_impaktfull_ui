@@ -8,6 +8,20 @@ const phoneSize = Size(390, 844);
 /// The logical screen size of a desktop, used by the building block goldens.
 const desktopSize = Size(1280, 800);
 
+/// The defaults of the tokens: `withMinimalChanges` with the impaktfull
+/// colours, without the component tokens of the branding of
+/// `ImpaktfullUiTheme.getDefault()`. It is the default theme from before the
+/// branding, for a test of what a component does without a token, and the
+/// fixture of the goldens that render every shipped theme: a fixture taken
+/// from it leaves the goldens of the design system themes as they were.
+final tokenDefaultsTheme = ImpaktfullUiDefaultTheme.withMinimalChanges(
+  label: 'impaktfull Theme',
+  package: 'impaktfull_ui',
+  primary: const Color(0xFF1A1A1A),
+  accent: const Color(0xFF7d64f2),
+  secondary: const Color(0xFF7d64f2),
+);
+
 /// Pumps [home] in an [ImpaktfullUiApp] and waits for the animations to
 /// settle.
 Future<void> pumpImpaktfullUiApp(

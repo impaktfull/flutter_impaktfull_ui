@@ -51,18 +51,30 @@ InkWell _inkWell(WidgetTester tester) => tester.widget<InkWell>(
     );
 
 void main() {
-  test('the default theme keeps the colors of the Material theme', () {
-    final colors =
-        ImpaktfullUiTheme.getDefault().components.touchFeedback.colors;
-    expect(colors.highlight, isNull);
-    expect(colors.hover, isNull);
+  test('the default theme has a quiet overlay in the color of the text', () {
+    final theme = ImpaktfullUiTheme.getDefault();
+    final colors = theme.components.touchFeedback.colors;
+    expect(colors.hover, theme.colors.text.withValues(alpha: 0.03));
+    expect(colors.highlight, theme.colors.text.withValues(alpha: 0.05));
+    // The focus keeps the color of the Material theme, next to the ring.
     expect(colors.focus, isNull);
-    expect(colors.splash, isNull);
+    expect(colors.splash?.a, 0);
+  });
+
+  test('the fallback keeps the colors of the Material theme', () {
+    const colors = ImpaktfullUiTouchFeedbackTheme.fallback;
+    expect(colors.colors.highlight, isNull);
+    expect(colors.colors.hover, isNull);
+    expect(colors.colors.focus, isNull);
+    expect(colors.colors.splash, isNull);
   });
 
   testWidgets('without colors the InkWell uses the Material theme',
       (tester) async {
-    await _pump(tester, theme: _theme());
+    await _pump(
+      tester,
+      theme: _theme(colors: const ImpaktfullUiTouchFeedbackColorTheme()),
+    );
     final inkWell = _inkWell(tester);
     expect(inkWell.highlightColor, isNull);
     expect(inkWell.hoverColor, isNull);

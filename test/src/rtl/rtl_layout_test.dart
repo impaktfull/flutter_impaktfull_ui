@@ -109,7 +109,8 @@ void main() {
     );
     final field = tester.getRect(find.byType(ImpaktfullUiInputField));
     final icon = tester.getRect(find.byIcon(Icons.star));
-    expect(_startInset(field, icon, textDirection), closeTo(16, 1));
+    // The start padding of the field in the default theme.
+    expect(_startInset(field, icon, textDirection), closeTo(12, 1));
   });
 
   _testBothDirections('badge: the leading asset is at the start',

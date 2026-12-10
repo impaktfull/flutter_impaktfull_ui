@@ -3,16 +3,25 @@ import 'package:impaktfull_ui/impaktfull_ui.dart';
 import 'package:impaktfull_ui_example/src/util/custom_theme.dart';
 
 class ExampleThemes {
+  static final defaultLight = ImpaktfullUiTheme.getDefault(
+    package: null,
+  );
+
+  // The dark defaults of the package, with the dark variants of the assets
+  // of this app (`logo_theme_dark.svg`).
+  static final defaultDark = ImpaktfullUiTheme.getDefaultDark(
+    package: null,
+    assetSuffix: 'theme_dark',
+  );
+
+  static final shadcnLight = ImpaktfullUiShadcnTheme.light();
+  static final shadcnDark = ImpaktfullUiShadcnTheme.dark();
+  static final antDesignLight = ImpaktfullUiAntDesignTheme.light();
+  static final antDesignDark = ImpaktfullUiAntDesignTheme.dark();
+
   static final themes = <ImpaktfullUiTheme>[
-    ImpaktfullUiTheme.getDefault(
-      package: null,
-    ),
-    // The dark defaults of the package, with the dark variants of the assets
-    // of this app (`logo_theme_dark.svg`).
-    ImpaktfullUiTheme.getDefaultDark(
-      package: null,
-      assetSuffix: 'theme_dark',
-    ),
+    defaultLight,
+    defaultDark,
     getRaisedButtonTheme(),
     ImpaktfullUiTheme.custom(
       label: 'Light mode (zero border radius)',
@@ -30,11 +39,33 @@ class ExampleThemes {
     // The two presets that ship with the package. They are the proof that a
     // design system can be expressed with the theme, so they are in the theme
     // picker of this app to look at.
-    ImpaktfullUiShadcnTheme.light(),
-    ImpaktfullUiShadcnTheme.dark(),
-    ImpaktfullUiAntDesignTheme.light(),
-    ImpaktfullUiAntDesignTheme.dark(),
+    shadcnLight,
+    shadcnDark,
+    antDesignLight,
+    antDesignDark,
   ];
+
+  /// The themes that have a light and a dark variant: the "Appearance" of the
+  /// settings showcase switches between the two of the active theme.
+  static final _pairs = <(ImpaktfullUiTheme, ImpaktfullUiTheme)>[
+    (defaultLight, defaultDark),
+    (shadcnLight, shadcnDark),
+    (antDesignLight, antDesignDark),
+  ];
+
+  /// The light and dark variant of [theme]. A theme without a dark variant
+  /// is returned as the light one, with `null` as the dark one.
+  static (ImpaktfullUiTheme, ImpaktfullUiTheme?) pairOf(
+    ImpaktfullUiTheme theme,
+  ) {
+    for (final pair in _pairs) {
+      if (pair.$1 == theme || pair.$2 == theme) return pair;
+    }
+    return (theme, null);
+  }
+
+  /// The light and dark variant of the default theme.
+  static (ImpaktfullUiTheme, ImpaktfullUiTheme) get defaultPair => _pairs.first;
 
   static ImpaktfullUiTheme getRaisedButtonTheme() {
     final theme = ImpaktfullUiTheme.getDefault(

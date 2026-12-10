@@ -22,7 +22,7 @@ ImpaktfullUiApp(
 );
 ```
 
-`withMinimalChanges` builds the base tokens from what you pass, and the 88 component themes from those with `ImpaktfullUiComponentsTheme.getDefault`.
+`withMinimalChanges` builds the base tokens from what you pass, and the 99 component themes from those with `ImpaktfullUiComponentsTheme.getDefault`.
 
 | Token | Parameter | Default |
 | --- | --- | --- |
@@ -79,7 +79,7 @@ final style = theme.textStyles.onCanvasSecondary.text.small;
 
 ## Change a base token everywhere: copyWithBaseTokens
 
-`copyWith` replaces exactly what you pass it, so `theme.copyWith(colors: ...)` changes `theme.colors` and leaves the 88 component themes alone: they were built from the old colours and keep them. That is on purpose: `copyWith` never throws away a per-component token you layered on top.
+`copyWith` replaces exactly what you pass it, so `theme.copyWith(colors: ...)` changes `theme.colors` and leaves the 99 component themes alone: they were built from the old colours and keep them. That is on purpose: `copyWith` never throws away a per-component token you layered on top.
 
 To change a base token *everywhere*, use `copyWithBaseTokens`. It replaces the base token groups and builds every component theme again from them:
 
@@ -95,6 +95,24 @@ final theme = base.copyWithBaseTokens(
 );
 // theme.components.button.colors.primary is the new accent
 ```
+
+### Text colours
+
+The text styles follow the colours: a text style in the colour of its token (`onCanvas` and `onCard` in `text`, `onCardSecondary` in `textSecondary`, `onCardTertiary` in `textTertiary`, `onPrimary` in `textOnPrimary`, ...) takes the new colour of that token, and every component theme is built from the result. Only the colour changes: the fonts, sizes, weights and letter spacing of the theme stay as they are, so a branded theme keeps its typography.
+
+```dart
+final base = ImpaktfullUiTheme.getDefault();
+final theme = base.copyWithBaseTokens(
+  colors: base.colors.copyWith(
+    text: const Color(0xFF0F172A),
+    textSecondary: const Color(0xFF475569),
+    textTertiary: const Color(0xFF475569),
+  ),
+);
+// theme.textStyles.onCard.text.medium is Geist 14 in 0xFF0F172A
+```
+
+This works for every theme of the package: their text styles are built from their colours. A text style you gave a colour of its own (with `copyWith(textStyles: ...)`) keeps it. Pass `textStyles:` to set the text styles yourself: they are used as they are, without following `colors` (`textStyles: base.textStyles` keeps the text in the colours it has).
 
 <Warning>
 Because it builds the component themes from scratch, `copyWithBaseTokens` discards a change you made to a component theme of that theme. Apply those after it.

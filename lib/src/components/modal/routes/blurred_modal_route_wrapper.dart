@@ -14,11 +14,16 @@ class BlurredModalRouteWrapper extends StatelessWidget {
   /// modal theme.
   final double blurSigma;
 
+  /// Whether [child] fades with [animation]. False for a child that animates
+  /// itself.
+  final bool fadeChild;
+
   const BlurredModalRouteWrapper({
     required this.child,
     required this.animation,
     required this.hasBlurredBackground,
     this.blurSigma = 8,
+    this.fadeChild = true,
     super.key,
   });
 
@@ -41,10 +46,13 @@ class BlurredModalRouteWrapper extends StatelessWidget {
             ),
           ),
         ],
-        FadeTransition(
-          opacity: animation,
-          child: child,
-        ),
+        if (fadeChild)
+          FadeTransition(
+            opacity: animation,
+            child: child,
+          )
+        else
+          child,
       ],
     );
   }

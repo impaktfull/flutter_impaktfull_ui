@@ -110,7 +110,7 @@ void main() {
     );
     expect(
       tester.getSize(find.byType(ImpaktfullUiHorizontalTabs<int>)).height,
-      48,
+      40,
     );
     final lastTab = find.text('Tab 9');
     await tester.scrollUntilVisible(
@@ -118,6 +118,9 @@ void main() {
       100,
       scrollable: find.byType(Scrollable),
     );
+    // `scrollUntilVisible` stops as soon as a part of the tab is visible.
+    await tester.ensureVisible(lastTab);
+    await tester.pumpAndSettle();
     await tester.tap(lastTab);
     await tester.pumpAndSettle();
     expect(selections, [9]);

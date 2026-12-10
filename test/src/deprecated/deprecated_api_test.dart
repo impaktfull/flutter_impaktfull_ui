@@ -363,6 +363,39 @@ void main() {
     });
   });
 
+  group('Deprecated without a replacement: the classic theme', () {
+    // A temporary way to keep the look of 0.80, deprecated from the start.
+    // More cases in test/src/theme/classic_theme_test.dart and
+    // test/src/theme/classic_theme_golden_test.dart.
+    test('getClassic and getClassicDark still build a theme', () {
+      final light = ImpaktfullUiTheme.getClassic();
+      final dark = ImpaktfullUiTheme.getClassicDark();
+      expect(light.brightness, Brightness.light);
+      expect(dark.brightness, Brightness.dark);
+      expect(light.colors.accent, const Color(0xFF7d64f2));
+      expect(light.textStyles.onCanvas.text.medium.fontFamily, 'Geologica');
+      expect(light, isNot(ImpaktfullUiTheme.getDefault()));
+    });
+
+    testWidgets('ImpaktfullUiApp renders with the classic theme',
+        (tester) async {
+      await tester.pumpWidget(
+        ImpaktfullUiApp(
+          showDebugFlag: false,
+          title: 'impaktfull app',
+          impaktfullUiTheme: ImpaktfullUiTheme.getClassic(),
+          impaktfullUiDarkTheme: ImpaktfullUiTheme.getClassicDark(),
+          home: ImpaktfullUiButton(
+            type: ImpaktfullUiButtonType.primary,
+            title: 'Save',
+            onTap: () {},
+          ),
+        ),
+      );
+      expect(find.text('Save'), findsOneWidget);
+    });
+  });
+
   group('Deprecated global theme and locale', () {
     // More cases in test/src/theme/theme_configurator_test.dart.
     testWidgets('ImpaktfullUiApp still sets theme and locale', (tester) async {

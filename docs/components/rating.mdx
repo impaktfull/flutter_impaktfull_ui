@@ -1,0 +1,80 @@
+---
+title: Rating
+description: ImpaktfullUiRating, stars to give or show a rating, with half stars.
+---
+
+`ImpaktfullUiRating` is a row of stars to give a rating, or to show one. It does not keep its own state: it shows `value` and calls `onChanged`, and your app changes `value`.
+
+![ImpaktfullUiRating in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/rating.png)
+
+## Usage
+
+```dart
+ImpaktfullUiRating(
+  value: _rating,
+  semanticLabel: 'Your rating',
+  onChanged: (value) => setState(() => _rating = value),
+)
+```
+
+A tap or a drag picks a star. With a mouse, the stars under the pointer show the value a click picks. With `allowHalf` the first half of a star picks half a star.
+
+Pass `null` to `onChanged` to show a rating the user cannot change, like the average of the reviews. A read-only rating also shows a value between two steps, like `4.3`, as a part of a star.
+
+```dart
+ImpaktfullUiRating(
+  value: product.averageRating,
+  size: ImpaktfullUiRatingSize.small,
+  onChanged: null,
+)
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `value` | `double` | **Required.** The rating, from 0 to `max` |
+| `onChanged` | `ValueChanged<double>?` | **Required.** Called with the new rating. `null` makes the rating read-only |
+| `max` | `int` | The number of stars (default: 5) |
+| `allowHalf` | `bool` | Whether the user can pick half a star (default: `false`) |
+| `size` | `ImpaktfullUiRatingSize` | `small`, `medium` (the default) or `large`: the star size of the theme |
+| `semanticLabel` | `String?` | What screen readers announce for the rating, e.g. `Your rating` |
+| `localizations` | `ImpaktfullUiRatingLocalizations?` | Overrides the texts of the app for this rating |
+| `theme` | `ImpaktfullUiRatingTheme?` | Overrides the theme of the app for this rating |
+
+## Theming
+
+`ImpaktfullUiRatingTheme` is `theme.components.rating`. Read it with `ImpaktfullUiRatingTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `assets` | `star` (the icon of both a filled and an empty star) |
+| `colors` | `active` (a filled star, the warning colour by default), `inactive` |
+| `dimens` | `focusBorderRadius`, `spacing`, `starSizeLarge`, `starSizeMedium`, `starSizeSmall` |
+
+`textStyles` has no tokens. The focus ring is the `focusRing` of the touch feedback theme, so it matches the other components.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+`ImpaktfullUiRatingLocalizations` holds the texts of the rating:
+
+| Text | Default |
+| ---- | ------- |
+| `valueLabel` | "3.5 of 5 stars", the value screen readers announce |
+
+The number follows the locale of the app. See [Localization](/guides/localization).
+
+## Accessibility
+
+- Announced as a slider with `semanticLabel` as label and its value, the value after an increase and after a decrease ("3 of 5 stars"). Screen readers can increase and decrease it by a star, or half a star with `allowHalf`.
+- Focusable with tab, and shows a focus ring while navigating with a keyboard. The arrow keys change the value by a step, home and end go to 0 and `max`.
+- A read-only rating is not focusable and is not a slider: it is announced with its label and value only.
+- In a [right-to-left](/guides/right-to-left) layout the first star is on the right, the stars fill from the right, and the left and right arrow keys follow the reading direction.
+
+## Related
+
+- [Slider](/components/slider) to pick any value in a range.
+- [Range Slider](/components/range-slider) to pick a range.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

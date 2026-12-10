@@ -510,12 +510,19 @@ void main() {
       // Documented on purpose: the component themes keep the old tokens, so a
       // customisation that was layered on them survives a copyWith.
       expect(copy.components, same(base.components));
-      expect(copy.components.button.colors.primary, base.colors.accent);
+      expect(
+        copy.components.button.colors.primary,
+        base.components.button.colors.primary,
+      );
+      expect(copy.components.button.colors.primary,
+          isNot(const Color(0xFF00FF00)));
     });
 
     test('copyWithBaseTokens builds the component themes again', () {
       final base = ImpaktfullUiTheme.getDefault();
-      final colors = base.colors.copyWith(accent: const Color(0xFF00FF00));
+      // The primary button of the default theme is the accent (a dark one,
+      // so white text on it needs no darker shade).
+      final colors = base.colors.copyWith(accent: const Color(0xFF005500));
       final copy = base.copyWithBaseTokens(
         colors: colors,
         dimens: base.dimens.copyWith(borderRadius: BorderRadius.circular(21)),
@@ -524,7 +531,7 @@ void main() {
       );
 
       expect(copy.colors, colors);
-      expect(copy.components.button.colors.primary, const Color(0xFF00FF00));
+      expect(copy.components.button.colors.primary, const Color(0xFF005500));
       expect(copy.components.button.dimens.borderRadius,
           BorderRadius.circular(21));
       expect(copy.components.button.durations.loading,
@@ -569,13 +576,45 @@ void main() {
           base.components.card.dimens.padding);
     });
 
+    test('copyWithBaseTokens keeps the components of the default theme', () {
+      final base = ImpaktfullUiTheme.getDefault();
+      final colors = base.colors.copyWith(card: const Color(0xFF00FF00));
+      final copy = base.copyWithBaseTokens(colors: colors);
+      // The component tokens of the branding are laid over the rebuilt
+      // component themes again, built from the new base tokens.
+      expect(copy.components.button.dimens.sizes.medium.height, 44);
+      expect(copy.components.card.colors.background, const Color(0xFF00FF00));
+      expect(
+        copy.components.badge.textStyles.small.fontFamily,
+        base.components.badge.textStyles.small.fontFamily,
+      );
+    });
+
+    test('copyWithBaseTokens of withMinimalChanges keeps its defaults', () {
+      final base = ImpaktfullUiDefaultTheme.withMinimalChanges(
+        primary: const Color(0xFF1A1A1A),
+        accent: const Color(0xFF7d64f2),
+        secondary: const Color(0xFF7d64f2),
+      );
+      final copy = base.copyWithBaseTokens(durations: fastDurations);
+      expect(copy.components.button.dimens.sizes.medium.height, isNull);
+      expect(
+        copy.components.button.colors.primary,
+        base.components.button.colors.primary,
+      );
+      expect(copy.components.button.colors.primary,
+          isNot(const Color(0xFF00FF00)));
+    });
+
     testWidgets('a rebuilt token reaches a rendered widget', (tester) async {
       final base = ImpaktfullUiTheme.getDefault();
       await pumpImpaktfullUiApp(
         tester,
         const ImpaktfullUiCard(child: Text('card')),
+        // A card has the large radius of the default theme.
         theme: base.copyWithBaseTokens(
-          dimens: base.dimens.copyWith(borderRadius: BorderRadius.circular(21)),
+          dimens: base.dimens
+              .copyWith(borderRadiusLarge: BorderRadius.circular(21)),
         ),
       );
       final container = tester.widget<ImpaktfullUiContainer>(
@@ -587,6 +626,205 @@ void main() {
             .first,
       );
       expect(container.borderRadius, BorderRadius.circular(21));
+    });
+  });
+
+  group('copyWithBaseTokens and the text styles', () {
+    const ink = Color(0xFF0F172A);
+    const muted = Color(0xFF475569);
+    const faint = Color(0xFF526075);
+    const onPrimary = Color(0xFFFEFEFE);
+    const onAccent = Color(0xFFFDFDFD);
+    const onDestructive = Color(0xFFFCFCFC);
+
+    ImpaktfullUiColorTheme textColors(ImpaktfullUiColorTheme colors) =>
+        colors.copyWith(
+          text: ink,
+          textSecondary: muted,
+          textTertiary: faint,
+          textOnPrimary: onPrimary,
+          textOnAccent: onAccent,
+          textOnDestructive: onDestructive,
+        );
+
+    // Every theme of the package builds its text styles from its colours.
+    final themes = <String, ImpaktfullUiTheme Function()>{
+      'getDefault': ImpaktfullUiTheme.getDefault,
+      'getDefaultDark': ImpaktfullUiTheme.getDefaultDark,
+      'withMinimalChanges': () => build(heightText: 1.5),
+      'custom': () => ImpaktfullUiTheme.custom(
+            primary: primary,
+            accent: accent,
+            secondary: secondary,
+          ),
+      'shadcn/ui': ImpaktfullUiShadcnTheme.light,
+      'shadcn/ui dark': ImpaktfullUiShadcnTheme.dark,
+      'Ant Design': ImpaktfullUiAntDesignTheme.light,
+      'Ant Design dark': ImpaktfullUiAntDesignTheme.dark,
+      // ignore: deprecated_member_use_from_same_package
+      'getClassic': ImpaktfullUiTheme.getClassic,
+      // ignore: deprecated_member_use_from_same_package
+      'getClassicDark': ImpaktfullUiTheme.getClassicDark,
+    };
+
+    for (final MapEntry(key: name, value: theme) in themes.entries) {
+      test('the text colours of $name reach every text style', () {
+        final base = theme();
+        final copy = base.copyWithBaseTokens(colors: textColors(base.colors));
+        final textStyles = copy.textStyles;
+        final expected = {
+          textStyles.onCanvas: ink,
+          textStyles.onCard: ink,
+          textStyles.onCanvasSecondary: muted,
+          textStyles.onCardSecondary: muted,
+          textStyles.onCanvasTertiary: faint,
+          textStyles.onCardTertiary: faint,
+          textStyles.onPrimary: onPrimary,
+          textStyles.onAccent: onAccent,
+          textStyles.onDestructive: onDestructive,
+        };
+        for (final MapEntry(key: group, value: color) in expected.entries) {
+          for (final style in [
+            group.display.extraLarge2,
+            group.display.small,
+            group.text.extraLarge,
+            group.text.medium,
+            group.text.extraSmall,
+          ]) {
+            expect(style.color, color);
+          }
+        }
+        // And the component themes that are built from them.
+        final components = copy.components;
+        expect(components.button.textStyles.grey.color, ink);
+        expect(components.button.textStyles.primary.color, onAccent);
+        expect(components.button.textStyles.destructivePrimary.color,
+            onDestructive);
+        expect(components.inputField.textStyles.label.color, ink);
+        expect(components.inputField.textStyles.text.color, ink);
+        expect(components.simpleListItem.textStyles.title.color, ink);
+        expect(components.modal.textStyles.title.color, ink);
+      });
+
+      test('the text colours of $name change only the colour', () {
+        final base = theme();
+        final copy = base.copyWithBaseTokens(colors: textColors(base.colors));
+        expect(
+          copy.textStyles.onCard.text.medium,
+          base.textStyles.onCard.text.medium.copyWith(color: ink),
+        );
+        expect(
+          copy.textStyles.onCanvasTertiary.display.extraLarge,
+          base.textStyles.onCanvasTertiary.display.extraLarge
+              .copyWith(color: faint),
+        );
+        // The colours that did not change keep their text styles.
+        expect(copy.textStyles.onCardAccent, base.textStyles.onCardAccent);
+        expect(copy.textStyles.onCardDestructive,
+            base.textStyles.onCardDestructive);
+      });
+
+      test('the unchanged colours of $name keep the theme equal', () {
+        final base = theme();
+        // A design system theme loses its component tokens in
+        // copyWithBaseTokens (documented), so compare with that.
+        expect(
+          base.copyWithBaseTokens(colors: base.colors.copyWith()),
+          base.copyWithBaseTokens(),
+        );
+        expect(
+          base
+              .copyWithBaseTokens(
+                colors: base.colors.copyWith(canvas: const Color(0xFF123456)),
+              )
+              .textStyles,
+          base.textStyles,
+        );
+      });
+    }
+
+    test('a recoloured theme is the theme built from the new colours', () {
+      // Every token distinct, so a style that took the wrong token shows up.
+      final colors = ImpaktfullUiTheme.getDefault().colors.copyWith(
+            text: const Color(0xFF000001),
+            textSecondary: const Color(0xFF000002),
+            textTertiary: const Color(0xFF000003),
+            accent: const Color(0xFF000004),
+            destructive: const Color(0xFF000005),
+            textOnPrimary: const Color(0xFF000006),
+            textOnAccent: const Color(0xFF000007),
+            textOnSecondary: const Color(0xFF000008),
+            textOnDestructive: const Color(0xFF000009),
+          );
+      final newColors = colors.copyWith(
+        text: const Color(0xFF000011),
+        textSecondary: const Color(0xFF000012),
+        textTertiary: const Color(0xFF000013),
+        accent: const Color(0xFF000014),
+        destructive: const Color(0xFF000015),
+        textOnPrimary: const Color(0xFF000016),
+        textOnAccent: const Color(0xFF000017),
+        textOnSecondary: const Color(0xFF000018),
+        textOnDestructive: const Color(0xFF000019),
+      );
+      final theme = build(colors: colors, heightText: 1.5, fontSizeText: 14);
+      expect(
+        theme.copyWithBaseTokens(colors: newColors),
+        build(colors: newColors, heightText: 1.5, fontSizeText: 14),
+      );
+    });
+
+    test('a text style in a colour of its own keeps it', () {
+      const red = Color(0xFFFF0000);
+      final base = ImpaktfullUiTheme.getDefault();
+      final medium = base.textStyles.onCard.text.medium.copyWith(color: red);
+      final custom = base.copyWith(
+        textStyles: base.textStyles.copyWith(
+          onCard: base.textStyles.onCard.copyWith(
+            text: base.textStyles.onCard.text.copyWith(medium: medium),
+          ),
+        ),
+      );
+      final copy = custom.copyWithBaseTokens(colors: textColors(custom.colors));
+      expect(copy.textStyles.onCard.text.medium, medium);
+      expect(copy.textStyles.onCard.text.small.color, ink);
+      expect(copy.textStyles.onCanvas.text.medium.color, ink);
+    });
+
+    test('textStyles that are passed are used as they are', () {
+      final base = ImpaktfullUiTheme.getDefault();
+      final copy = base.copyWithBaseTokens(
+        colors: textColors(base.colors),
+        textStyles: base.textStyles,
+      );
+      expect(copy.colors.text, ink);
+      expect(copy.textStyles, base.textStyles);
+    });
+
+    test('a classic theme stays classic', () {
+      // ignore: deprecated_member_use_from_same_package
+      final base = ImpaktfullUiTheme.getClassic();
+      final copy = base.copyWithBaseTokens(colors: textColors(base.colors));
+      expect(copy.textStyles.onCard.text.medium.fontFamily, 'Geologica');
+      expect(copy.textStyles.onCard.display.medium.fontFamily, 'Ubuntu');
+      expect(copy.components.touchFeedback, base.components.touchFeedback);
+      expect(copy.components.button.colors.primaryHover, isNull);
+      expect(copy.components.modal.transition, isNull);
+    });
+
+    testWidgets('a text colour reaches a rendered widget', (tester) async {
+      final base = ImpaktfullUiTheme.getDefault();
+      await pumpImpaktfullUiApp(
+        tester,
+        const ImpaktfullUiButton(
+          type: ImpaktfullUiButtonType.secondaryGrey,
+          title: 'Later',
+          onTap: _noop,
+        ),
+        theme: base.copyWithBaseTokens(colors: textColors(base.colors)),
+      );
+      final text = tester.widget<Text>(find.text('Later'));
+      expect(text.style?.color, ink);
     });
   });
 
@@ -629,4 +867,42 @@ void main() {
       expect(radiusOf('round'), BorderRadius.circular(20));
     });
   });
+
+  group('primary button of the impaktfull theme', () {
+    double contrast(Color a, Color b) {
+      final la = a.computeLuminance();
+      final lb = b.computeLuminance();
+      return ((la > lb ? la : lb) + 0.05) / ((la > lb ? lb : la) + 0.05);
+    }
+
+    test('carries the accent with readable text in light and dark', () {
+      for (final theme in [
+        ImpaktfullUiTheme.getDefault(),
+        ImpaktfullUiTheme.getDefaultDark(),
+      ]) {
+        final button = theme.components.button.colors.primary;
+        expect(
+          HSLColor.fromColor(button).hue,
+          closeTo(HSLColor.fromColor(theme.colors.accent).hue, 2),
+        );
+        expect(
+          contrast(button, theme.colors.textOnAccent),
+          greaterThanOrEqualTo(4.5),
+        );
+      }
+    });
+
+    test('a light accent gets a darker shade for its white text', () {
+      final base = ImpaktfullUiTheme.getDefault();
+      final copy = base.copyWithBaseTokens(
+        colors: base.colors.copyWith(accent: const Color(0xFF7DD3FC)),
+      );
+      final button = copy.components.button.colors.primary;
+      expect(button, isNot(const Color(0xFF7DD3FC)));
+      expect(contrast(button, copy.colors.textOnAccent),
+          greaterThanOrEqualTo(4.5));
+    });
+  });
 }
+
+void _noop() {}
