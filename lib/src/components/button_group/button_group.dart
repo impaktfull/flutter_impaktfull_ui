@@ -83,7 +83,7 @@ class ImpaktfullUiButtonGroup extends StatelessWidget {
           );
           rowChildren.add(
             ImpaktfullUiThemeConfigurator(
-              theme: _groupedTheme(appTheme, childRadius),
+              theme: _groupedTheme(appTheme, childRadius, colors.selected),
               child: children[i],
             ),
           );
@@ -119,15 +119,17 @@ class ImpaktfullUiButtonGroup extends StatelessWidget {
   }
 
   /// The theme of the app for one button of the group: the corners of its
-  /// place in the group, and no border, shadow or raised effect of its own.
+  /// place in the group, no border, shadow or raised effect of its own, and
+  /// [selected] as the background of a secondary grey button.
   static ImpaktfullUiTheme _groupedTheme(
     ImpaktfullUiTheme appTheme,
     BorderRadiusGeometry borderRadius,
+    Color? selected,
   ) {
     final components = appTheme.components;
     return appTheme.copyWith(
       components: components.copyWith(
-        button: _groupedButtonTheme(components.button, borderRadius),
+        button: _groupedButtonTheme(components.button, borderRadius, selected),
         iconButton:
             _groupedIconButtonTheme(components.iconButton, borderRadius),
       ),
@@ -137,9 +139,24 @@ class ImpaktfullUiButtonGroup extends StatelessWidget {
   static ImpaktfullUiButtonTheme _groupedButtonTheme(
     ImpaktfullUiButtonTheme theme,
     BorderRadiusGeometry borderRadius,
+    Color? selected,
   ) {
     final colors = theme.colors;
     final shadows = theme.shadows;
+    // The selected button keeps the selected background while it is hovered
+    // or pressed. A state of the secondary grey button falls back to the one
+    // of the secondary button, like in `ImpaktfullUiButton`.
+    ImpaktfullUiButtonStateColorTheme? groupedGreyState(
+      ImpaktfullUiButtonStateColorTheme? greyState,
+      ImpaktfullUiButtonStateColorTheme? secondaryState,
+    ) {
+      if (selected == null) return _withoutBorder(greyState);
+      return (greyState ?? secondaryState)?.copyWith(
+        background: selected,
+        border: Colors.transparent,
+      );
+    }
+
     return theme.copyWith(
       colors: colors.copyWith(
         primaryBorder: Colors.transparent,
@@ -150,6 +167,18 @@ class ImpaktfullUiButtonGroup extends StatelessWidget {
         secondaryHover: _withoutBorder(colors.secondaryHover),
         secondaryPressed: _withoutBorder(colors.secondaryPressed),
         secondaryDisabled: _withoutBorder(colors.secondaryDisabled),
+        secondaryGrey: selected,
+        secondaryGreyBorder:
+            colors.secondaryGreyBorder == null ? null : Colors.transparent,
+        secondaryGreyHover: groupedGreyState(
+          colors.secondaryGreyHover,
+          colors.secondaryHover,
+        ),
+        secondaryGreyPressed: groupedGreyState(
+          colors.secondaryGreyPressed,
+          colors.secondaryPressed,
+        ),
+        secondaryGreyDisabled: _withoutBorder(colors.secondaryGreyDisabled),
         tertiaryBorder:
             colors.tertiaryBorder == null ? null : Colors.transparent,
         tertiaryHover: _withoutBorder(colors.tertiaryHover),

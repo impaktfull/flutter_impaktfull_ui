@@ -106,21 +106,33 @@ class ImpaktfullUiButtonGroupColorTheme {
   /// The line between two buttons.
   final Color divider;
 
+  /// The background of the selected button of the group: the one of type
+  /// `ImpaktfullUiButtonType.secondaryGrey` between `secondary` ones. It
+  /// keeps this background while it is hovered or pressed.
+  ///
+  /// `null` (the default) keeps the `secondaryGrey` colours of the button
+  /// theme. A theme sets it when its secondary grey button is too quiet to
+  /// show a selection, or looks like a hovered secondary one.
+  final Color? selected;
+
   const ImpaktfullUiButtonGroupColorTheme({
     required this.background,
     required this.border,
     required this.divider,
+    this.selected,
   });
 
   ImpaktfullUiButtonGroupColorTheme copyWith({
     Color? background,
     Color? border,
     Color? divider,
+    Color? selected,
   }) =>
       ImpaktfullUiButtonGroupColorTheme(
         background: background ?? this.background,
         border: border ?? this.border,
         divider: divider ?? this.divider,
+        selected: selected ?? this.selected,
       );
 
   @override
@@ -129,10 +141,11 @@ class ImpaktfullUiButtonGroupColorTheme {
       other is ImpaktfullUiButtonGroupColorTheme &&
           background == other.background &&
           border == other.border &&
-          divider == other.divider;
+          divider == other.divider &&
+          selected == other.selected;
 
   @override
-  int get hashCode => Object.hash(background, border, divider);
+  int get hashCode => Object.hash(background, border, divider, selected);
 }
 
 class ImpaktfullUiButtonGroupDimensTheme {

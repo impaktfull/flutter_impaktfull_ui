@@ -436,12 +436,28 @@ class ImpaktfullUiTheme<T extends Object> {
   ///     .copyWith(components: ...); // the per-component tokens, on top
   /// ```
   ///
-  /// [textStyles] is not derived from [colors] here (unlike in
-  /// [ImpaktfullUiDefaultTheme.withMinimalChanges], which builds a theme from
-  /// nothing): a theme that is copied already has its text styles, and their
-  /// colors are not always the ones of [colors]. Pass both, or build the theme
-  /// again with `withMinimalChanges` to have the text styles follow the
-  /// colors.
+  /// The text styles follow [colors]: a text style in the colour of its token
+  /// (`onCanvas` and `onCard` in `text`, `onCardSecondary` in
+  /// `textSecondary`, `onPrimary` in `textOnPrimary`, ... the colours
+  /// [ImpaktfullUiTextStylesTheme.getDefault] gives them) takes the new colour
+  /// of that token. Only the colour changes: the font, the size, the weight
+  /// and the letter spacing of every style stay as they are, so the
+  /// typography of a branded theme survives. A text style in a colour of its
+  /// own (set with [copyWith]) keeps it. The text styles of every theme of
+  /// this package are built from its colours, so a text colour changes
+  /// everywhere in one call:
+  ///
+  /// ```dart
+  /// final base = ImpaktfullUiTheme.getDefault();
+  /// final theme = base.copyWithBaseTokens(
+  ///   colors: base.colors.copyWith(text: const Color(0xFF0F172A)),
+  /// );
+  /// // theme.textStyles.onCard.text.medium.color is 0xFF0F172A
+  /// ```
+  ///
+  /// Pass [textStyles] to set them yourself: they are used as they are,
+  /// without following [colors] (`textStyles: base.textStyles` keeps the
+  /// text in the colours it has).
   ImpaktfullUiTheme<T> copyWithBaseTokens({
     String? label,
     Brightness? brightness,
@@ -455,7 +471,8 @@ class ImpaktfullUiTheme<T extends Object> {
   }) {
     final newAssets = assets ?? this.assets;
     final newColors = colors ?? this.colors;
-    final newTextStyles = textStyles ?? this.textStyles;
+    final newTextStyles = textStyles ??
+        _recolorTextStyles(this.textStyles, from: this.colors, to: newColors);
     final newDimens = dimens ?? this.dimens;
     final newDurations = durations ?? this.durations;
     final newShadows = shadows ?? this.shadows;
@@ -520,4 +537,67 @@ abstract class _BrandComponents {
   /// [base] with these component tokens, built from its base tokens and its
   /// brightness.
   ImpaktfullUiComponentsTheme apply(ImpaktfullUiTheme base);
+}
+
+/// [textStyles] with the colours of [to]: every style of a group that is in
+/// the colour of the token of that group in [from] (the colour
+/// [ImpaktfullUiTextStylesTheme.getDefault] gives it) gets the colour of that
+/// token in [to]. Everything but the colour stays, and so does a style in a
+/// colour of its own.
+ImpaktfullUiTextStylesTheme _recolorTextStyles(
+  ImpaktfullUiTextStylesTheme textStyles, {
+  required ImpaktfullUiColorTheme from,
+  required ImpaktfullUiColorTheme to,
+}) {
+  if (from == to) return textStyles;
+  ImpaktfullUiTextStyleTheme recolor(
+    ImpaktfullUiTextStyleTheme group,
+    Color Function(ImpaktfullUiColorTheme colors) token,
+  ) {
+    final oldColor = token(from);
+    final newColor = token(to);
+    if (oldColor == newColor) return group;
+    TextStyle style(TextStyle style) =>
+        style.color == oldColor ? style.copyWith(color: newColor) : style;
+    final display = group.display;
+    final text = group.text;
+    return ImpaktfullUiTextStyleTheme(
+      display: ImpaktfullUiTextStyleDisplayTheme(
+        extraLarge2: style(display.extraLarge2),
+        extraLarge: style(display.extraLarge),
+        large: style(display.large),
+        medium: style(display.medium),
+        small: style(display.small),
+        extraSmall: style(display.extraSmall),
+      ),
+      text: ImpaktfullUiTextStyleTextTheme(
+        extraLarge: style(text.extraLarge),
+        large: style(text.large),
+        medium: style(text.medium),
+        small: style(text.small),
+        extraSmall: style(text.extraSmall),
+      ),
+    );
+  }
+
+  return ImpaktfullUiTextStylesTheme(
+    onCanvas: recolor(textStyles.onCanvas, (c) => c.text),
+    onCanvasAccent: recolor(textStyles.onCanvasAccent, (c) => c.accent),
+    onCanvasSecondary:
+        recolor(textStyles.onCanvasSecondary, (c) => c.textSecondary),
+    onCanvasTertiary:
+        recolor(textStyles.onCanvasTertiary, (c) => c.textTertiary),
+    onCard: recolor(textStyles.onCard, (c) => c.text),
+    onCardAccent: recolor(textStyles.onCardAccent, (c) => c.accent),
+    onCardSecondary:
+        recolor(textStyles.onCardSecondary, (c) => c.textSecondary),
+    onCardTertiary: recolor(textStyles.onCardTertiary, (c) => c.textTertiary),
+    onCardDestructive:
+        recolor(textStyles.onCardDestructive, (c) => c.destructive),
+    onPrimary: recolor(textStyles.onPrimary, (c) => c.textOnPrimary),
+    onAccent: recolor(textStyles.onAccent, (c) => c.textOnAccent),
+    onSecondary: recolor(textStyles.onSecondary, (c) => c.textOnSecondary),
+    onDestructive:
+        recolor(textStyles.onDestructive, (c) => c.textOnDestructive),
+  );
 }

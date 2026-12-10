@@ -28,6 +28,16 @@ void main() {
           )),
         ),
       GoldenTest(
+        description: 'the selected button is secondary grey',
+        child: _cell(ImpaktfullUiButtonGroup(
+          children: [
+            ...buttons(ImpaktfullUiButtonType.secondary, ['Day']),
+            ...buttons(ImpaktfullUiButtonType.secondaryGrey, ['Week']),
+            ...buttons(ImpaktfullUiButtonType.secondary, ['Month']),
+          ],
+        )),
+      ),
+      GoldenTest(
         description: 'buttons with an icon button',
         child: _cell(ImpaktfullUiButtonGroup(
           children: [

@@ -208,6 +208,7 @@ tester.state<RawTooltipState>(find.byType(RawTooltip)).ensureTooltipVisible();
 | `ImpaktfullUiInputField` | The card around the text field was a stop of the keyboard focus of its own: shift+tab from the text field went to the card and back into the text field. | The text field is the only focus stop. |
 | `ImpaktfullUiModal` | Appeared and disappeared in 150ms. | Appears in 200ms and disappears in 120ms (`ImpaktfullUiModalDurationsTheme`). |
 | `ImpaktfullUiTouchFeedback` on Android | An ink splash (`InkSparkle`, `InkRipple` on the web). | No splash: a transparent `splash` turns it off. Build `touchFeedback.colors` with the constructor of `ImpaktfullUiTouchFeedbackColorTheme` and without a `splash` for the splash of the Material `ThemeData`. |
+| `ImpaktfullUiTheme.copyWithBaseTokens` | `colors` did not reach `textStyles`: after `copyWithBaseTokens(colors: colors.copyWith(text: ...))` every text kept the old colour. | The text styles follow `colors`: a text style in the colour of its token takes the new colour, with its font, size and letter spacing unchanged. Pass `textStyles: theme.textStyles` to keep the old colours. |
 
 ## Migrate automatically
 
@@ -883,6 +884,12 @@ them, so the new token reaches every component. It builds the component themes
 from scratch, so it discards a customisation that was applied to a component
 theme of that theme: apply those with `copyWith` afterwards.
 
+Since 0.81.0 the text styles follow `colors` too: every text style in the
+colour of its token (`onCard` in `text`, `onCardSecondary` in `textSecondary`,
+...) is re-coloured with the new value of that token, and only its colour
+changes. A text style in a colour of its own and a `textStyles` that is passed
+are kept as they are.
+
 ### New parameters on `withMinimalChanges` and `ImpaktfullUiTheme.custom`
 
 | Parameter | Default | What it does |
@@ -990,7 +997,10 @@ default: `primaryHover`, `primaryPressed`, `primaryDisabled`,
 `destructivePressed` and `destructiveDisabled`. The button picks them per
 `type`, the way it already picks its background: the secondary ones are used by
 the secondary, the secondary grey and the destructive secondary button, the
-tertiary ones by every button without a background.
+tertiary ones by every button without a background. Since 0.81.0 a secondary
+grey button can have colours of its own: `secondaryGrey`, `secondaryGreyBorder`
+and its three states fall back to the secondary ones when they are `null` (see
+[New tokens](#new-tokens)).
 
 With `null` (the default) nothing changes: hover and pressed are the overlay of
 `ImpaktfullUiTouchFeedbackTheme` and a disabled button is faded with
@@ -1156,10 +1166,12 @@ reasons and every way to migrate.
 | Dark colours | canvas `0xFF0C0E12`, card `0xFF16181D`, border white 20% | canvas `0xFF060607`, card `0xFF0F0F12`, text `0xFFEDEDEF`, muted text `0xFF8A8A93`, border white 8% |
 | Primary button | the accent `0xFF7d64f2` with bold text | still the accent, with white text at 500; hover and pressed are the accent at 90 % and 80 % on the canvas |
 | Secondary button | the card with the accent as its text | transparent with a strong hairline (16%) and the text colour |
+| Secondary grey button | the secondary button with the grey text style | filled with the text colour at 8% without a border, 12% on hover and 16% pressed: a quiet filled button, and the selected button of a [button group](/components/button-group) |
+| Destructive secondary, tertiary and link button | the text in `colors.destructive` | the text in a shade of `colors.destructive` with a contrast of 4.5 on the canvas and the cards (`0xFFD62222` in light, `0xFFE54A4A` in dark) |
 | Radius | 8 for controls, cards and dialogs | 10 for controls, 16 for cards, dialogs and sheets, pills for badges and chips |
 | Shadows | one shadow per step, black 12% | very soft layered shadows in light, none on cards in dark |
 
-`ImpaktfullUiDefaultTheme.withMinimalChanges`, `ImpaktfullUiTheme.custom` and the shadcn/ui and Ant Design themes keep their defaults: only the two default themes change. `copyWithBaseTokens` on a default theme keeps its branding and builds it again from the new base tokens.
+`ImpaktfullUiDefaultTheme.withMinimalChanges`, `ImpaktfullUiTheme.custom` and the shadcn/ui and Ant Design themes keep their defaults: only the two default themes change. The one exception is the secondary grey button: the shadcn/ui theme draws it as its `secondary` variant and the Ant Design theme as its `filled` variant, and both give the selected button of a button group a stronger fill (see [New tokens](#new-tokens)). `copyWithBaseTokens` on a default theme keeps its branding and builds it again from the new base tokens.
 
 #### Keep the old look
 
@@ -1183,6 +1195,8 @@ To keep only the old fonts, pass them to the new theme: `ImpaktfullUiTheme.getDe
 | `ImpaktfullUiListItemDimensTheme` | `trailingSize`, the size of the chevron or the `trailing` asset | `null`: the size of the asset (24 for an icon), as before |
 | `ImpaktfullUiSidebarNavigationItemDimensTheme` | `iconSize`, the size of the leading icon | `null`: the size of the asset, as before |
 | `ImpaktfullUiSidebarNavigationItemDimensTheme` | `titlePadding`, the padding around the title | `EdgeInsets.symmetric(vertical: 12)`, as before |
+| `ImpaktfullUiButtonColorTheme` | `secondaryGrey`, `secondaryGreyBorder`, `secondaryGreyHover`, `secondaryGreyPressed`, `secondaryGreyDisabled`: the colours of a secondary grey button | `null`: the secondary colours (`secondary`, `secondaryBorder`, `secondaryHover`, ...), so a secondary grey button looks like a secondary one, as before. The default themes, the shadcn/ui theme and the Ant Design theme set them. |
+| `ImpaktfullUiButtonGroupColorTheme` | `selected`, the background of the selected (secondary grey) button of a group, also while it is hovered or pressed | `null`: the `secondaryGrey` colours of the button theme. The shadcn/ui theme sets `bg-input`, the Ant Design theme `colorFill`. |
 
 ### Interaction states and motion
 

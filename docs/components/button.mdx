@@ -55,7 +55,8 @@ Pass `null` to both `onTap` and `onAsyncTap` to disable the button.
 | Type | Use it for |
 | ---- | ---------- |
 | `primary` | The main action of a screen |
-| `secondary`, `secondaryGrey` | An action next to the primary one |
+| `secondary` | An action next to the primary one: an outlined button in the default theme |
+| `secondaryGrey` | A quiet action next to the primary one, or the selected button of a [button group](/components/button-group): a filled neutral button in the default theme |
 | `tertiary`, `tertiaryGrey` | A quiet action without a background |
 | `link`, `linkGrey` | An action that reads as a link, without padding |
 | `destructivePrimary`, `destructiveSecondary`, `destructiveTertiary`, `destructiveLink` | An action that deletes or can not be undone |
@@ -70,7 +71,7 @@ Pass `null` to both `onTap` and `onAsyncTap` to disable the button.
 
 | Group | Tokens |
 | ----- | ------ |
-| `colors` | `primary`, `secondary`, `tertiary`, `destructive` and a `...Border` for each; `primaryHover`, `primaryPressed`, `primaryDisabled` and the same three states for `secondary`, `tertiary` and `destructive`; `raisedBackground` |
+| `colors` | `primary`, `secondary`, `tertiary`, `destructive` and a `...Border` for each; `primaryHover`, `primaryPressed`, `primaryDisabled` and the same three states for `secondary`, `tertiary` and `destructive`; `secondaryGrey`, `secondaryGreyBorder`, `secondaryGreyHover`, `secondaryGreyPressed`, `secondaryGreyDisabled` (optional); `raisedBackground` |
 | `dimens` | `borderRadius`, `borderWidth`, `linkPadding`, and per size in `sizes`: `height`, `padding`, `spacing`, `iconSize`, `loadingSize` |
 | `textStyles` | `primary`, `alternative`, `grey`, `destructivePrimary`, `destructiveAlternative` |
 | `durations` | `loading`, `raisedPress`, `raisedRelease` |
@@ -78,6 +79,16 @@ Pass `null` to both `onTap` and `onAsyncTap` to disable the button.
 | `config` | `isRaised`, `elevation`, `vibrateOnTap` |
 
 The default theme gives a solid button (primary and destructive primary) a hover colour 8% lighter and a pressed colour 4% lighter than its background (a near white one becomes white), and an outlined button (secondary) a border in the colour of the text on hover. They are computed from the base tokens when the theme is built: an app that changes `colors.primary` with `copyWith` sets `primaryHover` and `primaryPressed` as well. A state that is `null` shows the overlay of the [touch feedback](/components/touch-feedback) instead, and a disabled button without a disabled colour fades to 50%. Set them to change the background, border and text per state, as the [design system themes](/theming/design-system-themes) do.
+
+The secondary grey button has colours of its own since 0.81.0: `secondaryGrey` and the four tokens after it. Each one that is `null` falls back to its secondary counterpart (`secondary`, `secondaryBorder`, `secondaryHover`, ...), so a theme that does not set them shows a secondary grey button like a secondary one, with the grey text style. The shipped themes set them:
+
+| Theme | Secondary | Secondary grey |
+| ----- | --------- | -------------- |
+| impaktfull (default) | Transparent with a strong hairline (16%), the border in the text colour on hover | Filled with the text colour at 8% without a border, 12% on hover and 16% pressed, in light and dark |
+| shadcn/ui | The `outline` variant | The `secondary` variant: `bg-secondary`, `bg-secondary/80` on hover, no border |
+| Ant Design | The `default` button | The `filled` variant: `colorFillTertiary`, `colorFillSecondary` on hover and `colorFill` pressed, no border |
+
+The title of every type has a contrast of at least 4.5 on the canvas and the cards of the default theme, in light and dark. The red title of a destructive secondary, tertiary or link button is therefore a shade of `colors.destructive` that reads on them.
 
 A pressed button scales to 97% (`motion.scale` of the [touch feedback](/components/touch-feedback) theme), except a raised button, which shows its press with the raised animation.
 

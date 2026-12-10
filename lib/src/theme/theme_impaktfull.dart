@@ -307,6 +307,13 @@ abstract final class _ImpaktfullTheme {
     final buttonAccent = _readableShade(colors.accent, colors.textOnAccent);
     final primaryHover = _darker(buttonAccent, 0.03);
     final primaryPressed = _darker(buttonAccent, 0.05);
+    // The secondary grey button is filled with the text colour at the
+    // strength of a hairline (8 %), so it shows on the canvas and on a card
+    // alike, in light and in dark; hover adds a step and press goes to the
+    // strength of a strong hairline (16 %).
+    final greyFill = colors.text.withValues(alpha: 0.08);
+    final greyFillHover = colors.text.withValues(alpha: 0.12);
+    final greyFillPressed = colors.text.withValues(alpha: 0.16);
     return components.copyWith(
       badge: components.badge.copyWith(
         colors: ImpaktfullUiBadgeColorTheme(
@@ -374,13 +381,17 @@ abstract final class _ImpaktfullTheme {
       button: components.button.copyWith(
         // The primary button carries the accent of the brand with white text,
         // in light and in dark: the one place a screen asks for an action.
-        // The secondary one is a ghost with a strong hairline, the tertiary
-        // one is text: both stay neutral.
+        // The secondary one is a ghost with a strong hairline, the secondary
+        // grey one a quiet fill of the text colour without a border (the
+        // selected button of a button group), the tertiary one is text: all
+        // three stay neutral.
         colors: components.button.colors.copyWith(
           primary: buttonAccent,
           primaryBorder: buttonAccent,
           secondary: Colors.transparent,
           secondaryBorder: borderStrong,
+          secondaryGrey: greyFill,
+          secondaryGreyBorder: Colors.transparent,
           primaryHover: ImpaktfullUiButtonStateColorTheme(
             background: primaryHover,
             border: primaryHover,
@@ -391,6 +402,12 @@ abstract final class _ImpaktfullTheme {
           ),
           secondaryHover: ImpaktfullUiButtonStateColorTheme(
             border: colors.text,
+          ),
+          secondaryGreyHover: ImpaktfullUiButtonStateColorTheme(
+            background: greyFillHover,
+          ),
+          secondaryGreyPressed: ImpaktfullUiButtonStateColorTheme(
+            background: greyFillPressed,
           ),
           tertiaryHover: ImpaktfullUiButtonStateColorTheme(
             background: tint,
@@ -403,8 +420,18 @@ abstract final class _ImpaktfullTheme {
           grey: weight(textStyles.onCard.text.medium, FontWeight.w500),
           destructivePrimary:
               weight(textStyles.onDestructive.text.medium, FontWeight.w500),
-          destructiveAlternative:
-              weight(textStyles.onCardDestructive.text.medium, FontWeight.w500),
+          // The red of a destructive secondary, tertiary or link button is a
+          // shade of `destructive` that reads (4.5) on the canvas and on the
+          // cards.
+          destructiveAlternative: weight(
+            textStyles.onCardDestructive.text.medium.copyWith(
+              color: _readableOn(
+                colors.destructive,
+                [colors.canvas, colors.card, colors.card2],
+              ),
+            ),
+            FontWeight.w500,
+          ),
         ),
         // Medium is as high as an input field, so a button lines up with the
         // field next to it, and meets the iOS tap target guideline (44); large
@@ -835,6 +862,20 @@ double _contrast(Color a, Color b) {
   final lighter = la > lb ? la : lb;
   final darker = la > lb ? lb : la;
   return (lighter + 0.05) / (darker + 0.05);
+}
+
+/// [color] as text on [surfaces]: darkened (on light surfaces) or lightened
+/// (on dark ones) in small steps until it meets WCAG AA for normal text (4.5)
+/// on each of them, or [color] itself when it already does.
+Color _readableOn(Color color, List<Color> surfaces) {
+  final lighten = surfaces.first.computeLuminance() < 0.5;
+  bool readable(Color shade) =>
+      surfaces.every((surface) => _contrast(shade, surface) >= 4.5);
+  var shade = color;
+  for (var i = 0; i < 40 && !readable(shade); i++) {
+    shade = _darker(shade, lighten ? -0.01 : 0.01);
+  }
+  return shade;
 }
 
 /// [color], darkened in small steps until [text] on it meets WCAG AA for

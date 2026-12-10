@@ -189,8 +189,9 @@ void main() {
               title: 'Day',
               onTap: _noop,
             ),
+            // The selected one.
             ImpaktfullUiButton(
-              type: ImpaktfullUiButtonType.secondary,
+              type: ImpaktfullUiButtonType.secondaryGrey,
               title: 'Week',
               onTap: _noop,
             ),

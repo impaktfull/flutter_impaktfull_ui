@@ -629,6 +629,205 @@ void main() {
     });
   });
 
+  group('copyWithBaseTokens and the text styles', () {
+    const ink = Color(0xFF0F172A);
+    const muted = Color(0xFF475569);
+    const faint = Color(0xFF526075);
+    const onPrimary = Color(0xFFFEFEFE);
+    const onAccent = Color(0xFFFDFDFD);
+    const onDestructive = Color(0xFFFCFCFC);
+
+    ImpaktfullUiColorTheme textColors(ImpaktfullUiColorTheme colors) =>
+        colors.copyWith(
+          text: ink,
+          textSecondary: muted,
+          textTertiary: faint,
+          textOnPrimary: onPrimary,
+          textOnAccent: onAccent,
+          textOnDestructive: onDestructive,
+        );
+
+    // Every theme of the package builds its text styles from its colours.
+    final themes = <String, ImpaktfullUiTheme Function()>{
+      'getDefault': ImpaktfullUiTheme.getDefault,
+      'getDefaultDark': ImpaktfullUiTheme.getDefaultDark,
+      'withMinimalChanges': () => build(heightText: 1.5),
+      'custom': () => ImpaktfullUiTheme.custom(
+            primary: primary,
+            accent: accent,
+            secondary: secondary,
+          ),
+      'shadcn/ui': ImpaktfullUiShadcnTheme.light,
+      'shadcn/ui dark': ImpaktfullUiShadcnTheme.dark,
+      'Ant Design': ImpaktfullUiAntDesignTheme.light,
+      'Ant Design dark': ImpaktfullUiAntDesignTheme.dark,
+      // ignore: deprecated_member_use_from_same_package
+      'getClassic': ImpaktfullUiTheme.getClassic,
+      // ignore: deprecated_member_use_from_same_package
+      'getClassicDark': ImpaktfullUiTheme.getClassicDark,
+    };
+
+    for (final MapEntry(key: name, value: theme) in themes.entries) {
+      test('the text colours of $name reach every text style', () {
+        final base = theme();
+        final copy = base.copyWithBaseTokens(colors: textColors(base.colors));
+        final textStyles = copy.textStyles;
+        final expected = {
+          textStyles.onCanvas: ink,
+          textStyles.onCard: ink,
+          textStyles.onCanvasSecondary: muted,
+          textStyles.onCardSecondary: muted,
+          textStyles.onCanvasTertiary: faint,
+          textStyles.onCardTertiary: faint,
+          textStyles.onPrimary: onPrimary,
+          textStyles.onAccent: onAccent,
+          textStyles.onDestructive: onDestructive,
+        };
+        for (final MapEntry(key: group, value: color) in expected.entries) {
+          for (final style in [
+            group.display.extraLarge2,
+            group.display.small,
+            group.text.extraLarge,
+            group.text.medium,
+            group.text.extraSmall,
+          ]) {
+            expect(style.color, color);
+          }
+        }
+        // And the component themes that are built from them.
+        final components = copy.components;
+        expect(components.button.textStyles.grey.color, ink);
+        expect(components.button.textStyles.primary.color, onAccent);
+        expect(components.button.textStyles.destructivePrimary.color,
+            onDestructive);
+        expect(components.inputField.textStyles.label.color, ink);
+        expect(components.inputField.textStyles.text.color, ink);
+        expect(components.simpleListItem.textStyles.title.color, ink);
+        expect(components.modal.textStyles.title.color, ink);
+      });
+
+      test('the text colours of $name change only the colour', () {
+        final base = theme();
+        final copy = base.copyWithBaseTokens(colors: textColors(base.colors));
+        expect(
+          copy.textStyles.onCard.text.medium,
+          base.textStyles.onCard.text.medium.copyWith(color: ink),
+        );
+        expect(
+          copy.textStyles.onCanvasTertiary.display.extraLarge,
+          base.textStyles.onCanvasTertiary.display.extraLarge
+              .copyWith(color: faint),
+        );
+        // The colours that did not change keep their text styles.
+        expect(copy.textStyles.onCardAccent, base.textStyles.onCardAccent);
+        expect(copy.textStyles.onCardDestructive,
+            base.textStyles.onCardDestructive);
+      });
+
+      test('the unchanged colours of $name keep the theme equal', () {
+        final base = theme();
+        // A design system theme loses its component tokens in
+        // copyWithBaseTokens (documented), so compare with that.
+        expect(
+          base.copyWithBaseTokens(colors: base.colors.copyWith()),
+          base.copyWithBaseTokens(),
+        );
+        expect(
+          base
+              .copyWithBaseTokens(
+                colors: base.colors.copyWith(canvas: const Color(0xFF123456)),
+              )
+              .textStyles,
+          base.textStyles,
+        );
+      });
+    }
+
+    test('a recoloured theme is the theme built from the new colours', () {
+      // Every token distinct, so a style that took the wrong token shows up.
+      final colors = ImpaktfullUiTheme.getDefault().colors.copyWith(
+            text: const Color(0xFF000001),
+            textSecondary: const Color(0xFF000002),
+            textTertiary: const Color(0xFF000003),
+            accent: const Color(0xFF000004),
+            destructive: const Color(0xFF000005),
+            textOnPrimary: const Color(0xFF000006),
+            textOnAccent: const Color(0xFF000007),
+            textOnSecondary: const Color(0xFF000008),
+            textOnDestructive: const Color(0xFF000009),
+          );
+      final newColors = colors.copyWith(
+        text: const Color(0xFF000011),
+        textSecondary: const Color(0xFF000012),
+        textTertiary: const Color(0xFF000013),
+        accent: const Color(0xFF000014),
+        destructive: const Color(0xFF000015),
+        textOnPrimary: const Color(0xFF000016),
+        textOnAccent: const Color(0xFF000017),
+        textOnSecondary: const Color(0xFF000018),
+        textOnDestructive: const Color(0xFF000019),
+      );
+      final theme = build(colors: colors, heightText: 1.5, fontSizeText: 14);
+      expect(
+        theme.copyWithBaseTokens(colors: newColors),
+        build(colors: newColors, heightText: 1.5, fontSizeText: 14),
+      );
+    });
+
+    test('a text style in a colour of its own keeps it', () {
+      const red = Color(0xFFFF0000);
+      final base = ImpaktfullUiTheme.getDefault();
+      final medium = base.textStyles.onCard.text.medium.copyWith(color: red);
+      final custom = base.copyWith(
+        textStyles: base.textStyles.copyWith(
+          onCard: base.textStyles.onCard.copyWith(
+            text: base.textStyles.onCard.text.copyWith(medium: medium),
+          ),
+        ),
+      );
+      final copy = custom.copyWithBaseTokens(colors: textColors(custom.colors));
+      expect(copy.textStyles.onCard.text.medium, medium);
+      expect(copy.textStyles.onCard.text.small.color, ink);
+      expect(copy.textStyles.onCanvas.text.medium.color, ink);
+    });
+
+    test('textStyles that are passed are used as they are', () {
+      final base = ImpaktfullUiTheme.getDefault();
+      final copy = base.copyWithBaseTokens(
+        colors: textColors(base.colors),
+        textStyles: base.textStyles,
+      );
+      expect(copy.colors.text, ink);
+      expect(copy.textStyles, base.textStyles);
+    });
+
+    test('a classic theme stays classic', () {
+      // ignore: deprecated_member_use_from_same_package
+      final base = ImpaktfullUiTheme.getClassic();
+      final copy = base.copyWithBaseTokens(colors: textColors(base.colors));
+      expect(copy.textStyles.onCard.text.medium.fontFamily, 'Geologica');
+      expect(copy.textStyles.onCard.display.medium.fontFamily, 'Ubuntu');
+      expect(copy.components.touchFeedback, base.components.touchFeedback);
+      expect(copy.components.button.colors.primaryHover, isNull);
+      expect(copy.components.modal.transition, isNull);
+    });
+
+    testWidgets('a text colour reaches a rendered widget', (tester) async {
+      final base = ImpaktfullUiTheme.getDefault();
+      await pumpImpaktfullUiApp(
+        tester,
+        const ImpaktfullUiButton(
+          type: ImpaktfullUiButtonType.secondaryGrey,
+          title: 'Later',
+          onTap: _noop,
+        ),
+        theme: base.copyWithBaseTokens(colors: textColors(base.colors)),
+      );
+      final text = tester.widget<Text>(find.text('Later'));
+      expect(text.style?.color, ink);
+    });
+  });
+
   group('ImpaktfullUiThemeConfigurator', () {
     testWidgets('scopes a theme to a subtree', (tester) async {
       final base = ImpaktfullUiTheme.getDefault();
@@ -705,3 +904,5 @@ void main() {
     });
   });
 }
+
+void _noop() {}

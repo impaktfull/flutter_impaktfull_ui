@@ -50,7 +50,7 @@ enum ThemeBase {
   bool get isCustomizable => this != ThemeBase.antDesign;
 
   /// Whether the base has the [ThemePalette]s and [ThemeLook]s: they change
-  /// the surfaces and the shadows of the impaktfull theme. shadcn/ui and Ant
+  /// the colours and the shadows of the impaktfull theme. shadcn/ui and Ant
   /// Design keep the ones of their design system.
   bool get hasPalettesAndLooks => this == ThemeBase.impaktfull;
 }
@@ -114,7 +114,8 @@ class ThemeRecipe {
   final ThemeFont? font;
   final ThemeAppearance appearance;
 
-  /// The surfaces, `null` for the ink and paper of the impaktfull theme.
+  /// The surfaces and the text, `null` for the ink and paper of the
+  /// impaktfull theme.
   /// Only for the impaktfull base.
   final ThemePalette? palette;
 
@@ -218,6 +219,9 @@ class ThemeRecipe {
                   card: colors['card'],
                   card2: colors['card2'],
                   border: colors['border'],
+                  text: colors['text'],
+                  textSecondary: colors['textSecondary'],
+                  textTertiary: colors['textTertiary'],
                 ),
           dimens: tokens.radius == null
               ? null
@@ -278,14 +282,19 @@ class ThemeRecipe {
     ImpaktfullUiTheme theme,
     Brightness brightness,
   ) {
-    final surfaces = resolvedPalette.surfaces(brightness);
+    final palette = resolvedPalette.colors(brightness);
     final current = theme.colors;
     final colors = <String, Color>{
       if (accent != null) 'accent': accent!,
-      if (surfaces.canvas != current.canvas) 'canvas': surfaces.canvas,
-      if (surfaces.card != current.card) 'card': surfaces.card,
-      if (surfaces.card2 != current.card2) 'card2': surfaces.card2,
-      if (surfaces.border != current.border) 'border': surfaces.border,
+      if (palette.canvas != current.canvas) 'canvas': palette.canvas,
+      if (palette.card != current.card) 'card': palette.card,
+      if (palette.card2 != current.card2) 'card2': palette.card2,
+      if (palette.border != current.border) 'border': palette.border,
+      if (palette.text != current.text) 'text': palette.text,
+      if (palette.textMuted != current.textSecondary)
+        'textSecondary': palette.textMuted,
+      if (palette.textMuted != current.textTertiary)
+        'textTertiary': palette.textMuted,
     };
     final depth = look?.depth;
     return _ImpaktfullTokens(

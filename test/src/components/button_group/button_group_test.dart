@@ -136,4 +136,103 @@ void main() {
     }
     handle.dispose();
   });
+
+  // The selected button of a group is its secondary grey one.
+  {
+    Widget selection({ImpaktfullUiButtonGroupTheme? theme}) => Center(
+          child: ImpaktfullUiButtonGroup(
+            theme: theme,
+            children: [
+              for (final title in ['Day', 'Week', 'Month'])
+                ImpaktfullUiButton(
+                  type: title == 'Week'
+                      ? ImpaktfullUiButtonType.secondaryGrey
+                      : ImpaktfullUiButtonType.secondary,
+                  title: title,
+                  onTap: () {},
+                ),
+            ],
+          ),
+        );
+
+    ImpaktfullUiButtonColorTheme buttonColors(WidgetTester tester) =>
+        ImpaktfullUiButtonTheme.of(tester.element(find.text('Week'))).colors;
+
+    Color? background(WidgetTester tester, String title) => tester
+        .widget<ImpaktfullUiContainer>(
+          find
+              .descendant(
+                of: find.widgetWithText(ImpaktfullUiButton, title),
+                matching: find.byType(ImpaktfullUiContainer),
+              )
+              .first,
+        )
+        .color;
+
+    testWidgets(
+        'the selected button is the secondary grey one, without a border',
+        (tester) async {
+      await pumpAccessibilityApp(tester, selection());
+      final appColors = ImpaktfullUiTheme.getDefault().components.button.colors;
+      expect(buttonColors(tester).secondaryGreyBorder, Colors.transparent);
+      expect(background(tester, 'Week'), appColors.secondaryGrey);
+      expect(background(tester, 'Day'), appColors.secondary);
+      expect(appColors.secondaryGrey, isNot(appColors.secondary));
+    });
+
+    testWidgets(
+        'the selected button has the selected colour of the group when it has one',
+        (tester) async {
+      const selected = Color(0xFFDDDDDD);
+      final groupTheme = ImpaktfullUiTheme.getDefault().components.buttonGroup;
+      await pumpAccessibilityApp(
+        tester,
+        selection(
+          theme: groupTheme.copyWith(
+            colors: groupTheme.colors.copyWith(selected: selected),
+          ),
+        ),
+      );
+      final colors = buttonColors(tester);
+      expect(colors.secondaryGrey, selected);
+      // It keeps the colour while it is hovered or pressed.
+      expect(colors.secondaryGreyHover?.background, selected);
+      expect(colors.secondaryGreyPressed?.background, selected);
+      expect(background(tester, 'Week'), selected);
+      expect(background(tester, 'Day'), isNot(selected));
+    });
+
+    for (final (name, theme) in [
+      ('shadcn/ui', ImpaktfullUiShadcnTheme.light()),
+      ('shadcn/ui dark', ImpaktfullUiShadcnTheme.dark()),
+      ('Ant Design', ImpaktfullUiAntDesignTheme.light()),
+      ('Ant Design dark', ImpaktfullUiAntDesignTheme.dark()),
+    ]) {
+      testWidgets(
+          '$name: the selected button is a step stronger than a secondary grey button',
+          (tester) async {
+        final selected = theme.components.buttonGroup.colors.selected;
+        expect(selected, isNotNull);
+        await pumpAccessibilityApp(tester, selection(), theme: theme);
+        expect(background(tester, 'Week'), selected);
+        final card = theme.colors.card;
+        final grey = theme.components.button.colors.secondaryGrey!;
+        expect(
+          Color.alphaBlend(selected!, card).computeLuminance(),
+          isNot(Color.alphaBlend(grey, card).computeLuminance()),
+        );
+      });
+    }
+
+    test('the selected colour is part of copyWith, == and hashCode', () {
+      final colors =
+          ImpaktfullUiTheme.getDefault().components.buttonGroup.colors;
+      expect(colors.selected, isNull);
+      final selected = colors.copyWith(selected: const Color(0xFF000001));
+      expect(selected.selected, const Color(0xFF000001));
+      expect(selected, isNot(colors));
+      expect(selected.copyWith(), selected);
+      expect(selected.copyWith().hashCode, selected.hashCode);
+    });
+  }
 }
