@@ -114,7 +114,13 @@ with both values is in the doc comment of `withMinimalChanges` and in the
 README.
 
 `ImpaktfullUiTheme.getDefault()` and `ImpaktfullUiTheme.getDefaultDark()` are
-the impaktfull branding for both. `ImpaktfullUiApp` picks between them:
+the impaktfull branding of impaktfull.com for both. They are built in
+`lib/src/theme/theme_impaktfull.dart` (a `part` of `theme.dart`) like a design
+system preset: `withMinimalChanges` with the base tokens of the brand, plus
+component tokens on top. `withMinimalChanges` and the component `getDefault`s
+keep their own defaults, so the presets do not change with the branding. The
+theme remembers its branding privately, so `copyWithBaseTokens` lays the
+component tokens of the brand over the rebuilt component themes again. `ImpaktfullUiApp` picks between them:
 
 ```dart
 ImpaktfullUiApp(
@@ -134,7 +140,9 @@ provides. `theme.brightness` says which variant a widget renders on.
 
 The package ships no fonts and no images (only `assets/lottie/loading.json`).
 
-- The default theme asks for the `Ubuntu` and `Geologica` families. A family
+- `getDefault` / `getDefaultDark` ask for `Geist` (display and text) and
+  `GeistMono` (badges, chips, overlines, code); `withMinimalChanges` still
+  asks for the `Ubuntu` and `Geologica` families. A family
   name resolves against the fonts of the **app**, so an app bundles them in its
   own `pubspec.yaml` (the example app does, and `test/assets/fonts` holds them
   for the goldens). `fontFamilyDisplay` and `fontFamilyText` are `String?`:

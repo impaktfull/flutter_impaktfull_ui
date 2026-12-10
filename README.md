@@ -607,7 +607,7 @@ Every one of them stays overridable: pass the token to `withMinimalChanges` to k
 
 The package ships no fonts and no images (only `assets/lottie/loading.json`). What the theme asks for, your app provides:
 
-- `fontFamilyDisplay` defaults to `'Ubuntu'` and `fontFamilyText` to `'Geologica'`, the impaktfull branding. A font family is resolved against the fonts of your app, so **bundle those fonts in your own `pubspec.yaml`** (the example app does) to get that typography. Pass your own families, or `null` for the font of the platform:
+- `ImpaktfullUiTheme.getDefault()` and `getDefaultDark()` ask for Geist (`fontFamilyDisplay` and `fontFamilyText`) and Geist Mono (`fontFamilyMono`, declared as `GeistMono`), the fonts of impaktfull.com. A font family is resolved against the fonts of your app, so **bundle those fonts in your own `pubspec.yaml`** (the example app does, both are licensed under the SIL Open Font License) to get that typography. Pass your own families, or `null` for the font of the platform:
 
 ```dart
 ImpaktfullUiTheme.getDefault(

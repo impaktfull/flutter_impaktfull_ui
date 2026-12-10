@@ -399,7 +399,7 @@ void main() {
 
   docsScreenshot(
     'date-input-field',
-    size: const Size(360, 216),
+    size: const Size(360, 224),
     builder: () => ImpaktfullUiAutoLayout.vertical(
       spacing: 16,
       children: [

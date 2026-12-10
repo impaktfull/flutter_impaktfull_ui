@@ -949,6 +949,61 @@ a `copyWith` per style to change it.
 These defaults change how the components look and move. Nothing is renamed or
 removed: set the tokens back to get the old look.
 
+### The impaktfull branding
+
+`ImpaktfullUiTheme.getDefault()` and `ImpaktfullUiTheme.getDefaultDark()` follow the branding of impaktfull.com. This is the visible change of this release: an app that uses the default theme looks different after the upgrade, without a change to its code.
+
+| Token | Before | Now |
+| --- | --- | --- |
+| Fonts | Ubuntu (display) and Geologica (text) | Geist for display and text, Geist Mono (`fontFamilyMono: 'GeistMono'`, a new parameter) for badges, chips, overlines and code |
+| Text scale | 20 / 18 / 16 / 14 / 12, weights from Flutter | 18 / 16 / 14 / 13 / 12 at 400, body text and controls at 14 |
+| Display scale | 72 / 60 / 48 / 30 / 24 / 20 | 40 / 32 / 24 / 20 / 18 / 16 at 500 with -0.02em letter spacing |
+| Buttons | text at 700, height from the padding (44 for medium) | text at 500, 28 / 36 / 44 / 48 / 56 high: medium still meets the iOS tap target guideline, large the Android one |
+| Input fields, date input fields | 16 text, 48 and 40 high | 14 text, 44 high, as high as a medium button |
+| List items, sidebar items | 24 icons in the text colour | 20 icons (18 in the sidebar) in the muted colour, list items and sidebar items 48 high |
+| Segmented control, horizontal tabs, switch, checkbox | 56, 48, 40 by 24, 24 | 54 (segments of 48), 40, 34 by 20, 18 |
+| Light colours | canvas `0xFFF9FAFB`, text `0xFF344054`, primary `0xFF1A1A1A`, border grey 20% | canvas `0xFFF6F6F7`, text and primary `0xFF060607`, muted text `0xFF060607` at 60%, border `0xFF060607` at 8% |
+| Dark colours | canvas `0xFF0C0E12`, card `0xFF16181D`, border white 20% | canvas `0xFF060607`, card `0xFF0F0F12`, text `0xFFEDEDEF`, muted text `0xFF8A8A93`, border white 8% |
+| Primary button | the accent `0xFF7d64f2` | ink: `primary` with `textOnPrimary` (near-black in light, near-white in dark). The accent stays for focus and selection. |
+| Secondary button | the card with the accent as its text | transparent with a strong hairline (16%) and the text colour |
+| Radius | 8 for controls, cards and dialogs | 10 for controls, 16 for cards, dialogs and sheets, pills for badges and chips |
+| Shadows | one shadow per step, black 12% | very soft layered shadows in light, none on cards in dark |
+
+`ImpaktfullUiDefaultTheme.withMinimalChanges`, `ImpaktfullUiTheme.custom` and the shadcn/ui and Ant Design themes keep their defaults: only the two default themes change. `copyWithBaseTokens` on a default theme keeps its branding and builds it again from the new base tokens.
+
+#### Keep the old look
+
+The old default theme is `withMinimalChanges` with the impaktfull colours, which still asks for Ubuntu and Geologica:
+
+```dart
+final theme = ImpaktfullUiDefaultTheme.withMinimalChanges(
+  label: 'impaktfull Theme',
+  primary: const Color(0xFF1A1A1A),
+  accent: const Color(0xFF7d64f2),
+  secondary: const Color(0xFF7d64f2),
+  package: 'impaktfull_ui',
+);
+final darkTheme = ImpaktfullUiDefaultTheme.withMinimalChanges(
+  label: 'impaktfull Dark Theme',
+  brightness: Brightness.dark,
+  primary: const Color(0xFFF5F5F5),
+  textOnPrimary: const Color(0xFF1A1A1A),
+  accent: const Color(0xFF7d64f2),
+  secondary: const Color(0xFF7d64f2),
+  package: 'impaktfull_ui',
+);
+```
+
+To keep only the old fonts, pass them to the new theme: `ImpaktfullUiTheme.getDefault(fontFamilyDisplay: 'Ubuntu', fontFamilyText: 'Geologica', fontFamilyMono: null)`. To keep a single component as it was, replace its theme with `copyWith(components: ...)`, e.g. the button sizes of before with `button.dimens.copyWith(sizes: const ImpaktfullUiButtonSizesDimensTheme())`.
+
+#### New tokens
+
+| Theme | New field | Default |
+| --- | --- | --- |
+| `ImpaktfullUiListItemDimensTheme` | `trailingSize`, the size of the chevron or the `trailing` asset | `null`: the size of the asset (24 for an icon), as before |
+| `ImpaktfullUiSidebarNavigationItemDimensTheme` | `iconSize`, the size of the leading icon | `null`: the size of the asset, as before |
+| `ImpaktfullUiSidebarNavigationItemDimensTheme` | `titlePadding`, the padding around the title | `EdgeInsets.symmetric(vertical: 12)`, as before |
+
 ### Interaction states and motion
 
 Hover, press and overlays have a default instead of the Material look.

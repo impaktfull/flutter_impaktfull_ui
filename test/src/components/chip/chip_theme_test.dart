@@ -2,10 +2,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:impaktfull_ui/impaktfull_ui.dart';
 
+import '../../_core_test_helpers.dart';
+
 void main() {
   group('ImpaktfullUiChipTheme.getDefault', () {
+    // `ImpaktfullUiTheme.getDefault()` lays the chip of the branding over it.
     test('is built from the base tokens', () {
-      final theme = ImpaktfullUiTheme.getDefault();
+      final theme = tokenDefaultsTheme;
       final chip = theme.components.chip;
       expect(chip.colors.background, theme.colors.card);
       expect(chip.colors.backgroundSelected, theme.colors.accent);
@@ -22,7 +25,7 @@ void main() {
     });
 
     test('follows a changed accent', () {
-      final base = ImpaktfullUiTheme.getDefault();
+      final base = tokenDefaultsTheme;
       final theme = base.copyWithBaseTokens(
         colors: base.colors.copyWith(accent: Colors.teal),
       );

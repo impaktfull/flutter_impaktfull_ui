@@ -3,7 +3,7 @@ import 'package:impaktfull_ui/impaktfull_ui.dart';
 
 import '../../../util/golden_test_util.dart';
 import '../../../util/golden_test_variant.dart';
-import '../_inputs_test_helpers.dart';
+import '../../_core_test_helpers.dart';
 
 /// Freezes what the size tokens of `ImpaktfullUiSwitchDimensTheme` do: a 44x22
 /// track with an 18 knob (Ant Design), next to the 40x24 with a 16 knob of the
@@ -11,7 +11,7 @@ import '../_inputs_test_helpers.dart';
 void main() {
   setUp(() => setupComponentTest());
 
-  final theme = defaultComponentsTheme.switchTheme;
+  final theme = tokenDefaultsTheme.components.switchTheme;
 
   ImpaktfullUiSwitchTheme ant() => theme.copyWith(
         dimens: theme.dimens.copyWith(

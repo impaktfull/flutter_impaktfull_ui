@@ -6,6 +6,7 @@ import 'package:impaktfull_ui/impaktfull_ui.dart';
 import 'package:impaktfull_ui/src/widget/accessibility/min_tap_target.dart';
 
 import '../../../util/test_util.dart';
+import '../../_core_test_helpers.dart';
 import '../_inputs_test_helpers.dart';
 
 /// Proves that every size token of `ImpaktfullUiCheckboxDimensTheme` really
@@ -57,8 +58,16 @@ void main() {
     await pumpAndSettleComponent(
       tester,
       ImpaktfullUiCheckbox(value: false, onChanged: (_) {}),
+      theme: tokenDefaultsTheme,
     );
     expect(_boxSize(tester), const Size.square(24));
+
+    // The branding of the default theme has a smaller box.
+    await pumpAndSettleComponent(
+      tester,
+      ImpaktfullUiCheckbox(value: false, onChanged: (_) {}),
+    );
+    expect(_boxSize(tester), const Size.square(18));
   });
 
   testWidgets('size is the width and the height of the box', (tester) async {

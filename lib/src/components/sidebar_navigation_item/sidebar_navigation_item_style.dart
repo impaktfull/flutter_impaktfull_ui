@@ -147,27 +147,43 @@ class ImpaktfullUiSidebarNavigationItemDimensTheme {
   /// The space between the icon and the title of an item.
   final double contentSpacing;
 
+  /// The size of the leading icon.
+  ///
+  /// `null` (the default) leaves it to the asset, which is the size of the
+  /// `IconTheme` (24) for an icon, like before this token existed.
+  final double? iconSize;
+
+  /// The padding around the title, which sets the height of an item together
+  /// with [padding].
+  final EdgeInsetsGeometry titlePadding;
+
   const ImpaktfullUiSidebarNavigationItemDimensTheme({
     required this.borderRadius,
     required this.padding,
     required this.paddingWithSubItems,
     this.spacing = 8,
     this.contentSpacing = 12,
+    this.iconSize,
+    this.titlePadding = const EdgeInsets.symmetric(vertical: 12),
   });
 
   ImpaktfullUiSidebarNavigationItemDimensTheme copyWith({
     BorderRadiusGeometry? borderRadius,
     double? contentSpacing,
+    double? iconSize,
     EdgeInsetsGeometry? padding,
     EdgeInsetsGeometry? paddingWithSubItems,
     double? spacing,
+    EdgeInsetsGeometry? titlePadding,
   }) =>
       ImpaktfullUiSidebarNavigationItemDimensTheme(
         borderRadius: borderRadius ?? this.borderRadius,
         contentSpacing: contentSpacing ?? this.contentSpacing,
+        iconSize: iconSize ?? this.iconSize,
         padding: padding ?? this.padding,
         paddingWithSubItems: paddingWithSubItems ?? this.paddingWithSubItems,
         spacing: spacing ?? this.spacing,
+        titlePadding: titlePadding ?? this.titlePadding,
       );
 
   @override
@@ -178,11 +194,13 @@ class ImpaktfullUiSidebarNavigationItemDimensTheme {
           padding == other.padding &&
           paddingWithSubItems == other.paddingWithSubItems &&
           spacing == other.spacing &&
-          contentSpacing == other.contentSpacing;
+          contentSpacing == other.contentSpacing &&
+          iconSize == other.iconSize &&
+          titlePadding == other.titlePadding;
 
   @override
-  int get hashCode => Object.hash(
-      borderRadius, padding, paddingWithSubItems, spacing, contentSpacing);
+  int get hashCode => Object.hash(borderRadius, padding, paddingWithSubItems,
+      spacing, contentSpacing, iconSize, titlePadding);
 }
 
 class ImpaktfullUiSidebarNavigationItemTextStyleTheme {

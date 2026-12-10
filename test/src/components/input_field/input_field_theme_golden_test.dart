@@ -5,6 +5,7 @@ import 'package:impaktfull_ui/impaktfull_ui.dart';
 import '../../../util/golden_test_util.dart';
 import '../../../util/golden_test_variant.dart';
 import '../_inputs_test_helpers.dart';
+import '../../_core_test_helpers.dart';
 
 /// Freezes what the size and state tokens of `ImpaktfullUiInputFieldTheme` do:
 /// a field whose height is declared instead of derived, and a focused field
@@ -12,7 +13,7 @@ import '../_inputs_test_helpers.dart';
 void main() {
   setUp(() => setupComponentTest());
 
-  final theme = defaultComponentsTheme.inputField;
+  final theme = tokenDefaultsTheme.components.inputField;
 
   /// A field of Ant Design's `controlHeight: 32` with `paddingInline: 11`.
   ImpaktfullUiInputFieldTheme antSized() => theme.copyWith(
@@ -78,7 +79,7 @@ void main() {
         child: goldenSized(ImpaktfullUiInputField(
           label: 'borderWidth 2',
           value: 'A 2px border',
-          leadingIcon: ImpaktfullUiTheme.getDefault().assets.icons.search,
+          leadingIcon: tokenDefaultsTheme.assets.icons.search,
           onChanged: (_) {},
           theme: theme.copyWith(
             dimens: theme.dimens.copyWith(borderWidth: 2, iconSize: 28),

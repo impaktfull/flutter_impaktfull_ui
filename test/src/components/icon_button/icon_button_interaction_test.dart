@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:impaktfull_ui/impaktfull_ui.dart';
 
 import '../../../util/test_util.dart';
+import '../../_core_test_helpers.dart';
 import '../_inputs_test_helpers.dart';
 
 void main() {
@@ -402,9 +403,12 @@ void main() {
 
   group('theme', () {
     testWidgets('the default theme keeps the previous look', (tester) async {
+      // The defaults of the tokens; the branding of
+      // `ImpaktfullUiTheme.getDefault()` sets an icon button of its own.
       await pumpAndSettleComponent(
         tester,
         ImpaktfullUiIconButton(asset: customTestAsset, onTap: () {}),
+        theme: tokenDefaultsTheme,
       );
       final assetWidget = tester.widget<ImpaktfullUiAssetWidget>(
           find.byWidgetPredicate(isAssetWidget(customTestAsset)));
@@ -514,7 +518,7 @@ void main() {
     });
 
     test('ImpaktfullUiComponentsTheme falls back without iconButton', () {
-      final components = ImpaktfullUiTheme.getDefault().components;
+      final components = tokenDefaultsTheme.components;
       expect(components.iconButton, same(ImpaktfullUiIconButtonTheme.fallback));
       final copy = components.copyWith(
         iconButton: ImpaktfullUiIconButtonTheme.fallback.copyWith(

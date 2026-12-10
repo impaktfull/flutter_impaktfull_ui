@@ -95,7 +95,7 @@ void main() {
       }
 
       await _pumpTab(tester);
-      expect(padding(tester), const Offset(12, 8));
+      expect(padding(tester), const Offset(12, 6));
 
       await _pumpTab(tester,
           theme: _tabTheme(padding: const EdgeInsets.all(2)));
