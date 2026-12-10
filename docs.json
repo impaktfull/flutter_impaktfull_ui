@@ -110,6 +110,10 @@
         {
           "title": "📂 Files on every platform",
           "href": "/guides/files"
+        },
+        {
+          "title": "🤖 Coding agents",
+          "href": "/guides/coding-agents"
         }
       ]
     },

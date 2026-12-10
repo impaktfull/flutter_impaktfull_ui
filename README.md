@@ -106,6 +106,20 @@ Every deprecation and its replacement is listed in the [1.0.0 migration guide](h
 - Use ImpaktfullUiApp
 - Use the components provided in the UI library
 
+### AI agents
+
+[`skills/impaktfull_ui`](skills/impaktfull_ui/SKILL.md) is an agent skill for coding agents (Claude Code, and every agent that reads `SKILL.md` skills) that build apps with impaktfull_ui. It holds the setup, the rules an app must follow (theme tokens instead of hardcoded colours, `package:material_ui`, a `null` callback to disable, the parameter names) and a reference of every component and building block with its parameters and a snippet.
+
+Copy it into the skills directory of your app, `.claude/skills/` for Claude Code:
+
+```bash
+mkdir -p .claude/skills
+curl -sL https://github.com/impaktfull/flutter_impaktfull_ui/archive/refs/heads/main.tar.gz \
+  | tar -xzf - -C .claude/skills --strip-components=2 flutter_impaktfull_ui-main/skills/impaktfull_ui
+```
+
+An agent without skills can read it from https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/skills/impaktfull_ui/SKILL.md. See [Coding agents](https://docs.page/impaktfull/flutter_impaktfull_ui/guides/coding-agents) for other agents and an `AGENTS.md` snippet.
+
 ### Component List
 
 Components are always prefixed with `ImpaktfullUi` to avoid conflicts with other libraries.
