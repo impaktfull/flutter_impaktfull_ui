@@ -34,6 +34,7 @@ final _entries = <_ThemeEntry>[
   _ThemeEntry<ImpaktfullUiAutoCompleteTheme>(
       'autoComplete', (t) => t.autoComplete),
   _ThemeEntry<ImpaktfullUiBadgeTheme>('badge', (t) => t.badge),
+  _ThemeEntry<ImpaktfullUiBarChartTheme>('barChart', (t) => t.barChart),
   _ThemeEntry<ImpaktfullUiBBLicensesTheme>('bbLicenses', (t) => t.bbLicenses),
   _ThemeEntry<ImpaktfullUiBottomActionsTheme>(
       'bottomActions', (t) => t.bottomActions),
@@ -107,6 +108,7 @@ final _entries = <_ThemeEntry>[
   _ThemeEntry<ImpaktfullUiPaginationTheme>('pagination', (t) => t.pagination),
   _ThemeEntry<ImpaktfullUiPasswordStrengthIndicatorTheme>(
       'passwordStrengthIndicator', (t) => t.passwordStrengthIndicator),
+  _ThemeEntry<ImpaktfullUiPieChartTheme>('pieChart', (t) => t.pieChart),
   _ThemeEntry<ImpaktfullUiPinCodeTheme>('pinCode', (t) => t.pinCode),
   _ThemeEntry<ImpaktfullUiPlaceholderTheme>(
       'placeholder', (t) => t.placeholder),

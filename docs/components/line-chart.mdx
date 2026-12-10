@@ -32,7 +32,7 @@ ImpaktfullUiLineChart<DateTime, double>(
 )
 ```
 
-`T` is the type of the x values and `E` the type of the y values of your data. `offsetBuilder` turns a point into an `Offset` in your own units; the chart scales every line between the smallest and the largest value.
+`T` is the type of the x values and `E` the type of the y values of your data. `offsetBuilder` turns a point into an `Offset` in your own units; the chart scales every line between the smallest and the largest value. That range includes `0`, so a line shows how far it is from `0`. For values that are far from `0`, pass `includeZero: false` to use the range of the points, or set `minY` and `maxY` yourself.
 
 ## Parameters
 
@@ -53,7 +53,8 @@ One line of the chart.
 | `points` | `List<ImpaktfullUiLineChartItemDataItem<T, E>>` | **Required.** The points of the line |
 | `offsetBuilder` | `Offset Function(T, E)` | **Required.** Turns the x and the y of a point into an `Offset` |
 | `style` | `ImpaktfullUiLineChartItemStyle?` | The look of the line |
-| `minX`, `maxX`, `minY`, `maxY` | `double?` | The range of the chart. Without them the range is computed from the points, and always includes `0` |
+| `includeZero` | `bool` | Whether the range that is computed from the points includes `0` (default: `true`). Pass `false` for values far from `0`, like a body weight or a stock price |
+| `minX`, `maxX`, `minY`, `maxY` | `double?` | The range of the chart, used as it is. Without them the range is computed from the points |
 
 ### ImpaktfullUiLineChartItemDataItem
 
@@ -97,4 +98,5 @@ Without a `semanticLabel`, the chart is announced with `lineChartSummary` of `Im
 ## Related
 
 - [Metric](/components/metric) for a value with a chart next to or below it.
+- [Bar Chart](/components/bar-chart) and [Pie Chart](/components/pie-chart) for categories and parts of a whole.
 - [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

@@ -16,15 +16,19 @@ class ImpaktfullUiLineChartPainter extends CustomPainter {
     required this.defaultStrokeWidth,
   });
 
-  // The axis always includes 0, unless the data sets its own min and max.
-  double get _minX =>
-      data.fold(0, (min, lineChartData) => math.min(min, lineChartData.minX));
-  double get _maxX =>
-      data.fold(0, (max, lineChartData) => math.max(max, lineChartData.maxX));
-  double get _minY =>
-      data.fold(0, (min, lineChartData) => math.min(min, lineChartData.minY));
-  double get _maxY =>
-      data.fold(0, (max, lineChartData) => math.max(max, lineChartData.maxY));
+  // The range of every line together. A line includes 0 in its own range,
+  // unless it sets its own min and max (or `includeZero: false`): an explicit
+  // range is not widened to 0 here.
+  double get _minX => _combine((line) => line.minX, math.min);
+  double get _maxX => _combine((line) => line.maxX, math.max);
+  double get _minY => _combine((line) => line.minY, math.min);
+  double get _maxY => _combine((line) => line.maxY, math.max);
+
+  double _combine(
+    double Function(ImpaktfullUiLineChartPainterData line) value,
+    double Function(double a, double b) combine,
+  ) =>
+      data.isEmpty ? 0 : data.map(value).reduce(combine);
 
   double get _maxStrokeWidth => data.fold(
       0,

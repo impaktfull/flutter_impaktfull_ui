@@ -22,7 +22,7 @@ ImpaktfullUiApp(
 );
 ```
 
-`withMinimalChanges` builds the base tokens from what you pass, and the 88 component themes from those with `ImpaktfullUiComponentsTheme.getDefault`.
+`withMinimalChanges` builds the base tokens from what you pass, and the 90 component themes from those with `ImpaktfullUiComponentsTheme.getDefault`.
 
 | Token | Parameter | Default |
 | --- | --- | --- |
@@ -79,7 +79,7 @@ final style = theme.textStyles.onCanvasSecondary.text.small;
 
 ## Change a base token everywhere: copyWithBaseTokens
 
-`copyWith` replaces exactly what you pass it, so `theme.copyWith(colors: ...)` changes `theme.colors` and leaves the 88 component themes alone: they were built from the old colours and keep them. That is on purpose: `copyWith` never throws away a per-component token you layered on top.
+`copyWith` replaces exactly what you pass it, so `theme.copyWith(colors: ...)` changes `theme.colors` and leaves the 90 component themes alone: they were built from the old colours and keep them. That is on purpose: `copyWith` never throws away a per-component token you layered on top.
 
 To change a base token *everywhere*, use `copyWithBaseTokens`. It replaces the base token groups and builds every component theme again from them:
 

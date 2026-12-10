@@ -3,6 +3,7 @@ import 'package:impaktfull_ui/src/building_block/licenses/licenses.theme.dart';
 import 'package:impaktfull_ui/src/components/accordion/accordion.dart';
 import 'package:impaktfull_ui/src/components/avatar/avatar.dart';
 import 'package:impaktfull_ui/src/components/badge/badge.dart';
+import 'package:impaktfull_ui/src/components/bar_chart/bar_chart.dart';
 import 'package:impaktfull_ui/src/components/bottom_actions/bottom_actions.dart';
 import 'package:impaktfull_ui/src/components/bottom_navigation/bottom_navigation.dart';
 import 'package:impaktfull_ui/src/components/bottom_navigation_item/bottom_navigation_item.dart';
@@ -48,6 +49,7 @@ import 'package:impaktfull_ui/src/components/notification_badge/notification_bad
 import 'package:impaktfull_ui/src/components/option_selector/option_selector.dart';
 import 'package:impaktfull_ui/src/components/pagination/pagination.dart';
 import 'package:impaktfull_ui/src/components/password_strength_indicator/password_strength_indicator.dart';
+import 'package:impaktfull_ui/src/components/pie_chart/pie_chart.dart';
 import 'package:impaktfull_ui/src/components/pin_code/pin_code.dart';
 import 'package:impaktfull_ui/src/components/progress_indicator/progress_indicator_style.dart';
 import 'package:impaktfull_ui/src/components/radio_button/radio_button.dart';
@@ -101,6 +103,7 @@ class ImpaktfullUiComponentsTheme {
   final ImpaktfullUiAvatarTheme avatar;
   final ImpaktfullUiAutoCompleteTheme autoComplete;
   final ImpaktfullUiBadgeTheme badge;
+  final ImpaktfullUiBarChartTheme barChart;
   final ImpaktfullUiBBLicensesTheme bbLicenses;
   final ImpaktfullUiBottomActionsTheme bottomActions;
   final ImpaktfullUiBottomNavigationTheme bottomNavigation;
@@ -151,6 +154,7 @@ class ImpaktfullUiComponentsTheme {
   final ImpaktfullUiOptionSelectorTheme optionSelector;
   final ImpaktfullUiPaginationTheme pagination;
   final ImpaktfullUiPasswordStrengthIndicatorTheme passwordStrengthIndicator;
+  final ImpaktfullUiPieChartTheme pieChart;
   final ImpaktfullUiPinCodeTheme pinCode;
   final ImpaktfullUiPlaceholderTheme placeholder;
   final ImpaktfullUiProgressIndicatorTheme progressIndicator;
@@ -191,6 +195,7 @@ class ImpaktfullUiComponentsTheme {
     required this.avatar,
     required this.autoComplete,
     required this.badge,
+    required this.barChart,
     required this.bbLicenses,
     required this.bottomActions,
     required this.bottomNavigation,
@@ -252,6 +257,7 @@ class ImpaktfullUiComponentsTheme {
     required this.optionSelector,
     required this.pagination,
     required this.passwordStrengthIndicator,
+    required this.pieChart,
     required this.pinCode,
     required this.placeholder,
     required this.progressIndicator,
@@ -362,6 +368,14 @@ class ImpaktfullUiComponentsTheme {
           shadows: shadows,
         ),
         badge: ImpaktfullUiBadgeTheme.getDefault(
+          assets: assets,
+          colors: colors,
+          textStyles: textStyles,
+          dimens: dimens,
+          durations: durations,
+          shadows: shadows,
+        ),
+        barChart: ImpaktfullUiBarChartTheme.getDefault(
           assets: assets,
           colors: colors,
           textStyles: textStyles,
@@ -772,6 +786,14 @@ class ImpaktfullUiComponentsTheme {
           durations: durations,
           shadows: shadows,
         ),
+        pieChart: ImpaktfullUiPieChartTheme.getDefault(
+          assets: assets,
+          colors: colors,
+          textStyles: textStyles,
+          dimens: dimens,
+          durations: durations,
+          shadows: shadows,
+        ),
         pinCode: ImpaktfullUiPinCodeTheme.getDefault(
           assets: assets,
           colors: colors,
@@ -1052,6 +1074,7 @@ class ImpaktfullUiComponentsTheme {
     ImpaktfullUiAvatarTheme? avatar,
     ImpaktfullUiAutoCompleteTheme? autoComplete,
     ImpaktfullUiBadgeTheme? badge,
+    ImpaktfullUiBarChartTheme? barChart,
     ImpaktfullUiBBLicensesTheme? bbLicenses,
     ImpaktfullUiBottomActionsTheme? bottomActions,
     ImpaktfullUiBottomNavigationTheme? bottomNavigation,
@@ -1106,6 +1129,7 @@ class ImpaktfullUiComponentsTheme {
     ImpaktfullUiOptionSelectorTheme? optionSelector,
     ImpaktfullUiPaginationTheme? pagination,
     ImpaktfullUiPasswordStrengthIndicatorTheme? passwordStrengthIndicator,
+    ImpaktfullUiPieChartTheme? pieChart,
     ImpaktfullUiPinCodeTheme? pinCode,
     ImpaktfullUiPlaceholderTheme? placeholder,
     ImpaktfullUiProgressIndicatorTheme? progressIndicator,
@@ -1146,6 +1170,7 @@ class ImpaktfullUiComponentsTheme {
         avatar: avatar ?? this.avatar,
         autoComplete: autoComplete ?? this.autoComplete,
         badge: badge ?? this.badge,
+        barChart: barChart ?? this.barChart,
         bbLicenses: bbLicenses ?? this.bbLicenses,
         bottomActions: bottomActions ?? this.bottomActions,
         bottomNavigation: bottomNavigation ?? this.bottomNavigation,
@@ -1198,6 +1223,7 @@ class ImpaktfullUiComponentsTheme {
         pagination: pagination ?? this.pagination,
         passwordStrengthIndicator:
             passwordStrengthIndicator ?? this.passwordStrengthIndicator,
+        pieChart: pieChart ?? this.pieChart,
         pinCode: pinCode ?? this.pinCode,
         placeholder: placeholder ?? this.placeholder,
         progressIndicator: progressIndicator ?? this.progressIndicator,
@@ -1245,6 +1271,7 @@ class ImpaktfullUiComponentsTheme {
     ImpaktfullUiAvatarTheme: avatar,
     ImpaktfullUiAutoCompleteTheme: autoComplete,
     ImpaktfullUiBadgeTheme: badge,
+    ImpaktfullUiBarChartTheme: barChart,
     ImpaktfullUiBBLicensesTheme: bbLicenses,
     ImpaktfullUiBottomActionsTheme: bottomActions,
     ImpaktfullUiBottomNavigationTheme: bottomNavigation,
@@ -1295,6 +1322,7 @@ class ImpaktfullUiComponentsTheme {
     ImpaktfullUiOptionSelectorTheme: optionSelector,
     ImpaktfullUiPaginationTheme: pagination,
     ImpaktfullUiPasswordStrengthIndicatorTheme: passwordStrengthIndicator,
+    ImpaktfullUiPieChartTheme: pieChart,
     ImpaktfullUiPinCodeTheme: pinCode,
     ImpaktfullUiPlaceholderTheme: placeholder,
     ImpaktfullUiProgressIndicatorTheme: progressIndicator,
@@ -1359,6 +1387,7 @@ class ImpaktfullUiComponentsTheme {
           avatar == other.avatar &&
           autoComplete == other.autoComplete &&
           badge == other.badge &&
+          barChart == other.barChart &&
           bbLicenses == other.bbLicenses &&
           bottomActions == other.bottomActions &&
           bottomNavigation == other.bottomNavigation &&
@@ -1409,6 +1438,7 @@ class ImpaktfullUiComponentsTheme {
           optionSelector == other.optionSelector &&
           pagination == other.pagination &&
           passwordStrengthIndicator == other.passwordStrengthIndicator &&
+          pieChart == other.pieChart &&
           pinCode == other.pinCode &&
           placeholder == other.placeholder &&
           progressIndicator == other.progressIndicator &&
@@ -1450,6 +1480,7 @@ class ImpaktfullUiComponentsTheme {
         avatar,
         autoComplete,
         badge,
+        barChart,
         bbLicenses,
         bottomActions,
         bottomNavigation,
@@ -1500,6 +1531,7 @@ class ImpaktfullUiComponentsTheme {
         optionSelector,
         pagination,
         passwordStrengthIndicator,
+        pieChart,
         pinCode,
         placeholder,
         progressIndicator,

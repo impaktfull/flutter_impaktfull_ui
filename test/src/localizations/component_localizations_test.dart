@@ -330,6 +330,56 @@ void main() {
       expect(find.text('Pagina 2 van 5'), findsOneWidget);
     });
 
+    testWidgets('BarChart: summary and bar labels', (tester) async {
+      final handle = tester.ensureSemantics();
+      await pumpAndSettleComponent(
+        tester,
+        SizedBox(
+          width: 300,
+          height: 200,
+          child: ImpaktfullUiBarChart(
+            categories: const ['Maart'],
+            series: const [
+              ImpaktfullUiBarChartSeries(title: 'Computer', values: [300]),
+            ],
+            localizations: ImpaktfullUiBarChartLocalizations(
+              summary: (series, categories) => 'Staafdiagram met $series reeks',
+              barLabel: (category, series, value) =>
+                  '$series in $category: $value',
+            ),
+          ),
+        ),
+      );
+      expect(find.semantics.byLabel('Staafdiagram met 1 reeks'), findsOne);
+      expect(find.semantics.byLabel('Computer in Maart: 300'), findsOne);
+      handle.dispose();
+    });
+
+    testWidgets('PieChart: summary and segment labels', (tester) async {
+      final handle = tester.ensureSemantics();
+      await pumpAndSettleComponent(
+        tester,
+        ImpaktfullUiPieChart(
+          size: 100,
+          segments: const [
+            ImpaktfullUiPieChartSegment(title: "Foto's", value: 1),
+            ImpaktfullUiPieChartSegment(title: 'Video', value: 3),
+          ],
+          localizations: ImpaktfullUiPieChartLocalizations(
+            summary: (segments) => 'Taartdiagram met $segments delen',
+            segmentLabel: (title, percentage, value) =>
+                '$title: $value ($percentage)',
+          ),
+        ),
+      );
+      expect(
+        find.semantics.byLabel('Taartdiagram met 2 delen'),
+        findsOne,
+      );
+      expect(find.semantics.byLabel("Foto's: 1 (25%)"), findsOne);
+      handle.dispose();
+    });
+
     testWidgets('CmsHeader: tooltips', (tester) async {
       await pumpAndSettleComponent(
         tester,

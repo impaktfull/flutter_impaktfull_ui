@@ -463,6 +463,14 @@
           "href": "/components/line-chart"
         },
         {
+          "title": "Bar Chart",
+          "href": "/components/bar-chart"
+        },
+        {
+          "title": "Pie Chart",
+          "href": "/components/pie-chart"
+        },
+        {
           "title": "Calendar",
           "href": "/components/calendar"
         },

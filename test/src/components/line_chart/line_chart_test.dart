@@ -17,15 +17,23 @@ class _PathRecordingCanvas implements Canvas {
   dynamic noSuchMethod(Invocation invocation) => null;
 }
 
-ImpaktfullUiLineChartPainterData _painterData(List<Offset> points) {
-  final xs = points.map((point) => point.dx);
-  final ys = points.map((point) => point.dy);
+/// The painter data of a line, with the range that
+/// `ImpaktfullUiLineChartItemData` computes: the range of the points, with 0
+/// included unless [includeZero] is false.
+ImpaktfullUiLineChartPainterData _painterData(
+  List<Offset> points, {
+  bool includeZero = true,
+  double? minY,
+  double? maxY,
+}) {
+  final xs = [...points.map((point) => point.dx), if (includeZero) 0.0];
+  final ys = [...points.map((point) => point.dy), if (includeZero) 0.0];
   return ImpaktfullUiLineChartPainterData(
     points: points,
     minX: xs.reduce((a, b) => a < b ? a : b),
     maxX: xs.reduce((a, b) => a > b ? a : b),
-    minY: ys.reduce((a, b) => a < b ? a : b),
-    maxY: ys.reduce((a, b) => a > b ? a : b),
+    minY: minY ?? ys.reduce((a, b) => a < b ? a : b),
+    maxY: maxY ?? ys.reduce((a, b) => a > b ? a : b),
     lineColor: null,
     strokeWidth: 2,
     isCurved: false,
@@ -83,6 +91,31 @@ void main() {
       expect(data.maxY, 0);
     });
 
+    test('includeZero: false uses the range of the points', () {
+      final data = ImpaktfullUiLineChartItemData<double, double>(
+        points: [
+          ImpaktfullUiLineChartItemDataItem(x: 10, y: 70),
+          ImpaktfullUiLineChartItemDataItem(x: 20, y: 80),
+        ],
+        offsetBuilder: (x, y) => Offset(x, y),
+        includeZero: false,
+      );
+      expect(data.minX, 10);
+      expect(data.maxX, 20);
+      expect(data.minY, 70);
+      expect(data.maxY, 80);
+    });
+
+    test('includeZero: false without points is 0', () {
+      final data = ImpaktfullUiLineChartItemData<double, double>(
+        points: [],
+        offsetBuilder: (x, y) => Offset(x, y),
+        includeZero: false,
+      );
+      expect(data.minY, 0);
+      expect(data.maxY, 0);
+    });
+
     test('explicit min and max are used, no points is 0', () {
       final data = ImpaktfullUiLineChartItemData<double, double>(
         points: [],
@@ -113,6 +146,65 @@ void main() {
       // y: -50..0, so -20 is at 60% from the bottom.
       expect(bounds.top, closeTo(41, 0.001));
       expect(bounds.bottom, closeTo(101, 0.001));
+    });
+
+    test('an explicit range above 0 is used as it is', () {
+      // Values between 70 and 80 on an axis from 60 to 90: before, the
+      // painter widened every range to 0, so the line was a flat line at the
+      // top of the chart.
+      final bounds = _paint(_painter([
+        _painterData(
+          const [Offset(0, 70), Offset(2, 80)],
+          minY: 60,
+          maxY: 90,
+        ),
+      ]));
+      // 80 is at 2/3 from the bottom and 70 at 1/3.
+      expect(bounds.top, closeTo(101 - 100 * 2 / 3, 0.001));
+      expect(bounds.bottom, closeTo(101 - 100 / 3, 0.001));
+    });
+
+    test('an explicit range below 0 is used as it is', () {
+      final bounds = _paint(_painter([
+        _painterData(
+          const [Offset(0, -80), Offset(2, -70)],
+          minY: -90,
+          maxY: -60,
+        ),
+      ]));
+      expect(bounds.top, closeTo(101 - 100 * 2 / 3, 0.001));
+      expect(bounds.bottom, closeTo(101 - 100 / 3, 0.001));
+    });
+
+    test('a range without 0 fills the chart', () {
+      final bounds = _paint(_painter([
+        _painterData(
+          const [Offset(10, 70), Offset(20, 80)],
+          includeZero: false,
+        ),
+      ]));
+      expect(bounds.left, closeTo(1, 0.001));
+      expect(bounds.right, closeTo(101, 0.001));
+      expect(bounds.top, closeTo(1, 0.001));
+      expect(bounds.bottom, closeTo(101, 0.001));
+    });
+
+    test('lines combine their ranges', () {
+      final canvas = _PathRecordingCanvas();
+      _painter([
+        _painterData(
+          const [Offset(0, 70), Offset(2, 80)],
+          includeZero: false,
+        ),
+        _painterData(
+          const [Offset(0, 60), Offset(2, 90)],
+          includeZero: false,
+        ),
+      ]).paint(canvas, const Size(102, 102));
+      // The first line (70..80) on the range of both lines (60..90).
+      final bounds = canvas.paths.first.getBounds();
+      expect(bounds.top, closeTo(101 - 100 * 2 / 3, 0.001));
+      expect(bounds.bottom, closeTo(101 - 100 / 3, 0.001));
     });
 
     test('equal values draw a flat line', () {
