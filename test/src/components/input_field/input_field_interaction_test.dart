@@ -373,4 +373,44 @@ void main() {
     expect(
         find.byWidgetPredicate(isAssetWidget(customTestAsset)), findsOneWidget);
   });
+
+  group('keyboard focus', () {
+    FocusNode focusedNode() => FocusManager.instance.primaryFocus!;
+
+    Future<void> shiftTab(WidgetTester tester) async {
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.shift);
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.shift);
+      await tester.pump();
+    }
+
+    testWidgets('tab and shift+tab move between the text fields',
+        (tester) async {
+      final first = FocusNode();
+      final second = FocusNode();
+      addTearDown(first.dispose);
+      addTearDown(second.dispose);
+      await pumpAndSettleComponent(
+        tester,
+        Column(
+          children: [
+            ImpaktfullUiInputField(
+                value: 'a', focusNode: first, onChanged: (_) {}),
+            ImpaktfullUiInputField(
+                value: 'b', focusNode: second, onChanged: (_) {}),
+          ],
+        ),
+      );
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      expect(focusedNode(), first);
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      expect(focusedNode(), second);
+      // The card around a text field is not a focus stop: shift+tab used to
+      // land on it and go back into the same text field.
+      await shiftTab(tester);
+      expect(focusedNode(), first);
+    });
+  });
 }

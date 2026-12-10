@@ -1,0 +1,75 @@
+---
+title: Kbd
+description: ImpaktfullUiKbd, a keyboard shortcut shown as small keycaps.
+---
+
+`ImpaktfullUiKbd` shows a keyboard shortcut as keycaps, next to the action it triggers: in a menu, a tooltip or a search field.
+
+![ImpaktfullUiKbd in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/kbd.png)
+
+## Usage
+
+Pass the keys as texts, one keycap each:
+
+```dart
+const ImpaktfullUiKbd(keys: ['Ctrl', 'K'])
+```
+
+Or pass the `SingleActivator` of the shortcut, the same one you give to `CallbackShortcuts` or `Shortcuts`. The keycaps then follow the platform: symbols on macOS and iOS (`⌘` `⇧` `K`), texts elsewhere (`Ctrl` `Shift` `K`):
+
+```dart
+ImpaktfullUiKbd.shortcut(
+  const SingleActivator(LogicalKeyboardKey.keyK, control: true),
+)
+```
+
+The modifiers are shown in the order of the platform (`⌃` `⌥` `⇧` `⌘` on Apple platforms, `Ctrl` `Alt` `Shift` `Meta` elsewhere), followed by the key. Enter, escape, backspace, delete, tab, space and the arrow keys get a symbol or a short name.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `keys` | `List<String>` | **Required** (default constructor). The keys, one keycap each |
+| `shortcut` | `SingleActivator` | **Required** (`ImpaktfullUiKbd.shortcut`). The shortcut to show |
+| `semanticLabel` | `String?` | What screen readers read instead of the names of the keys |
+| `localizations` | `ImpaktfullUiKbdLocalizations?` | Overrides the names of the keys of the app |
+| `theme` | `ImpaktfullUiKbdTheme?` | Overrides the theme of the app for this shortcut |
+
+## Theming
+
+`ImpaktfullUiKbdTheme` is `theme.components.kbd`. Read it with `ImpaktfullUiKbdTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `background`, `border`, `text` |
+| `dimens` | `borderRadius`, `borderWidth`, `minHeight`, `minWidth`, `padding`, `spacing` |
+| `textStyles` | `key` |
+
+A keycap is at least `minWidth` by `minHeight` and grows with a large text scale. The colour of the text comes from `colors.text`, not from the text style.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+`ImpaktfullUiKbdLocalizations` holds the names of the keys. Screen readers read the full names, the keycaps show the short ones:
+
+| Text | Default |
+| ---- | ------- |
+| `command`, `control`, `option`, `alt`, `shift`, `meta` | "Command", "Control", "Option", "Alt", "Shift", "Meta" |
+| `enter`, `escape`, `backspace`, `delete`, `tab`, `space` | "Enter", "Escape", "Backspace", "Delete", "Tab", "Space" |
+| `arrowUp`, `arrowDown`, `arrowLeft`, `arrowRight` | "Arrow up", "Arrow down", "Arrow left", "Arrow right" |
+| `controlKey`, `escapeKey`, `deleteKey` | "Ctrl", "Esc", "Del", the short names on a keycap |
+| `shortcutLabel` | Joins the names of the keys with a space: "Command K" |
+
+See [Localization](/guides/localization).
+
+## Accessibility
+
+- Read as one text: the full names of the keys ("Control Shift K", "Command K"), or `semanticLabel`. Symbols like `⌘` are never read as is.
+- Not focusable: it describes a shortcut, it does not trigger it.
+
+## Related
+
+- [Command Menu](/components/command-menu), where a shortcut opens the menu.
+- [Tooltip](/components/tooltip) to show the shortcut of a button.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

@@ -46,6 +46,23 @@ void main() {
     expect(feedback(tester).onTap, isNull);
   });
 
+  testWidgets('canRequestFocus: false keeps onTap but is no focus stop',
+      (tester) async {
+    var taps = 0;
+    await pump(
+      tester,
+      ImpaktfullUiCard(
+        onTap: () => taps++,
+        canRequestFocus: false,
+        child: const Text('card'),
+      ),
+    );
+    expect(feedback(tester).canRequestFocus, isFalse);
+    await tester.tap(find.text('card'));
+    await tester.pumpAndSettle();
+    expect(taps, 1);
+  });
+
   testWidgets('a custom cursor wins over the click cursor', (tester) async {
     await pump(
       tester,

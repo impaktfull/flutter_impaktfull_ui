@@ -43,7 +43,11 @@ final _entries = <_ThemeEntry>[
       'bottomNavigationItem', (t) => t.bottomNavigationItem),
   _ThemeEntry<ImpaktfullUiBottomSheetTheme>(
       'bottomSheet', (t) => t.bottomSheet),
+  _ThemeEntry<ImpaktfullUiBreadcrumbsTheme>(
+      'breadcrumbs', (t) => t.breadcrumbs),
   _ThemeEntry<ImpaktfullUiButtonTheme>('button', (t) => t.button),
+  _ThemeEntry<ImpaktfullUiButtonGroupTheme>(
+      'buttonGroup', (t) => t.buttonGroup),
   _ThemeEntry<ImpaktfullUiCalendarTheme>('calendar', (t) => t.calendar),
   _ThemeEntry<ImpaktfullUiCardTheme>('card', (t) => t.card),
   _ThemeEntry<ImpaktfullUiCarouselTheme>('carousel', (t) => t.carousel),
@@ -83,6 +87,7 @@ final _entries = <_ThemeEntry>[
   _ThemeEntry<ImpaktfullUiInputFieldTheme>('inputField', (t) => t.inputField),
   _ThemeEntry<ImpaktfullUiIntroductionTheme>(
       'introduction', (t) => t.introduction),
+  _ThemeEntry<ImpaktfullUiKbdTheme>('kbd', (t) => t.kbd),
   _ThemeEntry<ImpaktfullUiLineChartTheme>('lineChart', (t) => t.lineChart),
   _ThemeEntry<ImpaktfullUiListItemTheme>('listItem', (t) => t.listItem),
   _ThemeEntry<ImpaktfullUiListViewTheme>('listView', (t) => t.listView),
@@ -116,6 +121,9 @@ final _entries = <_ThemeEntry>[
       'radioButton', (t) => t.radioButton),
   _ThemeEntry<ImpaktfullUiRadioButtonListItemTheme>(
       'radioButtonListItem', (t) => t.radioButtonListItem),
+  _ThemeEntry<ImpaktfullUiRangeSliderTheme>(
+      'rangeSlider', (t) => t.rangeSlider),
+  _ThemeEntry<ImpaktfullUiRatingTheme>('rating', (t) => t.rating),
   _ThemeEntry<ImpaktfullUiRefreshIndicatorTheme>(
       'refreshIndicator', (t) => t.refreshIndicator),
   _ThemeEntry<ImpaktfullUiResponsiveLayoutTheme>(
@@ -153,6 +161,8 @@ final _entries = <_ThemeEntry>[
   _ThemeEntry<ImpaktfullUiTableRowTheme>('tableRow', (t) => t.tableRow),
   _ThemeEntry<ImpaktfullUiTableRowItemTheme>(
       'tableRowItem', (t) => t.tableRowItem),
+  _ThemeEntry<ImpaktfullUiTagInputFieldTheme>(
+      'tagInputField', (t) => t.tagInputField),
   _ThemeEntry<ImpaktfullUiTimePickerTheme>('timePicker', (t) => t.timePicker),
   _ThemeEntry<ImpaktfullUiTooltipTheme>('tooltip', (t) => t.tooltip),
   _ThemeEntry<ImpaktfullUiTouchFeedbackTheme>(

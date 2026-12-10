@@ -32,6 +32,7 @@ class ImpaktfullUiLocalizations {
 
   // Components
   final ImpaktfullUiAccessibilityLocalizations accessibility;
+  final ImpaktfullUiBreadcrumbsLocalizations breadcrumbs;
   final ImpaktfullUiCalendarLocalizations calendar;
   final ImpaktfullUiChatLocalizations chat;
   final ImpaktfullUiCmsHeaderLocalizations cmsHeader;
@@ -42,11 +43,15 @@ class ImpaktfullUiLocalizations {
   final ImpaktfullUiGalleryLocalizations gallery;
   final ImpaktfullUiGridViewLocalizations gridView;
   final ImpaktfullUiIntroductionLocalizations introduction;
+  final ImpaktfullUiKbdLocalizations kbd;
   final ImpaktfullUiListViewLocalizations listView;
   final ImpaktfullUiMasterDetailLocalizations masterDetail;
   final ImpaktfullUiNavBarLocalizations navBar;
   final ImpaktfullUiOptionSelectorLocalizations optionSelector;
   final ImpaktfullUiPaginationLocalizations pagination;
+  final ImpaktfullUiRangeSliderLocalizations rangeSlider;
+  final ImpaktfullUiRatingLocalizations rating;
+  final ImpaktfullUiTagInputFieldLocalizations tagInputField;
   final ImpaktfullUiWysiwygLocalizations wysiwyg;
 
   const ImpaktfullUiLocalizations({
@@ -58,6 +63,7 @@ class ImpaktfullUiLocalizations {
     this.bbVerifyRegisterCode =
         const ImpaktfullUiBBVerifyRegisterCodeLocalizations(),
     this.accessibility = const ImpaktfullUiAccessibilityLocalizations(),
+    this.breadcrumbs = const ImpaktfullUiBreadcrumbsLocalizations(),
     this.calendar = const ImpaktfullUiCalendarLocalizations(),
     this.chat = const ImpaktfullUiChatLocalizations(),
     this.cmsHeader = const ImpaktfullUiCmsHeaderLocalizations(),
@@ -68,11 +74,15 @@ class ImpaktfullUiLocalizations {
     this.gallery = const ImpaktfullUiGalleryLocalizations(),
     this.gridView = const ImpaktfullUiGridViewLocalizations(),
     this.introduction = const ImpaktfullUiIntroductionLocalizations(),
+    this.kbd = const ImpaktfullUiKbdLocalizations(),
     this.listView = const ImpaktfullUiListViewLocalizations(),
     this.masterDetail = const ImpaktfullUiMasterDetailLocalizations(),
     this.navBar = const ImpaktfullUiNavBarLocalizations(),
     this.optionSelector = const ImpaktfullUiOptionSelectorLocalizations(),
     this.pagination = const ImpaktfullUiPaginationLocalizations(),
+    this.rangeSlider = const ImpaktfullUiRangeSliderLocalizations(),
+    this.rating = const ImpaktfullUiRatingLocalizations(),
+    this.tagInputField = const ImpaktfullUiTagInputFieldLocalizations(),
     this.wysiwyg = const ImpaktfullUiWysiwygLocalizations(),
   });
 
@@ -128,6 +138,16 @@ class ImpaktfullUiLocalizations {
       return localization.pagination as T;
     } else if (T == ImpaktfullUiAccessibilityLocalizations) {
       return localization.accessibility as T;
+    } else if (T == ImpaktfullUiBreadcrumbsLocalizations) {
+      return localization.breadcrumbs as T;
+    } else if (T == ImpaktfullUiKbdLocalizations) {
+      return localization.kbd as T;
+    } else if (T == ImpaktfullUiRangeSliderLocalizations) {
+      return localization.rangeSlider as T;
+    } else if (T == ImpaktfullUiRatingLocalizations) {
+      return localization.rating as T;
+    } else if (T == ImpaktfullUiTagInputFieldLocalizations) {
+      return localization.tagInputField as T;
     } else if (T == ImpaktfullUiWysiwygLocalizations) {
       return localization.wysiwyg as T;
     } else {
@@ -137,6 +157,7 @@ class ImpaktfullUiLocalizations {
 
   ImpaktfullUiLocalizations copyWith({
     ImpaktfullUiAccessibilityLocalizations? accessibility,
+    ImpaktfullUiBreadcrumbsLocalizations? breadcrumbs,
     ImpaktfullUiBBForgetPasswordLocalizations? bbForgetPassword,
     ImpaktfullUiBBLicensesLocalizations? bbLicenses,
     ImpaktfullUiBBLoginLocalizations? bbLogin,
@@ -153,15 +174,20 @@ class ImpaktfullUiLocalizations {
     ImpaktfullUiGalleryLocalizations? gallery,
     ImpaktfullUiGridViewLocalizations? gridView,
     ImpaktfullUiIntroductionLocalizations? introduction,
+    ImpaktfullUiKbdLocalizations? kbd,
     ImpaktfullUiListViewLocalizations? listView,
     ImpaktfullUiMasterDetailLocalizations? masterDetail,
     ImpaktfullUiNavBarLocalizations? navBar,
     ImpaktfullUiOptionSelectorLocalizations? optionSelector,
     ImpaktfullUiPaginationLocalizations? pagination,
+    ImpaktfullUiRangeSliderLocalizations? rangeSlider,
+    ImpaktfullUiRatingLocalizations? rating,
+    ImpaktfullUiTagInputFieldLocalizations? tagInputField,
     ImpaktfullUiWysiwygLocalizations? wysiwyg,
   }) =>
       ImpaktfullUiLocalizations(
         accessibility: accessibility ?? this.accessibility,
+        breadcrumbs: breadcrumbs ?? this.breadcrumbs,
         bbForgetPassword: bbForgetPassword ?? this.bbForgetPassword,
         bbLicenses: bbLicenses ?? this.bbLicenses,
         bbLogin: bbLogin ?? this.bbLogin,
@@ -178,11 +204,15 @@ class ImpaktfullUiLocalizations {
         gallery: gallery ?? this.gallery,
         gridView: gridView ?? this.gridView,
         introduction: introduction ?? this.introduction,
+        kbd: kbd ?? this.kbd,
         listView: listView ?? this.listView,
         masterDetail: masterDetail ?? this.masterDetail,
         navBar: navBar ?? this.navBar,
         optionSelector: optionSelector ?? this.optionSelector,
         pagination: pagination ?? this.pagination,
+        rangeSlider: rangeSlider ?? this.rangeSlider,
+        rating: rating ?? this.rating,
+        tagInputField: tagInputField ?? this.tagInputField,
         wysiwyg: wysiwyg ?? this.wysiwyg,
       );
 }

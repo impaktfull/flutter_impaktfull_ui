@@ -133,7 +133,10 @@ Components are always prefixed with `ImpaktfullUi` to avoid conflicts with other
 - ImpaktfullUiBottomNavigation
   - ImpaktfullUiBottomNavigationItem
 - ImpaktfullUiBottomSheet
+- ImpaktfullUiBreadcrumbs
+  - ImpaktfullUiBreadcrumbItem
 - ImpaktfullUiButton
+- ImpaktfullUiButtonGroup
 - ImpaktfullUiCalendar
   - ImpaktfullUiCalendarList
   - ImpaktfullUiCalendarWeek
@@ -174,6 +177,7 @@ Components are always prefixed with `ImpaktfullUi` to avoid conflicts with other
 - ImpaktfullUiInputField
   - ImpaktfullUiInputFieldAction
 - ImpaktfullUiIntroduction
+- ImpaktfullUiKbd
 - ImpaktfullUiLineChart
 - ImpaktfullUiListItem
   - ImpaktfullUiSimpleListItem
@@ -202,6 +206,8 @@ Components are always prefixed with `ImpaktfullUi` to avoid conflicts with other
   - ImpaktfullUiLineProgressIndicator
 - ImpaktfullUiRadioButton
 - ImpaktfullUiRadioButtonListItem
+- ImpaktfullUiRangeSlider
+- ImpaktfullUiRating
 - ImpaktfullUiRefreshIndicator
 - ImpaktfullUiResponsiveLayout
 - ImpaktfullUiResponsiveRow
@@ -226,6 +232,7 @@ Components are always prefixed with `ImpaktfullUi` to avoid conflicts with other
     - ImpaktfullUiTableHeaderItem
   - ImpaktfullUiTableRow
     - ImpaktfullUiTableRowItem
+- ImpaktfullUiTagInputField
 - ImpaktfullUiTheme
   - ImpaktfullUiComponentThemeBuilder
   - ImpaktfullUiThemeBuilder
@@ -862,7 +869,6 @@ These icons can be overriden in the theme itself. By adding your own IconData.
 
 ⌛️ Add extra components
 
-- ImpaktfullUiBreadcrumbs
 - ImpaktfullUiQrCode
 - ImpaktfullUiBarCode
 - ImpaktfullUiBarChart
@@ -878,7 +884,6 @@ These icons can be overriden in the theme itself. By adding your own IconData.
 - ImpaktfullUiBarcodeScanner
 - ImpaktfullUiHtml
 - ImpaktfullUiWysiwyg (HTML)
-- ImpaktfullUiRating
 
 ⌛️ Add CustomRoutes
 

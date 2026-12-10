@@ -1,0 +1,68 @@
+---
+title: Button Group
+description: ImpaktfullUiButtonGroup, buttons joined into one bar with a shared border and dividers.
+---
+
+`ImpaktfullUiButtonGroup` joins related buttons into one bar: one border around all of them, a divider between them, and only the outer corners rounded. Every button keeps its own `onTap`, type and state.
+
+![ImpaktfullUiButtonGroup in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/button-group.png)
+
+## Usage
+
+```dart
+ImpaktfullUiButtonGroup(
+  children: [
+    ImpaktfullUiButton(
+      type: ImpaktfullUiButtonType.secondary,
+      title: 'Day',
+      onTap: () => _onPeriodTapped(Period.day),
+    ),
+    ImpaktfullUiButton(
+      type: ImpaktfullUiButtonType.secondary,
+      title: 'Week',
+      onTap: () => _onPeriodTapped(Period.week),
+    ),
+    ImpaktfullUiIconButton(
+      asset: theme.assets.icons.moreHorizontal,
+      tooltip: 'More',
+      onTap: _onMoreTapped,
+    ),
+  ],
+)
+```
+
+The children are usually [buttons](/components/button) and [icon buttons](/components/icon-button). The group gives them a corner radius per position (the first one its start corners, the last one its end corners) and removes their own border, shadow and raised effect, so they look like one bar. Pass `onTap: null` to a button to disable only that one.
+
+To pick one of a few options, use a [Segmented Control](/components/segmented-control): it keeps the selection and is announced as a group of radio buttons.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `children` | `List<Widget>` | **Required.** The buttons, from the start to the end |
+| `theme` | `ImpaktfullUiButtonGroupTheme?` | Overrides the theme of the app for this group |
+
+## Theming
+
+`ImpaktfullUiButtonGroupTheme` is `theme.components.buttonGroup`. Read it with `ImpaktfullUiButtonGroupTheme.of(context)`.
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `background`, `border`, `divider` |
+| `dimens` | `borderRadius`, `borderWidth`, `dividerWidth` |
+
+`assets` and `textStyles` have no tokens: the buttons follow the button and icon button themes of the app.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Accessibility
+
+- Every child stays its own button for screen readers, with its own label and enabled state.
+- Every enabled child is focusable with tab and activated with enter and space.
+- In a [right-to-left](/guides/right-to-left) layout the first child is on the right, with the right corners rounded.
+
+## Related
+
+- [Button](/components/button) and [Icon Button](/components/icon-button), the children of a group.
+- [Segmented Control](/components/segmented-control) to pick one of a few options.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

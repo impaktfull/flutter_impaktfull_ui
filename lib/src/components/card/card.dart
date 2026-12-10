@@ -15,6 +15,14 @@ class ImpaktfullUiCard extends StatefulWidget {
   final MouseCursor cursor;
   final VoidCallback? onFocus;
 
+  /// Whether a card with an [onTap] is a stop of the keyboard focus (tab).
+  ///
+  /// False for a card that only forwards its taps to a focusable child, like
+  /// the card of an `ImpaktfullUiInputField` around its text field: as a
+  /// focus stop of its own, shift+tab from the text field would land on the
+  /// card and go back into the text field.
+  final bool canRequestFocus;
+
   /// Whether the card draws a focus ring around itself when it has focus.
   ///
   /// False for a card that draws its own, like the card of an
@@ -34,6 +42,7 @@ class ImpaktfullUiCard extends StatefulWidget {
     this.cursor = MouseCursor.defer,
     this.onTap,
     this.onFocus,
+    this.canRequestFocus = true,
     this.useFocusRing = true,
     this.padding,
     this.borderRadius,
@@ -63,7 +72,7 @@ class _ImpaktfullUiCardState extends State<ImpaktfullUiCard> {
         border: _getBorder(componentTheme),
         shadow: widget.shadow ?? componentTheme.shadows.card,
         child: ImpaktfullUiTouchFeedback(
-          canRequestFocus: onTapEnabled,
+          canRequestFocus: onTapEnabled && widget.canRequestFocus,
           useFocusColor: onTapEnabled && widget.useFocusRing,
           cursor: onTapEnabled && widget.cursor == MouseCursor.defer
               ? SystemMouseCursors.click

@@ -1,3 +1,9 @@
+import 'package:impaktfull_ui_example/src/component_library/items/tag_input_field/tag_input_field_library_item.dart';
+import 'package:impaktfull_ui_example/src/component_library/items/range_slider/range_slider_library_item.dart';
+import 'package:impaktfull_ui_example/src/component_library/items/rating/rating_library_item.dart';
+import 'package:impaktfull_ui_example/src/component_library/items/kbd/kbd_library_item.dart';
+import 'package:impaktfull_ui_example/src/component_library/items/button_group/button_group_library_item.dart';
+import 'package:impaktfull_ui_example/src/component_library/items/breadcrumbs/breadcrumbs_library_item.dart';
 import 'package:impaktfull_ui_example/src/component_library/items/accordion/accordion_library_item.dart';
 import 'package:impaktfull_ui_example/src/component_library/items/adaptive_nav_bar/adaptive_nav_bar_library_item.dart';
 import 'package:impaktfull_ui_example/src/component_library/items/adaptive_screen/adaptive_screen_library_item.dart';
@@ -109,7 +115,9 @@ class ComponentLibrary {
     const BottomNavigationItemLibraryItem(),
     const BottomNavigationLibraryItem(),
     const BottomSheetLibraryItem(),
+    const BreadcrumbsLibraryItem(),
     const ButtonLibraryItem(),
+    const ButtonGroupLibraryItem(),
     const CalendarLibraryItem(),
     const CardLibraryItem(),
     const CarouselLibraryItem(),
@@ -138,6 +146,7 @@ class ComponentLibrary {
     const ImageCropLibraryItem(),
     const InputFieldLibraryItem(),
     const IntroductionLibraryItem(),
+    const KbdLibraryItem(),
     const LineChartLibraryItem(),
     const ListItemLibraryItem(),
     const ListViewLibraryItem(),
@@ -161,6 +170,8 @@ class ComponentLibrary {
     const ProgressIndicatorLibraryItem(),
     const RadioButtonLibraryItem(),
     const RadioButtonListItemLibraryItem(),
+    const RangeSliderLibraryItem(),
+    const RatingLibraryItem(),
     const RefreshIndicatorLibraryItem(),
     const ResponsiveLayoutLibraryItem(),
     const ResponsiveRowLibraryItem(),
@@ -180,6 +191,7 @@ class ComponentLibrary {
     const SwitchListItemLibraryItem(),
     const TabBarLibraryItem(),
     const TableLibraryItem(),
+    const TagInputFieldLibraryItem(),
     const TimePickerLibraryItem(),
     const TooltipLibraryItem(),
     const TouchFeedbackSequenceLibraryItem(),

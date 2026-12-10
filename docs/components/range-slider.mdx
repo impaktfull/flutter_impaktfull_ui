@@ -1,0 +1,79 @@
+---
+title: Range Slider
+description: ImpaktfullUiRangeSlider, a slider with two thumbs to pick a range between a minimum and a maximum.
+---
+
+`ImpaktfullUiRangeSlider` lets the user pick a range, like a price from €20 to €80, with two thumbs on one track. It does not keep its own state: it shows `value` and calls `onChanged`, and your app changes `value`.
+
+![ImpaktfullUiRangeSlider in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/range-slider.png)
+
+## Usage
+
+```dart
+ImpaktfullUiRangeSlider(
+  value: _price,
+  min: 0,
+  max: 100,
+  divisions: 20,
+  semanticLabel: 'Price',
+  semanticFormatterCallback: (value) => '${value.round()} euro',
+  onChanged: (value) => setState(() => _price = value),
+)
+```
+
+A drag moves the thumb closest to the pointer; when the thumbs are on top of each other, the direction of the drag picks one. A tap on the track moves the closest thumb there. A thumb never passes the other one. With `divisions` the values snap to that many steps.
+
+Pass `null` to `onChanged` to disable the range slider: it is shown with `dimens.disabledOpacity`.
+
+## Parameters
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `value` | `RangeValues` | **Required.** The selected range, between `min` and `max` |
+| `min` | `double` | **Required.** The smallest value |
+| `max` | `double` | **Required.** The largest value |
+| `onChanged` | `ValueChanged<RangeValues>?` | **Required.** Called with the new range while the user drags, taps or uses the keyboard. `null` disables the range slider |
+| `onChangeStart` | `ValueChanged<RangeValues>?` | Called with the range when the user starts to change it |
+| `onChangeEnd` | `ValueChanged<RangeValues>?` | Called with the new range when the user stops changing it |
+| `divisions` | `int?` | The number of steps between `min` and `max`. `null` (the default) does not snap, and the keyboard moves a tenth of the range |
+| `semanticLabel` | `String?` | What screen readers announce for the range, e.g. `Price`: "Price, minimum" and "Price, maximum" |
+| `semanticFormatterCallback` | `String Function(double)?` | Formats a value for screen readers, e.g. `20 euro`. Defaults to the number in the locale of the app |
+| `localizations` | `ImpaktfullUiRangeSliderLocalizations?` | Overrides the texts of the app for this range slider |
+| `theme` | `ImpaktfullUiRangeSliderTheme?` | Overrides the theme of the app for this range slider |
+
+## Theming
+
+`ImpaktfullUiRangeSliderTheme` is `theme.components.rangeSlider`. Read it with `ImpaktfullUiRangeSliderTheme.of(context)`. Its defaults match the [Slider](/components/slider).
+
+| Group | Tokens |
+| ----- | ------ |
+| `colors` | `activeTrack` (between the thumbs), `thumb`, `thumbBorder`, `track`, `trackBorder` |
+| `dimens` | `disabledOpacity`, `height` (the area a pointer can grab it in), `thumbBorderRadius`, `thumbBorderWidth`, `thumbSize`, `trackBorderRadius`, `trackBorderWidth`, `trackHeight` |
+| `shadows` | `thumb` |
+
+`assets` and `textStyles` have no tokens. The focus ring is the `focusRing` of the touch feedback theme, so it matches the other components.
+
+See [Component tokens](/theming/component-tokens) to change it for the whole app.
+
+## Localization
+
+`ImpaktfullUiRangeSliderLocalizations` holds the texts of the range slider:
+
+| Text | Default |
+| ---- | ------- |
+| `startThumbLabel` | "Price, minimum" with a `semanticLabel`, "Minimum" without |
+| `endThumbLabel` | "Price, maximum" with a `semanticLabel`, "Maximum" without |
+
+See [Localization](/guides/localization).
+
+## Accessibility
+
+- Every thumb is its own slider for screen readers, with its label, its value, the value after an increase and after a decrease, and its enabled state. Screen readers can increase and decrease it by a step.
+- Every thumb is focusable with tab and shows a focus ring while navigating with a keyboard. The arrow keys move it by a step, home and end as far as it can go.
+- In a [right-to-left](/guides/right-to-left) layout the minimum is on the right, and the left and right arrow keys follow the reading direction.
+
+## Related
+
+- [Slider](/components/slider) to pick one value.
+- [Rating](/components/rating) to give a rating with stars.
+- [Live demo](https://example.impaktfull-ui.opensource.impaktfull.com)

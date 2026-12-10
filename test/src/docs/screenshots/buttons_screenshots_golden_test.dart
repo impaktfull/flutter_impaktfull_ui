@@ -139,6 +139,54 @@ void main() {
   );
 
   docsScreenshot(
+    'button-group',
+    size: const Size(360, 150),
+    builder: () => const ImpaktfullUiAutoLayout.vertical(
+      spacing: 16,
+      children: [
+        ImpaktfullUiButtonGroup(
+          children: [
+            ImpaktfullUiButton(
+              type: ImpaktfullUiButtonType.secondary,
+              title: 'Day',
+              onTap: _noop,
+            ),
+            ImpaktfullUiButton(
+              type: ImpaktfullUiButtonType.secondary,
+              title: 'Week',
+              onTap: _noop,
+            ),
+            ImpaktfullUiButton(
+              type: ImpaktfullUiButtonType.secondary,
+              title: 'Month',
+              onTap: _noop,
+            ),
+          ],
+        ),
+        ImpaktfullUiButtonGroup(
+          children: [
+            ImpaktfullUiIconButton(
+              asset: ImpaktfullUiAsset.icon(PhosphorIconsRegular.textB),
+              tooltip: 'Bold',
+              onTap: _noop,
+            ),
+            ImpaktfullUiIconButton(
+              asset: ImpaktfullUiAsset.icon(PhosphorIconsRegular.textItalic),
+              tooltip: 'Italic',
+              onTap: _noop,
+            ),
+            ImpaktfullUiIconButton(
+              asset: ImpaktfullUiAsset.icon(PhosphorIconsRegular.textUnderline),
+              tooltip: 'Underline',
+              onTap: _noop,
+            ),
+          ],
+        ),
+      ],
+    ),
+  );
+
+  docsScreenshot(
     'segmented-control',
     size: const Size(340, 180),
     builder: () => Builder(

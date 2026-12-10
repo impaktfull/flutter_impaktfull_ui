@@ -534,6 +534,116 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Users / John'), findsOneWidget);
     });
+
+    testWidgets('Breadcrumbs: current page and show all, app-wide',
+        (tester) async {
+      final handle = tester.ensureSemantics();
+      await _pumpWithAppLocalizations(
+        tester,
+        const ImpaktfullUiLocalizations(
+          breadcrumbs: ImpaktfullUiBreadcrumbsLocalizations(
+            breadcrumbs: 'Kruimelpad',
+            currentPage: 'Huidige pagina',
+            showAll: 'Toon het volledige pad',
+          ),
+        ),
+        ImpaktfullUiBreadcrumbs(
+          maxItems: 2,
+          items: [
+            ImpaktfullUiBreadcrumbItem(title: 'Home', onTap: () {}),
+            ImpaktfullUiBreadcrumbItem(title: 'Instellingen', onTap: () {}),
+            const ImpaktfullUiBreadcrumbItem(title: 'Profiel'),
+          ],
+        ),
+      );
+      expect(find.semantics.byLabel('Kruimelpad'), findsOneWidget);
+      expect(
+        find.semantics.byPredicate((node) =>
+            node.label == 'Profiel' && node.value == 'Huidige pagina'),
+        findsOneWidget,
+      );
+      expect(
+        find.semantics
+            .byPredicate((node) => node.tooltip == 'Toon het volledige pad'),
+        findsOneWidget,
+      );
+      handle.dispose();
+    });
+
+    testWidgets('Kbd: key names, app-wide', (tester) async {
+      final handle = tester.ensureSemantics();
+      await _pumpWithAppLocalizations(
+        tester,
+        ImpaktfullUiLocalizations(
+          kbd: ImpaktfullUiKbdLocalizations(
+            command: 'Commando',
+            shortcutLabel: (keys) => keys.join(' plus '),
+          ),
+        ),
+        const ImpaktfullUiKbd(keys: ['⌘', 'K']),
+      );
+      expect(find.semantics.byLabel('Commando plus K'), findsOneWidget);
+      handle.dispose();
+    });
+
+    testWidgets('Rating: value label, app-wide', (tester) async {
+      final handle = tester.ensureSemantics();
+      await _pumpWithAppLocalizations(
+        tester,
+        ImpaktfullUiLocalizations(
+          rating: ImpaktfullUiRatingLocalizations(
+            valueLabel: (value, max) => '$value van $max sterren',
+          ),
+        ),
+        const ImpaktfullUiRating(value: 3, onChanged: null),
+      );
+      expect(
+        find.semantics.byPredicate((node) => node.value == '3 van 5 sterren'),
+        findsOneWidget,
+      );
+      handle.dispose();
+    });
+
+    testWidgets('RangeSlider: thumb labels, app-wide', (tester) async {
+      final handle = tester.ensureSemantics();
+      await _pumpWithAppLocalizations(
+        tester,
+        ImpaktfullUiLocalizations(
+          rangeSlider: ImpaktfullUiRangeSliderLocalizations(
+            startThumbLabel: (label) => '$label, van',
+            endThumbLabel: (label) => '$label, tot',
+          ),
+        ),
+        ImpaktfullUiRangeSlider(
+          value: const RangeValues(20, 80),
+          min: 0,
+          max: 100,
+          semanticLabel: 'Prijs',
+          onChanged: (_) {},
+        ),
+      );
+      expect(find.semantics.byLabel('Prijs, van'), findsOneWidget);
+      expect(find.semantics.byLabel('Prijs, tot'), findsOneWidget);
+      handle.dispose();
+    });
+
+    testWidgets('TagInputField: remove tag, app-wide', (tester) async {
+      final handle = tester.ensureSemantics();
+      await _pumpWithAppLocalizations(
+        tester,
+        ImpaktfullUiLocalizations(
+          tagInputField: ImpaktfullUiTagInputFieldLocalizations(
+            removeTag: (tag) => 'Verwijder $tag',
+          ),
+        ),
+        ImpaktfullUiTagInputField(
+          value: const ['dart'],
+          onChanged: (_) {},
+        ),
+      );
+      expect(find.semantics.byLabel('Verwijder dart'), findsOneWidget);
+      handle.dispose();
+    });
   });
 
   group('Building blocks', () {
