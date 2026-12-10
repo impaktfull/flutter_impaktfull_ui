@@ -802,13 +802,14 @@ abstract final class _ImpaktfullTheme {
 /// [ImpaktfullUiTheme.copyWithBaseTokens] can lay them over the rebuilt
 /// component themes again: without it, `getDefault().copyWithBaseTokens()`
 /// would fall back to the component defaults of `withMinimalChanges`.
-class _ImpaktfullComponents {
+class _ImpaktfullComponents extends _BrandComponents {
   final String? fontFamilyMono;
 
   const _ImpaktfullComponents({required this.fontFamilyMono});
 
   /// [base] with the components of the branding, built from its base tokens
   /// and its brightness.
+  @override
   ImpaktfullUiComponentsTheme apply(ImpaktfullUiTheme base) =>
       _ImpaktfullTheme._components(base, fontFamilyMono: fontFamilyMono);
 

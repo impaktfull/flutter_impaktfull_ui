@@ -13,7 +13,12 @@ class ImpaktfullUiModalTheme extends ImpaktfullUiComponentTheme {
 
   /// How the modal enters and leaves: it fades in while it grows and moves
   /// up a little. The durations are [durations], the barrier fades with it.
-  final ImpaktfullUiOverlayTransitionTheme transition;
+  ///
+  /// `null` keeps the transition of 0.80 and older: a fade, with the scale of
+  /// a Cupertino dialog on iOS and macOS (what `ImpaktfullUiTheme.getClassic`
+  /// uses). `copyWith` can not set it back to `null`: build the theme with
+  /// its constructor for that.
+  final ImpaktfullUiOverlayTransitionTheme? transition;
 
   const ImpaktfullUiModalTheme({
     required this.colors,

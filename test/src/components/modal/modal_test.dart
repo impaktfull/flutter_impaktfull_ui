@@ -114,7 +114,7 @@ void main() {
       // The curve of the transition of the theme, on every platform.
       expect(
         halfway.single.opacity.value,
-        closeTo(modalTheme.transition.curve.transform(0.5), 0.01),
+        closeTo(modalTheme.transition!.curve.transform(0.5), 0.01),
       );
 
       await tester.pump(const Duration(milliseconds: 30));

@@ -4,7 +4,10 @@ import 'package:impaktfull_ui/src/components/button/button.dart';
 import 'package:impaktfull_ui/src/components/card/card.dart';
 import 'package:impaktfull_ui/src/components/chip/chip.dart';
 import 'package:impaktfull_ui/src/components/cms_header/cms_header.dart';
+import 'package:impaktfull_ui/src/components/interaction_feedback/touch_feedback/touch_feedback_style.dart';
+import 'package:impaktfull_ui/src/components/modal/modal_style.dart';
 import 'package:impaktfull_ui/src/components/nav_bar/nav_bar.dart';
+import 'package:impaktfull_ui/src/components/overlay_transition/overlay_transition_style.dart';
 import 'package:impaktfull_ui/src/components/simple_list_item/simple_list_item.dart';
 import 'package:impaktfull_ui/src/components/theme/theme_configurator.dart';
 import 'package:impaktfull_ui/src/theme/asset_theme.dart';
@@ -31,6 +34,7 @@ export 'theme_configurator.dart';
 export 'theme_default.dart';
 export 'theme_mode.dart';
 
+part 'theme_classic.dart';
 part 'theme_impaktfull.dart';
 
 class ImpaktfullUiTheme<T extends Object> {
@@ -55,9 +59,10 @@ class ImpaktfullUiTheme<T extends Object> {
   final T? _customTheme;
 
   /// The component tokens of a branded theme ([getDefault],
-  /// [getDefaultDark]) that [copyWithBaseTokens] lays over the rebuilt
-  /// component themes, or `null` for a theme without them.
-  final _ImpaktfullComponents? _brandComponents;
+  /// [getDefaultDark], and the classic themes) that [copyWithBaseTokens]
+  /// lays over the rebuilt component themes, or `null` for a theme without
+  /// them.
+  final _BrandComponents? _brandComponents;
 
   T get customTheme {
     final theme = customThemeOrNull;
@@ -94,7 +99,7 @@ class ImpaktfullUiTheme<T extends Object> {
     required this.shadows,
     required this.components,
     required T? customTheme,
-    required _ImpaktfullComponents? brandComponents,
+    required _BrandComponents? brandComponents,
   })  : _customTheme = customTheme,
         _brandComponents = brandComponents;
 
@@ -262,6 +267,84 @@ class ImpaktfullUiTheme<T extends Object> {
         customTheme: customTheme,
       );
 
+  /// The default theme of 0.80 on a light background: what [getDefault]
+  /// returned before 0.81.0, in its look and in its interactions.
+  ///
+  /// A temporary way to keep the look of 0.80 while you move to the new
+  /// default theme (or a theme of your own), added in 0.81.0. It is
+  /// deprecated from the start and removed in 1.0.0 with the other deprecated
+  /// APIs. There is no automatic migration: moving to [getDefault] changes
+  /// how your app looks, so it is your choice. To keep parts of the old look
+  /// after 1.0.0 (the fonts, a component, the interactions), set those tokens
+  /// on your own theme: see the 1.0.0 migration guide.
+  ///
+  /// It returns what `getDefault` built in 0.80:
+  /// [ImpaktfullUiDefaultTheme.withMinimalChanges] with `0xFF1A1A1A` as the
+  /// primary colour and `0xFF7d64f2` as the accent and the secondary colour,
+  /// and [fontFamilyDisplay] and [fontFamilyText] Ubuntu and Geologica (the
+  /// package does not ship them: declare them in your own `pubspec.yaml`, or
+  /// pass `null` for the font of the platform). On top of that it puts back
+  /// the interactions of 0.80: the hover, pressed and splash colours of the
+  /// Material `ThemeData` instead of an overlay of the theme, no hover and
+  /// pressed colours on a button, nothing that scales while it is pressed,
+  /// and the transitions of the dropdown, the modal, the command menu and the
+  /// tooltip of 0.80.
+  ///
+  /// [copyWithBaseTokens] keeps a classic theme classic.
+  ///
+  /// ```dart
+  /// ImpaktfullUiApp(
+  ///   title: 'My App',
+  ///   impaktfullUiTheme: ImpaktfullUiTheme.getClassic(),
+  ///   impaktfullUiDarkTheme: ImpaktfullUiTheme.getClassicDark(),
+  ///   home: const MyHomeScreen(),
+  /// );
+  /// ```
+  @Deprecated(
+      'The look of 0.80, to ease the upgrade to 0.81.0. Move to getDefault() or '
+      'a theme of your own. Will be removed in 1.0.0.')
+  static ImpaktfullUiTheme<T> getClassic<T extends Object>({
+    String? package = _packageName,
+    String? assetSuffix,
+    String? fontFamilyDisplay = 'Ubuntu',
+    String? fontFamilyText = 'Geologica',
+    T? customTheme,
+  }) =>
+      _ClassicTheme.build<T>(
+        brightness: Brightness.light,
+        package: package,
+        assetSuffix: assetSuffix,
+        fontFamilyDisplay: fontFamilyDisplay,
+        fontFamilyText: fontFamilyText,
+        customTheme: customTheme,
+      );
+
+  /// The default theme of 0.80 on a dark background: what [getDefaultDark]
+  /// returned before 0.81.0, in its look and in its interactions.
+  ///
+  /// `getClassic` on the dark defaults of
+  /// [ImpaktfullUiDefaultTheme.withMinimalChanges], with `0xFFF5F5F5` as the
+  /// primary colour and `0xFF1A1A1A` as the text on it. Like `getClassic` it
+  /// is a temporary way to keep the look of 0.80, added in 0.81.0 and
+  /// removed in 1.0.0.
+  @Deprecated('The look of 0.80, to ease the upgrade to 0.81.0. Move to '
+      'getDefaultDark() or a theme of your own. Will be removed in 1.0.0.')
+  static ImpaktfullUiTheme<T> getClassicDark<T extends Object>({
+    String? package = _packageName,
+    String? assetSuffix,
+    String? fontFamilyDisplay = 'Ubuntu',
+    String? fontFamilyText = 'Geologica',
+    T? customTheme,
+  }) =>
+      _ClassicTheme.build<T>(
+        brightness: Brightness.dark,
+        package: package,
+        assetSuffix: assetSuffix,
+        fontFamilyDisplay: fontFamilyDisplay,
+        fontFamilyText: fontFamilyText,
+        customTheme: customTheme,
+      );
+
   static ImpaktfullUiTheme<T>? maybeOf<T extends Object>(BuildContext context) {
     final theme = ImpaktfullUiThemeConfigurator.maybeOf(context);
     if (theme == null) return null;
@@ -339,7 +422,9 @@ class ImpaktfullUiTheme<T extends Object> {
   ///
   /// A default theme ([getDefault], [getDefaultDark]) keeps its branding: the
   /// component tokens of the brand are built again from the new base tokens
-  /// and laid over the rebuilt component themes.
+  /// and laid over the rebuilt component themes. A classic theme
+  /// (`getClassic`, `getClassicDark`) keeps the interactions of 0.80 the
+  /// same way.
   ///
   /// Because the component themes are built from scratch, this **discards
   /// every change that was made to a component theme** of this theme. Apply
@@ -421,4 +506,18 @@ class ImpaktfullUiTheme<T extends Object> {
   @override
   int get hashCode => Object.hash(label, brightness, assets, colors, textStyles,
       dimens, durations, shadows, components, _customTheme, _brandComponents);
+}
+
+/// The component tokens a theme lays over the component themes that
+/// [ImpaktfullUiComponentsTheme.getDefault] builds from its base tokens: the
+/// impaktfull branding of [ImpaktfullUiTheme.getDefault] or the interactions
+/// of 0.80 of `ImpaktfullUiTheme.getClassic`.
+///
+/// A subclass compares by value, so two themes built the same way are equal.
+abstract class _BrandComponents {
+  const _BrandComponents();
+
+  /// [base] with these component tokens, built from its base tokens and its
+  /// brightness.
+  ImpaktfullUiComponentsTheme apply(ImpaktfullUiTheme base);
 }
