@@ -14,6 +14,17 @@ import 'package:flutter_test/flutter_test.dart';
 const _rawGitHubPrefix =
     'https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/';
 
+/// Pages of a component without anything to show on its own (a route, a
+/// style of the status bar, a gesture): they have no screenshot.
+const _pagesWithoutScreenshot = {
+  'adaptive-page-route',
+  'adaptive-safe-area',
+  'desktop-page-route',
+  'morse-code-touch-feedback',
+  'status-bar',
+  'touch-feedback-sequence',
+};
+
 /// The MDX components a page may use, see https://docs.page.
 const _allowedTags = {'Info', 'Warning'};
 
@@ -107,6 +118,36 @@ void main() {
     expect(missing, isEmpty,
         reason: 'write docs/building-blocks/<name>.mdx and add it to '
             'docs.json');
+  });
+
+  test('every component and building block page shows its screenshot', () {
+    final missing = <String>[];
+    for (final page in pages) {
+      final directory = page.parent.path.split('/').last;
+      if (directory != 'components' && directory != 'building-blocks') {
+        continue;
+      }
+      final slug = page.uri.pathSegments.last.replaceAll('.mdx', '');
+      if (slug == 'index' || _pagesWithoutScreenshot.contains(slug)) continue;
+      final screenshot = '${_rawGitHubPrefix}docs/assets/screenshots/$slug.png';
+      if (!page.readAsStringSync().contains(screenshot)) missing.add(page.path);
+    }
+    expect(missing, isEmpty,
+        reason: 'add a docsScreenshot to test/src/docs/screenshots/ and show '
+            'it on the page');
+  });
+
+  test('every screenshot is shown on a page', () {
+    final directory = Directory('docs/assets/screenshots');
+    if (!directory.existsSync()) return;
+    final allPages = pages.map((page) => page.readAsStringSync()).join();
+    final unused = directory
+        .listSync()
+        .whereType<File>()
+        .map((file) => file.uri.pathSegments.last)
+        .where((name) => !allPages.contains('docs/assets/screenshots/$name'));
+    expect(unused, isEmpty,
+        reason: 'remove the docsScreenshot of a page that no longer exists');
   });
 
   for (final page in pages) {

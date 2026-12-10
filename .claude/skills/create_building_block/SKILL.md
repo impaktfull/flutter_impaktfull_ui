@@ -179,7 +179,9 @@ Add the building block to the **Building Blocks** section in `README.md` (replac
 
 ### 7. Write the docs page
 
-Write `docs/building-blocks/<kebab-name>.mdx` (`ImpaktfullUiBBResetPassword` → `reset-password.mdx`), add it to the "Building blocks" group of the sidebar in `docs.json` and to the list in `docs/building-blocks/index.mdx`. Follow the existing pages: usage, every parameter, theming, every text of its localizations and accessibility. `test/src/docs/docs_source_test.dart` checks that every README building block has a page.
+Write `docs/building-blocks/<kebab-name>.mdx` (`ImpaktfullUiBBResetPassword` → `reset-password.mdx`), add it to the "Building blocks" group of the sidebar in `docs.json` and to the list in `docs/building-blocks/index.mdx`. Follow the existing pages: usage, every parameter, theming, every text of its localizations and accessibility. Add its screenshot: a `docsScreenshot('<kebab-name>', size:, builder:)` in `test/src/docs/screenshots/` (see `buttons_screenshots_golden_test.dart`), rendered with `flutter test --update-goldens test/src/docs/screenshots/`, shown on the page as `![ImpaktfullUi<Name> in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/<kebab-name>.png)`.
+
+`test/src/docs/docs_source_test.dart` checks that every README building block has a page.
 
 ## Design Patterns
 
@@ -221,5 +223,5 @@ endBuilder: (context) {
 - [ ] Create library item
 - [ ] Register in building block library
 - [ ] Add to README.md Building Blocks section
-- [ ] Write `docs/building-blocks/<kebab-name>.mdx` and add it to `docs.json`
+- [ ] Write `docs/building-blocks/<kebab-name>.mdx` and add it to `docs.json`, with a screenshot in `test/src/docs/screenshots/`
 - [ ] Run `./tool/format.sh && ./tool/analyze.sh`
