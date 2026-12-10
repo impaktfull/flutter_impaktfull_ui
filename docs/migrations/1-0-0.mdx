@@ -944,6 +944,47 @@ display scale (72 / 60 / 48 / 30 / 24 / 20) has no seed: pass `textStyles:` or
 a `copyWith` per style to change it.
 
 
+## Changed defaults
+
+These defaults change how the components look and move. Nothing is renamed or
+removed: set the tokens back to get the old look.
+
+### Interaction states and motion
+
+Hover, press and overlays have a default instead of the Material look.
+
+| Theme | Token | Before | Now |
+| --- | --- | --- | --- |
+| `ImpaktfullUiTouchFeedbackColorTheme` (`touchFeedback.colors`) | `hover` / `highlight` | `null` (the colours of the Material `ThemeData`) | `text` at 3% / 5% |
+| `ImpaktfullUiTouchFeedbackColorTheme` (`touchFeedback.colors`) | `splash` | `null` (an ink splash on Android) | transparent: no splash on any platform |
+| `ImpaktfullUiTouchFeedbackTheme` | `solidColors` (new) | | white at 8% / 6%, the overlay of the floating action button |
+| `ImpaktfullUiTouchFeedbackTheme` | `motion` (new) | | a pressed button, icon button, chip or floating action button scales to 0.97, a card or list item to 0.99 |
+| `ImpaktfullUiButtonColorTheme` | `primaryHover` / `primaryPressed`, `destructiveHover` / `destructivePressed` | `null` (the overlay) | the background 8% / 4% lighter (HSL), computed from the base tokens |
+| `ImpaktfullUiButtonColorTheme` | `secondaryHover` | `null` (the overlay) | a border in the `text` colour |
+| `ImpaktfullUiDropdownTheme` | `transition` (new), `durations.overlayReverse` (new) | a fade | a fade while it grows from 95% from its button; closes in 120ms |
+| `ImpaktfullUiTooltipTheme` | `transition` (new), `durations.transition` / `transitionReverse` (new) | Flutter's `Tooltip` | a fade while it grows from 95%, on Flutter's `RawTooltip` |
+| `ImpaktfullUiModalTheme` | `transition` (new), `durations.transitionReverse` (new), `durations.transition` | 150ms, a fade (a Cupertino scale on iOS and macOS) | 200ms in and 120ms out, a fade while it grows from 95% and moves up 8 pixels, on every platform |
+| `ImpaktfullUiCommandMenuTheme` | `transition` (new), `durations` (new) | no transition | a fade while it grows from 97% and moves down 8 pixels, in 200ms |
+
+Every new transition uses `cubic-bezier(.22, 1, .36, 1)` to enter and an ease
+in to leave. With "reduce motion" nothing scales and the overlays appear and
+disappear at once.
+
+- A button with a hover or a pressed colour no longer draws the overlay of the
+  touch feedback on top of it in that state.
+- The button state colours are computed when the theme is built. An app that
+  changes `button.colors.primary` (or `destructive`) with `copyWith` sets
+  `primaryHover` and `primaryPressed` too, or builds the
+  `ImpaktfullUiButtonColorTheme` with its constructor to get the overlay back.
+- `ImpaktfullUiTooltip` no longer builds a Material `Tooltip`: a test that
+  looks for `find.byType(Tooltip)` looks for `RawTooltip` instead
+  (`find.byTooltip` finds both).
+- `ImpaktfullUiDefaultModalRoute` takes a `transition` and a
+  `reverseTransitionDuration`. Without them a route you push yourself keeps
+  the old transition.
+- The shadcn/ui and the Ant Design themes keep their own hover and pressed
+  colours and do not scale a pressed element.
+
 ## Planned breaking changes
 
 These are not in place yet. They change behavior, so they wait for 1.0.0.

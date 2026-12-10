@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:impaktfull_ui/src/components/overlay_transition/overlay_transition_style.dart';
 import 'package:impaktfull_ui/src/theme/theme.dart';
 
 class ImpaktfullUiTooltipTheme extends ImpaktfullUiComponentTheme {
@@ -8,12 +9,17 @@ class ImpaktfullUiTooltipTheme extends ImpaktfullUiComponentTheme {
   final ImpaktfullUiTooltipDurationsTheme durations;
   final ImpaktfullUiTooltipAssetsTheme assets;
 
+  /// How the tooltip enters and leaves: it fades in while it grows. The
+  /// durations are [durations].
+  final ImpaktfullUiOverlayTransitionTheme transition;
+
   const ImpaktfullUiTooltipTheme({
     required this.colors,
     required this.textStyles,
     required this.dimens,
     required this.durations,
     required this.assets,
+    this.transition = const ImpaktfullUiOverlayTransitionTheme(),
   });
 
   ImpaktfullUiTooltipTheme copyWith({
@@ -22,6 +28,7 @@ class ImpaktfullUiTooltipTheme extends ImpaktfullUiComponentTheme {
     ImpaktfullUiTooltipDimensTheme? dimens,
     ImpaktfullUiTooltipDurationsTheme? durations,
     ImpaktfullUiTooltipTextStyleTheme? textStyles,
+    ImpaktfullUiOverlayTransitionTheme? transition,
   }) =>
       ImpaktfullUiTooltipTheme(
         assets: assets ?? this.assets,
@@ -29,6 +36,7 @@ class ImpaktfullUiTooltipTheme extends ImpaktfullUiComponentTheme {
         dimens: dimens ?? this.dimens,
         durations: durations ?? this.durations,
         textStyles: textStyles ?? this.textStyles,
+        transition: transition ?? this.transition,
       );
 
   static ImpaktfullUiTooltipTheme of(BuildContext context) =>
@@ -56,6 +64,7 @@ class ImpaktfullUiTooltipTheme extends ImpaktfullUiComponentTheme {
           wait: durations.long,
         ),
         assets: const ImpaktfullUiTooltipAssetsTheme(),
+        transition: const ImpaktfullUiOverlayTransitionTheme(),
       );
 
   @override
@@ -66,11 +75,12 @@ class ImpaktfullUiTooltipTheme extends ImpaktfullUiComponentTheme {
           textStyles == other.textStyles &&
           dimens == other.dimens &&
           durations == other.durations &&
-          assets == other.assets;
+          assets == other.assets &&
+          transition == other.transition;
 
   @override
   int get hashCode =>
-      Object.hash(colors, textStyles, dimens, durations, assets);
+      Object.hash(colors, textStyles, dimens, durations, assets, transition);
 }
 
 class ImpaktfullUiTooltipColorTheme {
@@ -169,26 +179,42 @@ class ImpaktfullUiTooltipDimensTheme {
 }
 
 class ImpaktfullUiTooltipDurationsTheme {
+  /// How long a pointer hovers over the widget before the tooltip shows.
   final Duration wait;
+
+  /// How long the tooltip takes to appear.
+  final Duration transition;
+
+  /// How long the tooltip takes to disappear.
+  final Duration transitionReverse;
 
   const ImpaktfullUiTooltipDurationsTheme({
     required this.wait,
+    this.transition = const Duration(milliseconds: 150),
+    this.transitionReverse = const Duration(milliseconds: 100),
   });
 
   ImpaktfullUiTooltipDurationsTheme copyWith({
+    Duration? transition,
+    Duration? transitionReverse,
     Duration? wait,
   }) =>
       ImpaktfullUiTooltipDurationsTheme(
+        transition: transition ?? this.transition,
+        transitionReverse: transitionReverse ?? this.transitionReverse,
         wait: wait ?? this.wait,
       );
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is ImpaktfullUiTooltipDurationsTheme && wait == other.wait;
+      other is ImpaktfullUiTooltipDurationsTheme &&
+          wait == other.wait &&
+          transition == other.transition &&
+          transitionReverse == other.transitionReverse;
 
   @override
-  int get hashCode => wait.hashCode;
+  int get hashCode => Object.hash(wait, transition, transitionReverse);
 }
 
 class ImpaktfullUiTooltipAssetsTheme {

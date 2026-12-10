@@ -7,6 +7,8 @@ import 'package:impaktfull_ui/src/components/auto_layout/auto_layout.dart';
 import 'package:impaktfull_ui/src/components/card/card.dart';
 import 'package:impaktfull_ui/src/components/command_menu/command_menu.dart';
 import 'package:impaktfull_ui/src/components/input_field/input_field.dart';
+import 'package:impaktfull_ui/src/components/overlay_transition/overlay_transition.dart';
+import 'package:impaktfull_ui/src/util/animation/animation_util.dart';
 import 'package:impaktfull_ui/src/util/accessibility/accessibility.localizations.dart';
 import 'package:impaktfull_ui/src/widget/override_components/overridable_component_builder.dart';
 
@@ -46,18 +48,35 @@ class ImpaktfullUiCommandMenuWindow extends StatefulWidget {
       _CommandMenuWindowState();
 }
 
-class _CommandMenuWindowState extends State<ImpaktfullUiCommandMenuWindow> {
+class _CommandMenuWindowState extends State<ImpaktfullUiCommandMenuWindow>
+    with SingleTickerProviderStateMixin {
   late final TextEditingController _textEditingController;
   final _foucsNode = FocusNode();
+
+  /// The entrance of the window. Its duration comes from the theme in
+  /// `didChangeDependencies`, which runs before the first build.
+  late final AnimationController _animationController;
 
   @override
   void initState() {
     super.initState();
     _textEditingController = TextEditingController(text: widget.value ?? '');
+    _animationController = AnimationController(vsync: this);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final componentTheme =
+        widget.theme ?? ImpaktfullUiCommandMenuTheme.of(context);
+    _animationController.duration = ImpaktfullUiAnimationUtil.duration(
+        context, componentTheme.durations.transition);
+    if (_animationController.isDismissed) _animationController.forward();
   }
 
   @override
   void dispose() {
+    _animationController.dispose();
     _textEditingController.dispose();
     _foucsNode.dispose();
     super.dispose();
@@ -105,8 +124,11 @@ class _CommandMenuWindowState extends State<ImpaktfullUiCommandMenuWindow> {
                       onTap: widget.onCloseWindow,
                       // Screen readers use the dismiss action of the window.
                       excludeFromSemantics: true,
-                      child: const ColoredBox(
-                        color: Colors.black26,
+                      child: FadeTransition(
+                        opacity: _animationController,
+                        child: const ColoredBox(
+                          color: Colors.black26,
+                        ),
                       ),
                     ),
                   ),
@@ -136,36 +158,42 @@ class _CommandMenuWindowState extends State<ImpaktfullUiCommandMenuWindow> {
                                   // cancel the close window
                                 },
                                 child: _buildKeyboardNavigation(
-                                  ImpaktfullUiCard(
-                                    padding: widget.padding,
-                                    borderRadius: componentTheme
-                                        .dimens.windowBorderRadius,
-                                    child: ImpaktfullUiAutoLayout.vertical(
-                                      mainAxisSize: MainAxisSize.min,
-                                      spacing: componentTheme.dimens.spacing,
-                                      children: [
-                                        Padding(
-                                          padding: widget.marginInputField,
-                                          child: ImpaktfullUiInputField(
-                                            value: '',
-                                            autofocus: true,
-                                            focusNode: _foucsNode,
-                                            controller: _textEditingController,
-                                            onChanged: _onInputChanged,
-                                          ),
-                                        ),
-                                        if (bottomChild != null) ...[
-                                          // At most 200 high, less when there
-                                          // is not enough space (small screens).
-                                          Flexible(
-                                            child: SizedBox(
-                                              height: componentTheme
-                                                  .dimens.maxHeight,
-                                              child: bottomChild,
+                                  ImpaktfullUiOverlayTransition(
+                                    animation: _animationController,
+                                    theme: componentTheme.transition,
+                                    alignment: Alignment.topCenter,
+                                    child: ImpaktfullUiCard(
+                                      padding: widget.padding,
+                                      borderRadius: componentTheme
+                                          .dimens.windowBorderRadius,
+                                      child: ImpaktfullUiAutoLayout.vertical(
+                                        mainAxisSize: MainAxisSize.min,
+                                        spacing: componentTheme.dimens.spacing,
+                                        children: [
+                                          Padding(
+                                            padding: widget.marginInputField,
+                                            child: ImpaktfullUiInputField(
+                                              value: '',
+                                              autofocus: true,
+                                              focusNode: _foucsNode,
+                                              controller:
+                                                  _textEditingController,
+                                              onChanged: _onInputChanged,
                                             ),
                                           ),
+                                          if (bottomChild != null) ...[
+                                            // At most 200 high, less when there
+                                            // is not enough space (small screens).
+                                            Flexible(
+                                              child: SizedBox(
+                                                height: componentTheme
+                                                    .dimens.maxHeight,
+                                                child: bottomChild,
+                                              ),
+                                            ),
+                                          ],
                                         ],
-                                      ],
+                                      ),
                                     ),
                                   ),
                                 ),

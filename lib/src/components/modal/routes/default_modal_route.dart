@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:impaktfull_ui/src/components/modal/routes/blurred_modal_route_wrapper.dart';
+import 'package:impaktfull_ui/src/components/overlay_transition/overlay_transition.dart';
 import 'package:impaktfull_ui/src/util/animation/animation_util.dart';
 import 'package:impaktfull_ui/src/util/device_util/device_util.dart';
 
@@ -12,6 +13,18 @@ class ImpaktfullUiDefaultModalRoute<T> extends RawDialogRoute<T> {
   /// The caller resolves it from the modal theme: a route has no context of
   /// its own to read a theme from.
   final double blurSigma;
+
+  /// How the modal enters and leaves (`ImpaktfullUiModalTheme.transition`).
+  ///
+  /// `null` keeps the transition of before this token: a fade, with the
+  /// scale of a Cupertino dialog on iOS and macOS. The caller resolves it
+  /// from the modal theme.
+  final ImpaktfullUiOverlayTransitionTheme? transition;
+
+  /// How long the modal takes to disappear. `null` takes as long as it takes
+  /// to appear ([transitionDuration]). The caller resolves it from the modal
+  /// theme.
+  final Duration? _reverseTransitionDuration;
 
   /// Created once per route (not on every rebuild) and disposed with the route.
   CurvedAnimation? _curvedAnimation;
@@ -30,10 +43,13 @@ class ImpaktfullUiDefaultModalRoute<T> extends RawDialogRoute<T> {
     bool useSafeArea = true,
     bool hasBlurredBackground = true,
     this.blurSigma = 8,
+    this.transition,
+    Duration? reverseTransitionDuration,
     super.settings,
     super.anchorPoint,
     super.traversalEdgeBehavior,
   })  : _hasBlurredBackground = hasBlurredBackground,
+        _reverseTransitionDuration = reverseTransitionDuration,
         super(
           pageBuilder: (BuildContext buildContext, Animation<double> animation,
               Animation<double> secondaryAnimation) {
@@ -64,7 +80,7 @@ class ImpaktfullUiDefaultModalRoute<T> extends RawDialogRoute<T> {
     if (context != null && ImpaktfullUiAnimationUtil.reduceMotion(context)) {
       return Duration.zero;
     }
-    return super.reverseTransitionDuration;
+    return _reverseTransitionDuration ?? super.reverseTransitionDuration;
   }
 
   @override
@@ -74,6 +90,22 @@ class ImpaktfullUiDefaultModalRoute<T> extends RawDialogRoute<T> {
     Animation<double> secondaryAnimation,
     Widget child,
   ) {
+    final transition = this.transition;
+    if (transition != null) {
+      // The barrier and the blur fade linearly, the modal itself follows the
+      // curves of the transition.
+      return BlurredModalRouteWrapper(
+        animation: animation,
+        hasBlurredBackground: _hasBlurredBackground,
+        blurSigma: blurSigma,
+        fadeChild: false,
+        child: ImpaktfullUiOverlayTransition(
+          animation: animation,
+          theme: transition,
+          child: child,
+        ),
+      );
+    }
     final isApple = DeviceUtil.isApple();
     final curvedAnimation = _curvedAnimation ??= CurvedAnimation(
       parent: animation,

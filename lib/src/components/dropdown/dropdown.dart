@@ -5,6 +5,7 @@ import 'package:impaktfull_ui/src/components/dropdown/widget/dropdown_menu_layou
 import 'package:impaktfull_ui/src/components/dropdown/widget/dropdown_overlay.dart';
 import 'package:impaktfull_ui/src/components/dropdown/dropdown_style.dart';
 import 'package:impaktfull_ui/src/components/list_view/list_view.dart';
+import 'package:impaktfull_ui/src/components/overlay_transition/overlay_transition.dart';
 import 'package:impaktfull_ui/src/util/animation/animation_util.dart';
 import 'package:impaktfull_ui/src/widget/override_components/overridable_component_builder.dart';
 
@@ -121,7 +122,6 @@ class _ImpaktfullUiDropdownState<T> extends State<ImpaktfullUiDropdown<T>>
   final _link = LayerLink();
   final OverlayPortalController _tooltipController = OverlayPortalController();
   late AnimationController _animationController;
-  late Animation<double> _curvedAnimation;
   Size? _buttonSize;
   Offset? _buttonOffset;
   var _isButtonWidthSyncScheduled = false;
@@ -136,11 +136,6 @@ class _ImpaktfullUiDropdownState<T> extends State<ImpaktfullUiDropdown<T>>
     // The durations come from the theme in `didChangeDependencies`, which
     // runs before the first build.
     _animationController = AnimationController(vsync: this);
-    _curvedAnimation = CurvedAnimation(
-      parent: _animationController,
-      curve: Curves.easeOut,
-      reverseCurve: Curves.easeIn,
-    );
   }
 
   @override
@@ -148,10 +143,10 @@ class _ImpaktfullUiDropdownState<T> extends State<ImpaktfullUiDropdown<T>>
     super.didChangeDependencies();
     final componentTheme =
         widget.theme ?? ImpaktfullUiDropdownTheme.of(context);
-    final duration = ImpaktfullUiAnimationUtil.duration(
+    _animationController.duration = ImpaktfullUiAnimationUtil.duration(
         context, componentTheme.durations.overlay);
-    _animationController.duration = duration;
-    _animationController.reverseDuration = duration;
+    _animationController.reverseDuration = ImpaktfullUiAnimationUtil.duration(
+        context, componentTheme.durations.overlayReverse);
   }
 
   @override
@@ -204,8 +199,14 @@ class _ImpaktfullUiDropdownState<T> extends State<ImpaktfullUiDropdown<T>>
                   // the window and can move it out of the way of its edges.
                   // rtl-ignore: the follower works in physical coordinates.
                   targetAnchor: Alignment.topLeft,
-                  child: FadeTransition(
-                    opacity: _curvedAnimation,
+                  // The menu grows from the center of the button, so it
+                  // comes out of the button above and below it alike.
+                  child: ImpaktfullUiOverlayTransition(
+                    animation: _animationController,
+                    theme: componentTheme.transition,
+                    // rtl-ignore: the follower works in physical coordinates.
+                    alignment: Alignment.topLeft,
+                    origin: _buttonSize?.center(Offset.zero),
                     child: CustomSingleChildLayout(
                       delegate: ImpaktfullUiDropdownMenuLayout(
                         buttonSize: _buttonSize ?? Size.zero,

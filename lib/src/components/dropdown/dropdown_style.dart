@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
+import 'package:impaktfull_ui/src/components/overlay_transition/overlay_transition_style.dart';
 import 'package:impaktfull_ui/src/models/asset.dart';
 import 'package:impaktfull_ui/src/theme/theme.dart';
 
@@ -10,12 +11,17 @@ class ImpaktfullUiDropdownTheme extends ImpaktfullUiComponentTheme {
   final ImpaktfullUiDropdownDurationsTheme durations;
   final ImpaktfullUiDropdownAssetsTheme assets;
 
+  /// How the menu enters and leaves: it grows from the button that opened
+  /// it. The durations are [durations].
+  final ImpaktfullUiOverlayTransitionTheme transition;
+
   const ImpaktfullUiDropdownTheme({
     required this.colors,
     required this.shadows,
     required this.dimens,
     this.durations = const ImpaktfullUiDropdownDurationsTheme(),
     required this.assets,
+    this.transition = const ImpaktfullUiOverlayTransitionTheme(),
   });
 
   ImpaktfullUiDropdownTheme copyWith({
@@ -24,6 +30,7 @@ class ImpaktfullUiDropdownTheme extends ImpaktfullUiComponentTheme {
     ImpaktfullUiDropdownDimensTheme? dimens,
     ImpaktfullUiDropdownDurationsTheme? durations,
     ImpaktfullUiDropdownShadowsTheme? shadows,
+    ImpaktfullUiOverlayTransitionTheme? transition,
   }) =>
       ImpaktfullUiDropdownTheme(
         assets: assets ?? this.assets,
@@ -31,6 +38,7 @@ class ImpaktfullUiDropdownTheme extends ImpaktfullUiComponentTheme {
         dimens: dimens ?? this.dimens,
         durations: durations ?? this.durations,
         shadows: shadows ?? this.shadows,
+        transition: transition ?? this.transition,
       );
 
   static ImpaktfullUiDropdownTheme of(BuildContext context) =>
@@ -62,6 +70,7 @@ class ImpaktfullUiDropdownTheme extends ImpaktfullUiComponentTheme {
         durations: ImpaktfullUiDropdownDurationsTheme(
           overlay: durations.short,
         ),
+        transition: const ImpaktfullUiOverlayTransitionTheme(),
       );
 
   @override
@@ -72,10 +81,12 @@ class ImpaktfullUiDropdownTheme extends ImpaktfullUiComponentTheme {
           shadows == other.shadows &&
           dimens == other.dimens &&
           durations == other.durations &&
-          assets == other.assets;
+          assets == other.assets &&
+          transition == other.transition;
 
   @override
-  int get hashCode => Object.hash(colors, shadows, dimens, durations, assets);
+  int get hashCode =>
+      Object.hash(colors, shadows, dimens, durations, assets, transition);
 }
 
 class ImpaktfullUiDropdownColorTheme {
@@ -108,27 +119,36 @@ class ImpaktfullUiDropdownColorTheme {
 }
 
 class ImpaktfullUiDropdownDurationsTheme {
-  /// How long the overlay takes to open and to close.
+  /// How long the overlay takes to open.
   final Duration overlay;
+
+  /// How long the overlay takes to close: shorter than [overlay], so a
+  /// closed menu is out of the way quickly.
+  final Duration overlayReverse;
 
   const ImpaktfullUiDropdownDurationsTheme({
     this.overlay = const Duration(milliseconds: 200),
+    this.overlayReverse = const Duration(milliseconds: 120),
   });
 
   ImpaktfullUiDropdownDurationsTheme copyWith({
     Duration? overlay,
+    Duration? overlayReverse,
   }) =>
       ImpaktfullUiDropdownDurationsTheme(
         overlay: overlay ?? this.overlay,
+        overlayReverse: overlayReverse ?? this.overlayReverse,
       );
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is ImpaktfullUiDropdownDurationsTheme && overlay == other.overlay;
+      other is ImpaktfullUiDropdownDurationsTheme &&
+          overlay == other.overlay &&
+          overlayReverse == other.overlayReverse;
 
   @override
-  int get hashCode => overlay.hashCode;
+  int get hashCode => Object.hash(overlay, overlayReverse);
 }
 
 class ImpaktfullUiDropdownShadowsTheme {

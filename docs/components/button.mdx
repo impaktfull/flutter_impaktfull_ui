@@ -77,7 +77,9 @@ Pass `null` to both `onTap` and `onAsyncTap` to disable the button.
 | `shadows` | `primary`, `secondary`, `destructive` |
 | `config` | `isRaised`, `elevation`, `vibrateOnTap` |
 
-The hover, pressed and disabled colours are `null` by default: the button then shows the overlay of the touch feedback on hover and fades to 50% when disabled. Set them to change the background, border and text per state instead, as the [design system themes](/theming/design-system-themes) do.
+The default theme gives a solid button (primary and destructive primary) a hover colour 8% lighter and a pressed colour 4% lighter than its background (a near white one becomes white), and an outlined button (secondary) a border in the colour of the text on hover. They are computed from the base tokens when the theme is built: an app that changes `colors.primary` with `copyWith` sets `primaryHover` and `primaryPressed` as well. A state that is `null` shows the overlay of the [touch feedback](/components/touch-feedback) instead, and a disabled button without a disabled colour fades to 50%. Set them to change the background, border and text per state, as the [design system themes](/theming/design-system-themes) do.
+
+A pressed button scales to 97% (`motion.scale` of the [touch feedback](/components/touch-feedback) theme), except a raised button, which shows its press with the raised animation.
 
 ```dart
 final buttonTheme = ImpaktfullUiButtonTheme.of(context);

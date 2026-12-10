@@ -57,6 +57,8 @@ class ImpaktfullUiSimpleListItem extends StatelessWidget {
         onTap: onTap,
         color: componentTheme.colors.background,
         borderRadius: borderRadius ?? componentTheme.dimens.borderRadius,
+        pressScale:
+            ImpaktfullUiTouchFeedbackTheme.of(context).motion.surfaceScale,
         child: Padding(
           padding: padding ?? componentTheme.dimens.padding,
           child: ImpaktfullUiAutoLayout.horizontal(

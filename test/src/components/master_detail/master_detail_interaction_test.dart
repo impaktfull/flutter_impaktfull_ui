@@ -77,7 +77,7 @@ void main() {
   /// Small screens show the actions as icon buttons with a tooltip, bigger
   /// screens as buttons with a title.
   Finder action(String title) => find.byWidgetPredicate((widget) =>
-      (widget is Tooltip && widget.message == title) ||
+      (widget is RawTooltip && widget.semanticsTooltip == title) ||
       (widget is Text && widget.data == title));
 
   group('small screen', () {

@@ -91,6 +91,8 @@ class ImpaktfullUiChip extends StatelessWidget {
                   width: dimens.borderWidth,
                 ),
                 borderRadius: dimens.borderRadius,
+                pressScale:
+                    ImpaktfullUiTouchFeedbackTheme.of(context).motion.scale,
                 child: ConstrainedBox(
                   constraints: BoxConstraints(minHeight: dimens.minHeight),
                   child: Padding(

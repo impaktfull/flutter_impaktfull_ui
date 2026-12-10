@@ -390,7 +390,7 @@ void main() {
           theme: theme,
         );
 
-    testWidgets('a button without state colours does not track the pointer',
+    testWidgets('the default button has hover colours and tracks the pointer',
         (tester) async {
       await _pumpLoose(
         tester,
@@ -400,8 +400,34 @@ void main() {
           onTap: () {},
         ),
       );
-      // The hover feedback is only added when the theme has a hovered colour,
-      // so the default button renders exactly like it did before.
+      expect(_base.colors.primaryHover, isNotNull);
+      expect(find.byType(ImpaktfullUiHoverFeedback), findsOneWidget);
+    });
+
+    testWidgets('a button without state colours does not track the pointer',
+        (tester) async {
+      final colors = _base.colors;
+      await _pumpLoose(
+        tester,
+        button(
+          // Built without state colours: the overlay is the only feedback.
+          theme: _base.copyWith(
+            colors: ImpaktfullUiButtonColorTheme(
+              primary: colors.primary,
+              primaryBorder: colors.primaryBorder,
+              secondary: colors.secondary,
+              secondaryBorder: colors.secondaryBorder,
+              tertiary: colors.tertiary,
+              tertiaryBorder: colors.tertiaryBorder,
+              destructive: colors.destructive,
+              destructiveBorder: colors.destructiveBorder,
+              raisedBackground: colors.raisedBackground,
+            ),
+          ),
+          onTap: () {},
+        ),
+      );
+      // The hover feedback is only added when the theme has a hovered colour.
       expect(find.byType(ImpaktfullUiHoverFeedback), findsNothing);
     });
 

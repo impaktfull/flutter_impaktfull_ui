@@ -3,7 +3,7 @@ title: Touch Feedback
 description: ImpaktfullUiTouchFeedback, the tap, hover, focus and pressed feedback that every interactive component of impaktfull_ui is built on.
 ---
 
-`ImpaktfullUiTouchFeedback` makes any widget tappable. It shows a hover and pressed overlay, a splash on Android, a tooltip and the focus ring, and it can be focused and activated with the keyboard. Use it for a custom tappable widget that is not a button or a list item.
+`ImpaktfullUiTouchFeedback` makes any widget tappable. It shows a quiet hover and pressed overlay, can scale down while it is pressed, shows a tooltip and the focus ring, and it can be focused and activated with the keyboard. Use it for a custom tappable widget that is not a button or a list item.
 
 ![ImpaktfullUiTouchFeedback in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/touch-feedback.png)
 
@@ -53,6 +53,8 @@ ImpaktfullUiTouchFeedback(
 | `onDoubleTap` | `VoidCallback?` | Called on a double tap |
 | `onLongPress` | `VoidCallback?` | Called on a long press |
 | `onFocus` | `VoidCallback?` | Called when the widget gets the focus |
+| `onHighlightChanged` | `ValueChanged<bool>?` | Called with `true` when the widget is pressed and with `false` when the press ends, like `InkWell.onHighlightChanged` |
+| `pressScale` | `double?` | The scale while pressed, e.g. `motion.scale` or `motion.surfaceScale` of the theme. `null` (the default) does not scale |
 | `borderRadius` | `BorderRadiusGeometry?` | The radius of the background, the border, the overlay and the focus ring |
 | `color` | `Color?` | The background colour (default: transparent) |
 | `border` | `BoxBorder?` | A border around the widget |
@@ -72,11 +74,31 @@ ImpaktfullUiTouchFeedback(
 | Group | Tokens |
 | ----- | ------ |
 | `colors` | `highlight` (while pressed), `hover` (while a pointer hovers), `focus` (while it has the keyboard focus), `splash` (the ink splash, Android only) |
+| `solidColors` | The same four colours, for a component with a solid coloured background, like the floating action button |
 | `focusRing` | `enabled`, `color`, `width`, `offset` |
+| `motion` | `scale`, `surfaceScale`, `pressDuration`, `releaseDuration`, `hoverDuration`, `curve` |
 
-Every colour is `null` by default: the widget then uses the colours of the Material `ThemeData`, and the `hoverColor` of the `ThemeData` for `focus`. The default theme is `ImpaktfullUiTouchFeedbackTheme.fallback` and does not depend on the base tokens.
+The default theme draws a wash in the `text` colour: 3% while hovered and 5% more while pressed (a pointer that hovers and presses shows both). `solidColors` lightens a solid background a little (white at 8% and 6%). `splash` is transparent, so no platform shows an ink splash: set a colour to get the splash back on Android. `focus` is `null`: the `hoverColor` of the Material `ThemeData` is used. A colour that is `null` uses the colour of the Material `ThemeData`, as `ImpaktfullUiTouchFeedbackTheme.fallback` does for a theme that is not built from base tokens.
 
-Only Android shows a splash. The other platforms only show the pressed overlay.
+### Press feedback
+
+A widget with a `pressScale` scales down while it is pressed and back up when it is released; a quick tap first finishes scaling down, so every press is visible. The button, the icon button, the chip and the floating action button scale to `motion.scale` (0.97), the card and the list items to `motion.surfaceScale` (0.99). It scales down in `pressDuration` (90ms) and back up in `releaseDuration` (150ms) with `curve`, `cubic-bezier(.22, 1, .36, 1)` (`ImpaktfullUiTouchFeedbackMotionTheme.easeOutSoft`). `hoverDuration` (150ms) is how fast the hover overlay fades.
+
+A scale of 1 turns it off:
+
+```dart
+final base = ImpaktfullUiTheme.getDefault();
+final touchFeedback = base.components.touchFeedback;
+final theme = base.copyWith(
+  components: base.components.copyWith(
+    touchFeedback: touchFeedback.copyWith(
+      motion: touchFeedback.motion.copyWith(scale: 1, surfaceScale: 1),
+    ),
+  ),
+);
+```
+
+The shadcn/ui and the Ant Design themes do not scale.
 
 ### The focus ring
 
@@ -116,6 +138,7 @@ See [Component tokens](/theming/component-tokens) to change it for the whole app
 - The `tooltip` is announced by screen readers, also when the widget is not interactive.
 - Focusable with tab and activated with enter and space. Pass `canRequestFocus: false` to leave it out of the focus order.
 - The focus ring and the focus overlay only show when the focus comes from the keyboard, not after a touch.
+- With "reduce motion", nothing scales and the hover overlay changes at once.
 
 ## Related
 

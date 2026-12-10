@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:impaktfull_ui/src/components/overlay_transition/overlay_transition_style.dart';
 import 'package:impaktfull_ui/src/theme/theme.dart';
 
 class ImpaktfullUiCommandMenuTheme extends ImpaktfullUiComponentTheme {
@@ -6,25 +7,39 @@ class ImpaktfullUiCommandMenuTheme extends ImpaktfullUiComponentTheme {
   final ImpaktfullUiCommandMenuColorTheme colors;
   final ImpaktfullUiCommandMenuDimensTheme dimens;
   final ImpaktfullUiCommandMenuTextStyleTheme textStyles;
+  final ImpaktfullUiCommandMenuDurationsTheme durations;
+
+  /// How the window enters: it fades in while it grows and moves down a
+  /// little. The duration is [durations].
+  final ImpaktfullUiOverlayTransitionTheme transition;
 
   const ImpaktfullUiCommandMenuTheme({
     required this.assets,
     required this.colors,
     required this.dimens,
     required this.textStyles,
+    this.durations = const ImpaktfullUiCommandMenuDurationsTheme(),
+    this.transition = const ImpaktfullUiOverlayTransitionTheme(
+      scale: 0.97,
+      offset: Offset(0, -8),
+    ),
   });
 
   ImpaktfullUiCommandMenuTheme copyWith({
     ImpaktfullUiCommandMenuAssetsTheme? assets,
     ImpaktfullUiCommandMenuColorTheme? colors,
     ImpaktfullUiCommandMenuDimensTheme? dimens,
+    ImpaktfullUiCommandMenuDurationsTheme? durations,
     ImpaktfullUiCommandMenuTextStyleTheme? textStyles,
+    ImpaktfullUiOverlayTransitionTheme? transition,
   }) =>
       ImpaktfullUiCommandMenuTheme(
         assets: assets ?? this.assets,
         colors: colors ?? this.colors,
         dimens: dimens ?? this.dimens,
+        durations: durations ?? this.durations,
         textStyles: textStyles ?? this.textStyles,
+        transition: transition ?? this.transition,
       );
 
   static ImpaktfullUiCommandMenuTheme of(BuildContext context) =>
@@ -45,6 +60,11 @@ class ImpaktfullUiCommandMenuTheme extends ImpaktfullUiComponentTheme {
           windowBorderRadius: dimens.borderRadiusLarge,
         ),
         textStyles: const ImpaktfullUiCommandMenuTextStyleTheme(),
+        durations: const ImpaktfullUiCommandMenuDurationsTheme(),
+        transition: const ImpaktfullUiOverlayTransitionTheme(
+          scale: 0.97,
+          offset: Offset(0, -8),
+        ),
       );
 
   @override
@@ -54,10 +74,38 @@ class ImpaktfullUiCommandMenuTheme extends ImpaktfullUiComponentTheme {
           assets == other.assets &&
           colors == other.colors &&
           dimens == other.dimens &&
-          textStyles == other.textStyles;
+          textStyles == other.textStyles &&
+          durations == other.durations &&
+          transition == other.transition;
 
   @override
-  int get hashCode => Object.hash(assets, colors, dimens, textStyles);
+  int get hashCode =>
+      Object.hash(assets, colors, dimens, textStyles, durations, transition);
+}
+
+class ImpaktfullUiCommandMenuDurationsTheme {
+  /// How long the window takes to appear. It disappears at once.
+  final Duration transition;
+
+  const ImpaktfullUiCommandMenuDurationsTheme({
+    this.transition = const Duration(milliseconds: 200),
+  });
+
+  ImpaktfullUiCommandMenuDurationsTheme copyWith({
+    Duration? transition,
+  }) =>
+      ImpaktfullUiCommandMenuDurationsTheme(
+        transition: transition ?? this.transition,
+      );
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ImpaktfullUiCommandMenuDurationsTheme &&
+          transition == other.transition;
+
+  @override
+  int get hashCode => transition.hashCode;
 }
 
 class ImpaktfullUiCommandMenuAssetsTheme {

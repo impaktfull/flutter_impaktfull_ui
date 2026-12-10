@@ -152,6 +152,8 @@ class ImpaktfullUiModal extends StatelessWidget {
         context: context,
         builder: builder,
         transitionDuration: modalTheme.durations.transition,
+        reverseTransitionDuration: modalTheme.durations.transitionReverse,
+        transition: modalTheme.transition,
         barrierColor: modalTheme.colors.barrier,
         blurSigma: modalTheme.dimens.barrierBlurSigma,
         settings: routeSettings,
