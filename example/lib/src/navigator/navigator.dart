@@ -82,9 +82,9 @@ class ImpaktfullUiNavigator {
           child: CatalogScreen(),
         );
       case '/theme-builder':
-        return const AppShell(
+        return AppShell(
           section: AppSection.themeBuilder,
-          child: ThemeBuilderScreen(),
+          child: ThemeBuilderScreen(query: uri?.queryParameters ?? const {}),
         );
       case '/settings':
         return const AppShell(

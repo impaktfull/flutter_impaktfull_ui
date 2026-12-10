@@ -2,6 +2,7 @@ import 'package:impaktfull_ui/impaktfull_ui.dart';
 import 'package:impaktfull_ui_example/src/app.dart';
 import 'package:impaktfull_ui_example/src/demos/demo.dart';
 import 'package:impaktfull_ui_example/src/navigator/navigator.dart';
+import 'package:impaktfull_ui_example/src/screen/settings/settings_screen.dart';
 import 'package:impaktfull_ui_example/src/shell/app_section.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
@@ -123,6 +124,11 @@ class _AppSidebar extends StatelessWidget {
         ],
       ],
       footerItems: [
+        ImpaktfullUiSidebarNavigationItem(
+          leading: theme.assets.icons.settings,
+          title: 'Platform and presets',
+          onTap: () => SettingsScreen.showModal(context),
+        ),
         ImpaktfullUiSidebarNavigationItem(
           leading: ImpaktfullUiAsset.icon(PhosphorIcons.bookOpen),
           title: 'Documentation',
