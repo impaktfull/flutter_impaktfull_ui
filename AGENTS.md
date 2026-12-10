@@ -178,6 +178,7 @@ Every pull request and push to `main` runs `.github/workflows/validate.yml`, whi
 | `test` | macOS | `flutter test --coverage`, including the golden tests (they only run on a macOS host), and the minimum line coverage of `lib/` |
 | `test_web (js)`, `test_web (wasm)` | ubuntu | `tool/test_web.sh` and `tool/test_web.sh --wasm`: the tests in Chrome, compiled to JS and to Wasm |
 | `example` | ubuntu | `flutter build web` and `flutter build web --wasm` of the example app that is deployed to GitHub Pages |
+| `test_example` | ubuntu | `flutter test` in `example/`: the demos, the catalog, the themes and the theme builder on a phone, a tablet and a desktop in light and dark, and the code the theme builder generates |
 | `example (android)`, `example (linux)` | ubuntu | `flutter build apk --debug` and `flutter build linux --debug` of the example app |
 | `example (ios)`, `example (macos)` | macOS | `flutter build ios --debug --no-codesign` and `flutter build macos --debug` of the example app |
 | `example (windows)` | windows | `flutter build windows --debug` of the example app |
