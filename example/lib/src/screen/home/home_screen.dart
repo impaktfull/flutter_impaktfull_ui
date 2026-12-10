@@ -13,13 +13,14 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = ImpaktfullUiTheme.of(context);
     return ImpaktfullUiAdaptiveScreen(
-      title: 'impaktfull_ui',
+      title: 'Library',
+      onBackTapped: () => ImpaktfullUiNavigator.instance.goBackOrHome(),
       actions: [
         ImpaktfullUiAdaptiveNavBarActionItem(
           type: ImpaktfullUiAdaptiveNavBarActionItemType.secondaryGrey,
           asset: theme.assets.icons.settings,
           title: 'Settings',
-          onTap: () => _onSettingsTapped(context),
+          onTap: () => SettingsScreen.showModal(context),
         ),
       ],
       builder: (context) => ImpaktfullUiGridView.builder(
@@ -68,19 +69,4 @@ class HomeScreen extends StatelessWidget {
       ),
     );
   }
-
-  void _onSettingsTapped(BuildContext context) => ImpaktfullUiModal.showSimple(
-        context: context,
-        title: 'Settings',
-        showDividers: true,
-        actions: [
-          ImpaktfullUiButton(
-            type: ImpaktfullUiButtonType.primary,
-            title: 'Close',
-            onTap: () => ImpaktfullUiNavigator.instance.goBack(),
-          ),
-        ],
-        childPadding: EdgeInsets.zero,
-        child: const SettingsScreen(),
-      );
 }

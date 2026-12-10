@@ -14,6 +14,7 @@ import 'package:impaktfull_ui_example/src/screen/examples/example_library_item_s
 import 'package:impaktfull_ui_example/src/screen/examples/example_library_screen.dart';
 import 'package:impaktfull_ui_example/src/screen/home/home_screen.dart';
 import 'package:impaktfull_ui_example/src/screen/settings/settings_screen.dart';
+import 'package:impaktfull_ui_example/src/screen/showcase/showcase_screen.dart';
 import 'package:impaktfull_ui_example/src/screen/styles/styles_library_item_screen.dart';
 import 'package:impaktfull_ui_example/src/screen/styles/styles_library_screen.dart';
 import 'package:impaktfull_ui_example/src/styles_library/config/styles_library.dart';
@@ -35,6 +36,12 @@ class ImpaktfullUiNavigator {
     final name = settings.name;
     switch (name) {
       case '/':
+        return ImpaktfullUiDesktopPageRoute<void>(
+          builder: (_) => const ShowcaseScreen(),
+          settings: settings,
+          fullscreenDialog: false,
+        );
+      case '/library':
         return ImpaktfullUiDesktopPageRoute<void>(
           builder: (_) => const HomeScreen(),
           settings: settings,
@@ -128,6 +135,20 @@ class ImpaktfullUiNavigator {
   }
 
   void goToHome() => navigatorKey.currentState?.pushNamed('/');
+
+  void goToLibrary() => navigatorKey.currentState?.pushNamed('/library');
+
+  /// Back to the previous screen, or to the showcase when the app was opened
+  /// on this screen (a link to `/library` on the web).
+  void goBackOrHome() {
+    final navigator = navigatorKey.currentState;
+    if (navigator == null) return;
+    if (navigator.canPop()) {
+      navigator.pop();
+    } else {
+      navigator.pushReplacementNamed('/');
+    }
+  }
 
   void goToSettings() => navigatorKey.currentState?.pushNamed('/settings');
 

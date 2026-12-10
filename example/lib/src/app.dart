@@ -16,10 +16,15 @@ class MyApp extends StatefulWidget {
 }
 
 class MyAppState extends State<MyApp> {
-  ImpaktfullUiTheme? _theme = ExampleThemes.themes.first;
+  ImpaktfullUiTheme _theme = ExampleThemes.defaultLight;
+  ImpaktfullUiTheme? _darkTheme = ExampleThemes.defaultDark;
+  ImpaktfullUiThemeMode _themeMode = ImpaktfullUiThemeMode.system;
   TargetPlatform? _targetPlatform;
 
-  ImpaktfullUiTheme? get theme => _theme;
+  /// Light, dark or the brightness of the platform. Only switches between two
+  /// themes when the active theme has a dark variant, see
+  /// [ExampleThemes.pairOf].
+  ImpaktfullUiThemeMode get themeMode => _themeMode;
 
   TargetPlatform? get targetPlatform => _targetPlatform;
 
@@ -28,6 +33,8 @@ class MyAppState extends State<MyApp> {
     return ImpaktfullUiApp(
       title: 'impaktfull ui',
       impaktfullUiTheme: _theme,
+      impaktfullUiDarkTheme: _darkTheme,
+      themeMode: _themeMode,
       targetPlatform: _targetPlatform,
       flavorBannerText: kDebugMode ? null : 'Prod',
       builder: (context, app) => ImpaktfullUiCommandMenu(
@@ -49,10 +56,30 @@ class MyAppState extends State<MyApp> {
     );
   }
 
-  void setTheme(ImpaktfullUiTheme? theme) {
-    if (_theme == theme) return;
-    _theme = theme;
-    setState(() {});
+  /// Shows [theme]. A theme with a dark variant keeps its variant, so the
+  /// appearance can still be switched with [setThemeMode].
+  void setTheme(ImpaktfullUiTheme theme) {
+    final (light, dark) = ExampleThemes.pairOf(theme);
+    setState(() {
+      _theme = light;
+      _darkTheme = dark;
+      _themeMode = theme == dark
+          ? ImpaktfullUiThemeMode.dark
+          : ImpaktfullUiThemeMode.light;
+    });
+  }
+
+  /// Switches between the light and the dark variant of the active theme, or
+  /// of the default theme when the active theme has no dark variant.
+  void setThemeMode(ImpaktfullUiThemeMode themeMode) {
+    setState(() {
+      if (_darkTheme == null) {
+        final (light, dark) = ExampleThemes.defaultPair;
+        _theme = light;
+        _darkTheme = dark;
+      }
+      _themeMode = themeMode;
+    });
   }
 
   void setTargetPlatform(TargetPlatform? targetPlatform) {
