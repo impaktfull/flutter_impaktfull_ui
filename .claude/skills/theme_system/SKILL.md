@@ -28,7 +28,7 @@ ImpaktfullUiTheme (root)
 | File | Purpose |
 |------|---------|
 | `lib/src/theme/theme.dart` | Main `ImpaktfullUiTheme` class, `copyWith` and `copyWithBaseTokens` |
-| `lib/src/theme/component_theme.dart` | Component themes container, and `ImpaktfullUiComponentsTheme.getDefault` (the 88 component themes) |
+| `lib/src/theme/component_theme.dart` | Component themes container, and `ImpaktfullUiComponentsTheme.getDefault` (the 99 component themes) |
 | `lib/src/theme/theme_default.dart` | `ImpaktfullUiDefaultTheme.withMinimalChanges`: the base tokens |
 | `lib/src/theme/color_theme.dart` | Color definitions |
 | `lib/src/theme/textstyle_theme.dart` | Typography definitions |
@@ -390,7 +390,7 @@ void main() {
 Build the theme once (a `static final`, or `ImpaktfullUiApp` without a theme,
 which shares one default). A theme that is built inside `build()` no longer
 rebuilds the widgets that read it, because an equal theme notifies nobody (see
-"Value equality"), but building the 84 component themes again on every build
+"Value equality"), but building the 99 component themes again on every build
 is still work that nothing needs.
 
 ## Best Practices

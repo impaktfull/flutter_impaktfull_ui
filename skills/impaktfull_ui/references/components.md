@@ -28,6 +28,25 @@ ImpaktfullUiAccordion(
 )
 ```
 
+## ImpaktfullUiActionMenu
+
+A "more" icon button that opens a menu of actions, e.g. Edit, Duplicate and Delete next to a row. The arrow keys move between the items, escape closes the menu. [Docs](https://docs.page/impaktfull/flutter_impaktfull_ui/components/action-menu)
+
+- `ImpaktfullUiActionMenu(...)`: `items`* (`List<ImpaktfullUiMenuEntry>`, without an `ImpaktfullUiMenuItem` the button is disabled), `asset` (defaults to the `more` icon), `tooltip`, `buttonBuilder` (`(context, controller)`, your own button that calls `controller.toggle`), `controller` (`ImpaktfullUiPopoverController`), `alignment` (`ImpaktfullUiPopoverAlignment.start`, `center`, `end` (default)), `menuTheme` (`ImpaktfullUiMenuTheme`).
+- `ImpaktfullUiMenuItem(title:*, leading:, shortcut:, isDestructive:, onTap:)` (`onTap` `null` disables the item), `ImpaktfullUiMenuDivider()`. The same entries as `ImpaktfullUiContextMenu`.
+
+```dart
+ImpaktfullUiActionMenu(
+  tooltip: 'More options',
+  items: [
+    ImpaktfullUiMenuItem(title: 'Edit', leading: theme.assets.icons.edit, onTap: _onEditTapped),
+    ImpaktfullUiMenuItem(title: 'Duplicate', leading: theme.assets.icons.copy, onTap: _onDuplicateTapped),
+    const ImpaktfullUiMenuDivider(),
+    ImpaktfullUiMenuItem(title: 'Delete', leading: theme.assets.icons.delete, isDestructive: true, onTap: _onDeleteTapped),
+  ],
+)
+```
+
 ## ImpaktfullUiAdaptiveNavBar
 
 A header that is a nav bar with icon buttons on small screens and a CMS header with buttons on bigger ones. Its actions are `ImpaktfullUiAdaptiveNavBarActionItem`s. [Docs](https://docs.page/impaktfull/flutter_impaktfull_ui/components/adaptive-nav-bar)
@@ -202,6 +221,26 @@ const ImpaktfullUiBadge(
 )
 ```
 
+## ImpaktfullUiBarChart
+
+A chart of vertical bars: one or more series with a value per category, next to each other or stacked, with a tooltip on hover, tap and the arrow keys. [Docs](https://docs.page/impaktfull/flutter_impaktfull_ui/components/bar-chart)
+
+- `ImpaktfullUiBarChart(...)`: `categories`* (`List<String>`, e.g. the months), `series`* (`List<ImpaktfullUiBarChartSeries>`), `stacked`, `showValues`, `showLegend` (`null` (default) shows it with more than one series), `maxValue`, `valueFormatter` (`String Function(double)`), `width`, `height`, `semanticLabel` (a summary for screen readers).
+- `ImpaktfullUiBarChartSeries(title:*, values:*, color:)`: one value per category, in the same order.
+
+```dart
+ImpaktfullUiBarChart(
+  height: 240,
+  semanticLabel: 'Visitors per month on desktop and mobile',
+  categories: const ['Jan', 'Feb', 'Mar', 'Apr'],
+  series: const [
+    ImpaktfullUiBarChartSeries(title: 'Desktop', values: [186, 305, 237, 73]),
+    ImpaktfullUiBarChartSeries(title: 'Mobile', values: [80, 200, 120, 190]),
+  ],
+  stacked: true,
+)
+```
+
 ## ImpaktfullUiBottomActions
 
 A bar at the bottom of a screen with the main actions, stacked under each other. Pass it as `bottomChild` of an `ImpaktfullUiScreen`. [Docs](https://docs.page/impaktfull/flutter_impaktfull_ui/components/bottom-actions)
@@ -272,6 +311,24 @@ ImpaktfullUiBottomSheet.showSimple<void>(
 );
 ```
 
+## ImpaktfullUiBreadcrumbs
+
+The path to the current page: `Home › Settings › Profile`. Every item but the last is a link when it has an `onTap`; the last one is the current page. [Docs](https://docs.page/impaktfull/flutter_impaktfull_ui/components/breadcrumbs)
+
+- `ImpaktfullUiBreadcrumbs(...)`: `items`* (`List<ImpaktfullUiBreadcrumbItem>`, from the root to the current page), `maxItems` (at least 2: the middle items collapse into a `…` that shows the full path, `null` (default) never collapses).
+- `ImpaktfullUiBreadcrumbItem(title:*, onTap:, leading:)` (`leading` is an `ImpaktfullUiAsset?`, e.g. a home icon).
+
+```dart
+ImpaktfullUiBreadcrumbs(
+  maxItems: 4,
+  items: [
+    ImpaktfullUiBreadcrumbItem(title: 'Home', leading: theme.assets.icons.home, onTap: _onHomeTapped),
+    ImpaktfullUiBreadcrumbItem(title: 'Settings', onTap: _onSettingsTapped),
+    const ImpaktfullUiBreadcrumbItem(title: 'Profile'),
+  ],
+)
+```
+
 ## ImpaktfullUiButton
 
 The button for every action: primary, secondary, tertiary, link and their destructive variants, with a loading state while an async action runs. [Docs](https://docs.page/impaktfull/flutter_impaktfull_ui/components/button)
@@ -286,6 +343,34 @@ ImpaktfullUiButton(
   leadingAsset: theme.assets.icons.check,
   fullWidth: true,
   onAsyncTap: _save,
+)
+```
+
+## ImpaktfullUiButtonGroup
+
+Buttons that belong together in one segmented row: one border around all of them and a line between two of them. Every button stays focusable and activatable on its own. [Docs](https://docs.page/impaktfull/flutter_impaktfull_ui/components/button-group)
+
+- `ImpaktfullUiButtonGroup(...)`: `children`* (`List<Widget>`: `ImpaktfullUiButton`s and `ImpaktfullUiIconButton`s of any type, from start to end; they lose their own border and shadow).
+
+```dart
+ImpaktfullUiButtonGroup(
+  children: [
+    ImpaktfullUiButton(
+      type: ImpaktfullUiButtonType.secondary,
+      title: 'Archive',
+      onTap: _onArchiveTapped,
+    ),
+    ImpaktfullUiButton(
+      type: ImpaktfullUiButtonType.secondary,
+      title: 'Report',
+      onTap: _onReportTapped,
+    ),
+    ImpaktfullUiIconButton(
+      asset: theme.assets.icons.moreHorizontal,
+      tooltip: 'More',
+      onTap: _onMoreTapped,
+    ),
+  ],
 )
 ```
 
@@ -545,6 +630,25 @@ ImpaktfullUiContainer(
   border: Border.all(color: theme.colors.border),
   padding: EdgeInsets.all(theme.dimens.spacing.medium),
   child: const Text('Content'),
+)
+```
+
+## ImpaktfullUiContextMenu
+
+Shows a menu of actions for its child where the pointer is: on a right click with a mouse and on a long press with touch. The context menu key and shift + F10 open it with the keyboard; on the web, the menu of the browser does not open over the child. [Docs](https://docs.page/impaktfull/flutter_impaktfull_ui/components/context-menu)
+
+- `ImpaktfullUiContextMenu(...)`: `child`*, `items`* (`List<ImpaktfullUiMenuEntry>`).
+- `ImpaktfullUiMenuItem(title:*, leading:, shortcut:, isDestructive:, onTap:)` (`shortcut` is only shown, register the shortcut itself in your app; `onTap` `null` disables the item), `ImpaktfullUiMenuDivider()`. Its theme is `ImpaktfullUiMenuTheme`, shared with `ImpaktfullUiActionMenu`.
+
+```dart
+ImpaktfullUiContextMenu(
+  items: [
+    ImpaktfullUiMenuItem(title: 'Copy', shortcut: '⌘C', onTap: _onCopyTapped),
+    ImpaktfullUiMenuItem(title: 'Rename', onTap: _onRenameTapped),
+    const ImpaktfullUiMenuDivider(),
+    ImpaktfullUiMenuItem(title: 'Delete', isDestructive: true, onTap: _onDeleteTapped),
+  ],
+  child: FileTile(file: file),
 )
 ```
 
@@ -861,6 +965,25 @@ ImpaktfullUiScreen(
     onSkip: _onIntroductionFinished,
     onDone: _onIntroductionFinished,
   ),
+)
+```
+
+## ImpaktfullUiKbd
+
+A keyboard shortcut shown as small keycaps: `⌘` `K`. Screen readers read the full names of the keys (`Command K`). [Docs](https://docs.page/impaktfull/flutter_impaktfull_ui/components/kbd)
+
+- `ImpaktfullUiKbd(...)`: `keys`* (`List<String>`, one keycap each), `semanticLabel`.
+- `ImpaktfullUiKbd.shortcut(activator, ...)`: a `SingleActivator` (positional), the keycaps follow the platform (`⌘` `⇧` `K` on Apple platforms, `Ctrl` `Shift` `K` elsewhere), `semanticLabel`.
+
+```dart
+Row(
+  children: [
+    const Text('Search'),
+    const Spacer(),
+    ImpaktfullUiKbd.shortcut(
+      const SingleActivator(LogicalKeyboardKey.keyK, meta: true),
+    ),
+  ],
 )
 ```
 
@@ -1193,6 +1316,28 @@ ImpaktfullUiPasswordStrengthIndicator(
 )
 ```
 
+## ImpaktfullUiPieChart
+
+A chart of the parts of a whole: a pie, or a donut with a title in the middle, with a legend and a tooltip on hover, tap and the arrow keys. [Docs](https://docs.page/impaktfull/flutter_impaktfull_ui/components/pie-chart)
+
+- `ImpaktfullUiPieChart(...)`: `segments`* (`List<ImpaktfullUiPieChartSegment>`, clockwise from the top), `showLegend` (default `true`), `valueFormatter` (`String Function(double)`), `size`, `semanticLabel`.
+- `ImpaktfullUiPieChart.donut(...)`: the same parameters, plus `holeRatio` (0 to 1), `centerTitle`, `centerSubtitle` or `center` (a widget instead of the two texts).
+- `ImpaktfullUiPieChartSegment(title:*, value:*, color:)`: the chart shows every value as a part of the total.
+
+```dart
+ImpaktfullUiPieChart.donut(
+  semanticLabel: 'Storage used per type',
+  centerTitle: '64 GB',
+  centerSubtitle: 'of 128 GB used',
+  valueFormatter: (value) => '${value.round()} GB',
+  segments: const [
+    ImpaktfullUiPieChartSegment(title: 'Photos', value: 32),
+    ImpaktfullUiPieChartSegment(title: 'Apps', value: 20),
+    ImpaktfullUiPieChartSegment(title: 'Documents', value: 12),
+  ],
+)
+```
+
 ## ImpaktfullUiPinCode
 
 A number pad with a row of dots that shows how many digits of a pin code are entered. [Docs](https://docs.page/impaktfull/flutter_impaktfull_ui/components/pin-code)
@@ -1229,6 +1374,26 @@ ImpaktfullUiPlaceholder(
       onTap: _onCreateProjectTapped,
     ),
   ],
+)
+```
+
+## ImpaktfullUiPopover
+
+Your own content in a floating card next to a target widget: a filter form behind a "Filters" button, the details of an avatar. It opens below the target (above it when there is no room), closes on a tap outside and escape, and moves the keyboard focus into it and back. [Docs](https://docs.page/impaktfull/flutter_impaktfull_ui/components/popover)
+
+- `ImpaktfullUiPopover(...)`: `builder`* (`WidgetBuilder`, the content), `child` (the target, a tap on it toggles the popover) or `targetBuilder` (`(context, controller)`, for a target that handles taps itself, like a button), `controller`, `alignment` (`ImpaktfullUiPopoverAlignment.start` (default), `center`, `end`, follow the reading direction), `semanticLabel`.
+- `ImpaktfullUiPopoverController()`: `open()`, `close()`, `toggle()`, `isOpen`. A `ChangeNotifier`: dispose one you created yourself.
+
+```dart
+ImpaktfullUiPopover(
+  alignment: ImpaktfullUiPopoverAlignment.end,
+  semanticLabel: 'Filters',
+  targetBuilder: (context, controller) => ImpaktfullUiButton(
+    type: ImpaktfullUiButtonType.secondaryGrey,
+    title: 'Filters',
+    onTap: controller.toggle,
+  ),
+  builder: (context) => const FilterForm(),
 )
 ```
 
@@ -1278,6 +1443,39 @@ ImpaktfullUiRadioButtonListItem<SortOrder>(
   value: SortOrder.newest,
   groupValue: _sortOrder,
   onChanged: (value) => setState(() => _sortOrder = value),
+)
+```
+
+## ImpaktfullUiRangeSlider
+
+A slider with two thumbs to pick a range between a minimum and a maximum, e.g. a price from 20 to 80. Every thumb is focusable and a slider of its own for screen readers. [Docs](https://docs.page/impaktfull/flutter_impaktfull_ui/components/range-slider)
+
+- `ImpaktfullUiRangeSlider(...)`: `value`* (`RangeValues`), `min`*, `max`*, `onChanged`* (`ValueChanged<RangeValues>?`, `null` disables), `onChangeStart`, `onChangeEnd`, `divisions` (the values snap to that many equal steps, `null` (default) is continuous), `semanticLabel`, `semanticFormatterCallback` (`String Function(double)`).
+
+```dart
+ImpaktfullUiRangeSlider(
+  value: _price,
+  min: 0,
+  max: 100,
+  divisions: 20,
+  semanticLabel: 'Price',
+  semanticFormatterCallback: (value) => '€ ${value.round()}',
+  onChanged: (value) => setState(() => _price = value),
+)
+```
+
+## ImpaktfullUiRating
+
+A rating with stars: `★★★½☆`. Read-only for an average (3.7 fills 70% of the fourth star), or the user rates with a tap, a drag or the arrow keys. [Docs](https://docs.page/impaktfull/flutter_impaktfull_ui/components/rating)
+
+- `ImpaktfullUiRating(...)`: `value`* (`double`, between 0 and `max`), `onChanged`* (`ValueChanged<double>?`, `null` is read-only), `max` (default `5`), `allowHalf`, `size` (`ImpaktfullUiRatingSize.small`, `medium` (default), `large`), `semanticLabel`.
+
+```dart
+ImpaktfullUiRating(
+  value: _rating,
+  allowHalf: true,
+  semanticLabel: 'Your rating',
+  onChanged: (value) => setState(() => _rating = value),
 )
 ```
 
@@ -1602,6 +1800,22 @@ ImpaktfullUiTable(
         ],
       ),
   ],
+)
+```
+
+## ImpaktfullUiTagInputField
+
+An input field where what the user types becomes tags: enter or a comma adds a tag, backspace in an empty field removes the last one, and matching suggestions show below the field. It looks like an `ImpaktfullUiInputField`. [Docs](https://docs.page/impaktfull/flutter_impaktfull_ui/components/tag-input-field)
+
+- `ImpaktfullUiTagInputField(...)`: `value`* (`List<String>`, the tags), `onChanged`* (`ValueChanged<List<String>>?`, `null` disables), `label`, `placeholder`, `hint`, `error`, `suggestions` (`List<String>`, the ones that contain the typed text and are not a tag yet show), `maxSuggestions` (default `5`), `focusNode`.
+
+```dart
+ImpaktfullUiTagInputField(
+  label: 'Topics',
+  placeholder: 'Add a topic',
+  value: _topics,
+  suggestions: const ['flutter', 'dart', 'firebase'],
+  onChanged: (value) => setState(() => _topics = value),
 )
 ```
 

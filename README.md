@@ -368,7 +368,7 @@ ImpaktfullUiApp(
 
 Everything `withMinimalChanges` builds is a **base token**: the colors, the text
 styles, the border radius and spacing scale, the animation durations, the
-shadows and the assets. It builds the 90 component themes from them with
+shadows and the assets. It builds the 99 component themes from them with
 `ImpaktfullUiComponentsTheme.getDefault`, so a base token you change reaches
 every component.
 
@@ -530,7 +530,7 @@ ImpaktfullUiCard(
 
 #### Changing a base token everywhere: `copyWithBaseTokens`
 
-`copyWith` replaces exactly what you pass it, so `theme.copyWith(colors: ...)` changes `theme.colors` and leaves the 90 component themes alone: they were built from the old colors and keep them. That is on purpose — `copyWith` never throws away a per-component token you layered on top.
+`copyWith` replaces exactly what you pass it, so `theme.copyWith(colors: ...)` changes `theme.colors` and leaves the 99 component themes alone: they were built from the old colors and keep them. That is on purpose — `copyWith` never throws away a per-component token you layered on top.
 
 To change a base token *everywhere*, use `copyWithBaseTokens`. It replaces the base token groups and builds every component theme again from them:
 

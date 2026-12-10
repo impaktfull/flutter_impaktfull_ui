@@ -667,7 +667,7 @@ void main() {
 
   docsScreenshot(
     'context-menu',
-    size: const Size(320, 260),
+    size: const Size(320, 272),
     alignment: Alignment.topCenter,
     pumpBeforeTest: (tester) async {
       await tester.pumpAndSettle();
@@ -676,7 +676,7 @@ void main() {
       for (final menu
           in find.byType(ImpaktfullUiContextMenu).evaluate().toList()) {
         await tester.longPressAt(
-          tester.getTopLeft(find.byWidget(menu.widget)) + const Offset(96, 64),
+          tester.getTopLeft(find.byWidget(menu.widget)) + const Offset(96, 76),
         );
         await tester.pumpAndSettle();
       }
