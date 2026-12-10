@@ -307,6 +307,8 @@ impaktfull_ui is not 1.0.0 yet, but it never removes public API in one step: a r
 
 > **Coming from 0.79.x or older? Upgrade to exactly `0.80.0` first.** It renamed a lot of public API, and it is the only release where both the old and the new names exist. Run `dart fix --apply` there, then move on to the latest version.
 
+> **0.81.0 changes the default look and interactions.** To keep the look of 0.80 while you migrate, use `impaktfullUiTheme: ImpaktfullUiTheme.getClassic()` and `impaktfullUiDarkTheme: ImpaktfullUiTheme.getClassicDark()` (deprecated, removed in 1.0.0). See [Upgrading to 0.81.0](https://docs.page/impaktfull/flutter_impaktfull_ui/migrations/1-0-0#upgrading-to-0810-the-new-default-look).
+
 Every step, and the move to `package:material_ui`, is in [Upgrading](https://docs.page/impaktfull/flutter_impaktfull_ui/upgrading). Every deprecation and its replacement is in the [1.0.0 migration guide](https://docs.page/impaktfull/flutter_impaktfull_ui/migrations/1-0-0) and under **Deprecations** in the [CHANGELOG](https://github.com/impaktfull/flutter_impaktfull_ui/blob/main/CHANGELOG.md).
 
 ## Coding agents

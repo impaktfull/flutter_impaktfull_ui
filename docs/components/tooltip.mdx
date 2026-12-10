@@ -50,6 +50,16 @@ See [Component tokens](/theming/component-tokens) to change it for the whole app
 - Screen readers announce the `message` with the child, as Flutter's `Tooltip` does.
 - With "reduce motion", the tooltip appears and disappears without a transition.
 
+## Testing
+
+`ImpaktfullUiTooltip` builds a `RawTooltip`, not a Material `Tooltip` (since 0.81.0). In a widget test, find it by its message, which works with both:
+
+```dart
+expect(find.byTooltip('Synced 2 minutes ago'), findsOneWidget);
+// Show it without a pointer:
+tester.state<RawTooltipState>(find.byType(RawTooltip)).ensureTooltipVisible();
+```
+
 ## Related
 
 - [Icon Button](/components/icon-button) for a button with a tooltip.

@@ -41,7 +41,7 @@ class MyApp extends StatelessWidget {
 
 - `ImpaktfullUiApp` replaces `MaterialApp`. It provides the theme, the localizations, the snacks and the overridden components. Every component needs it (or at least an `ImpaktfullUiThemeConfigurator`) above it.
 - impaktfull_ui is built on `package:material_ui` (Material moved out of the framework in Flutter 3.50). Import `package:material_ui/material_ui.dart` (or `package:flutter/widgets.dart` when you only need widgets), **not** `package:flutter/material.dart`. A `ThemeData` passed to `materialLightTheme` / `materialDarkTheme` and `GlobalMaterialLocalizations` must come from `material_ui`. `dart fix --apply --code=migrate_design_widgets` migrates an existing app.
-- Without a theme the app uses `ImpaktfullUiTheme.getDefault()`, the impaktfull branding. The package ships no fonts: bundle Ubuntu and Geologica in the app, or pass your own families (see references/theming.md).
+- Without a theme the app uses `ImpaktfullUiTheme.getDefault()`, the impaktfull branding. The package ships no fonts: bundle Geist and Geist Mono (declared as `GeistMono`) in the app, or pass your own families (see references/theming.md). An app that upgrades from 0.80 and wants to keep its old look uses `ImpaktfullUiTheme.getClassic()` / `getClassicDark()` (deprecated, removed in 1.0.0) while it migrates.
 
 ## Workflow
 
