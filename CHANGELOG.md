@@ -1,5 +1,92 @@
 # Changelog
 
+## [0.81.0](https://github.com/impaktfull/flutter_impaktfull_ui/compare/v0.80.1...v0.81.0) (2026-12-11)
+
+
+### Features
+
+* a refreshed default theme, interaction states and new components ([#123](https://github.com/impaktfull/flutter_impaktfull_ui/issues/123)) ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* add ImpaktfullUiBarChart, vertical bars for categories with one or more series (grouped or stacked), an axis, grid lines, value labels, a legend, a tooltip on hover or tap, an entrance animation and an announcement per bar ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* add ImpaktfullUiPieChart and ImpaktfullUiPieChart.donut, segments with gaps, a title in the middle of a donut, a legend, a tooltip on hover or tap and an announcement per segment ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* cards and list items do not scale when pressed by default (surfaceScale 1), their overlay is the feedback ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* copyWithBaseTokens keeps the component tokens of the default theme ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* every theme gets new hover, pressed and press scale defaults and animated overlays for the dropdown, the tooltip, the modal and the command menu (getClassic() keeps the interactions of 0.80) ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* Geist and Geist Mono are the default fonts of the impaktfull theme, with a new fontFamilyMono parameter on getDefault and getDefaultDark ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiActionMenu, a button that opens the same menu of actions ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiBottomNavigation floats, adapts per platform and takes an action button ([#126](https://github.com/impaktfull/flutter_impaktfull_ui/issues/126)) ([dfc7147](https://github.com/impaktfull/flutter_impaktfull_ui/commit/dfc7147ecf10d68c888ac5ed13b4b7365a6ac213))
+* ImpaktfullUiBottomNavigation shows a round action button with onActionTapped, actionAsset, actionSemanticLabel and actionPosition: between the items of a classic bar, beside the capsule of a floating bar ([dfc7147](https://github.com/impaktfull/flutter_impaktfull_ui/commit/dfc7147ecf10d68c888ac5ed13b4b7365a6ac213))
+* ImpaktfullUiBottomNavigationTheme.adaptive(context) returns the floating theme on iOS and the classic theme elsewhere, resolved from the target platform of the Material theme and then defaultTargetPlatform, with optional classic and floating themes and floatingPlatforms ([dfc7147](https://github.com/impaktfull/flutter_impaktfull_ui/commit/dfc7147ecf10d68c888ac5ed13b4b7365a6ac213))
+* ImpaktfullUiBreadcrumbs ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiButtonColorTheme gives a solid button a hover and a pressed colour and an outlined button a hover border by default ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiButtonColorTheme.secondaryGrey, secondaryGreyBorder, secondaryGreyHover, secondaryGreyPressed and secondaryGreyDisabled, the colours of a secondary grey button (each null falls back to its secondary counterpart) ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiButtonGroup ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiButtonGroupColorTheme.selected, the background of the selected (secondary grey) button of a button group, set by the shadcn/ui and Ant Design themes ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiCard.canRequestFocus, to keep a tappable card out of the keyboard focus order ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiCommandMenu gives the keyboard focus back to the widget that had it when the window closes ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiCommandMenu.controller and ImpaktfullUiCommandMenu.of(context) open and close the command menu from code, e.g. from a "Search" button ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiCommandMenuController is a ChangeNotifier with toggle() and isOpen ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiComponentsTheme takes five new required parameters (actionMenu, barChart, menu, pieChart and popover): pass them from ImpaktfullUiComponentsTheme.getDefault ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiComponentsTheme(...) keeps compiling without actionMenu, barChart, menu, pieChart and popover: they default to the themes of ImpaktfullUiTheme.getDefault() ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiContextMenu, a menu of ImpaktfullUiMenuItems on a right click or a long press, where the pointer is, themed with ImpaktfullUiMenuTheme ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiDefaultModalRoute takes a transition and a reverseTransitionDuration ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiDropdownDurationsTheme.overlayReverse, ImpaktfullUiModalDurationsTheme.transitionReverse, ImpaktfullUiTooltipDurationsTheme.transition and transitionReverse, ImpaktfullUiCommandMenuDurationsTheme ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiFloatingBottomNavigationTheme, a subclass of ImpaktfullUiBottomNavigationTheme with the floating tokens (glass, glass edge, blur, height, margin, padding, radius, edge width, capsule shadow, action spacing); a bar floats when its theme or components.bottomNavigation of the app is one, so a floating theme in the theme of the app makes every bar float ([dfc7147](https://github.com/impaktfull/flutter_impaktfull_ui/commit/dfc7147ecf10d68c888ac5ed13b4b7365a6ac213))
+* ImpaktfullUiKbd ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiLineChartItemData.includeZero to use the range of the points for values far from 0 ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiListItemDimensTheme.trailingSize ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiModalTheme.transition is nullable: null keeps the modal transition of 0.80 (a fade, a Cupertino scale on iOS and macOS) ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiOverlayTransitionTheme: the dropdown menu, the tooltip, the modal and the command menu fade in while they grow, with a faster exit and nothing with reduce motion ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiPopover, a floating card with your own content next to a target widget, opened with a tap or an ImpaktfullUiPopoverController ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiRangeSlider ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiRating ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiScreen lets its content scroll on under a floating bottom navigation and grows its bottom padding by the space the bar covers; ImpaktfullUiBottomNavigation.floatingInsetOf gives that space to a list with a padding of its own ([dfc7147](https://github.com/impaktfull/flutter_impaktfull_ui/commit/dfc7147ecf10d68c888ac5ed13b4b7365a6ac213))
+* ImpaktfullUiSidebarNavigationItemDimensTheme.iconSize and titlePadding ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiTagInputField ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiTheme.copyWithBaseTokens(colors:) re-colours the text styles: a text style in the colour of its token (onCard in text, onCardSecondary in textSecondary, ...) takes the new colour, with its font, size, weight and letter spacing unchanged; a passed textStyles is used as it is ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiTheme.getDefault and getDefaultDark follow the impaktfull.com branding: an ink and paper palette with the purple accent, hairline borders, radius 10 and 16, pills for badges and chips, depth from surface steps ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiTooltip builds a RawTooltip instead of a Material Tooltip: find it with find.byTooltip in a widget test, TooltipThemeData.height and showOnFocus are no longer read ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiTouchFeedback draws a quiet hover (text at 3%) and pressed (5% more) overlay by default, without an ink splash ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiTouchFeedback.pressScale and onHighlightChanged ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiTouchFeedbackTheme.motion (ImpaktfullUiTouchFeedbackMotionTheme): a pressed button, icon button, chip and floating action button scale to 0.97, a card and a list item to 0.99, not with reduce motion ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiTouchFeedbackTheme.solidColors, the overlay of a component with a solid coloured background ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* new theme tokens for the classic bottom navigation (border, action colours and icon, height, border width, action size and shadow) and its items (selectedPill, an optional classic indicator, pill and indicator dimens), and ImpaktfullUiAccessibilityLocalizations.add ([dfc7147](https://github.com/impaktfull/flutter_impaktfull_ui/commit/dfc7147ecf10d68c888ac5ed13b4b7365a6ac213))
+* the default chart palette is the accent followed by tints and shades of it, far apart in lightness ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* the default theme follows the impaktfull.com branding, with Geist and Geist Mono as its fonts (to keep the 0.80 look while you migrate: the temporary ImpaktfullUiTheme.getClassic() and getClassicDark()) ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* the primary button of the default theme is the accent, in a shade where its white text meets WCAG AA, with darker hover and pressed states ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* the secondary grey button of the default theme is a filled neutral button (the text colour at 8%, 12% on hover, 16% pressed, no border), of the shadcn/ui theme the secondary variant and of the Ant Design theme the filled variant ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* the series colours of the bar and pie chart are a categorical palette derived from the accent of the theme, as theme tokens ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+
+
+### Bug Fixes
+
+* a button with a hover or pressed colour no longer draws the touch feedback overlay on top of it ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* **example:** the buttons of the theme preview wrap instead of overflowing with a wide font ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiApp gives the MaterialApp a dark ThemeData for a dark ImpaktfullUiTheme without materialLightTheme or materialDarkTheme, so an icon without a colour and the hover and focus overlays are no longer drawn for a light canvas ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiAssetWidget no longer reports an uncaught error when a rive asset fails to load ([d19174d](https://github.com/impaktfull/flutter_impaktfull_ui/commit/d19174d449243994e972e1187ed0bd90c8d2db76))
+* ImpaktfullUiBottomSheet no longer exposes a tap action that does nothing to screen readers ([d19174d](https://github.com/impaktfull/flutter_impaktfull_ui/commit/d19174d449243994e972e1187ed0bd90c8d2db76))
+* ImpaktfullUiButton no longer stays pressed when its theme loses its pressed colours during a press ([d19174d](https://github.com/impaktfull/flutter_impaktfull_ui/commit/d19174d449243994e972e1187ed0bd90c8d2db76))
+* ImpaktfullUiButton with a raised theme can be tapped when the theme has no raised background for its type ([d19174d](https://github.com/impaktfull/flutter_impaktfull_ui/commit/d19174d449243994e972e1187ed0bd90c8d2db76))
+* ImpaktfullUiCommandMenuController.show() before its menu is built no longer marks the menu as open (hide() then threw), and the controller disposes its overlay entry ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiConfetti loads the svg of its asset with the directory, suffix and package of the asset ([d19174d](https://github.com/impaktfull/flutter_impaktfull_ui/commit/d19174d449243994e972e1187ed0bd90c8d2db76))
+* ImpaktfullUiGallery no longer reports an error when an image does not load, it shows the error of ImpaktfullUiNetworkImage in the grid and the full screen view ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiImageCropCropper keeps the aspect ratio of a crop that is not square ([d19174d](https://github.com/impaktfull/flutter_impaktfull_ui/commit/d19174d449243994e972e1187ed0bd90c8d2db76))
+* ImpaktfullUiLineChart uses an explicit minX, maxX, minY or maxY as given instead of widening the axis to 0 ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiLineChart uses an explicit minX, maxX, minY or maxY instead of always widening the range to 0 ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* ImpaktfullUiTouchFeedback in a mobile browser activates the focused element with enter ([d19174d](https://github.com/impaktfull/flutter_impaktfull_ui/commit/d19174d449243994e972e1187ed0bd90c8d2db76))
+* ImpaktfullUiVirtualKeyboard with a config of one row fits its input and its keys ([d19174d](https://github.com/impaktfull/flutter_impaktfull_ui/commit/d19174d449243994e972e1187ed0bd90c8d2db76))
+* shift+tab from an ImpaktfullUiInputField moves to the previous field instead of back into the same one ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* the date formats of the components no longer throw when Intl.defaultLocale has no date data ([d19174d](https://github.com/impaktfull/flutter_impaktfull_ui/commit/d19174d449243994e972e1187ed0bd90c8d2db76))
+* the default ImpaktfullUiTooltip text uses the text style of the theme on its primary background instead of Flutter's default ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* the iconTheme of the Material theme reaches the pages, also below the package:flutter/material.dart compatibility bridge ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* the open window of ImpaktfullUiCommandMenu is built again when the menu is built again, so it no longer shows outdated results ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* the selected day of the date picker uses the text colour on the accent ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+* the title of a destructive secondary, tertiary and link button of the default theme has a contrast of 4.5 on the canvas and the cards ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+
+
+### Deprecations
+
+* ImpaktfullUiTheme.getClassic and getClassicDark, a temporary way to keep the 0.80 look, removed in 1.0.0 ([f1ea56a](https://github.com/impaktfull/flutter_impaktfull_ui/commit/f1ea56ac54f2a31077bacf35a74e03d74bbfd9e5))
+
 ## [0.80.1](https://github.com/impaktfull/flutter_impaktfull_ui/compare/v0.80.0...v0.80.1) (2026-12-10)
 
 
