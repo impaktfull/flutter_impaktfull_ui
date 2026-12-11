@@ -353,6 +353,7 @@ abstract final class _ImpaktfullTheme {
         colors: components.bottomNavigationItem.colors.copyWith(
           active: colors.text,
           inactive: colors.textTertiary,
+          selectedPill: colors.text.withValues(alpha: 0.08),
         ),
         textStyles: components.bottomNavigationItem.textStyles.copyWith(
           activeLabel:

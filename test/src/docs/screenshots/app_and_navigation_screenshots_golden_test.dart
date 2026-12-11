@@ -580,6 +580,31 @@ void main() {
   );
 
   // --------------------------------------------------------------------------
+  // bottom-navigation-floating
+  // Docs: docs/components/bottom-navigation.mdx
+  // --------------------------------------------------------------------------
+  docsScreenshot(
+    'bottom-navigation-floating',
+    size: const Size(390, 320),
+    padding: EdgeInsets.zero,
+    builder: () => _screenSized(
+      const Size(390, 320),
+      Builder(
+        builder: (context) => ImpaktfullUiScreen(
+          bottomChild: ImpaktfullUiBottomNavigation(
+            theme: ImpaktfullUiFloatingBottomNavigationTheme.fromTheme(
+              ImpaktfullUiTheme.of(context),
+            ),
+            onActionTapped: _noop,
+            items: _bottomNavigationItems(),
+          ),
+          child: SingleChildScrollView(child: _messageList()),
+        ),
+      ),
+    ),
+  );
+
+  // --------------------------------------------------------------------------
   // sidebar-navigation
   // Docs: docs/components/sidebar-navigation.mdx
   // README: the component tour

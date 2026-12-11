@@ -1,9 +1,11 @@
 ---
 title: Bottom Navigation
-description: ImpaktfullUiBottomNavigation, the bar at the bottom of an app with an item per main section, each with an icon, a title and a badge.
+description: ImpaktfullUiBottomNavigation, the bar at the bottom of an app with an item per main section, each with an icon, a title and a badge, fixed at the bottom or floating as a glass capsule, with an optional action button.
 ---
 
 `ImpaktfullUiBottomNavigation` is the navigation bar at the bottom of a phone app. Every item is an `ImpaktfullUiBottomNavigationItem` with an icon and a title, and takes an equal part of the width. Use it for three to five main sections; use [Sidebar Navigation](/components/sidebar-navigation) on bigger screens.
+
+The theme of the bar decides how it looks. An `ImpaktfullUiBottomNavigationTheme` (the default) is a classic bar, fixed at the bottom. An `ImpaktfullUiFloatingBottomNavigationTheme` is a glass capsule that floats over the content. `ImpaktfullUiBottomNavigationTheme.adaptive` picks one of both for the platform. Both can show a round action button, e.g. a +.
 
 ![ImpaktfullUiBottomNavigation in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/bottom-navigation.png)
 
@@ -32,15 +34,116 @@ ImpaktfullUiScreen(
 )
 ```
 
+## Floating, adaptive and an action button
+
+![A floating ImpaktfullUiBottomNavigation with an action button over a list, in light and dark](https://raw.githubusercontent.com/impaktfull/flutter_impaktfull_ui/main/docs/assets/screenshots/bottom-navigation-floating.png)
+
+A floating bar is a glass capsule 16 from the edges of the screen, with the selected item on a pill. The content scrolls on under it and shows blurred through the glass. A bar floats when its theme is an `ImpaktfullUiFloatingBottomNavigationTheme`: the `theme` of the bar, or `components.bottomNavigation` of the app. With an `onActionTapped`, the action button sits beside the capsule:
+
+```dart
+ImpaktfullUiScreen(
+  bottomChild: ImpaktfullUiBottomNavigation(
+    theme: ImpaktfullUiFloatingBottomNavigationTheme.fromTheme(
+      ImpaktfullUiTheme.of(context),
+    ),
+    onActionTapped: _onAddTapped,
+    actionSemanticLabel: 'New post',
+    items: _items,
+  ),
+  child: ListView(children: _posts),
+)
+```
+
+On a classic bar the action button sits in the middle of the items. `actionPosition` puts it at the `start` or the `end` instead (on a floating bar: before or after the capsule):
+
+```dart
+ImpaktfullUiBottomNavigation(
+  onActionTapped: _onAddTapped,
+  actionPosition: ImpaktfullUiBottomNavigationActionPosition.end,
+  items: _items,
+)
+```
+
+### A floating bar for the whole app
+
+Set the floating theme as `components.bottomNavigation` of the theme of the app, and every bar without a `theme` of its own floats:
+
+```dart
+final base = ImpaktfullUiTheme.getDefault();
+final theme = base.copyWith(
+  components: base.components.copyWith(
+    bottomNavigation: ImpaktfullUiFloatingBottomNavigationTheme.fromTheme(base),
+  ),
+);
+```
+
+`fromTheme` keeps the bottom navigation tokens of that theme (the action button, the background) and derives the floating ones (glass, edge, radius, shadow) from its base tokens, in light and in dark. Build the theme of a dark variant from the dark base theme. `copyWithBaseTokens` builds every component theme again, so apply the floating theme after it.
+
+The `theme` of a bar wins over the theme of the app.
+
+### Adaptive: floating on iOS
+
+`ImpaktfullUiBottomNavigationTheme.adaptive(context)` returns the floating theme on iOS and the classic theme on every other platform:
+
+```dart
+ImpaktfullUiBottomNavigation(
+  theme: ImpaktfullUiBottomNavigationTheme.adaptive(context),
+  onActionTapped: _onAddTapped,
+  items: _items,
+)
+```
+
+It resolves the platform of `context` in this order:
+
+1. the target platform of the Material theme (`Theme.of(context).platform`), so a `platform` set on the `ThemeData` of the app wins: an Android target platform on an iPhone gets the classic bar;
+2. without one, the platform the app runs on (`defaultTargetPlatform`, which follows `debugDefaultTargetPlatformOverride` in tests).
+
+Pass your own themes and the platforms that float:
+
+```dart
+ImpaktfullUiBottomNavigationTheme.adaptive(
+  context,
+  classic: myClassicTheme,
+  floating: myFloatingTheme,
+  floatingPlatforms: {TargetPlatform.iOS, TargetPlatform.macOS},
+)
+```
+
+Without them, `classic` is `components.bottomNavigation` of the app (its classic tokens when that is a floating theme) and `floating` is the floating theme of the app, or `ImpaktfullUiFloatingBottomNavigationTheme.fromTheme` of the theme of the app. It needs a `BuildContext` below the `ImpaktfullUiApp`: use it as the `theme` of a bar, or where a screen builds its bars.
+
+### Content under a floating bar
+
+Give the bar to `bottomChild` of an [`ImpaktfullUiScreen`](/components/screen). Under a floating bar the screen lays the content out to the bottom of the screen and grows its bottom padding (`MediaQuery.paddingOf(context).bottom`) to the space the bar covers: its top margin, its height and the safe area of the device. A `ListView` or `CustomScrollView` without a padding of its own already ends with that padding, so its last row comes to rest above the bar. The floating action button of the screen moves up with it.
+
+A scrollable with a padding of its own adds `ImpaktfullUiBottomNavigation.floatingInsetOf(context)` to its bottom padding. It is the same space, also inside a list (which removes the padding of `MediaQuery` for its children), and 0 under a classic bar:
+
+```dart
+ListView(
+  padding: EdgeInsets.fromLTRB(
+    16,
+    16,
+    16,
+    16 + ImpaktfullUiBottomNavigation.floatingInsetOf(context),
+  ),
+  children: _posts,
+)
+```
+
+`isFloating(context)` and `floatingSpace(context)` of a bar tell a layout of your own whether the bar floats and how much space it covers.
+
 ## Parameters
 
 | Parameter | Type | Description |
 | --------- | ---- | ----------- |
 | `items` | `List<Widget>` | **Required.** The items, usually `ImpaktfullUiBottomNavigationItem`s. Each one takes an equal part of the width |
+| `onActionTapped` | `VoidCallback?` | Called when the action button is tapped. Without it, there is no action button |
+| `actionAsset` | `ImpaktfullUiAsset?` | The icon of the action button. Defaults to `assets.action` of the theme, a + |
+| `actionSemanticLabel` | `String?` | What screen readers announce for the action button. Defaults to `ImpaktfullUiAccessibilityLocalizations.add` (`Add`) |
+| `actionPosition` | `ImpaktfullUiBottomNavigationActionPosition` | `start`, `center` or `end` (default: `center`, the middle of a classic bar and after the capsule of a floating bar) |
 | `removeTop` | `bool` | Ignores the safe area at the top. Set it to `false` when the bar is at the top of the screen (default: `true`) |
-| `theme` | `ImpaktfullUiBottomNavigationTheme?` | Overrides the theme of the app for this bar |
+| `theme` | `ImpaktfullUiBottomNavigationTheme?` | Overrides the theme of the app for this bar. An `ImpaktfullUiFloatingBottomNavigationTheme` makes it float |
 
-The bar keeps its items above the home indicator of the device.
+The bar keeps its items above the home indicator of the device: a floating bar keeps at least its bottom margin, or the safe area when that is larger.
 
 ### ImpaktfullUiBottomNavigationItem
 
@@ -52,34 +155,62 @@ The bar keeps its items above the home indicator of the device.
 | `selectedAsset` | `ImpaktfullUiAsset?` | The icon when the item is selected, e.g. a filled variant. Defaults to `asset` |
 | `showTitle` | `bool` | Shows the `title` under the icon. Without it, the title is the tooltip of the item (default: `true`) |
 | `onTap` | `VoidCallback?` | Called when the item is tapped |
-| `badgeShow` | `bool` | Shows a dot on the icon (default: `false`) |
+| `badgeShow` | `bool` | Shows a dot on the icon, e.g. for something unread (default: `false`) |
 | `badgeText` | `String?` | Shows a badge with this text on the icon, e.g. a count. It is shown even when `badgeShow` is false |
 | `badgeColor` | `Color?` | The colour of the badge. Defaults to `badgeActive` or `badgeInActive` of the theme |
 | `theme` | `ImpaktfullUiBottomNavigationItemTheme?` | Overrides the theme of the app for this item |
 
+An item follows the bar it is in: in a floating bar it fills the height of the capsule and the selected item sits on a pill (`colors.selectedPill`); in a classic bar it has no indicator, unless the theme gives it an `indicator` colour (a pill of 64 x 32 behind the icon, like a Material 3 navigation bar).
+
 ## Theming
 
-`ImpaktfullUiBottomNavigationTheme` is `theme.components.bottomNavigation`. Read it with `ImpaktfullUiBottomNavigationTheme.of(context)`.
+`ImpaktfullUiBottomNavigationTheme` is `theme.components.bottomNavigation`. Read it with `ImpaktfullUiBottomNavigationTheme.of(context)`: it is the theme of the classic bar, or an `ImpaktfullUiFloatingBottomNavigationTheme` when the app made its bars float.
 
 | Group | Tokens |
 | ----- | ------ |
-| `colors` | `background` |
-| `shadows` | `background` |
+| `assets` | `action` (the icon of the action button) |
+| `colors` | `background` and `border` (the line on top) of the classic bar, `actionBackground`, `actionIcon` |
+| `dimens` | `height` and `borderWidth` of the classic bar, `actionSize` (the action button of a classic bar) |
+| `shadows` | `background` (classic), `action` (the action button of a classic bar) |
+
+`ImpaktfullUiFloatingBottomNavigationTheme` extends it with the floating tokens. Its `copyWith` returns a floating theme, also when it is called on an `ImpaktfullUiBottomNavigationTheme` that is one.
+
+| Group | Tokens |
+| ----- | ------ |
+| `floatingColors` | `glass` (the capsule, defaults to `colors.background`), `glassEdge` |
+| `floatingDimens` | `height` (the capsule and the action button beside it), `margin`, `padding`, `borderRadius`, `blurSigma`, `edgeWidth`, `actionSpacing` (between the capsule and the action button) |
+| `floatingShadows` | `capsule` (the capsule and its action button) |
+
+The action button of both takes `assets.action`, `colors.actionBackground` and `colors.actionIcon`. The defaults come from the theme of the app, in light and in dark: the glass is the `card` colour, translucent, the action button the `accent` colour.
 
 `ImpaktfullUiBottomNavigationItemTheme` is `theme.components.bottomNavigationItem`. Read it with `ImpaktfullUiBottomNavigationItemTheme.of(context)`.
 
 | Group | Tokens |
 | ----- | ------ |
-| `colors` | `active`, `inactive` (the icon), `badgeActive`, `badgeInActive` |
-| `dimens` | `padding`, `paddingWithoutTitle` |
+| `colors` | `active`, `inactive` (the icon), `badgeActive`, `badgeInActive`, `selectedPill` (floating), `indicator` (classic, none by default) |
+| `dimens` | `padding`, `paddingWithoutTitle`, `floatingPadding`, `pillBorderRadius`, `indicatorSize`, `indicatorBorderRadius` |
 | `textStyles` | `activeLabel`, `inActiveLabel` |
 
-See [Component tokens](/theming/component-tokens) to change it for the whole app.
+See [Component tokens](/theming/component-tokens) to change it for the whole app. To change one bar, pass a `theme`:
+
+```dart
+final floating = ImpaktfullUiFloatingBottomNavigationTheme.fromTheme(
+  ImpaktfullUiTheme.of(context),
+);
+ImpaktfullUiBottomNavigation(
+  theme: floating.copyWith(
+    floatingDimens: floating.floatingDimens.copyWith(height: 72, blurSigma: 0),
+    colors: floating.colors.copyWith(actionBackground: Colors.black),
+  ),
+  items: _items,
+)
+```
 
 ## Accessibility
 
 - Every item is announced as a button with its selected state. With `showTitle: false`, the `title` is the tooltip and is still announced.
 - Every item is focusable with tab and activated with enter and space.
+- The action button is announced as a button with `actionSemanticLabel`, or `ImpaktfullUiAccessibilityLocalizations.add`. It is focusable and activated like the items.
 
 ## Related
 

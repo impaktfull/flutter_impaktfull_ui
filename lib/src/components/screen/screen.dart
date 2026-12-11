@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:impaktfull_ui/src/components/auto_layout/auto_layout.dart';
+import 'package:impaktfull_ui/src/components/bottom_navigation/bottom_navigation.dart';
+import 'package:impaktfull_ui/src/components/bottom_navigation/model/bottom_navigation_scope.dart';
 import 'package:impaktfull_ui/src/components/nav_bar/nav_bar.dart';
 import 'package:impaktfull_ui/src/components/screen/screen.style.dart';
 import 'package:impaktfull_ui/src/components/status_bar/status_bar.dart';
@@ -98,7 +100,44 @@ class ImpaktfullUiScreenState extends State<ImpaktfullUiScreen> {
             widget.subtitle != null ||
             widget.actions.isNotEmpty ||
             widget.bottomNavBarChild != null;
-        final hasBottomChild = widget.bottomChild != null;
+        final bottomChild = widget.bottomChild;
+        // A floating bottom navigation floats over the content: the content
+        // runs on under it, with the space the bar covers as its bottom
+        // padding.
+        final floatingBar = bottomChild is ImpaktfullUiBottomNavigation &&
+                bottomChild.isFloating(context)
+            ? bottomChild
+            : null;
+        final floatingSpace = floatingBar?.floatingSpace(context) ?? 0;
+        final hasBottomChild = bottomChild != null && floatingBar == null;
+        Widget buildContent(BuildContext context) => SizedBox(
+              width: double.infinity,
+              child: MediaQuery.removePadding(
+                context: context,
+                removeTop: hasNavbar,
+                removeBottom: hasBottomChild,
+                child: Builder(
+                  builder: (context) => Stack(
+                    alignment: widget.floatingActionButtonAlignment,
+                    children: [
+                      Positioned.fill(
+                        child: SizedBox(
+                          child: widget.child,
+                        ),
+                      ),
+                      if (widget.floatingActionButton != null) ...[
+                        Padding(
+                          padding: componentTheme
+                              .dimens.floatingActionButtonPadding
+                              .add(MediaQuery.paddingOf(context)),
+                          child: widget.floatingActionButton!,
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+            );
         return PopScope(
           onPopInvokedWithResult: (didPop, result) =>
               widget.onPopInvoked?.call(),
@@ -144,36 +183,39 @@ class ImpaktfullUiScreenState extends State<ImpaktfullUiScreen> {
                         ),
                       ],
                       Expanded(
-                        child: SizedBox(
-                          width: double.infinity,
-                          child: MediaQuery.removePadding(
-                            context: context,
-                            removeTop: hasNavbar,
-                            removeBottom: hasBottomChild,
-                            child: Builder(
-                              builder: (context) => Stack(
-                                alignment: widget.floatingActionButtonAlignment,
+                        child: floatingBar == null
+                            ? buildContent(context)
+                            : Stack(
                                 children: [
                                   Positioned.fill(
-                                    child: SizedBox(
-                                      child: widget.child,
+                                    child: MediaQuery(
+                                      data: MediaQuery.of(context).copyWith(
+                                        padding: MediaQuery.paddingOf(context)
+                                            .copyWith(
+                                          bottom: floatingSpace,
+                                        ),
+                                      ),
+                                      child: BottomNavigationFloatingInsetScope(
+                                        inset: floatingSpace,
+                                        child: Builder(builder: buildContent),
+                                      ),
                                     ),
                                   ),
-                                  if (widget.floatingActionButton != null) ...[
-                                    Padding(
-                                      padding: componentTheme
-                                          .dimens.floatingActionButtonPadding
-                                          .add(MediaQuery.paddingOf(context)),
-                                      child: widget.floatingActionButton!,
+                                  PositionedDirectional(
+                                    start: 0,
+                                    end: 0,
+                                    bottom: 0,
+                                    child: MediaQuery.removePadding(
+                                      context: context,
+                                      removeTop: hasNavbar,
+                                      child: floatingBar,
                                     ),
-                                  ],
+                                  ),
                                 ],
                               ),
-                            ),
-                          ),
-                        ),
                       ),
-                      if (widget.bottomChild != null) ...[
+                      if (widget.bottomChild != null &&
+                          floatingBar == null) ...[
                         MediaQuery.removePadding(
                           context: context,
                           removeTop: hasNavbar,

@@ -250,7 +250,7 @@ final catalogEntries = <CatalogEntry>[
     name: 'Bottom Navigation',
     group: CatalogGroup.navigation,
     description:
-        'The bar at the bottom of an app with an item per main section, each with an icon, a title and a badge.',
+        'The bar at the bottom of an app with an item per main section, each with an icon, a title and a badge, fixed or floating, with an optional action button.',
     docSlug: 'bottom-navigation',
     item: BottomNavigationLibraryItem(),
   ),
