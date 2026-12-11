@@ -12,8 +12,13 @@ class AssetPainter {
     if (asset == null) return;
     if (this.asset == asset) return;
     this.asset = asset;
-    if (asset.svgAsset != null) {
-      final data = await rootBundle.loadString(asset.svgAsset!);
+    final svgAsset = asset.getFullSvgAsset();
+    if (svgAsset != null) {
+      // The same key as SvgPicture.asset of ImpaktfullUiAssetWidget: with the
+      // directory, the suffix and the package of the asset.
+      final package = asset.package;
+      final key = package == null ? svgAsset : 'packages/$package/$svgAsset';
+      final data = await rootBundle.loadString(key);
       _pictureInfo = await vg.loadPicture(
         SvgStringLoader(data),
         null,

@@ -3,9 +3,7 @@ import 'dart:math';
 import 'package:flutter/widgets.dart';
 import 'package:impaktfull_ui/src/util/locale/locale_util.dart';
 
-class FileSizeCalculationUtil {
-  const FileSizeCalculationUtil._();
-
+abstract final class FileSizeCalculationUtil {
   /// Formats [bytes], e.g. `1.50 MB`. With a [context], the number uses the
   /// decimal separator of the locale (e.g. `1,50 MB` for `nl`).
   static String calculateFileSize(int bytes, {BuildContext? context}) {

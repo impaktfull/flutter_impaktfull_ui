@@ -241,6 +241,8 @@ class _ImpaktfullUiImageCropState extends State<ImpaktfullUiImageCrop> {
                 ),
               ],
             ),
+            // showPreview is always false, ImageCropPreview has its own tests.
+            // coverage:ignore-start
             if (widget.showPreview) ...[
               ImageCropPreview(
                 componentTheme: componentTheme,
@@ -249,6 +251,7 @@ class _ImpaktfullUiImageCropState extends State<ImpaktfullUiImageCrop> {
                 imageUrl: widget.imageUrl!,
               ),
             ],
+            // coverage:ignore-end
           ],
         );
       },

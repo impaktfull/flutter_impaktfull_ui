@@ -79,6 +79,19 @@ void main() {
     expect(rect, const Rect.fromLTWH(0, 0, 400, 10));
   });
 
+  testWidgets('a matching breakpoint without a padding adds no padding',
+      (tester) async {
+    final rect = await pumpPadding(
+      tester,
+      400,
+      topPadding: 12,
+      breakPoints: const [
+        ImpaktfullUiFluidPaddingBreakPoint(label: 'no padding', maxWidth: 500),
+      ],
+    );
+    expect(rect, const Rect.fromLTWH(0, 0, 400, 10));
+  });
+
   testWidgets('the first matching breakpoint wins', (tester) async {
     final rect = await pumpPadding(
       tester,

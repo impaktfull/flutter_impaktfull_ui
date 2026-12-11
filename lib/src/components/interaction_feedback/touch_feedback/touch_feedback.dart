@@ -247,13 +247,18 @@ class _PlatformTouchFeedbackState extends State<_PlatformTouchFeedback> {
           onDoubleTap: widget.onDoubleTap,
           onLongPress: widget.onLongPress,
           // Enter and space activate the focused element, like the InkWell
-          // below does (e.g. with a keyboard connected to a tablet).
+          // below does (e.g. with a keyboard connected to a tablet). In a
+          // browser enter is a ButtonActivateIntent, space an ActivateIntent.
           child: Actions(
             actions: <Type, Action<Intent>>{
-              if (widget.onTap != null)
+              if (widget.onTap != null) ...{
                 ActivateIntent: CallbackAction<ActivateIntent>(
                   onInvoke: (_) => widget.onTap?.call(),
                 ),
+                ButtonActivateIntent: CallbackAction<ButtonActivateIntent>(
+                  onInvoke: (_) => widget.onTap?.call(),
+                ),
+              },
             },
             child: Focus(
               focusNode: _focusNode,

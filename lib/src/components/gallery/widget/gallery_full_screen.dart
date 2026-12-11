@@ -105,11 +105,10 @@ class _ImpaktfullUiGalleryFullScreenState
         overrideComponentTheme: widget.theme,
         builder: (context, componentTheme) => Stack(
           children: [
-            GestureDetector(
-              onTap: () => Navigator.of(context).pop(),
-              child: Container(
-                color: Colors.black87,
-              ),
+            // The PageView above covers the background and takes its taps: a
+            // tap next to the image closes the full screen in the item.
+            const Positioned.fill(
+              child: ColoredBox(color: Colors.black87),
             ),
             PageView.builder(
               controller: _pageController,

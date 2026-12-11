@@ -89,6 +89,16 @@ void main() {
       expect(results, [null]);
     });
 
+    testWidgets('the back button of the screen returns null', (tester) async {
+      setScreenSize(tester, const Size(400, 800));
+      final results = <Object?>[];
+      await pumpOpener(tester, results);
+      await tester.tap(find.byTooltip('Back'));
+      await tester.pumpAndSettle();
+      expect(results, [null]);
+      expect(find.byType(ImpaktfullUiScreen), findsNothing);
+    });
+
     testWidgets('going back returns null', (tester) async {
       setScreenSize(tester, const Size(400, 800));
       final results = <Object?>[];

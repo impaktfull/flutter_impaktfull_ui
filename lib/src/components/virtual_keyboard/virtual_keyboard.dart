@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:impaktfull_ui/src/util/accessibility/accessibility.localizations.dart';
@@ -184,7 +186,14 @@ class _ImpaktfullUiVirtualKeyboardState
             fit: BoxFit.contain,
             child: SizedBox(
               width: componentTheme.dimens.maxWidth,
-              height: keys.length * 75,
+              // At least the input and one row of keys as high as the
+              // input: a keyboard with one row would not fit them.
+              height: math.max(
+                keys.length * 75,
+                (componentTheme.dimens.keyHeight +
+                        componentTheme.dimens.spacing) *
+                    2,
+              ),
               child: ImpaktfullUiAutoLayout.vertical(
                 mainAxisSize: MainAxisSize.min,
                 spacing: componentTheme.dimens.spacing,

@@ -226,6 +226,56 @@ void main() {
       expect(find.text('Detail 0 > Info'), findsOneWidget);
     });
 
+    testWidgets(
+        'keepOriginalMasterTitle without a subtitle shows the detail title '
+        'below the master title', (tester) async {
+      await pumpLayoutApp(
+        tester,
+        masterDetail(keepOriginalMasterTitle: true),
+        size: largeScreenSize,
+      );
+      await tester.tap(find.text('Item 0'));
+      await tester.pumpAndSettle();
+      expect(find.text('Master'), findsOneWidget);
+      expect(find.text('Detail 0'), findsOneWidget);
+      expect(
+        tester.getTopLeft(find.text('Master')).dy,
+        lessThan(tester.getTopLeft(find.text('Detail 0')).dy),
+      );
+    });
+
+    testWidgets('a parent that removes the detail builder restores the master',
+        (tester) async {
+      var showDetail = true;
+      late StateSetter setParentState;
+      await pumpLayoutApp(
+        tester,
+        StatefulBuilder(builder: (context, setter) {
+          setParentState = setter;
+          return ImpaktfullUiMasterDetail(
+            title: 'Master',
+            navigation: const Text('navigation'),
+            emptyDetail: const Text('empty detail'),
+            detail: showDetail
+                ? (context) => const ImpaktfullUiMasterDetailItemScreen(
+                      title: 'Detail',
+                      child: Text('detail content'),
+                    )
+                : null,
+          );
+        }),
+        size: largeScreenSize,
+      );
+      expect(find.text('Detail'), findsOneWidget);
+      expect(find.text('Master'), findsNothing);
+
+      setParentState(() => showDetail = false);
+      await tester.pumpAndSettle();
+      expect(find.text('Master'), findsOneWidget);
+      expect(find.text('Detail'), findsNothing);
+      expect(find.text('empty detail'), findsOneWidget);
+    });
+
     testWidgets('closeDetailBeforeMaster closes the detail on back',
         (tester) async {
       await pumpLayoutApp(

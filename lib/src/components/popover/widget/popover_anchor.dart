@@ -223,7 +223,9 @@ class ImpaktfullUiPopoverAnchorState extends State<ImpaktfullUiPopoverAnchor>
     final focusBeforeOpen = _focusBeforeOpen;
     _focusBeforeOpen = null;
     if (!_scopeNode.hasFocus) return;
-    if (focusBeforeOpen != null && focusBeforeOpen.context != null) {
+    // A widget that left the tree keeps the context of its focus node.
+    if (focusBeforeOpen != null &&
+        (focusBeforeOpen.context?.mounted ?? false)) {
       focusBeforeOpen.requestFocus();
     } else {
       _scopeNode.unfocus();

@@ -17,6 +17,27 @@ class RiveAsset extends StatefulWidget {
 
   @override
   State<RiveAsset> createState() => _RiveAssetState();
+
+  /// The [Fit] of rive for a [BoxFit].
+  @visibleForTesting
+  static Fit riveFit(BoxFit fit) {
+    switch (fit) {
+      case BoxFit.contain:
+        return Fit.contain;
+      case BoxFit.cover:
+        return Fit.cover;
+      case BoxFit.fill:
+        return Fit.fill;
+      case BoxFit.fitWidth:
+        return Fit.fitWidth;
+      case BoxFit.fitHeight:
+        return Fit.fitHeight;
+      case BoxFit.none:
+        return Fit.none;
+      case BoxFit.scaleDown:
+        return Fit.scaleDown;
+    }
+  }
 }
 
 class _RiveAssetState extends State<RiveAsset> {
@@ -43,8 +64,16 @@ class _RiveAssetState extends State<RiveAsset> {
     super.dispose();
   }
 
-  FileLoader _createFileLoader() =>
-      FileLoader.fromAsset(widget.asset, riveFactory: Factory.rive);
+  FileLoader _createFileLoader() {
+    final fileLoader =
+        FileLoader.fromAsset(widget.asset, riveFactory: Factory.rive);
+    // Start loading before RiveWidgetBuilder does. The loader keeps the
+    // result in a future that only a second call of `file()` listens to: when
+    // the builder is the only caller, a file that fails to load is reported
+    // as an uncaught error on top of the RiveFailed state of the builder.
+    fileLoader.file().ignore();
+    return fileLoader;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -54,12 +83,16 @@ class _RiveAssetState extends State<RiveAsset> {
       child: RiveWidgetBuilder(
         fileLoader: _fileLoader,
         builder: (context, state) {
+          // Loading a file needs the native library of rive, which the
+          // tests do not have.
+          // coverage:ignore-start
           if (state is RiveLoaded) {
             return RiveWidget(
               controller: state.controller,
-              fit: _getRiveFit(),
+              fit: RiveAsset.riveFit(widget.fit),
             );
           }
+          // coverage:ignore-end
           if (state is RiveFailed) {
             debugPrint(state.error.toString());
           }
@@ -67,24 +100,5 @@ class _RiveAssetState extends State<RiveAsset> {
         },
       ),
     );
-  }
-
-  Fit _getRiveFit() {
-    switch (widget.fit) {
-      case BoxFit.contain:
-        return Fit.contain;
-      case BoxFit.cover:
-        return Fit.cover;
-      case BoxFit.fill:
-        return Fit.fill;
-      case BoxFit.fitWidth:
-        return Fit.fitWidth;
-      case BoxFit.fitHeight:
-        return Fit.fitHeight;
-      case BoxFit.none:
-        return Fit.none;
-      case BoxFit.scaleDown:
-        return Fit.scaleDown;
-    }
   }
 }

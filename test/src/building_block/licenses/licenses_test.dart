@@ -88,6 +88,53 @@ void main() {
     expect(betaLicenses, findsNothing);
   });
 
+  testWidgets('a centered paragraph is indented, others by their indent',
+      (tester) async {
+    LicenseRegistry.reset();
+    LicenseRegistry.addLicense(
+      () => Stream.fromIterable([const _ParagraphsLicense()]),
+    );
+    await _pumpLicenses(tester, const ImpaktfullUiBBLicenses(),
+        screenSize: desktopSize);
+    await tester.tap(find.text('paragraphs'));
+    await tester.pumpAndSettle();
+    expect(
+      find.byWidgetPredicate((widget) =>
+          widget is ImpaktfullUiMarkdown &&
+          widget.data == '    Title\n\nNo indent\n\n    Indented twice'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a license that fails to load does not break the screen',
+      (tester) async {
+    LicenseRegistry.reset();
+    LicenseRegistry.addLicense(
+      () => Stream<LicenseEntry>.error(StateError('No licenses')),
+    );
+    final printed = <String?>[];
+    final originalDebugPrint = debugPrint;
+    debugPrint = (message, {wrapWidth}) => printed.add(message);
+    addTearDown(() => debugPrint = originalDebugPrint);
+
+    // The failure is reported after the stream of the registry is
+    // cancelled, which takes real time.
+    await pumpImpaktfullUiApp(tester, const ImpaktfullUiBBLicenses(),
+        screenSize: desktopSize, settle: false);
+    final loading = find.byType(ImpaktfullUiLoadingIndicator);
+    for (var i = 0; i < 250 && loading.evaluate().isNotEmpty; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump();
+    }
+    expect(loading, findsNothing);
+    await tester.pumpAndSettle();
+    expect(shownPackages(tester), isEmpty);
+    expect(find.text('No licenses found'), findsOneWidget);
+    expect(printed, contains('Bad state: No licenses'));
+  });
+
   testWidgets('searching filters on the package name', (tester) async {
     await _pumpLicenses(tester, const ImpaktfullUiBBLicenses(),
         screenSize: desktopSize);
@@ -402,4 +449,20 @@ void main() {
       expect(action.tooltip, 'Zoeken');
     });
   });
+}
+
+/// A license with a centered title and indented paragraphs, like the
+/// licenses of the Flutter engine.
+class _ParagraphsLicense extends LicenseEntry {
+  const _ParagraphsLicense();
+
+  @override
+  Iterable<String> get packages => const ['paragraphs'];
+
+  @override
+  Iterable<LicenseParagraph> get paragraphs => const [
+        LicenseParagraph('Title', LicenseParagraph.centeredIndent),
+        LicenseParagraph('No indent', 0),
+        LicenseParagraph('Indented twice', 2),
+      ];
 }

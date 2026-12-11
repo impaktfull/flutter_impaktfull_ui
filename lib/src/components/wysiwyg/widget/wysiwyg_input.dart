@@ -120,7 +120,6 @@ class _ImpaktfullUiWysiwygInputFieldState
             ImpaktfullUiCard(
               cursor: SystemMouseCursors.text,
               error: widget.error != null && widget.error!.isNotEmpty,
-              onFocus: _onFocus,
               padding: EdgeInsets.zero,
               borderRadius: inputFieldTheme.dimens.borderRadius,
               child: ImpaktfullUiAutoLayout.vertical(
@@ -204,8 +203,6 @@ class _ImpaktfullUiWysiwygInputFieldState
       );
     });
   }
-
-  void _onFocus() => _focusNode.requestFocus();
 
   void _onChangedTextFromAction(String text, TextSelection? textSelection) {
     _controller.text = text;

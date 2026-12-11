@@ -120,7 +120,10 @@ class ImpaktfullUiAssetWidget extends StatelessWidget {
               fit: fit ?? BoxFit.contain,
             );
           }
+          // Unreachable: every asset but ImpaktfullUiAsset.none has a type.
+          // coverage:ignore-start
           throw Exception('No asset provided (or asset type not supported)');
+          // coverage:ignore-end
         },
       ),
     );

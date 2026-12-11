@@ -1,7 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-class TextSizeUtil {
-  const TextSizeUtil._();
+abstract final class TextSizeUtil {
   static double getTextWidth({
     required BuildContext context,
     required String text,

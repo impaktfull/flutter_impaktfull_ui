@@ -84,10 +84,9 @@ class _ImpaktfullUiVirtualKeyboardButtonState
     final logicalKey = widget.virtualKeyboardKey.logicalKey(widget.shift);
     ImpaktfullUiVirtualKeyboardKey primaryKey;
     ImpaktfullUiVirtualKeyboardKey? secondaryKey;
-    final hasSecondaryKey = widget.virtualKeyboardKey.shiftKey != null;
-    if (hasSecondaryKey && widget.shift) {
-      primaryKey = widget.virtualKeyboardKey.shiftKey ??
-          widget.virtualKeyboardKey.defaultKey;
+    final shiftKey = widget.virtualKeyboardKey.shiftKey;
+    if (shiftKey != null && widget.shift) {
+      primaryKey = shiftKey;
       secondaryKey = widget.virtualKeyboardKey.defaultKey;
     } else {
       primaryKey = widget.virtualKeyboardKey.defaultKey;

@@ -43,4 +43,25 @@ void main() {
       expect(rows(tester), entry.value);
     });
   }
+
+  group('a bigger screen falls back to the columns of a smaller one', () {
+    Widget row({int? medium, int? large}) => ImpaktfullUiResponsiveRow(
+          maxColumns: 1,
+          mediumMaxColumns: medium,
+          largeMaxColumns: large,
+          children: [for (var i = 0; i < 6; i++) Text('$i')],
+        );
+
+    for (final (description, widget, expected) in [
+      ('maxColumns', row(), [1, 1, 1, 1, 1, 1]),
+      ('mediumMaxColumns', row(medium: 2), [2, 2, 2]),
+      ('largeMaxColumns', row(medium: 2, large: 3), [3, 3]),
+    ]) {
+      testWidgets('an extra large screen uses $description', (tester) async {
+        setScreenSize(tester, const Size(2000, 1200));
+        await pumpAndSettleComponent(tester, widget);
+        expect(rows(tester), expected);
+      });
+    }
+  });
 }

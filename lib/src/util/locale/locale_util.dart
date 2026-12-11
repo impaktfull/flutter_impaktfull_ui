@@ -13,10 +13,14 @@ import 'package:intl/intl.dart';
 /// The plain `en` locale (the default locale of `ImpaktfullUiApp`, without a
 /// country code) keeps the formats the components always used: `dd/MM/yyyy`
 /// and 24-hour time.
-class ImpaktfullUiLocaleUtil {
-  const ImpaktfullUiLocaleUtil._();
-
+abstract final class ImpaktfullUiLocaleUtil {
   static const _legacyDatePattern = 'dd/MM/yyyy';
+
+  /// The locale `intl` always has the date data of, even without
+  /// `initializeDateFormatting()`: the fallback when the default `intl`
+  /// locale has none (an app that sets `Intl.defaultLocale` without
+  /// initializing its date data).
+  static const _fallbackDateLocale = 'en_US';
 
   /// The locale of the closest [Localizations] widget, if any.
   static Locale? localeOf(BuildContext context) =>
@@ -83,7 +87,7 @@ class ImpaktfullUiLocaleUtil {
     try {
       return builder(intlLocale).format(date);
     } catch (_) {
-      return builder(null).format(date);
+      return builder(_fallbackDateLocale).format(date);
     }
   }
 
@@ -181,7 +185,7 @@ class ImpaktfullUiLocaleUtil {
     try {
       return DateFormat('', intlLocale).dateSymbols;
     } catch (_) {
-      return DateFormat('').dateSymbols;
+      return DateFormat('', _fallbackDateLocale).dateSymbols;
     }
   }
 

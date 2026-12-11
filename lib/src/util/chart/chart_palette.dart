@@ -13,9 +13,7 @@ import 'package:impaktfull_ui/src/theme/color_theme.dart';
 /// a light one, so they keep their contrast in both.
 ///
 /// An accent without a hue (black, white or grey) gives greys.
-class ImpaktfullUiChartPalette {
-  const ImpaktfullUiChartPalette._();
-
+abstract final class ImpaktfullUiChartPalette {
   /// Below this chroma an accent reads as grey.
   static const _neutralChroma = 0.04;
 

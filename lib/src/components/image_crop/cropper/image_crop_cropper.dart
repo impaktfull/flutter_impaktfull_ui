@@ -92,27 +92,28 @@ class ImpaktfullUiImageCropCropper {
     final cropRectScaleX = cropInfo.width / cropRect.width;
     final cropRectScaleY = cropInfo.height / cropRect.height;
 
-    // Crop rect info
+    // The cropped image is the biggest rect with the aspect ratio of the crop
+    // that fits in the image, the same rect the scale factors above use.
     double croppedRectHeight;
     double croppedRectWidth;
-    if (cropAspectRatio > 1) {
-      // Aspect ratio is bigger than 1:1 (example: 2/1)
+    if (imageAspectRatio > cropAspectRatio) {
+      // The image is wider than the crop (example: a 2/1 image, a 1/1 crop)
       croppedRectHeight = imageHeight;
-      croppedRectWidth = croppedRectHeight * imageAspectRatio;
-    } else if (cropAspectRatio < 1) {
-      // Aspect ratio is smaller than 1:1 (example: 1/2)
-      croppedRectWidth = imageWidth;
-      croppedRectHeight = croppedRectWidth / imageAspectRatio;
+      croppedRectWidth = croppedRectHeight * cropAspectRatio;
     } else {
-      // Aspect ratio is 1:1
-      croppedRectWidth = min(imageHeight, imageWidth);
-      croppedRectHeight = croppedRectWidth;
+      // The image is narrower than the crop or has the same aspect ratio
+      croppedRectWidth = imageWidth;
+      croppedRectHeight = croppedRectWidth / cropAspectRatio;
     }
 
-    final imageCropScaleX = croppedRectHeight / imageHeight;
-    final imageCropScaleY = croppedRectWidth / imageWidth;
-    final cropedImageWidth = croppedRectWidth * imageCropScaleX;
-    final cropedImageHeight = croppedRectHeight * imageCropScaleY;
+    // The image fits (BoxFit.contain) in the cropped image, centered, like it
+    // does in the cropper.
+    final imageFitScale = min(
+      croppedRectWidth / imageWidth,
+      croppedRectHeight / imageHeight,
+    );
+    final cropedImageWidth = imageWidth * imageFitScale;
+    final cropedImageHeight = imageHeight * imageFitScale;
 
     final spacingX = (croppedRectWidth - cropedImageWidth) / 2;
     final spacingY = (croppedRectHeight - cropedImageHeight) / 2;

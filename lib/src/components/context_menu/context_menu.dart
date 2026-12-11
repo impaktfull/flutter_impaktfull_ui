@@ -127,16 +127,24 @@ class _ImpaktfullUiContextMenuState extends State<ImpaktfullUiContextMenu> {
   /// widget: it is turned off while the pointer is over the child.
   void _onPointerEnter(PointerEnterEvent event) {
     if (!DeviceUtil.isWeb() || _hasDisabledBrowserContextMenu) return;
+    // BrowserContextMenu asserts that it runs on the web: these lines only
+    // run in the browser (tool/test_web.sh), not in the coverage run on the
+    // Dart VM.
+    // coverage:ignore-start
     if (!BrowserContextMenu.enabled) return;
     _hasDisabledBrowserContextMenu = true;
     BrowserContextMenu.disableContextMenu();
+    // coverage:ignore-end
   }
 
   void _onPointerExit(PointerExitEvent event) => _enableBrowserContextMenu();
 
   void _enableBrowserContextMenu() {
     if (!_hasDisabledBrowserContextMenu) return;
+    // Only on the web, see _onPointerEnter.
+    // coverage:ignore-start
     _hasDisabledBrowserContextMenu = false;
     BrowserContextMenu.enableContextMenu();
+    // coverage:ignore-end
   }
 }

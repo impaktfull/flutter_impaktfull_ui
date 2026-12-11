@@ -183,6 +183,73 @@ void main() {
     });
   });
 
+  group('highlight updates', () {
+    testWidgets('losing the focus removes the highlight', (tester) async {
+      await pumpAccessibilityApp(
+        tester,
+        const Center(child: ImpaktfullUiPieChart(segments: _segments)),
+      );
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await tester.pump();
+      expect(_painter(tester).highlightedSegment, 0);
+
+      final focus = FocusManager.instance.primaryFocus!;
+      focus.unfocus();
+      await tester.pump();
+      expect(focus.hasFocus, isFalse);
+      await tester.pump();
+      expect(_painter(tester).highlightedSegment, isNull);
+    });
+
+    testWidgets('a highlighted segment that is removed is not highlighted',
+        (tester) async {
+      await pumpAccessibilityApp(
+        tester,
+        const Center(
+          child: ImpaktfullUiPieChart(segments: _segments, showLegend: false),
+        ),
+      );
+      await tester.tapAt(_segmentCenter(tester, 3));
+      await tester.pump();
+      expect(_painter(tester).highlightedSegment, 3);
+
+      await pumpAccessibilityApp(
+        tester,
+        Center(
+          child: ImpaktfullUiPieChart(
+            segments: _segments.take(2).toList(),
+            showLegend: false,
+          ),
+        ),
+      );
+      expect(_painter(tester).highlightedSegment, isNull);
+    });
+
+    testWidgets('a highlighted segment that stays keeps its highlight',
+        (tester) async {
+      await pumpAccessibilityApp(
+        tester,
+        const Center(
+          child: ImpaktfullUiPieChart(segments: _segments, showLegend: false),
+        ),
+      );
+      await tester.tapAt(_segmentCenter(tester, 0));
+      await tester.pump();
+      await pumpAccessibilityApp(
+        tester,
+        Center(
+          child: ImpaktfullUiPieChart(
+            segments: _segments.take(2).toList(),
+            showLegend: false,
+          ),
+        ),
+      );
+      expect(_painter(tester).highlightedSegment, 0);
+    });
+  });
+
   group('geometry', () {
     PieChartGeometry geometry({
       List<ImpaktfullUiPieChartSegment> segments = _segments,
@@ -242,6 +309,18 @@ void main() {
       final path = pie.pathOf(pie.arcs.single);
       expect(path.contains(const Offset(50, 10)), isTrue);
       expect(path.contains(const Offset(50, 50)), isTrue);
+    });
+
+    test('one segment of a donut is a ring', () {
+      final donut = geometry(
+        holeRatio: 0.5,
+        segments: const [
+          ImpaktfullUiPieChartSegment(title: 'All', value: 1),
+        ],
+      );
+      final path = donut.pathOf(donut.arcs.single);
+      expect(path.contains(const Offset(50, 10)), isTrue);
+      expect(path.contains(const Offset(50, 50)), isFalse);
     });
 
     test('no segments has no arcs', () {
@@ -310,6 +389,24 @@ void main() {
       expect(tester.getSize(_paint), const Size.square(120));
       final geometry = _painter(tester).geometry;
       expect(geometry.innerRadius, geometry.outerRadius * 0.5);
+    });
+
+    testWidgets('a background colour is painted behind the chart',
+        (tester) async {
+      final base = ImpaktfullUiTheme.getDefault().components.pieChart;
+      const background = Color(0xFF00FF00);
+      await pumpAccessibilityApp(
+        tester,
+        Center(
+          child: ImpaktfullUiPieChart(
+            segments: _segments,
+            theme: base.copyWith(
+              colors: base.colors.copyWith(background: background),
+            ),
+          ),
+        ),
+      );
+      expect(_paint, paints..rect(color: background));
     });
 
     testWidgets('a segment colour wins over the theme', (tester) async {

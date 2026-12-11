@@ -108,4 +108,18 @@ void main() {
     expect(cardTheme.dimens.padding, theme.components.card.dimens.padding);
     expect(buttonTheme, same(theme.components.button));
   });
+
+  test('ImpaktfullUiSectionTitleColorTheme.icons', () {
+    final colors = theme.components.sectionTitle.colors;
+    const color = Color(0xFF123456);
+    expect(colors.copyWith(), colors);
+    expect(colors.copyWith(icons: color).icons, color);
+  });
+
+  test('a theme without tokens equals every theme of its type', () {
+    const durations = ImpaktfullUiCmsHeaderDurationsTheme();
+    expect(durations.copyWith(), durations);
+    expect(durations.copyWith().hashCode, durations.hashCode);
+    expect(durations, isNot(const ImpaktfullUiAccordionColorTheme()));
+  });
 }

@@ -22,13 +22,10 @@ class ImpaktfullUiPagination extends StatelessWidget {
   /// The texts of the pagination. Defaults to the localizations of the app.
   final ImpaktfullUiPaginationLocalizations? localizations;
 
-  int get amountOfPages {
-    final amountOfPages = _amountOfPages;
-    if (amountOfPages != null) return amountOfPages;
-    final amountOfItems = _amountOfItems;
-    if (amountOfItems != null) return (amountOfItems / itemsPerPage).ceil();
-    throw Exception('amountOfPages or amountOfItems is required');
-  }
+  /// Every constructor sets either the amount of pages or the amount of
+  /// items.
+  int get amountOfPages =>
+      _amountOfPages ?? (_amountOfItems! / itemsPerPage).ceil();
 
   bool get isFinalPage => page >= amountOfPages - 1;
 
