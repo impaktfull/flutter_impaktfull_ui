@@ -104,6 +104,15 @@ void main() {
       );
       expect(systemFont.textStyles.onCanvas.display.large.fontFamily, isNull);
       expect(systemFont.textStyles.onCanvas.text.medium.fontFamily, isNull);
+      // Without a mono family, the small labels keep the text family.
+      final withoutMono = ImpaktfullUiTheme.getDefault(
+        fontFamilyText: 'Text',
+        fontFamilyMono: null,
+      );
+      expect(
+        withoutMono.components.badge.textStyles.small.fontFamily,
+        'Text',
+      );
     });
 
     test('keeps the custom theme', () {

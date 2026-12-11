@@ -1,3 +1,5 @@
+import 'dart:ui' show ColorSpace;
+
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:impaktfull_ui/impaktfull_ui.dart';
@@ -83,6 +85,26 @@ void main() {
       expect(palette.first, const Color(0xFF171717));
       for (final color in palette.skip(1)) {
         expect(HSLColor.fromColor(color).saturation, lessThan(0.05));
+      }
+    });
+
+    test('an accent outside of sRGB gives colours of its hue', () {
+      // A colour beyond sRGB, with a negative red channel in extended sRGB.
+      final accent = Color.from(
+        alpha: 1,
+        red: -1,
+        green: 0.05,
+        blue: 0.6,
+        colorSpace: ColorSpace.extendedSRGB,
+      );
+      final palette = ImpaktfullUiChartPalette.categorical(
+        ImpaktfullUiTheme.getDefault().colors.copyWith(accent: accent),
+      );
+      expect(palette, hasLength(6));
+      expect(palette.first, accent);
+      // A negative red is the opposite of red: cyan.
+      for (final color in palette.skip(1)) {
+        expect(HSLColor.fromColor(color).hue, closeTo(180, 15));
       }
     });
 

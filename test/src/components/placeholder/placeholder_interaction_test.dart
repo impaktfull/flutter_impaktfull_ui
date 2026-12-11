@@ -37,6 +37,43 @@ void main() {
     expect(tester.widget<Text>(find.text('Subtitle')).style, subtitleStyle);
   });
 
+  testWidgets(
+      'without an asset, actions keep the space of the asset from the theme',
+      (tester) async {
+    final theme = placeholderTheme.copyWith(
+      dimens: placeholderTheme.dimens.copyWith(assetPlaceholderHeight: 77),
+    );
+    final space = find.byWidgetPredicate(
+      (widget) => widget is SizedBox && widget.height == 77,
+    );
+    await pumpAndSettleComponent(
+      tester,
+      ImpaktfullUiPlaceholder(
+        title: 'Title',
+        showAsset: false,
+        theme: theme,
+        actions: [
+          ImpaktfullUiButton(
+            type: ImpaktfullUiButtonType.primary,
+            title: 'Retry',
+            onTap: () {},
+          ),
+        ],
+      ),
+    );
+    expect(space, findsOneWidget);
+    expect(
+      tester.getBottomLeft(space).dy,
+      lessThanOrEqualTo(tester.getTopLeft(find.text('Title')).dy),
+    );
+
+    await pumpAndSettleComponent(
+      tester,
+      ImpaktfullUiPlaceholder(title: 'Title', showAsset: false, theme: theme),
+    );
+    expect(space, findsNothing);
+  });
+
   testWidgets('the asset gets the size of the theme', (tester) async {
     await pumpAndSettleComponent(
       tester,

@@ -104,6 +104,13 @@ class _ImpaktfullUiButtonState extends State<ImpaktfullUiButton> {
     final isDisabled = _isDisabled;
     final isClickable = _isClickable;
     final isRaised = _getIsRaisedButtonAllowed(componentTheme);
+    // A pressed colour is only reachable when the button handles the pointer
+    // itself: a raised button shows its press with the raised animation.
+    final tracksPressed =
+        isClickable && !isRaised && _getPressedColors(componentTheme) != null;
+    // A press that is no longer tracked (the theme lost its pressed colours
+    // during the press) never gets its release: it ends here.
+    if (!tracksPressed) _isPressed = false;
     final stateColors = _getStateColors(
       componentTheme,
       isDisabled: isDisabled,
@@ -115,10 +122,6 @@ class _ImpaktfullUiButtonState extends State<ImpaktfullUiButton> {
     final backgroundColor =
         stateColors?.background ?? _getBackgroundColor(componentTheme);
     final borderColor = stateColors?.border ?? _getBorderColor(componentTheme);
-    // A pressed colour is only reachable when the button handles the pointer
-    // itself: a raised button shows its press with the raised animation.
-    final tracksPressed =
-        isClickable && !isRaised && _getPressedColors(componentTheme) != null;
     final touchFeedbackTheme = _getTouchFeedbackTheme(
       ImpaktfullUiTouchFeedbackTheme.of(context),
       componentTheme,
@@ -345,10 +348,7 @@ class _ImpaktfullUiButtonState extends State<ImpaktfullUiButton> {
     required bool isHovered,
   }) {
     if (isDisabled) return _getDisabledColors(componentTheme);
-    if (_isPressed) {
-      return _getPressedColors(componentTheme) ??
-          _getHoverColors(componentTheme);
-    }
+    if (_isPressed) return _getPressedColors(componentTheme);
     if (isHovered) return _getHoverColors(componentTheme);
     return null;
   }
@@ -572,14 +572,22 @@ class _ImpaktfullUiButtonState extends State<ImpaktfullUiButton> {
     }
   }
 
+  /// Whether the button is raised: a raised theme and a raised background
+  /// for its type. Without that background [ImpaktfullUiRaisedButton] draws
+  /// the button as it is, and the button handles its taps itself.
   bool _getIsRaisedButtonAllowed(ImpaktfullUiButtonTheme componentTheme) {
+    if (!componentTheme.config.isRaised) return false;
+    final raisedBackground = componentTheme.colors.raisedBackground;
     switch (widget.type) {
       case ImpaktfullUiButtonType.primary:
+        return raisedBackground?.primary != null;
       case ImpaktfullUiButtonType.secondary:
       case ImpaktfullUiButtonType.secondaryGrey:
+        return raisedBackground?.secondary != null;
       case ImpaktfullUiButtonType.destructivePrimary:
+        return raisedBackground?.destructive != null;
       case ImpaktfullUiButtonType.destructiveSecondary:
-        return componentTheme.config.isRaised;
+        return raisedBackground?.destructiveSecondary != null;
       case ImpaktfullUiButtonType.tertiary:
       case ImpaktfullUiButtonType.tertiaryGrey:
       case ImpaktfullUiButtonType.link:

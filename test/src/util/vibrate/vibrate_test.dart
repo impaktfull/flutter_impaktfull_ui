@@ -4,12 +4,10 @@ import 'package:impaktfull_ui/src/util/device_util/device_util.dart';
 import 'package:impaktfull_ui/src/util/vibrate/vibrate.dart';
 
 void main() {
-  // Vibrate only calls the platform on a mobile device, which is decided by
-  // `dart:io` Platform and can not be mocked. On the test host (macOS, Linux
-  // or Windows) no haptic feedback may be sent.
-  testWidgets('does not send haptic feedback on a desktop host',
-      (tester) async {
-    expect(DeviceUtil.isMobile(), isFalse);
+  tearDown(() => DeviceUtil.debugOverride = null);
+
+  /// The haptic feedback types that every method of [Vibrate] sends.
+  Future<List<Object?>> hapticFeedback(WidgetTester tester) async {
     final calls = <MethodCall>[];
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
       SystemChannels.platform,
@@ -27,9 +25,39 @@ void main() {
     Vibrate.vibrateSelection();
     await tester.pump();
 
-    expect(
-      calls.where((e) => e.method.startsWith('HapticFeedback')),
-      isEmpty,
-    );
+    return calls
+        .where((e) => e.method == 'HapticFeedback.vibrate')
+        .map((e) => e.arguments)
+        .toList();
+  }
+
+  testWidgets('does not send haptic feedback on the device of the test host',
+      (tester) async {
+    expect(DeviceUtil.isMobile(), isFalse);
+    expect(await hapticFeedback(tester), isEmpty);
   });
+
+  for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
+    testWidgets('sends haptic feedback on ${platform.name}', (tester) async {
+      DeviceUtil.debugOverride = DeviceUtilOverride.native(platform);
+      expect(await hapticFeedback(tester), [
+        'HapticFeedbackType.lightImpact',
+        'HapticFeedbackType.mediumImpact',
+        'HapticFeedbackType.heavyImpact',
+        'HapticFeedbackType.selectionClick',
+      ]);
+    });
+  }
+
+  for (final override in [
+    const DeviceUtilOverride.native(TargetPlatform.macOS),
+    const DeviceUtilOverride.web(isMobileWeb: true),
+  ]) {
+    testWidgets(
+        'does not send haptic feedback on ${override.platform?.name ?? 'the web'}',
+        (tester) async {
+      DeviceUtil.debugOverride = override;
+      expect(await hapticFeedback(tester), isEmpty);
+    });
+  }
 }

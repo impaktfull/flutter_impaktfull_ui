@@ -348,7 +348,10 @@ class _ImpaktfullUiDropdownState<T> extends State<ImpaktfullUiDropdown<T>>
     _focusBeforeOpen = null;
     final isFocusInOverlay = _overlayFocusNode.hasFocus;
     if (!isFocusInOverlay) return;
-    if (focusBeforeOpen != null && focusBeforeOpen.context != null) {
+    // The element that had the focus can be gone by now: a focus node keeps
+    // the context it had, so check that it is still mounted.
+    final isFocusBeforeOpenMounted = focusBeforeOpen?.context?.mounted ?? false;
+    if (focusBeforeOpen != null && isFocusBeforeOpenMounted) {
       focusBeforeOpen.requestFocus();
     } else {
       _overlayFocusNode.unfocus();

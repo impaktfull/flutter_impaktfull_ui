@@ -79,7 +79,8 @@ class ImpaktfullUiGalleryItem {
         errorBuilder: _buildError,
       );
     }
-    throw Exception('No image or file provided');
+    // Unreachable: every constructor requires a child or an image.
+    throw Exception('No image or file provided'); // coverage:ignore-line
   }
 
   static Widget _buildError(

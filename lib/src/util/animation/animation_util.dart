@@ -9,7 +9,8 @@ import 'package:flutter/widgets.dart';
 /// motion the change happens immediately. Endless decorative animations
 /// (the shimmer of a skeleton, confetti, an autoplaying carousel) do not run.
 class ImpaktfullUiAnimationUtil {
-  const ImpaktfullUiAnimationUtil._();
+  // Only keeps the class from being instantiated: nothing can call it.
+  const ImpaktfullUiAnimationUtil._(); // coverage:ignore-line
 
   /// Whether the user asked the platform to reduce or remove animations.
   static bool reduceMotion(BuildContext context) =>

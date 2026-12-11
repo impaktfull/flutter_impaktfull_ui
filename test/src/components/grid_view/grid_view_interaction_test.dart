@@ -104,6 +104,55 @@ void main() {
     expect(find.text('Item 1 at 0'), findsNothing);
   });
 
+  testWidgets('loading with shrinkWrap has the size of the image of the theme',
+      (tester) async {
+    await pumpSized(
+      tester,
+      Align(
+        alignment: Alignment.topLeft,
+        child: ImpaktfullUiGridView<int>.builder(
+          items: const [1],
+          isLoading: true,
+          shrinkWrap: true,
+          padding: const EdgeInsets.all(8),
+          crossAxisCount: (context, config) => 2,
+          itemBuilder: itemBuilder,
+          placeholderData: placeholderData,
+          theme: ImpaktfullUiTheme.getDefault().components.gridView.copyWith(
+                dimens: const ImpaktfullUiGridViewDimensTheme(imageSize: 64),
+              ),
+        ),
+      ),
+      settle: false,
+    );
+    expect(
+      tester.getSize(find.byType(ImpaktfullUiLoadingIndicator)),
+      const Size(64, 64),
+    );
+    expect(
+      tester.getTopLeft(find.byType(ImpaktfullUiLoadingIndicator)),
+      tester.getTopLeft(find.byType(ImpaktfullUiGridView<int>)) +
+          const Offset(8, 8),
+    );
+  });
+
+  testWidgets('empty without placeholderData shows the deprecated noDataLabel',
+      (tester) async {
+    await pumpSized(
+      tester,
+      ImpaktfullUiGridView<int>.builder(
+        items: const [],
+        crossAxisCount: (context, config) => 2,
+        itemBuilder: itemBuilder,
+        placeholderData: null,
+        // ignore: deprecated_member_use_from_same_package
+        noDataLabel: 'No data',
+      ),
+    );
+    expect(find.byType(ImpaktfullUiPlaceholder), findsOneWidget);
+    expect(find.text('No data'), findsOneWidget);
+  });
+
   testWidgets('empty shows the placeholder and the refresh button refreshes',
       (tester) async {
     var refreshes = 0;

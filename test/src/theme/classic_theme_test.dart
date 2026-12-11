@@ -304,4 +304,39 @@ void main() {
     await gesture.up();
     await tester.pumpAndSettle();
   });
+
+  test('a classic theme differs from a theme with the same tokens', () {
+    final classic = ImpaktfullUiTheme.getClassic();
+    final impaktfull = ImpaktfullUiTheme.getDefault();
+    // Every value of the default theme, on the classic theme: only the
+    // component tokens each theme lays over its base tokens still differ,
+    // and copyWithBaseTokens would rebuild them differently.
+    final classicWithDefaultTokens = classic.copyWith(
+      label: impaktfull.label,
+      assets: impaktfull.assets,
+      brightness: impaktfull.brightness,
+      colors: impaktfull.colors,
+      textStyles: impaktfull.textStyles,
+      dimens: impaktfull.dimens,
+      durations: impaktfull.durations,
+      shadows: impaktfull.shadows,
+      components: impaktfull.components,
+    );
+    expect(classicWithDefaultTokens, isNot(impaktfull));
+    expect(impaktfull, isNot(classicWithDefaultTokens));
+    expect(
+      classicWithDefaultTokens,
+      classic.copyWith(
+        label: impaktfull.label,
+        assets: impaktfull.assets,
+        brightness: impaktfull.brightness,
+        colors: impaktfull.colors,
+        textStyles: impaktfull.textStyles,
+        dimens: impaktfull.dimens,
+        durations: impaktfull.durations,
+        shadows: impaktfull.shadows,
+        components: impaktfull.components,
+      ),
+    );
+  });
 }

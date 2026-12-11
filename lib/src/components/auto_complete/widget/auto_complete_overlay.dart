@@ -151,9 +151,8 @@ class ImpaktfullUiAutoCompleteOverlayState<T>
 
   Future<void> _getData() async {
     try {
-      if (_isLoading != true) {
-        setState(() => _isLoading = true);
-      }
+      // `_isLoading` is already true: the overlay starts loading and
+      // `updateSearchQuery` sets it before it schedules this search.
       final searchDateTime = DateTime.now();
       _latestSearch = searchDateTime;
       final items = await widget.onSearchChanged(_searchQuery);

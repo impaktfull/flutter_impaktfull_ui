@@ -338,6 +338,31 @@ void main() {
       );
     });
 
+    testWidgets('a size column stays between its minimum and maximum width',
+        (tester) async {
+      // Built at runtime, like a configuration that comes from a setting.
+      final widths = {'min': 80.0, 'max': 120.0, 'fixed': 150.0};
+      await pumpSized(
+        tester,
+        buildTable(
+          rowConfig: [
+            ImpaktfullUiTableColumnConfig.size(
+              minWidth: widths['min']!,
+              maxWidth: widths['max']!,
+            ),
+            ImpaktfullUiTableColumnConfig.fixedSize(size: widths['fixed']!),
+          ],
+        ),
+        size: const Size(800, 400),
+      );
+      final items = find.byType(ImpaktfullUiTableRowItem);
+      final first = tester.getSize(items.first).width;
+      expect(first, greaterThanOrEqualTo(80));
+      expect(first, lessThanOrEqualTo(120));
+      // The last column gets 8 extra pixels.
+      expect(tester.getSize(items.last).width, 158);
+    });
+
     testWidgets('a row outside of a table uses equal columns', (tester) async {
       await pumpSized(
         tester,

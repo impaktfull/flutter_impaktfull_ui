@@ -39,4 +39,74 @@ void main() {
     expect(DeviceUtil.isMobileWeb, returnsNormally);
     expect(DeviceUtil.isDesktop, returnsNormally);
   });
+
+  group('debugOverride', () {
+    tearDown(() => DeviceUtil.debugOverride = null);
+
+    Map<String, bool> report() => {
+          'web': DeviceUtil.isWeb(),
+          'mobileWeb': DeviceUtil.isMobileWeb(),
+          'mobile': DeviceUtil.isMobile(),
+          'android': DeviceUtil.isAndroid(),
+          'ios': DeviceUtil.isIos(),
+          'desktop': DeviceUtil.isDesktop(),
+          'macOs': DeviceUtil.isMacOs(),
+          'windows': DeviceUtil.isWindows(),
+          'linux': DeviceUtil.isLinux(),
+          'apple': DeviceUtil.isApple(),
+        };
+
+    Set<String> matching(DeviceUtilOverride override) {
+      DeviceUtil.debugOverride = override;
+      return {
+        for (final entry in report().entries)
+          if (entry.value) entry.key,
+      };
+    }
+
+    test('reports the native platform of the override', () {
+      expect(
+        matching(const DeviceUtilOverride.native(TargetPlatform.android)),
+        {'mobile', 'android'},
+      );
+      expect(
+        matching(const DeviceUtilOverride.native(TargetPlatform.iOS)),
+        {'mobile', 'ios', 'apple'},
+      );
+      expect(
+        matching(const DeviceUtilOverride.native(TargetPlatform.macOS)),
+        {'desktop', 'macOs', 'apple'},
+      );
+      expect(
+        matching(const DeviceUtilOverride.native(TargetPlatform.windows)),
+        {'desktop', 'windows'},
+      );
+      expect(
+        matching(const DeviceUtilOverride.native(TargetPlatform.linux)),
+        {'desktop', 'linux'},
+      );
+      expect(
+        matching(const DeviceUtilOverride.native(TargetPlatform.fuchsia)),
+        isEmpty,
+      );
+    });
+
+    test('reports the web of the override', () {
+      for (final isMobileWeb in [false, true]) {
+        expect(
+          matching(DeviceUtilOverride.web(isMobileWeb: isMobileWeb)),
+          {'web', if (isMobileWeb) 'mobileWeb'},
+        );
+      }
+      expect(matching(const DeviceUtilOverride.web()), {'web'});
+    });
+
+    test('reports the real device again without an override', () {
+      final real = report();
+      DeviceUtil.debugOverride =
+          const DeviceUtilOverride.native(TargetPlatform.fuchsia);
+      DeviceUtil.debugOverride = null;
+      expect(report(), real);
+    });
+  });
 }

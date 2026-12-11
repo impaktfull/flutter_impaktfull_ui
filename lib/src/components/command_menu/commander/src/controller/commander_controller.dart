@@ -148,6 +148,9 @@ class ImpaktfullUiCommandMenuController extends ChangeNotifier {
 
 /// The window of an open menu: it takes the keyboard focus (when the window
 /// does not focus a widget itself) and escape closes it.
+///
+/// The overlay entry of a controller always builds it with that controller:
+/// [controller] never changes for one state.
 class _CommandMenuFocusScope extends StatefulWidget {
   final ImpaktfullUiCommandMenuController controller;
   final Widget child;
@@ -175,17 +178,6 @@ class _CommandMenuFocusScopeState extends State<_CommandMenuFocusScope> {
       (_) => scheduleMicrotask(_moveFocusIntoMenu),
       debugLabel: 'ImpaktfullUiCommandMenu.focus',
     );
-  }
-
-  @override
-  void didUpdateWidget(covariant _CommandMenuFocusScope oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.controller != widget.controller) {
-      if (oldWidget.controller._scopeNode == _scopeNode) {
-        oldWidget.controller._scopeNode = null;
-      }
-      widget.controller._scopeNode = _scopeNode;
-    }
   }
 
   @override

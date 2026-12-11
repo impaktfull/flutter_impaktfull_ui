@@ -113,6 +113,35 @@ void main() {
       expect(list.map((e) => '$e'), ['a-1', 'a-null', 'null-1']);
     });
 
+    test('the order of the input does not matter', () {
+      const items = [_Item(null, 1), _Item('a', null), _Item('a', 1)];
+      final permutations = [
+        [0, 1, 2],
+        [0, 2, 1],
+        [1, 0, 2],
+        [1, 2, 0],
+        [2, 0, 1],
+        [2, 1, 0],
+      ];
+      for (final permutation in permutations) {
+        final input = [for (final i in permutation) items[i]];
+        expect(
+          (List.of(input)..sortBy2((e) => e.name, (e) => e.age))
+              .map((e) => '$e'),
+          ['null-1', 'a-null', 'a-1'],
+          reason: '$permutation ascending',
+        );
+        expect(
+          (List.of(input)
+                ..sortBy2((e) => e.name, (e) => e.age,
+                    ascending: false, ascending2: false))
+              .map((e) => '$e'),
+          ['a-1', 'a-null', 'null-1'],
+          reason: '$permutation descending',
+        );
+      }
+    });
+
     test('keeps elements that are equal on both values', () {
       final list = [const _Item(null, null), const _Item(null, null)]
         ..sortBy2((e) => e.name, (e) => e.age);

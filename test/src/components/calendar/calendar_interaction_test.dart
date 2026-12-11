@@ -163,9 +163,111 @@ void main() {
       expect(find.text('Lunch'), findsOneWidget);
     });
 
+    testWidgets('a new first day of the week of the parent is shown',
+        (tester) async {
+      var firstDayOfWeek = DateTime.monday;
+      late StateSetter setState;
+      setOverlayTestViewSize(tester, const Size(1400, 1000));
+      await pumpAndSettleComponent(
+        tester,
+        StatefulBuilder(
+          builder: (context, setter) {
+            setState = setter;
+            return ImpaktfullUiCalendar(
+              type: ImpaktfullUiCalendarType.week,
+              selectedDate: DateTime(2024, 5, 15),
+              firstDayOfWeek: firstDayOfWeek,
+              events: const [],
+              onEventTapped: (_) {},
+            );
+          },
+        ),
+      );
+      expect(_firstDayShown(tester), DateTime(2024, 5, 13));
+
+      setState(() => firstDayOfWeek = DateTime.sunday);
+      await tester.pumpAndSettle();
+      expect(_firstDayShown(tester), DateTime(2024, 5, 12));
+    });
+
+    testWidgets('tapping a full day event calls onEventTapped', (tester) async {
+      final trip = ImpaktfullUiCalendarEvent(
+        title: 'Trip',
+        startDate: DateTime(2024, 5, 14),
+        endDate: DateTime(2024, 5, 15, 23, 59, 59),
+      );
+      final taps = await _pumpCalendar(
+        tester,
+        type: ImpaktfullUiCalendarType.week,
+        selectedDate: DateTime(2024, 5, 15),
+        events: [trip],
+      );
+      await tapAndSettle(tester, find.text('Trip'));
+      expect(taps, [trip]);
+    });
+
+    testWidgets('an event past midnight is shown on both days', (tester) async {
+      final party = ImpaktfullUiCalendarEvent(
+        title: 'Party',
+        startDate: DateTime(2024, 5, 14, 22),
+        endDate: DateTime(2024, 5, 15, 2),
+      );
+      await _pumpCalendar(
+        tester,
+        type: ImpaktfullUiCalendarType.week,
+        selectedDate: DateTime(2024, 5, 15),
+        events: [party],
+      );
+      final items = find.byWidgetPredicate(
+        (widget) =>
+            widget is ImpaktfullUiCalendarWeekEventItem &&
+            widget.event == party,
+        skipOffstage: false,
+      );
+      expect(items, findsNWidgets(2));
+      final rects = [
+        for (final element in items.evaluate())
+          tester.getRect(find.byElementPredicate((e) => e == element,
+              skipOffstage: false)),
+      ]..sort((a, b) => a.left.compareTo(b.left));
+      // Tuesday from 22:00 to midnight, Wednesday from midnight to 02:00.
+      expect(rects.first.height, closeTo(rects.last.height, 2));
+      expect(rects.first.top, greaterThan(rects.last.top));
+    });
+
     group(
       'partially overlapping events',
       () {
+        testWidgets('an event reuses a column that is free again',
+            (tester) async {
+          ImpaktfullUiCalendarEvent event(String title, int start, int end) =>
+              ImpaktfullUiCalendarEvent(
+                title: title,
+                startDate: DateTime(2024, 5, 15, 0, start),
+                endDate: DateTime(2024, 5, 15, 0, end),
+              );
+          await _pumpCalendar(
+            tester,
+            type: ImpaktfullUiCalendarType.week,
+            selectedDate: DateTime(2024, 5, 15),
+            events: [
+              event('Long', 9 * 60, 12 * 60),
+              event('Short', 9 * 60 + 30, 10 * 60 + 30),
+              event('Later', 11 * 60, 11 * 60 + 30),
+            ],
+          );
+          Rect rect(String title) => tester.getRect(
+                find.byWidgetPredicate(
+                  (widget) =>
+                      widget is ImpaktfullUiCalendarWeekEventItem &&
+                      widget.event.title == title,
+                ),
+              );
+          expect(rect('Later').left, rect('Short').left);
+          expect(rect('Later').width, rect('Short').width);
+          expect(rect('Long').right, lessThanOrEqualTo(rect('Short').left));
+        });
+
         testWidgets('are not drawn on top of each other', (tester) async {
           await _pumpCalendar(
             tester,
@@ -265,6 +367,31 @@ void main() {
       expect(
         tester.getTopLeft(find.text('Future')).dy,
         lessThan(tester.getTopLeft(find.text('Later')).dy),
+      );
+    });
+
+    testWidgets(
+        'on a day of an event of multiple days, it comes before an event '
+        'that starts at midnight', (tester) async {
+      final trip = ImpaktfullUiCalendarEvent(
+        title: 'Trip',
+        startDate: DateTime(2099, 3, 3),
+        endDate: DateTime(2099, 3, 5, 23, 59, 59),
+      );
+      final midnight = ImpaktfullUiCalendarEvent(
+        title: 'Midnight',
+        startDate: DateTime(2099, 3, 4),
+        endDate: DateTime(2099, 3, 4, 1),
+      );
+      await _pumpCalendar(
+        tester,
+        type: ImpaktfullUiCalendarType.list,
+        selectedDate: DateTime(2099, 3, 2),
+        events: [midnight, trip],
+      );
+      expect(
+        tester.getTopLeft(find.text('(2/3 days) All day')).dy,
+        lessThan(tester.getTopLeft(find.text('Midnight')).dy),
       );
     });
 

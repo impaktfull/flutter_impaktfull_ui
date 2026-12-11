@@ -94,146 +94,139 @@ class ImpaktfullUiBottomSheet extends StatelessWidget {
     return ImpaktfullUiOverridableComponentBuilder(
       component: this,
       overrideComponentTheme: theme,
-      builder: (context, componentTheme) => GestureDetector(
-        onTap: () => Navigator.of(context).pop(),
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final width = constraints.maxWidth;
-            final actionsOrientation = _getActionsOrientation(width);
-            List<Widget> actions = this.actions;
-            if (actions.isNotEmpty &&
-                actionsOrientation ==
-                    ImpaktfullUiAutoLayoutOrientation.horizontal) {
-              actions = actions
-                  .map((action) => Expanded(
-                        child: action,
-                      ))
-                  .toList();
-            }
-            return SafeArea(
-              top: useSafeArea,
-              bottom: useSafeArea,
-              right: useSafeArea,
-              left: useSafeArea,
-              child: MediaQuery.removePadding(
-                context: context,
-                removeTop: useSafeArea,
-                removeBottom: useSafeArea,
-                removeRight: useSafeArea,
-                removeLeft: useSafeArea,
-                child: GestureDetector(
-                  onTap: () {}, // cancel close event
-                  child: ImpaktfullUiAutoLayout.vertical(
-                    mainAxisSize: MainAxisSize.min,
+      builder: (context, componentTheme) => LayoutBuilder(
+        builder: (context, constraints) {
+          final width = constraints.maxWidth;
+          final actionsOrientation = _getActionsOrientation(width);
+          List<Widget> actions = this.actions;
+          if (actions.isNotEmpty &&
+              actionsOrientation ==
+                  ImpaktfullUiAutoLayoutOrientation.horizontal) {
+            actions = actions
+                .map((action) => Expanded(
+                      child: action,
+                    ))
+                .toList();
+          }
+          return SafeArea(
+            top: useSafeArea,
+            bottom: useSafeArea,
+            right: useSafeArea,
+            left: useSafeArea,
+            child: MediaQuery.removePadding(
+              context: context,
+              removeTop: useSafeArea,
+              removeBottom: useSafeArea,
+              removeRight: useSafeArea,
+              removeLeft: useSafeArea,
+              child: ImpaktfullUiAutoLayout.vertical(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Stack(
                     children: [
-                      Stack(
-                        children: [
-                          if (showHandle) ...[
-                            Align(
-                              alignment: AlignmentDirectional.center,
-                              child: Opacity(
-                                opacity: 0.5,
-                                child: Container(
-                                  margin: const EdgeInsets.only(top: 8),
-                                  decoration: BoxDecoration(
-                                    color: componentTheme.colors.handle,
-                                    borderRadius: componentTheme
-                                        .dimens.handleBorderRadius,
-                                  ),
-                                  height: componentTheme.dimens.handleHeight,
-                                  width: componentTheme.dimens.handleWidth,
-                                ),
+                      if (showHandle) ...[
+                        Align(
+                          alignment: AlignmentDirectional.center,
+                          child: Opacity(
+                            opacity: 0.5,
+                            child: Container(
+                              margin: const EdgeInsets.only(top: 8),
+                              decoration: BoxDecoration(
+                                color: componentTheme.colors.handle,
+                                borderRadius:
+                                    componentTheme.dimens.handleBorderRadius,
                               ),
-                            ),
-                          ],
-                          Padding(
-                            padding: componentTheme.dimens.padding,
-                            child: ImpaktfullUiAutoLayout.horizontal(
-                              mainAxisSize: MainAxisSize.min,
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              spacing: componentTheme.dimens.spacing,
-                              children: [
-                                Expanded(
-                                  child: ImpaktfullUiAutoLayout.vertical(
-                                    mainAxisSize: MainAxisSize.min,
-                                    spacing: componentTheme.dimens.titleSpacing,
-                                    children: [
-                                      if (title != null) ...[
-                                        Text(
-                                          title!,
-                                          style:
-                                              componentTheme.textStyles.title,
-                                        ),
-                                        if (subtitle != null) ...[
-                                          Text(
-                                            subtitle!,
-                                            style: componentTheme
-                                                .textStyles.subtitle,
-                                          ),
-                                        ],
-                                      ],
-                                    ],
-                                  ),
-                                ),
-                                if (hasClose || onCloseTapped != null) ...[
-                                  SizedBox(
-                                    width: componentTheme
-                                        .dimens.closeIconButtonSize,
-                                  ),
-                                ],
-                              ],
+                              height: componentTheme.dimens.handleHeight,
+                              width: componentTheme.dimens.handleWidth,
                             ),
                           ),
-                          if (hasClose || onCloseTapped != null) ...[
-                            Align(
-                              alignment: AlignmentDirectional.topEnd,
-                              child: Padding(
-                                padding: componentTheme
-                                    .dimens.closeIconButtonPadding,
-                                child: ImpaktfullUiIconButton(
-                                  onTap: () => _onCloseTapped(context),
-                                  tooltip:
-                                      ImpaktfullUiAccessibilityLocalizations.of(
-                                              context)
-                                          .close,
-                                  asset: componentTheme.assets.close,
-                                  color: componentTheme.colors.icons,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ],
-                      ),
-                      if (child != null) ...[
-                        Padding(
-                          padding: padding ?? componentTheme.dimens.padding,
-                          child: child!,
                         ),
                       ],
-                      if (actions.isNotEmpty) ...[
-                        Padding(
-                          padding: componentTheme.dimens.padding,
-                          child: ImpaktfullUiAutoLayout(
-                            spacing: componentTheme.dimens.actionSpacing,
-                            orientation: actionsOrientation,
-                            crossAxisAlignment: actionsOrientation ==
-                                    ImpaktfullUiAutoLayoutOrientation.vertical
-                                ? CrossAxisAlignment.stretch
-                                : CrossAxisAlignment.start,
-                            children: [
-                              ...actions,
+                      Padding(
+                        padding: componentTheme.dimens.padding,
+                        child: ImpaktfullUiAutoLayout.horizontal(
+                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          spacing: componentTheme.dimens.spacing,
+                          children: [
+                            Expanded(
+                              child: ImpaktfullUiAutoLayout.vertical(
+                                mainAxisSize: MainAxisSize.min,
+                                spacing: componentTheme.dimens.titleSpacing,
+                                children: [
+                                  if (title != null) ...[
+                                    Text(
+                                      title!,
+                                      style: componentTheme.textStyles.title,
+                                    ),
+                                    if (subtitle != null) ...[
+                                      Text(
+                                        subtitle!,
+                                        style:
+                                            componentTheme.textStyles.subtitle,
+                                      ),
+                                    ],
+                                  ],
+                                ],
+                              ),
+                            ),
+                            if (hasClose || onCloseTapped != null) ...[
+                              SizedBox(
+                                width:
+                                    componentTheme.dimens.closeIconButtonSize,
+                              ),
                             ],
+                          ],
+                        ),
+                      ),
+                      if (hasClose || onCloseTapped != null) ...[
+                        Align(
+                          alignment: AlignmentDirectional.topEnd,
+                          child: Padding(
+                            padding:
+                                componentTheme.dimens.closeIconButtonPadding,
+                            child: ImpaktfullUiIconButton(
+                              onTap: () => _onCloseTapped(context),
+                              tooltip:
+                                  ImpaktfullUiAccessibilityLocalizations.of(
+                                          context)
+                                      .close,
+                              asset: componentTheme.assets.close,
+                              color: componentTheme.colors.icons,
+                            ),
                           ),
                         ),
                       ],
                     ],
                   ),
-                ),
+                  if (child != null) ...[
+                    Padding(
+                      padding: padding ?? componentTheme.dimens.padding,
+                      child: child!,
+                    ),
+                  ],
+                  if (actions.isNotEmpty) ...[
+                    Padding(
+                      padding: componentTheme.dimens.padding,
+                      child: ImpaktfullUiAutoLayout(
+                        spacing: componentTheme.dimens.actionSpacing,
+                        orientation: actionsOrientation,
+                        crossAxisAlignment: actionsOrientation ==
+                                ImpaktfullUiAutoLayoutOrientation.vertical
+                            ? CrossAxisAlignment.stretch
+                            : CrossAxisAlignment.start,
+                        children: [
+                          ...actions,
+                        ],
+                      ),
+                    ),
+                  ],
+                ],
               ),
-            );
-          },
-        ),
+            ),
+          );
+        },
       ),
     );
   }

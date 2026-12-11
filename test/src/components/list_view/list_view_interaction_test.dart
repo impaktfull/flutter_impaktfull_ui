@@ -159,6 +159,24 @@ void main() {
       }
     });
 
+    testWidgets('child constructor shows the child with leading and trailing',
+        (tester) async {
+      await pumpSized(
+        tester,
+        ImpaktfullUiListView.child(
+          leadingBuilder: (context) => const Text('Leading'),
+          trailingBuilder: (context) => const Text('Trailing'),
+          child: const Text('Child'),
+        ),
+      );
+      final top = [
+        for (final text in ['Leading', 'Child', 'Trailing'])
+          tester.getTopLeft(find.text(text)).dy,
+      ];
+      expect(top, orderedEquals([...top]..sort()));
+      expect(top.toSet(), hasLength(3));
+    });
+
     testWidgets('child constructor shows the child', (tester) async {
       await pumpSized(
         tester,
@@ -223,6 +241,36 @@ void main() {
       expect(find.text('Empty'), findsOneWidget);
       expect(find.text('Nothing here'), findsOneWidget);
       expect(find.byType(ImpaktfullUiButton), findsNothing);
+    });
+
+    testWidgets(
+        'empty without placeholderData shows the deprecated noDataLabel '
+        'between leading and trailing', (tester) async {
+      await pumpSized(
+        tester,
+        ImpaktfullUiListView<int>.builder(
+          items: const [],
+          itemBuilder: itemBuilder,
+          placeholderData: null,
+          // ignore: deprecated_member_use_from_same_package
+          noDataLabel: 'No data',
+          leadingBuilder: (context) => const Text('Leading'),
+          trailingBuilder: (context) => const Text('Trailing'),
+        ),
+      );
+      expect(find.byType(ImpaktfullUiPlaceholder), findsOneWidget);
+      expect(find.text('No data'), findsOneWidget);
+      expect(
+        tester.getTopLeft(find.text('Leading')).dy,
+        lessThan(tester.getTopLeft(find.text('No data')).dy),
+      );
+      // The placeholder fills the list: trailing is below it.
+      expect(find.text('Trailing'), findsNothing);
+      await tester.scrollUntilVisible(find.text('Trailing'), 100);
+      expect(
+        tester.getTopLeft(find.text('Trailing')).dy,
+        greaterThan(tester.getTopLeft(find.text('No data')).dy),
+      );
     });
 
     testWidgets('empty with onRefresh: the refresh button refreshes',
