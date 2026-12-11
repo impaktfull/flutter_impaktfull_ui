@@ -66,6 +66,10 @@ class ImpaktfullUiAccessibilityLocalizations
   /// picked because it is outside `firstDate` / `lastDate`.
   final String unavailableDate;
 
+  /// The label of a button that adds something, e.g. the action button of a
+  /// bottom navigation without an `actionSemanticLabel`.
+  final String add;
+
   const ImpaktfullUiAccessibilityLocalizations({
     this.loading = 'Loading',
     this.progress = 'Progress',
@@ -86,6 +90,7 @@ class ImpaktfullUiAccessibilityLocalizations
     this.backToEditing = 'Back to editing',
     this.reset = 'Reset',
     this.unavailableDate = 'Unavailable',
+    this.add = 'Add',
   });
 
   static ImpaktfullUiAccessibilityLocalizations of(BuildContext context) =>
@@ -120,6 +125,7 @@ class ImpaktfullUiAccessibilityLocalizations
     String? backToEditing,
     String? reset,
     String? unavailableDate,
+    String? add,
   }) =>
       ImpaktfullUiAccessibilityLocalizations(
         loading: loading ?? this.loading,
@@ -141,6 +147,7 @@ class ImpaktfullUiAccessibilityLocalizations
         backToEditing: backToEditing ?? this.backToEditing,
         reset: reset ?? this.reset,
         unavailableDate: unavailableDate ?? this.unavailableDate,
+        add: add ?? this.add,
       );
 }
 

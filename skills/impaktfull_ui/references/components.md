@@ -268,7 +268,9 @@ ImpaktfullUiScreen(
 
 The bar at the bottom of an app with an `ImpaktfullUiBottomNavigationItem` per main section. [Docs](https://docs.page/impaktfull/flutter_impaktfull_ui/components/bottom-navigation)
 
-- `ImpaktfullUiBottomNavigation(...)`: `items`* (`List<Widget>`), `removeTop`.
+- `ImpaktfullUiBottomNavigation(...)`: `items`* (`List<Widget>`), `onActionTapped` (shows a round action button), `actionAsset`, `actionSemanticLabel`, `actionPosition` (`start` / `center` / `end`), `removeTop`, `theme`.
+- The theme decides the look: `ImpaktfullUiBottomNavigationTheme` is the classic bar (default), `ImpaktfullUiFloatingBottomNavigationTheme` a floating glass capsule. Make every bar float with `bottomNavigation: ImpaktfullUiFloatingBottomNavigationTheme.fromTheme(base)` in the component themes. `ImpaktfullUiBottomNavigationTheme.adaptive(context)` returns the floating theme on iOS (the target platform of the Material theme first, then `defaultTargetPlatform`) and the classic one elsewhere.
+- Give the bar to `ImpaktfullUiScreen.bottomChild`: under a floating bar the content runs on under the capsule and its bottom `MediaQuery` padding grows by the space the bar covers. A scrollable with its own padding adds `ImpaktfullUiBottomNavigation.floatingInsetOf(context)`.
 - `ImpaktfullUiBottomNavigationItem(...)`: `asset`*, `isSelected`*, `title`, `selectedAsset`, `onTap`, `showTitle`, `badgeShow`, `badgeText`, `badgeColor`.
 
 ```dart

@@ -68,7 +68,7 @@ A nested screen without a drawer of its own can open the drawer of a screen abov
 | `isDrawerEnabled` | `bool` | Shows the menu button without a `drawer`, to open the drawer of a screen above this one (default: `false`) |
 | `floatingActionButton` | `Widget?` | A button that floats above the content, usually an [`ImpaktfullUiFloatingActionButton`](/components/floating-action-button) |
 | `floatingActionButtonAlignment` | `AlignmentGeometry` | Where the floating action button is placed (default: `AlignmentDirectional.bottomEnd`, the bottom left corner in a right-to-left layout) |
-| `bottomChild` | `Widget?` | A widget under the content, e.g. [`ImpaktfullUiBottomActions`](/components/bottom-actions) or a [`ImpaktfullUiBottomNavigation`](/components/bottom-navigation) |
+| `bottomChild` | `Widget?` | A widget under the content, e.g. [`ImpaktfullUiBottomActions`](/components/bottom-actions) or a [`ImpaktfullUiBottomNavigation`](/components/bottom-navigation). A floating bottom navigation floats over the content instead: the content runs on under it, with the space the bar covers as its bottom padding (see [Content under a floating bar](/components/bottom-navigation#content-under-a-floating-bar)) |
 | `canPop` | `bool` | Whether the back gesture and the system back button can close the screen (default: `true`) |
 | `onPopInvoked` | `VoidCallback?` | Called when the screen is popped or a pop is tried |
 | `resizeToAvoidBottomInset` | `bool` | Shrinks the content when the keyboard opens (default: `true`) |

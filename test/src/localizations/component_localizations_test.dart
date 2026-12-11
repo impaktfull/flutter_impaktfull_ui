@@ -183,6 +183,33 @@ void main() {
       handle.dispose();
     });
 
+    testWidgets('Bottom navigation: the label of the action button',
+        (tester) async {
+      final handle = tester.ensureSemantics();
+      await _pumpWithAppLocalizations(
+        tester,
+        const ImpaktfullUiLocalizations().copyWith(
+          accessibility: const ImpaktfullUiAccessibilityLocalizations()
+              .copyWith(add: 'Toevoegen'),
+        ),
+        Align(
+          alignment: Alignment.bottomCenter,
+          child: ImpaktfullUiBottomNavigation(
+            onActionTapped: () {},
+            items: const [
+              ImpaktfullUiBottomNavigationItem(
+                asset: ImpaktfullUiAsset.icon(Icons.home),
+                title: 'Start',
+                isSelected: true,
+              ),
+            ],
+          ),
+        ),
+      );
+      expect(find.bySemanticsLabel('Toevoegen'), findsOneWidget);
+      handle.dispose();
+    });
+
     testWidgets('Calendar week: today button', (tester) async {
       setScreenSize(tester, const Size(1400, 1000));
       await pumpAndSettleComponent(
